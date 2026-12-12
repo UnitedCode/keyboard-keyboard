@@ -82,7 +82,7 @@ fn grade_overload(out: &Path) -> Result<String> {
         return Err("Missing complete all-channel panic sequence".into());
     }
     let mut held = std::collections::BTreeMap::new();
-    for msg in values.chunks_exact(3) {
+    for msg in values.as_chunks::<3>().0 {
         let ch = msg[0] & 15;
         match msg[0] & 0xf0 {
             0x90 if msg[2] > 0 => {
@@ -122,7 +122,7 @@ fn grade_chord(out: &Path) -> Result<String> {
         }
         let mut held = std::collections::BTreeMap::new();
         let mut note_ons = 0;
-        for msg in bytes.chunks_exact(3) {
+        for msg in bytes.as_chunks::<3>().0 {
             let count = held.entry((msg[0].1 & 15, msg[1].1)).or_insert(0i32);
             match msg[0].1 & 0xf0 {
                 0x90 if msg[2].1 > 0 => {
@@ -176,7 +176,7 @@ fn grade(out: &Path, fixed: bool) -> Result<String> {
     )?;
     for name in ["paced", "instant"] {
         let (_, trace) = read(&out.join(format!("{name}/keyboard.inputs")))?;
-        let messages: Vec<_> = trace.chunks_exact(3).collect();
+        let messages = trace.as_chunks::<3>().0;
         if !messages.iter().any(|m| m[0].1 & 0xf0 == 0x90 && m[2].1 > 0)
             || !messages.iter().any(|m| m[0].1 & 0xf0 == 0x80)
             || !messages

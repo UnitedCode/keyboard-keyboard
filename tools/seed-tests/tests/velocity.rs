@@ -164,7 +164,12 @@ fn consecutive_presses_each_have_one_release() {
     }));
     assert_eq!(result.velocities.len(), 20);
     assert_eq!(result.off_ticks.len(), 20);
-    assert!(result.velocities.chunks_exact(2).all(|v| v[0] > v[1]));
+    assert!(result
+        .velocities
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .all(|v| v[0] > v[1]));
 }
 
 #[test]
