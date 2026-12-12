@@ -30,8 +30,8 @@ jobs:
         working-directory: tools/seed-tests
         run: |
           cargo fmt --all -- --check
-          cargo clippy --locked --all-targets -- -D warnings
-          cargo test --locked
+          cargo clippy --locked --all-targets --features native-replay -- -D warnings
+          cargo test --locked --features native-replay
 
   clippy:
     name: Clippy
