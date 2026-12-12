@@ -25,10 +25,10 @@ mismatched ELFs, or a stalled control fail the diagnostic.
 
 ## Verify the repaired firmware
 
-Use Virtual Daisy revision `ecd818531a3656655341394f782acb89e0b7cdc5` or a
-descendant with its keyboard runner (the `v0.1.1` tag predates it), a
-portable Renode 1.17 runtime, .NET 8 SDK, CMake and a C compiler. Follow
-[Virtual Daisy setup](https://github.com/UnitedCode/virtual-daisy#running-firmware).
+Use Virtual Daisy `v0.2.100` for the paired Renode experiment. It contains
+the legacy keyboard adapter. Install portable Renode 1.17, .NET 8 SDK,
+CMake and a C compiler. Follow the
+[pinned reference setup](https://github.com/UnitedCode/virtual-daisy/blob/v0.2.100/docs/reference-runner.md).
 Build Virtual Daisy with `cargo build --release --locked`. Build the keyboard:
 
 ```sh
@@ -81,6 +81,34 @@ KEYBOARD_TEST_OUTPUT=/absolute/path/to/fresh-output \
 KEYBOARD_SEED_PROFILE=rev7 \
 cargo test --test firmware -- --ignored
 ```
+
+## Replay a scenario on the Rust host
+
+Run the same release ELF and a scenario CSV with the Rust carrier:
+
+```sh
+cargo run --release --locked --features native-replay --bin native-replay -- \
+  --elf /path/to/app --board rev7 --scenario scenario.csv --out results/native
+```
+
+Use `--adc-timing immediate` for a reference-style conversion deadline.
+The default models ADC conversion time. Each run saves MIDI bytes, GPIO
+mux scan counts, and the firmware's RTT log when the ELF has RTT symbols.
+
+List actions in time order. The first column is elapsed nanoseconds.
+`input` sets a mux channel voltage in microvolts, `save` writes a labeled
+checkpoint, and `reset` clears the capture counters. This example presses
+and releases HE76, then records the result.
+
+```csv
+125000000,reset
+130000000,input,10,7,2200000
+180000000,input,10,7,1650000
+250000000,save,he76
+```
+
+The migrated Rust replay and carrier code retain the
+[Virtual Daisy MIT license](LICENSE-virtual-daisy).
 
 ## Continuous one-hour test
 
