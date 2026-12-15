@@ -17,10 +17,10 @@ HE60:MX-1.5U	5	10
 HE60:MX-1U	95	190
 KK2:Guide_3.5mm	2	2
 KK2:Haptic_WirePair	1	2
-KK2:Insulated_3mm	5	5
 LED_THT:LED_D3.0mm	3	6
 Module:Electrosmith_Daisy_Seed	2	80
-MountingHole:MountingHole_3mm	51	51
+MountingHole:MountingHole_2.2mm_M2	62	62
+MountingHole:MountingHole_3mm	2	2
 MountingHole:MountingHole_4mm	2	2
 Package_DIP:DIP-8_W7.62mm	1	8
 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm	1	8

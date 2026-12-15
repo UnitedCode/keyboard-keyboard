@@ -1,6 +1,6 @@
 # Keyboard Keyboard V2 · two-row prototype
 
-**Rows 2 and 3 also belong to the [segmented V2 instrument](../segmented/README.md).** Keep these projects here. The instructions below describe the earlier standalone fixture. Use the segmented wiring, power and firmware for the complete build.
+**Historical two-row fixture.** The [segmented V2 instrument](../segmented/README.md) has its own row 2 and 3 boards with revised M2 mounts and matching cable labels. Use the projects, wiring, power and firmware in that directory for the complete build.
 
 [Physical build and bench plan](bench/README.md) · [1:1 fit sheet](bench/fit.svg) · [MIDI exercise](bench/exercise.mid)
 

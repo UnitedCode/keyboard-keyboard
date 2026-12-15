@@ -12,10 +12,13 @@ export KICAD_CLI=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 LIB=/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints
 rustc --edition 2024 segmented/export.rs -o "$T/export" && "$T/export" "$T"
 rustc --edition 2024 segmented/parts.rs -o "$T/parts" && "$T/parts" "$LIB"
+rustc --edition 2024 --test segmented/parts.rs -o "$T/frame-tests" && "$T/frame-tests"
 rustc --edition 2024 segmented/fit.rs -o "$T/fit" && "$T/fit" "$T"
 ```
 
 On other platforms set KICAD_CLI and LIB to the equivalent local paths. Exports 1–5 are the key rows, 6 is the controller and 7 is the optional Seed carrier. Review library warnings in e1–7.json and d1–7.json before relying on the pad audit. The programs expect KiCad 9 field names and formatting. The KiCad sources are authoritative.
+
+All five strips now come from this directory. The parts check also runs [frame.rs](frame.rs), verifies the M2 pattern and underside labels, and samples the interconnects. It emits the [underside map](mounts.svg), [cable metrics](ribbons.tsv) and [sampled paths](flex-paths.tsv). The fit check writes the [post locations](seats.tsv) from the six individual meshes and footprint centers. Inspect the full-size print against real hardware. This model omits posts below the seating face, thread engagement, cable spring forces and tool access.
 
 ## Simulation and ARM builds
 

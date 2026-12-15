@@ -9,11 +9,11 @@
 <text x="65" y="276" class="label">02    SIX SEPARATE PIECES</text>
 <text x="65" y="287">Black outlines follow Edge.Cuts. Teal crosses are switch centers. Open circles show holes. Orange rings allow fastener clearance.</text>
 <text x="65" y="296">The dashed purple outlines are underside socket envelopes. Shaded paths allow 7 mm for ribbons before bends and strain relief.</text>
-<text x="65" y="305">Leave room under each crossing and check the latches. The 11.23 mm row 1 socket pitch needs a physical cable trial.</text>
+<text x="65" y="305">Keep the five lanes open below the sensors. Mate R1 to R1, R2 to R2 and so on. Test latch access and bend clearance.</text>
 <text x="65" y="329" class="label">03    MODEL M     /     PROVISIONAL TANGENT SEATS</text>
-<text x="65" y="340">Cut each board separately and place on an independent support. Keep the 54 mounting axes. Never pull a flat board down onto the curved steel.</text>
+<text x="65" y="340">Cut each board separately. Use nine M2 seats per strip and 17 on the deck. All seats must meet the corresponding rigid plane.</text>
 <text x="65" y="349">Rear to front angles     +11.85°   /   +4.24°   /   −0.09°   /   −4.42°   /   −8.75°   /   −13.08°</text>
-<text x="65" y="365">Fit check only. Verify on the real shell, steel, switches, controls and wiring before committing to hardware. Do not drill from this sheet.</text>
+<text x="65" y="365">Fit check only. Verify on the real shell, custom frame, switches, controls and wiring before committing to hardware. Do not drill from this sheet.</text>
 <g transform="translate(100.21573 292.638855)" fill="none" stroke="#132734" stroke-width=".14">
 <g transform="translate(306.7 -183.365) rotate(-0)">
 </g>
@@ -42,58 +42,6 @@
 <g transform="translate(386.16 -175.95) rotate(-0)">
 <rect transform="translate(0 0) rotate(0)" x="-0.45" y="-0.45" width="0.9" height="0.9" rx="0.45"/>
 <rect transform="translate(2.54 0) rotate(0)" x="-0.45" y="-0.45" width="0.9" height="0.9" rx="0.45"/>
-</g>
-<g transform="translate(-30.26773 -189.150855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="2.25" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(45.93227 -189.320855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="2.25" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(93.57227 -189.400855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="2.25" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(179.30227 -189.430855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="2.25" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(236.46227 -189.450855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="2.25" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(-11.20773 -168.580855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(26.90227 -168.650855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(84.08227 -168.760855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(141.23227 -168.830855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(198.42227 -168.840855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(235.43227 -168.840855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(302.47227 -168.790855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(321.74227 -189.400855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
 <g transform="translate(399.33 -177.6025) rotate(90)">
 <rect transform="translate(2.3 -5.7) rotate(-270)" x="-0.6" y="-0.6" width="1.2" height="1.2" rx="0.6"/>
@@ -305,6 +253,74 @@
 <rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
 <text x="4.5" y="1" class="key" stroke="none">W2</text>
 </g>
+<g transform="translate(-31 -195.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(-27.5 -162) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(36.4 -195.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(36.4 -168.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(93.55 -195.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(84 -168.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(150.7 -195.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(150.7 -168.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(207.85 -195.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(229 -168.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(277 -194) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(270 -172) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(322 -191) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(304 -168.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(354.5 -186) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(360 -160) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(393 -158) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
 <g transform="translate(408.2 -182.5) rotate(-90)">
 <rect transform="translate(0 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
 <rect transform="translate(0 -2.54) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
@@ -512,42 +528,46 @@
 <rect transform="translate(5.08 0) rotate(-48.0996)" x="-0.875" y="-0.875" width="1.75" height="1.75" rx="0.875"/>
 <path d="M-2 0H2M0 -2V2" stroke="#11786d" stroke-width=".3"/><text transform="rotate(0)" x="0" y="6.5" class="key" stroke="none">84</text>
 </g>
-<g transform="translate(-11.20773 -147.990855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(-31 -136) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(45.94227 -148.090855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(36.4 -146) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(103.09227 -148.210855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(93.55 -137) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(160.24227 -148.220855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(150.7 -148) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(236.45227 -148.230855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(207.85 -135) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(302.47227 -148.190855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(264.4 -147) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(368.50227 -148.080855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(302.45 -141.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(406.72227 -148.040855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(368.5 -147) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(256 -146.017193) rotate(-0)">
+<g transform="translate(407 -136) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(256 -137.367193) rotate(-0)">
 <rect x="-5.8" y="-4.6" width="11.6" height="7.4" stroke="#764083" stroke-dasharray=".75 .45"/>
 </g>
-<path d="M256 -157.25V-146.017193" stroke="#764083" stroke-width="7" opacity=".18"/><text stroke="none" x="-50" y="-140.017193" class="label">R1</text>
+<path d="M256 -157.25V-137.367193" stroke="#764083" stroke-width="7" opacity=".18"/><text stroke="none" x="-50" y="-131.367193" class="label">R1</text>
 <g transform="translate(-15.978919 -141.351339) rotate(90)">
 </g>
 <g transform="translate(-18.848919 -142.571339) rotate(-0)">
@@ -797,13 +817,41 @@
 <rect transform="translate(5.08 0) rotate(-48.0996)" x="-0.875" y="-0.875" width="1.75" height="1.75" rx="0.875"/>
 <path d="M-2 0H2M0 -2V2" stroke="#11786d" stroke-width=".3"/><text transform="rotate(0)" x="0" y="6.5" class="key" stroke="none">88</text>
 </g>
-<g transform="translate(264.37227 -127.540855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(-31 -115) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(330.41227 -127.460855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(26.9 -127) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(84 -114.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(141.25 -127.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(198.3 -114.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(260 -127.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(302.45 -121) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(368.5 -127) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(407 -115) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
 <g transform="translate(321.5 -125.452263) rotate(-0)">
 <rect x="-5.8" y="-4.6" width="11.6" height="7.4" stroke="#764083" stroke-dasharray=".75 .45"/>
@@ -1044,37 +1092,41 @@
 <rect transform="translate(5.08 0) rotate(-48.0996)" x="-0.875" y="-0.875" width="1.75" height="1.75" rx="0.875"/>
 <path d="M-2 0H2M0 -2V2" stroke="#11786d" stroke-width=".3"/><text transform="rotate(0)" x="0" y="6.5" class="key" stroke="none">92</text>
 </g>
-<g transform="translate(-27.91773 -106.380855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(-31 -95) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(41.18227 -106.460855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(36.4 -106) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(117.38227 -106.620855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(93.55 -100.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(193.58227 -106.640855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(150.7 -106.75) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(264.37227 -106.600855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(207.85 -100) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(302.47227 -106.580855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(264.4 -106.75) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(349.46227 -106.480855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(322 -97) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(406.72227 -106.420855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(349.4 -106) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(407 -95) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
 <g transform="translate(284 -104.901728) rotate(-0)">
 <rect x="-5.8" y="-4.6" width="11.6" height="7.4" stroke="#764083" stroke-dasharray=".75 .45"/>
@@ -1301,33 +1353,41 @@
 <rect transform="translate(5.08 0) rotate(-48.0996)" x="-0.875" y="-0.875" width="1.75" height="1.75" rx="0.875"/>
 <path d="M-2 0H2M0 -2V2" stroke="#11786d" stroke-width=".3"/><text transform="rotate(0)" x="0" y="6.5" class="key" stroke="none">96</text>
 </g>
-<g transform="translate(12.60227 -86.070855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(-31 -74) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(88.80227 -86.240855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(26.9 -86) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(126.91227 -86.300855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(84 -73) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(203.12227 -86.250855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(141.25 -86.25) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(264.37227 -86.280855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(198.3 -73) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(330.39227 -86.180855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(260 -86.25) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(406.72227 -86.050855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(322 -78) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(368.5 -86) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+</g>
+<g transform="translate(407 -74) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
 <g transform="translate(309 -84.34286) rotate(-0)">
 <rect x="-5.8" y="-4.6" width="11.6" height="7.4" stroke="#764083" stroke-dasharray=".75 .45"/>
@@ -1561,69 +1621,41 @@
 <rect transform="translate(5.08 0) rotate(-48.0996)" x="-0.875" y="-0.875" width="1.75" height="1.75" rx="0.875"/>
 <path d="M-2 0H2M0 -2V2" stroke="#11786d" stroke-width=".3"/><text transform="rotate(0)" x="0" y="6.5" class="key" stroke="none">100</text>
 </g>
-<g transform="translate(-6.10773 -65.320855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(-31 -48) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(65.07227 -65.460855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(36.4 -65) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(122.30227 -65.550855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(93.55 -48) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(165.40227 -65.540855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(150.7 -65.5) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(231.69227 -65.550855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(208 -48) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(264.37227 -65.550855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(260 -65) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(302.47227 -65.500855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(302.45 -48) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(406.72227 -65.300855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(368.5 -65) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(-30.15773 -44.640855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(12.98227 -44.700855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(89.18227 -44.870855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(160.32227 -44.870855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(205.81227 -44.900855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(264.37227 -44.890855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(321.41227 -44.810855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
-</g>
-<g transform="translate(406.72227 -44.680855) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-1.5" y="-1.5" width="3" height="3" rx="1.5"/>
-<circle r="3" stroke="#c2640c" stroke-dasharray=".6 .4"/>
+<g transform="translate(407 -48) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
+<circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
 <g transform="translate(218 -63.774397) rotate(-0)">
 <rect x="-5.8" y="-4.6" width="11.6" height="7.4" stroke="#764083" stroke-dasharray=".75 .45"/>

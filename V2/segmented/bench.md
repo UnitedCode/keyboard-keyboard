@@ -4,9 +4,10 @@
 
 ## Before ordering
 
-- Measure the shell, switch plate and steel at both ends and the center. Compare the [full-scale sheets](fit.svg) and [daughterboard template](seed/fit.svg) against rigid blanks, including underside components. Check the 11.233 mm J21 span with actual mating contacts and stiffeners. Do not bend the boards to take up dimensional error.
-- Fit one magnet, Hall part and switch in a test stack. Verify polarity, sensing face, physical travel and minimum stroke with actual steel in place. Check support under the row 2 ends.
-- Dry-fit the 15 mm encoder knob, stem, retention hardware and nearby H1 insulating guide. Press while turning. No contact with the case through the full stroke. For the alternate switch, measure clearance to the backplate, terminal insulation, lead diameter and strain relief at W1/W2. The front-panel adapter depends on the chosen switch.
+- Measure the shell and switch plate at both ends and the center. Compare the [full-scale sheets](fit.svg) and [daughterboard template](seed/fit.svg) against rigid blanks. Dry-fit the [62 seats](seats.tsv) on the nonmagnetic frame with hardware up to 4 mm OD. Confirm all fasteners start freely and every board sits flat without preload. Check tool access before installing switches.
+- Check R1–R5 labels, latch access, 6 mm cable depth and strain relief. Fit dummy flex tails with the intended stiffener length. Check both the short R1 gap and the close R2/R4 latches. Inspect R4 and R5 under intervening sensors. Watch the nearest post while moving R4 through its installation path. Record actual cut lengths including both inserted ends.
+- Compare magnet polarity, rest counts, fully pressed counts and releases at supports and midspans. Repeat with adjacent keys held. Measure movement of board relative to switch plate under playing loads, especially over the longest gaps. If the frame flexes or causes false notes, add insulated support clear of the flex lanes and components before proceeding.
+- Dry-fit the 15 mm encoder knob, stem, retention hardware and nearby M2 heads. Press while turning. No contact with the case through the full stroke. For the alternate switch, measure clearance to the frame, terminal insulation, lead diameter and strain relief at W1/W2. The front-panel adapter depends on the chosen switch.
 - Check actual part drawings against the library warning list. Confirm the module revision, U2 symbol, U4 height and capacitive load, J31 header key, cable exit, PCB stackup, plating, solder mask and assembly access. Qualify powered-off I/O and relative rail timing on a limited test fixture before populating an instrument. A failed check blocks release.
 
 ## Instrumentation and sequence

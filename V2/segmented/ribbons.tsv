@@ -1,6 +1,6 @@
-row	controller_socket	x_mm	flat_socket_pitch_mm	nearest_mount_lateral_mm
-1	J21	256	11.233	19.55
-2	J22	321.5	31.798	8.91
-3	J23	284	52.348	18.47
-4	J24	309	72.907	6.53
-5	J25	218	93.476	13.69
+row	controller_socket	cad_x_mm	flat_socket_pitch_mm	post_to_lane_gap_mm	mouth_path_mm	min_radius_mm	max_depth_below_board_mm	limiting_crossing_and_gap_mm
+1	J21	256	19.883	2.900	11.536	5.52	2.322	none
+2	J22	321.5	31.798	13.550	23.530	28.81	2.548	none
+3	J23	284	52.348	12.950	44.304	68.45	2.917	none
+4	J24	309	72.907	1.050	65.658	12.65	4.396	R1/HE73 2.024
+5	J25	218	93.476	4.650	86.633	12.99	4.820	R3/HE42 2.026

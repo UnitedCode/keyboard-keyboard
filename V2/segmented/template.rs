@@ -14,11 +14,11 @@ pub fn start() -> String {
 <text x="65" y="276" class="label">02    SIX SEPARATE PIECES</text>
 <text x="65" y="287">Black outlines follow Edge.Cuts. Teal crosses are switch centers. Open circles show holes. Orange rings allow fastener clearance.</text>
 <text x="65" y="296">The dashed purple outlines are underside socket envelopes. Shaded paths allow 7 mm for ribbons before bends and strain relief.</text>
-<text x="65" y="305">Leave room under each crossing and check the latches. The 11.23 mm row 1 socket pitch needs a physical cable trial.</text>
+<text x="65" y="305">Keep the five lanes open below the sensors. Mate R1 to R1, R2 to R2 and so on. Test latch access and bend clearance.</text>
 <text x="65" y="329" class="label">03    MODEL M     /     PROVISIONAL TANGENT SEATS</text>
-<text x="65" y="340">Cut each board separately and place on an independent support. Keep the 54 mounting axes. Never pull a flat board down onto the curved steel.</text>
+<text x="65" y="340">Cut each board separately. Use nine M2 seats per strip and 17 on the deck. All seats must meet the corresponding rigid plane.</text>
 <text x="65" y="349">Rear to front angles     +11.85°   /   +4.24°   /   −0.09°   /   −4.42°   /   −8.75°   /   −13.08°</text>
-<text x="65" y="365">Fit check only. Verify on the real shell, steel, switches, controls and wiring before committing to hardware. Do not drill from this sheet.</text>
+<text x="65" y="365">Fit check only. Verify on the real shell, custom frame, switches, controls and wiring before committing to hardware. Do not drill from this sheet.</text>
 <g transform="translate(100.21573 292.638855)" fill="none" stroke="#132734" stroke-width=".14">
 "##,
     )
@@ -85,8 +85,12 @@ pub fn add(svg: &mut String, pcb: &str, row: usize) {
             .unwrap();
         } else if let Some(k) = name.strip_prefix("MX") {
             writeln!(svg,r##"<path d="M-2 0H2M0 -2V2" stroke="#11786d" stroke-width=".3"/><text transform="rotate({angle})" x="0" y="6.5" class="key" stroke="none">{k}</text>"##).unwrap();
-        } else if let Some(k) = name.strip_prefix('H').and_then(|a| a.parse::<usize>().ok()) {
-            let radius = if (1..=5).contains(&k) { 2.25 } else { 3. };
+        } else if name
+            .strip_prefix('H')
+            .and_then(|a| a.parse::<usize>().ok())
+            .is_some()
+        {
+            let radius = 2.0;
             writeln!(
                 svg,
                 r##"<circle r="{radius}" stroke="#c2640c" stroke-dasharray=".6 .4"/>"##
@@ -138,7 +142,7 @@ pub fn corner(controller: &str) {
 <text x="110" y="130" class="label">Encoder fitted</text>
 <text x="110" y="138">Place a 15 mm knob on the cross.</text>
 <text x="110" y="144">Turn and push through the full stroke.</text>
-<text x="110" y="150">Check the guide head at upper left.</text>
+<text x="110" y="150">Check both nearby M2 heads.</text>
 <text x="110" y="162" class="label">Power switch fitted</text>
 <text x="110" y="170">Leave the encoder off the PCB.</text>
 <text x="110" y="176">Try the switch in a plate adapter.</text>

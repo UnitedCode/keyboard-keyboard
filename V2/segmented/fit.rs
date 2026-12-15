@@ -48,6 +48,9 @@ fn main() {
     let dir = env::args().nth(1).unwrap();
     let base = locations(&fs::read_to_string("keyboard-v2.kicad_pcb").unwrap());
     let mut all = Points::new();
+    let mut seats = String::from(
+        "board\thole\tx_from_left_mm\ty_from_board_rear_mm\tcad_x_mm\tcad_y_mm\tseat_y_mm\tseat_z_mm\ttilt_deg\n",
+    );
     let mut mids = BTreeMap::new();
     let mut sockets = Points::new();
     let mut out = vec![0; 84];
@@ -78,11 +81,7 @@ fn main() {
         } else {
             format!("row-{i}")
         };
-        let root = if i == 2 || i == 3 {
-            "two-row"
-        } else {
-            "segmented"
-        };
+        let root = "segmented";
         let path = format!("{root}/{d}");
         let pcb = fs::read_to_string(format!("{path}/{d}.kicad_pcb")).unwrap();
         assert!(
@@ -130,15 +129,29 @@ fn main() {
         let mut holes = 0;
         let color = if i == 6 { "#245475" } else { "#11786d" };
         writeln!(svg,r##"<rect x="140" y="{}" width="1068.43" height="{}" fill="{color}" fill-opacity=".13" stroke="{color}"/><text x="52" y="{}" class="b">{}</text>"##,sy(-hi),2.39*(hi-lo),sy(-mid)+5.,if i==6{"CTRL".into()}else{format!("ROW {i}")}).unwrap();
-        for (k, &(x, y)) in &pts {
+        let mut ordered: Vec<_> = pts.iter().collect();
+        ordered.sort_by_key(|(k, _)| {
+            k.strip_prefix('H')
+                .and_then(|v| v.parse::<usize>().ok())
+                .unwrap_or(0)
+        });
+        for (k, &(x, y)) in ordered {
             let hole = k
                 .strip_prefix('H')
                 .is_some_and(|s| s.parse::<usize>().is_ok());
             if hole {
                 holes += 1;
+                let (a, b) = pose(-y, mid, -0.5);
+                let tilt = ((mid - MID) / R).to_degrees();
+                writeln!(
+                    seats,
+                    "{d}\t{k}\t{:.6}\t{:.6}\t{x}\t{y}\t{a:.5}\t{b:.5}\t{tilt:.4}",
+                    x + 35.21573,
+                    y + hi
+                )
+                .unwrap();
             }
-            if hole
-                || k.starts_with("MX")
+            if k.starts_with("MX")
                 || k.starts_with("HE")
                 || k.starts_with("RV")
                 || (i == 6 && matches!(k.as_str(), "A1" | "J1" | "J2" | "J3" | "J4" | "J5"))
@@ -149,7 +162,7 @@ fn main() {
             }
             if k.starts_with("MX") || k.starts_with("RV") || hole {
                 let (radius, fill) = if hole {
-                    (3.6, "#ffffff")
+                    (4.2, "#ffffff")
                 } else if k.starts_with("RV") {
                     (12., "#245475")
                 } else {
@@ -164,14 +177,18 @@ fn main() {
                 .unwrap();
             }
         }
+        assert_eq!(holes, if i == 6 { 17 } else { 9 });
         if i == 6 {
-            // The reference EC11 shaft is 7.5, 2.5 from pad A, rotated 90 degrees.
+            // The Mod Mmm datum is independent of the revised mounting pattern.
             let (a, b) = pts["SW1"];
             let (x, y) = (a + 2.5, b - 7.5);
-            let (u, v) = pts["H1"];
+            let (u, v) = base["H1"];
             assert!((x - u - (57.15 - 47.62)).abs() < 1e-5);
             assert!((y - v - (51.400055 - 44.73)).abs() < 1e-5);
-            assert!((x - u).hypot(y - v) > 7.5 + 2.);
+            for h in 1..=holes {
+                let (u, v) = pts[&format!("H{h}")];
+                assert!((x - u).hypot(y - v) > 7.5 + 2.2);
+            }
             for name in ["W1", "W2"] {
                 let (w, z) = pts[name];
                 assert!((x - w).hypot(y - z) > 7.5 + 1.5);
@@ -215,7 +232,8 @@ fn main() {
         let px = |y: f64| 640. + 6.95 * (y - MID);
         writeln!(svg,r##"<path stroke="{color}" stroke-width="6.95" d="M{} {}L{} {}"/><text x="{}" y="157" text-anchor="middle" class="small">{tilt:.2}°</text>"##,px(a),242.-b*6.95,px(c),242.-e*6.95,px((a+c)/2.)).unwrap();
     }
-    assert_eq!(all.len(), 272);
+    assert_eq!(all.len(), 218);
+    fs::write("segmented/seats.tsv", seats).unwrap();
     let faces = ((out.len() - 84) / 50) as u32;
     out[80..84].copy_from_slice(&faces.to_le_bytes());
     fs::write("segmented/assembly.stl", out).unwrap();

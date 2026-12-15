@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="660" viewBox="0 0 1320 660">
+<title>Keyboard Keyboard V2 mounting and cable map, underside</title>
+<rect width="1320" height="660" fill="#f6f5ee"/>
+<style>text{font:18px Helvetica,Arial,sans-serif;fill:#1b3440}.title{font-size:32px;font-weight:bold}.id{font-size:16px;font-weight:bold;letter-spacing:1.2px}.key{font-size:14px;font-weight:bold;fill:white;text-anchor:middle}.dim{font-size:16px}</style>
+<text x="42" y="51" class="title">V2   /   Screws and row cables</text>
+<text x="1278" y="48" text-anchor="end">Underside   •   Rear edge up   •   Encoder at right</text>
+<path d="M42 72H1278" stroke="#bbcac6"/>
+<text x="42" y="107" class="id">01   /   MATCH THE ROW NUMBERS ON BOTH ENDS</text>
+<circle cx="825" cy="101" r="5.6" fill="white" stroke="#1b3440" stroke-width="2"/>
+<text x="840" y="107" class="dim">M2 seat</text>
+<rect x="946" y="94" width="11" height="14" rx="2" fill="#799998"/>
+<text x="968" y="107" class="dim">Hall sensor</text>
+<rect x="1098" y="94" width="29" height="14" rx="3" fill="#1b3440"/>
+<text x="1139" y="107" class="dim">12-pin socket</text>
+<rect x="132" y="138" width="1139.95" height="128.10908025000003" rx="3" fill="#d2e0e5" stroke="#729292"/>
+<text x="42" y="207.05454012500002" class="id">DECK</text>
+<circle cx="1261.20" cy="156.20" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X -31   Y -195.5 mm</title></circle>
+<circle cx="1252.28" cy="241.63" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X -27.5   Y -162 mm</title></circle>
+<circle cx="1089.33" cy="156.20" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 36.4   Y -195.5 mm</title></circle>
+<circle cx="1089.33" cy="225.05" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 36.4   Y -168.5 mm</title></circle>
+<circle cx="967.95" cy="225.05" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 84   Y -168.5 mm</title></circle>
+<circle cx="943.60" cy="156.20" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 93.55   Y -195.5 mm</title></circle>
+<circle cx="797.87" cy="156.20" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 150.7   Y -195.5 mm</title></circle>
+<circle cx="797.87" cy="225.05" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 150.7   Y -168.5 mm</title></circle>
+<circle cx="652.13" cy="156.20" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 207.85   Y -195.5 mm</title></circle>
+<circle cx="598.20" cy="225.05" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 229   Y -168.5 mm</title></circle>
+<circle cx="493.65" cy="216.13" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 270   Y -172 mm</title></circle>
+<circle cx="475.80" cy="160.03" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 277   Y -194 mm</title></circle>
+<circle cx="406.95" cy="225.05" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 304   Y -168.5 mm</title></circle>
+<circle cx="361.05" cy="167.68" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 322   Y -191 mm</title></circle>
+<circle cx="278.18" cy="180.43" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 354.5   Y -186 mm</title></circle>
+<circle cx="264.15" cy="246.73" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 360   Y -160 mm</title></circle>
+<circle cx="180.00" cy="251.83" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>DECK   /   X 393   Y -158 mm</title></circle>
+<rect x="132" y="269.7627381" width="1139.95" height="48.960000000000036" rx="3" fill="#dce9e5" stroke="#729292"/>
+<text x="42" y="299.2427381" class="id">ROW 1</text>
+<rect x="1218.40" y="289.28" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1157.68" y="289.23" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1109.10" y="289.23" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1060.54" y="289.26" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1011.97" y="289.26" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="963.39" y="289.26" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="914.81" y="289.26" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="866.23" y="289.26" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="817.66" y="289.26" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="769.08" y="289.24" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="720.50" y="289.24" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="671.92" y="289.24" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="623.35" y="289.24" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="562.59" y="289.23" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="479.21" y="289.21" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="430.63" y="289.26" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="382.10" y="289.24" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="310.84" y="289.19" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="262.21" y="289.20" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="213.68" y="289.26" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="165.02" y="289.29" width="9" height="10" rx="2" fill="#799998"/>
+<circle cx="1261.20" cy="307.93" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 1   /   X -31   Y -136 mm</title></circle>
+<circle cx="1089.33" cy="282.43" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 1   /   X 36.4   Y -146 mm</title></circle>
+<circle cx="943.60" cy="305.38" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 1   /   X 93.55   Y -137 mm</title></circle>
+<circle cx="797.87" cy="277.33" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 1   /   X 150.7   Y -148 mm</title></circle>
+<circle cx="652.13" cy="310.48" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 1   /   X 207.85   Y -135 mm</title></circle>
+<circle cx="507.93" cy="279.88" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 1   /   X 264.4   Y -147 mm</title></circle>
+<circle cx="410.90" cy="293.90" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 1   /   X 302.45   Y -141.5 mm</title></circle>
+<circle cx="242.48" cy="279.88" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 1   /   X 368.5   Y -147 mm</title></circle>
+<circle cx="144.30" cy="307.93" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 1   /   X 407   Y -136 mm</title></circle>
+<rect x="132" y="322.2033096" width="1139.95" height="48.95999999999998" rx="3" fill="#dce9e5" stroke="#729292"/>
+<text x="42" y="351.68330960000003" class="id">ROW 2</text>
+<rect x="1230.62" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1181.99" y="341.64" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1133.37" y="341.73" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1084.86" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1036.28" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="987.70" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="939.13" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="890.55" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="841.97" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="793.39" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="744.82" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="696.24" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="647.66" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="599.08" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="550.51" y="341.70" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="479.23" y="341.59" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="430.63" y="341.64" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="382.08" y="341.69" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="310.83" y="341.66" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="262.25" y="341.66" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="213.68" y="341.65" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="165.10" y="341.69" width="9" height="10" rx="2" fill="#799998"/>
+<circle cx="1261.20" cy="361.48" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 2   /   X -31   Y -115 mm</title></circle>
+<circle cx="1113.56" cy="330.88" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 2   /   X 26.9   Y -127 mm</title></circle>
+<circle cx="967.95" cy="362.75" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 2   /   X 84   Y -114.5 mm</title></circle>
+<circle cx="821.96" cy="329.60" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 2   /   X 141.25   Y -127.5 mm</title></circle>
+<circle cx="676.49" cy="362.75" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 2   /   X 198.3   Y -114.5 mm</title></circle>
+<circle cx="519.15" cy="329.60" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 2   /   X 260   Y -127.5 mm</title></circle>
+<circle cx="410.90" cy="346.18" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 2   /   X 302.45   Y -121 mm</title></circle>
+<circle cx="242.48" cy="330.88" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 2   /   X 368.5   Y -127 mm</title></circle>
+<circle cx="144.30" cy="361.48" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 2   /   X 407   Y -115 mm</title></circle>
+<rect x="132" y="374.60717385" width="1139.95" height="48.95999999999998" rx="3" fill="#dce9e5" stroke="#729292"/>
+<text x="42" y="404.08717385" class="id">ROW 3</text>
+<rect x="1218.40" y="394.09" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1157.65" y="394.09" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1109.08" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1060.50" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1011.93" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="963.35" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="914.77" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="866.19" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="817.62" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="769.04" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="720.46" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="671.88" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="623.31" y="394.07" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="562.72" y="394.22" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="310.86" y="394.09" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="262.28" y="394.12" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="213.73" y="394.14" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="165.10" y="394.09" width="9" height="10" rx="2" fill="#799998"/>
+<circle cx="1261.20" cy="412.48" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 3   /   X -31   Y -95 mm</title></circle>
+<circle cx="1089.33" cy="384.43" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 3   /   X 36.4   Y -106 mm</title></circle>
+<circle cx="943.60" cy="398.45" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 3   /   X 93.55   Y -100.5 mm</title></circle>
+<circle cx="797.87" cy="382.52" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 3   /   X 150.7   Y -106.75 mm</title></circle>
+<circle cx="652.13" cy="399.73" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 3   /   X 207.85   Y -100 mm</title></circle>
+<circle cx="507.93" cy="382.52" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 3   /   X 264.4   Y -106.75 mm</title></circle>
+<circle cx="361.05" cy="407.38" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 3   /   X 322   Y -97 mm</title></circle>
+<circle cx="291.18" cy="384.43" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 3   /   X 349.4   Y -106 mm</title></circle>
+<circle cx="144.30" cy="412.48" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 3   /   X 407   Y -95 mm</title></circle>
+<rect x="132" y="427.03228724999997" width="1139.95" height="48.960000000000036" rx="3" fill="#dce9e5" stroke="#729292"/>
+<text x="42" y="456.51228725" class="id">ROW 4</text>
+<rect x="1230.51" y="446.55" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1181.91" y="446.51" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1133.33" y="446.51" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1084.76" y="446.51" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1036.18" y="446.51" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="987.60" y="446.51" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="939.02" y="446.51" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="890.45" y="446.51" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="841.87" y="446.51" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="793.29" y="446.51" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="744.66" y="446.54" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="696.11" y="446.52" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="647.53" y="446.49" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="598.98" y="446.55" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="550.40" y="446.47" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="430.53" y="446.51" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="310.86" y="446.55" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="262.25" y="446.49" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="213.70" y="446.49" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="165.07" y="446.49" width="9" height="10" rx="2" fill="#799998"/>
+<circle cx="1261.20" cy="466.03" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 4   /   X -31   Y -74 mm</title></circle>
+<circle cx="1113.56" cy="435.43" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 4   /   X 26.9   Y -86 mm</title></circle>
+<circle cx="967.95" cy="468.58" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 4   /   X 84   Y -73 mm</title></circle>
+<circle cx="821.96" cy="434.79" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 4   /   X 141.25   Y -86.25 mm</title></circle>
+<circle cx="676.49" cy="468.58" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 4   /   X 198.3   Y -73 mm</title></circle>
+<circle cx="519.15" cy="434.79" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 4   /   X 260   Y -86.25 mm</title></circle>
+<circle cx="361.05" cy="455.83" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 4   /   X 322   Y -78 mm</title></circle>
+<circle cx="242.48" cy="435.43" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 4   /   X 368.5   Y -86 mm</title></circle>
+<circle cx="144.30" cy="466.03" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 4   /   X 407   Y -74 mm</title></circle>
+<rect x="132" y="479.48186790000005" width="1139.95" height="73.69383209999995" rx="3" fill="#dce9e5" stroke="#729292"/>
+<text x="42" y="521.32878395" class="id">ROW 5</text>
+<rect x="1218.38" y="498.97" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1109.14" y="499.03" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1060.50" y="499.00" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="1011.90" y="498.97" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="963.40" y="499.00" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="914.75" y="498.97" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="866.17" y="498.97" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="817.62" y="499.00" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="768.99" y="498.97" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="720.44" y="498.95" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="671.81" y="499.00" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="562.60" y="498.90" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="479.23" y="499.00" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="430.61" y="498.91" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="382.03" y="498.95" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="310.83" y="498.97" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="262.25" y="498.92" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="213.68" y="498.90" width="9" height="10" rx="2" fill="#799998"/>
+<rect x="165.10" y="498.90" width="9" height="10" rx="2" fill="#799998"/>
+<circle cx="1261.20" cy="532.33" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 5   /   X -31   Y -48 mm</title></circle>
+<circle cx="1089.33" cy="488.98" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 5   /   X 36.4   Y -65 mm</title></circle>
+<circle cx="943.60" cy="532.33" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 5   /   X 93.55   Y -48 mm</title></circle>
+<circle cx="797.87" cy="487.70" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 5   /   X 150.7   Y -65.5 mm</title></circle>
+<circle cx="651.75" cy="532.33" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 5   /   X 208   Y -48 mm</title></circle>
+<circle cx="519.15" cy="488.98" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 5   /   X 260   Y -65 mm</title></circle>
+<circle cx="410.90" cy="532.33" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 5   /   X 302.45   Y -48 mm</title></circle>
+<circle cx="242.48" cy="488.98" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 5   /   X 368.5   Y -65 mm</title></circle>
+<circle cx="144.30" cy="532.33" r="5" stroke="#1b3440" stroke-width="1.6" fill="white"><title>ROW 5   /   X 407   Y -48 mm</title></circle>
+<path d="M529.3518885000001 253.74158025000003 V304.44273810000004" stroke="#176596" stroke-width="17" opacity=".82"/>
+<path d="M529.3518885000001 253.74158025000003 V304.44273810000004" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>
+<rect x="516.8518885000001" y="244.24158025000003" width="25" height="19" rx="3" fill="#193441"/>
+<text class="key" x="529.3518885000001" y="258.74158025">R1</text>
+<rect x="516.8518885000001" y="294.94273810000004" width="25" height="19" rx="3" fill="#193441"/>
+<text class="key" x="529.3518885000001" y="309.44273810000004">R1</text>
+<path d="M362.3268885 253.74158025000003 V334.82580959999996" stroke="#9d4c0c" stroke-width="17" opacity=".82"/>
+<path d="M362.3268885 253.74158025000003 V334.82580959999996" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>
+<rect x="349.8268885" y="244.24158025000003" width="25" height="19" rx="3" fill="#193441"/>
+<text class="key" x="362.3268885" y="258.74158025">R2</text>
+<rect x="349.8268885" y="325.32580959999996" width="25" height="19" rx="3" fill="#193441"/>
+<text class="key" x="362.3268885" y="339.82580959999996">R2</text>
+<path d="M457.9518885 253.74158025000003 V387.22967385" stroke="#764da0" stroke-width="17" opacity=".82"/>
+<path d="M457.9518885 253.74158025000003 V387.22967385" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>
+<rect x="445.4518885" y="244.24158025000003" width="25" height="19" rx="3" fill="#193441"/>
+<text class="key" x="457.9518885" y="258.74158025">R3</text>
+<rect x="445.4518885" y="377.72967385" width="25" height="19" rx="3" fill="#193441"/>
+<text class="key" x="457.9518885" y="392.22967385">R3</text>
+<path d="M394.2018885 253.74158025000003 V439.65478724999997" stroke="#03745b" stroke-width="17" opacity=".82"/>
+<path d="M394.2018885 253.74158025000003 V439.65478724999997" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>
+<rect x="381.7018885" y="244.24158025000003" width="25" height="19" rx="3" fill="#193441"/>
+<text class="key" x="394.2018885" y="258.74158025">R4</text>
+<rect x="381.7018885" y="430.15478724999997" width="25" height="19" rx="3" fill="#193441"/>
+<text class="key" x="394.2018885" y="444.65478724999997">R4</text>
+<path d="M626.2518885 253.74158025000003 V492.1043679" stroke="#af384d" stroke-width="17" opacity=".82"/>
+<path d="M626.2518885 253.74158025000003 V492.1043679" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>
+<rect x="613.7518885" y="244.24158025000003" width="25" height="19" rx="3" fill="#193441"/>
+<text class="key" x="626.2518885" y="258.74158025">R5</text>
+<rect x="613.7518885" y="482.6043679" width="25" height="19" rx="3" fill="#193441"/>
+<text class="key" x="626.2518885" y="497.1043679">R5</text>
+<path d="M42 578H1278" stroke="#bbcac6"/>
+<text x="42" y="611" class="id">02   /   ASSEMBLE ON THE FRAME</text>
+<text x="42" y="639" class="dim">9 seats per strip   •   17 on deck   •   2.2 mm unplated holes   •   4 mm maximum head and post diameter</text>
+<text x="1278" y="611" text-anchor="end" class="id">FIVE DIRECT LINKS</text>
+<text x="1278" y="639" text-anchor="end" class="dim">Allow 6 mm below the PCB along each cable lane.</text>
+</svg>

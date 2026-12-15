@@ -18,11 +18,7 @@ fn main() {
         "board\terc_errors\tdrc_errors\topen\tparity\tsymbol_warnings\tfootprint_warnings\n",
     );
     for i in 1..=7 {
-        let root = if i == 2 || i == 3 {
-            "two-row"
-        } else {
-            "segmented"
-        };
+        let root = "segmented";
         let d = if i == 7 {
             "seed".to_string()
         } else if i == 6 {

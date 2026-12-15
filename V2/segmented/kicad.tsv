@@ -1,8 +1,8 @@
 board	erc_errors	drc_errors	open	parity	symbol_warnings	footprint_warnings
-row-1	0	0	0	0	0	30
-row-2	0	0	0	0	0	25
-row-3	0	0	0	0	0	27
-row-4	0	0	0	0	0	28
-row-5	0	0	0	0	0	36
-controller	0	0	0	0	1	19
+row-1	0	0	0	0	0	22
+row-2	0	0	0	0	0	23
+row-3	0	0	0	0	0	19
+row-4	0	0	0	0	0	21
+row-5	0	0	0	0	0	20
+controller	0	0	0	0	1	11
 seed	0	0	0	0	0	1

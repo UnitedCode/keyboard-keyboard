@@ -20,7 +20,7 @@ The routed version preserves all 36 edge primitives, 54 mounting holes and the p
 
 ![V2 underside showing the Hall sensors, filters and muxes](underside.png)
 
-The [two-row experiment](two-row/README.md) supplied the center strips used in the current five-row design.
+The center strips from the [two-row experiment](two-row/README.md) have been adapted for the [new frame and ribbon paths](segmented/mounts.svg). Use the versions in the segmented folder.
 
 ## Revision review
 
