@@ -1,5 +1,7 @@
 # Keyboard Keyboard V2
 
+**[Two-row prototype](two-row/README.md)** · 40 keys on two independently routed rigid strips, with a [support drawing](two-row/support.svg), [angled 3D fit](two-row/pair-fit.stl) and [optional haptic trial](two-row/haptics.md). The full-size layout below remains the reference for the other rows.
+
 **Engineering prototype · fabrication on hold.** Start with the [Model M curvature decision](mechanical/README.md) and [power, heat and Hall results](analysis/README.md). Open [keyboard-v2.kicad_pro](keyboard-v2.kicad_pro) in KiCad 9 with the repository intact. The original project stays at its existing path, including its shared HE60 library and historical production files.
 
 ![V2 with the original outline and a wired speaker connection](board.png)

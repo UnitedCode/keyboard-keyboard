@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 655" width="1280" height="655">
+<title>Two rigid keyboard rows on interrupted insulating rails</title>
+<style>text{font:18px Arial,sans-serif;fill:#173644}.h{font-size:32px;font-weight:bold}.l{font-weight:bold;letter-spacing:1px;font-size:16px}.s{font-size:15px}</style>
+<rect width="1280" height="655" fill="#f7f6f0"/>
+<text x="50" y="54" class="h">Keyboard Keyboard   /   Two-row fit</text>
+<text x="1230" y="50" text-anchor="end" class="l">V2     •     MODEL M     /     40 KEYS</text>
+<path d="M50 80H1230 M50 402H1230" stroke="#a7b8ba"/>
+<text x="50" y="115" class="l">01    SIDE SECTION</text>
+<text x="1230" y="115" text-anchor="end">4.327° between rows     /     1.32 mm minimum gap</text>
+<text x="50" y="258" class="l">FRONT</text><text x="1230" y="258" class="l" text-anchor="end">REAR</text>
+<text x="50" y="443" class="l">02    SUPPORT LOCATIONS</text>
+<text x="1230" y="443" text-anchor="end">Plan view from above   /   447.04 × 19.20 mm per strip</text>
+<g transform="translate(57 625)">
+<circle r="7" fill="#147467"/><text x="16" y="6">PCB</text>
+<circle cx="155" r="7" fill="#cf752a"/><text x="171" y="6">Insulating rail</text>
+<circle cx="390" r="7" fill="#526b78"/><text x="406" y="6">Steel backplate</text>
+<circle cx="640" r="7" fill="#87549c"/><text x="656" y="6">Flex cable corridor</text>
+<circle cx="950" r="7" fill="#f7f6f0" stroke="#173644" stroke-width="2"/><text x="966" y="6">Existing mounting hole</text>
+</g><path d="M127.51 309.17 A6096.969999999999 6096.969999999999 0 0 0 1161.51 348.29" stroke="#526b78" stroke-width="22" fill="none"/><text x="866.1" y="164" text-anchor="middle" class="l">ROW 2    /    -0.09°</text>
+<g transform="translate(866.06 244.99) rotate(0.0904)">
+<rect x="-211.2" y="-11" width="422.4" height="22" fill="#147467"/>
+<rect x="-26" y="11" width="52" height="23" rx="4" fill="#173644"/>
+<text x="0" y="57" text-anchor="middle" class="s">Hall sensor</text>
+<path d="M0 -20V-42" stroke="#173644" stroke-width="2"/>
+<rect x="-19" y="-52" width="38" height="11" rx="2" fill="#526b78"/>
+</g>
+<text x="50" y="493" class="l">R2</text>
+<rect x="125" y="464.384" width="1099.72" height="47.232" fill="#d6e9e3" stroke="#147467"/>
+<circle cx="861.99" cy="471.42" r="3.69" stroke="#173644" stroke-width="1.6" fill="#f7f6f0"/>
+<circle cx="1024.44" cy="471.62" r="3.69" stroke="#173644" stroke-width="1.6" fill="#f7f6f0"/>
+<rect x="145.04" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="191.95" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="238.85" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="285.65" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="332.51" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="379.37" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="426.24" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="473.10" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="519.96" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="566.83" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="613.69" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="660.55" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="707.42" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="754.28" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="801.14" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="869.90" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="916.79" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="963.63" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="1032.36" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="1079.22" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="1126.08" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="1172.95" y="475.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="126.27" y="505.96" width="769.24" height="4.92" fill="#cf752a"/>
+<rect x="925.03" y="505.96" width="298.40" height="4.92" fill="#cf752a"/>
+<polygon transform="translate(866.06 244.99) rotate(0.0904)" points="-204.60000000000002,11 -160.6,11 -160.6,96.88062940404518 -204.60000000000002,95.55987505199187" fill="#cf752a"/>
+<rect x="126.27" y="465.12" width="726.86" height="4.92" fill="#cf752a"/>
+<rect x="870.84" y="465.12" width="24.67" height="4.92" fill="#cf752a"/>
+<rect x="925.03" y="465.12" width="60.27" height="4.92" fill="#cf752a"/>
+<rect x="1033.30" y="465.12" width="190.13" height="4.92" fill="#cf752a"/>
+<polygon transform="translate(866.06 244.99) rotate(0.0904)" points="160.6,11 204.60000000000002,11 204.60000000000002,95.55987505199187 160.6,96.88062940404518" fill="#cf752a"/>
+<path d="M1002.5 480 V458" stroke="#87549c" stroke-width="15" stroke-opacity=".72"/>
+<text x="414.4" y="164" text-anchor="middle" class="l">ROW 3    /    -4.42°</text>
+<g transform="translate(414.40 227.22) rotate(4.4172)">
+<rect x="-211.2" y="-11" width="422.4" height="22" fill="#147467"/>
+<rect x="-26" y="11" width="52" height="23" rx="4" fill="#173644"/>
+<text x="0" y="57" text-anchor="middle" class="s">Hall sensor</text>
+<path d="M0 -20V-42" stroke="#173644" stroke-width="2"/>
+<rect x="-19" y="-52" width="38" height="11" rx="2" fill="#526b78"/>
+</g>
+<text x="50" y="559" class="l">R3</text>
+<rect x="125" y="530.384" width="1099.72" height="47.232" fill="#d6e9e3" stroke="#147467"/>
+<circle cx="142.95" cy="538.92" r="3.69" stroke="#173644" stroke-width="1.6" fill="#f7f6f0"/>
+<circle cx="312.94" cy="538.73" r="3.69" stroke="#173644" stroke-width="1.6" fill="#f7f6f0"/>
+<circle cx="500.39" cy="538.33" r="3.69" stroke="#173644" stroke-width="1.6" fill="#f7f6f0"/>
+<circle cx="687.84" cy="538.28" r="3.69" stroke="#173644" stroke-width="1.6" fill="#f7f6f0"/>
+<circle cx="861.99" cy="538.38" r="3.69" stroke="#173644" stroke-width="1.6" fill="#f7f6f0"/>
+<circle cx="955.71" cy="538.43" r="3.69" stroke="#173644" stroke-width="1.6" fill="#f7f6f0"/>
+<circle cx="1071.31" cy="538.68" r="3.69" stroke="#173644" stroke-width="1.6" fill="#f7f6f0"/>
+<circle cx="1212.17" cy="538.82" r="3.69" stroke="#173644" stroke-width="1.6" fill="#f7f6f0"/>
+<rect x="156.82" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="215.42" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="262.28" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="309.14" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="356.01" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="402.87" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="449.73" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="496.60" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="543.46" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="590.32" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="637.18" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="684.05" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="730.91" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="789.36" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="1032.33" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="1079.20" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="1126.04" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="1172.95" y="541.5" width="31" height="25" rx="4" fill="#147467" opacity=".5"/>
+<rect x="126.27" y="571.96" width="1097.16" height="4.92" fill="#cf752a"/>
+<polygon transform="translate(414.40 227.22) rotate(4.4172)" points="-204.60000000000002,11 -160.6,11 -160.6,96.88062940404518 -204.60000000000002,95.55987505199187" fill="#cf752a"/>
+<rect x="126.27" y="531.12" width="7.83" height="4.92" fill="#cf752a"/>
+<rect x="151.81" y="531.12" width="152.27" height="4.92" fill="#cf752a"/>
+<rect x="321.80" y="531.12" width="169.74" height="4.92" fill="#cf752a"/>
+<rect x="509.25" y="531.12" width="169.74" height="4.92" fill="#cf752a"/>
+<rect x="696.70" y="531.12" width="156.43" height="4.92" fill="#cf752a"/>
+<rect x="870.84" y="531.12" width="22.21" height="4.92" fill="#cf752a"/>
+<rect x="927.49" y="531.12" width="19.37" height="4.92" fill="#cf752a"/>
+<rect x="964.57" y="531.12" width="97.88" height="4.92" fill="#cf752a"/>
+<rect x="1080.16" y="531.12" width="123.15" height="4.92" fill="#cf752a"/>
+<polygon transform="translate(414.40 227.22) rotate(4.4172)" points="160.6,11 204.60000000000002,11 204.60000000000002,95.55987505199187 160.6,96.88062940404518" fill="#cf752a"/>
+<path d="M910.3 546 V458" stroke="#87549c" stroke-width="15" stroke-opacity=".72"/>
+</svg>

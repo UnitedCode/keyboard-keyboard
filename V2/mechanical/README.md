@@ -1,5 +1,7 @@
 # Should the Model M PCB bend?
 
+The [routed two-row prototype](../two-row/README.md) now implements this approach for rows 2 and 3. It uses 19.20 mm strips and two separate flex connections to the controller. The five-row illustration below is the earlier concept.
+
 **Keep the curved key surface. Hold the single populated FR-4 board out of fabrication.** My first prototype would put two adjacent rows of switches and sensors on independently supported flat strips, joined by flexible cable. This tests key travel, pitch, clearance and analog noise before committing to a full keyboard. The single-piece KiCad layout is the electrical and outline reference. Changing it into strips requires a new layout.
 
 ![Side view of the curved board and proposed flat rows](section.svg)
