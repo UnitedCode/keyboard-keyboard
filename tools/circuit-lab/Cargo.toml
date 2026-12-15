@@ -22,3 +22,8 @@ virtual-daisy = { git = "https://github.com/UnitedCode/virtual-daisy", rev = "f7
 name = "keyboard-v2"
 path = "../../V2/analysis/prototype.rs"
 required-features = ["spice"]
+
+[[bin]]
+name = "segmented"
+path = "../../V2/segmented/instrument.rs"
+required-features = ["device", "spice"]

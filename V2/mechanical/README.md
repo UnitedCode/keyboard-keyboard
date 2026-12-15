@@ -1,6 +1,8 @@
 # Should the Model M PCB bend?
 
-**Full V2 now models a 0.50 mm four-layer PCB on a supported curve.** At the same center radius, nominal surface strain falls from 1,837 to 919 µε. This is a proposed laminate build pending fabricator and mechanical qualification. The [independently supported 1 mm strips](../two-row/README.md) remain a fallback.
+**[Current V2](../segmented/README.md) uses six individually supported, flat boards.** The bending analysis below documents the superseded single-board study.
+
+**That study modeled a 0.50 mm four-layer PCB on a supported curve.** At the same center radius, nominal surface strain falls from 1,837 to 919 µε. This is a proposed laminate build pending fabricator and mechanical qualification. The [independently supported 1 mm strips](../two-row/README.md) were the first rigid prototypes.
 
 The steel-to-PCB gap changes to 4.25 mm to preserve the original center surface. This moves each face 0.25 mm toward that surface. Recheck magnet travel, switch retention and lead clearance. At equal modulus the thickness-cubed plate stiffness estimate is only one eighth of the former value. A close-fitting insulating carrier needs relief for underside components and solder joints and support against playing loads. Check every mounting axis. Never force the Seed module to follow the arc. Verify with a physical coupon before release.
 

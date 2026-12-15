@@ -1,5 +1,7 @@
 # Keyboard Keyboard V2 · two-row prototype
 
+**Rows 2 and 3 also belong to the [segmented V2 instrument](../segmented/README.md).** Keep these projects here. The instructions below describe the earlier standalone fixture. Use the segmented wiring, power and firmware for the complete build.
+
 [Physical build and bench plan](bench/README.md) · [1:1 fit sheet](bench/fit.svg) · [MIDI exercise](bench/exercise.mid)
 
 **Bench design for 40 keys. Hold fabrication until fit and part review.** These two independent, fully routed strips test a curved playing surface with flat PCBs. They occupy the same region as rows 2 and 3 of the [one-piece V2 study](../README.md). They require a separate controller, two flex cables and a rigid switch support. The [Switch-style haptic trial](haptics.md) is optional and external.

@@ -1,0 +1,13 @@
+6 core netlists, 5 ribbons, swapped sockets and reversed wiring rejected.
+individual   100 paired, zero stray or stuck transitions
+chords   100 paired, zero stray or stuck transitions
+pickup   100 paired, zero stray or stuck transitions
+weak   0 paired, zero stray or stuck transitions
+Remote Seed, J31 verified, reversed harness rejected, +60 pF per return. Chords and pickup each 100 paired, weak 0, no strays or stuck keys.
+All 12 pot routes within 1 mV at high, low and center.
+J8 to Seed VIN, U4 to all external 3.3 V loads. No Seed pin 38 supply connection.
+EC11 remote, bounce and invalid jumps, steps [1, 1, -1, -1], 1 panic. Four invalid rail patterns rejected.
+J11 pulse into 1 MΩ and 200 pF, 3.2640 V high, 0.0000 V low
+J9 mono, 440 Hz, 1 Vrms per channel, 4 Ω differential load, 0.26736 W
+J9 opposed, 440 Hz, 1 Vrms per channel, 4 Ω differential load, 0.00000 W
+J9 shutdown, 440 Hz, 1 Vrms per channel, 4 Ω differential load, 0.00000 W

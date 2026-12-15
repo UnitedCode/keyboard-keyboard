@@ -1,5 +1,15 @@
 # Keyboard Keyboard V2
 
+**Current design · [five rigid rows and one control deck](segmented/README.md)**
+
+[Controller PCB](segmented/controller/controller.kicad_pcb) · [Model M Seed daughterboard](segmented/seed/README.md) · [Top-left encoder](segmented/README.md#top-left-control) · [Power and heat](segmented/README.md#power-heat-sound-and-feedback) · [Virtual tests](segmented/verify.md)
+
+![Segmented V2](segmented/six.png)
+
+## Historical one-piece design study
+
+The rest of this page records the previous iteration, including its original V1 issue review. Use the segmented design above for current wiring, firmware and testing. Keep the earlier study for dimensional regression checks. Do not fabricate it or apply its pin 38 wiring to the segmented controller.
+
 **Full 100-key virtual prototype** · [KiCad PCB](keyboard-v2.kicad_pcb) · [Schematic](keyboard-v2.kicad_sch) · [Electrical simulation](analysis/virtual.md) · [Curved mesh](mechanical/curved-fit.stl)
 
 **Engineering prototype · fabrication on hold.** Start with the [Model M curvature decision](mechanical/README.md) and [power, heat and Hall results](analysis/README.md). Open [keyboard-v2.kicad_pro](keyboard-v2.kicad_pro) in KiCad 9 with the repository intact. The original project stays at its existing path, including its shared HE60 library and historical production files.
@@ -10,7 +20,7 @@ The routed version preserves all 36 edge primitives, 54 mounting holes and the p
 
 ![V2 underside showing the Hall sensors, filters and muxes](underside.png)
 
-The [two-row experiment](two-row/README.md) is still available as a separate mechanical alternative. The full board has its own controller and all 100 positions.
+The [two-row experiment](two-row/README.md) supplied the center strips used in the current five-row design.
 
 ## Revision review
 
@@ -35,7 +45,7 @@ The [two-row experiment](two-row/README.md) is still available as a separate mec
 | J11 | Optional wire pads on the front. Pad 1 is a logic trigger from A1.11 through R12 (1 kΩ), held low by R13 (100 kΩ). Pad 2 is ground. Use a high impedance 3.3 V compatible external driver with separate actuator power. Strain-relieve to the case. Existing firmware leaves this inactive. |
 | J4 / J5 | Five-position PH input / output harnesses. Positions 2 and 4 carry the loop. Position 3 is open on input and grounded on output. Positions 1 and 5 unused. |
 
-The monolithic study uses a symmetric 0.50 mm four-layer trial stack with 35 µm copper, 0.08 mm prepregs, 0.18 mm core and 0.01 mm mask per face. In1 is ground, In2 carries 3.3 V with local routing. The [curved fit file](mechanical/curved-fit.stl) models bare board geometry only. The [proposed flat-row alternative](mechanical/section.svg) requires new routing. Neither is released for production. Do not order from V1 manufacturing exports.
+The monolithic study uses a symmetric 0.50 mm four-layer trial stack with 35 µm copper, 0.08 mm prepregs, 0.18 mm core and 0.01 mm mask per face. In1 is ground, In2 carries 3.3 V with local routing. The [curved fit file](mechanical/curved-fit.stl) models bare board geometry only. The [original flat-row concept](mechanical/section.svg) has since been routed as six separate boards. Neither is released for production. Do not order from V1 manufacturing exports.
 
 ## Verification
 

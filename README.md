@@ -6,6 +6,8 @@ A hall-effect MIDI keyboard controller built around the Electrosmith Daisy Seed 
 
 ## Hardware
 
+[Segmented Keyboard Keyboard V2](V2/segmented/README.md) has five rigid key rows, a control deck with a push encoder, and a Model M daughterboard option for the Daisy Seed. It is a virtual prototype. V1 files stay in their original locations.
+
 Test existing revisions and isolated redesigns in the [virtual circuit lab](circuits/README.md).
 
 - **MCU:** Electrosmith Daisy Seed Rev4 (STM32H750V)

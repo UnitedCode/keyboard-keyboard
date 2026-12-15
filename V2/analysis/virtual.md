@@ -1,4 +1,6 @@
-# Full V2 virtual instrument
+# Historical one-piece V2 virtual instrument
+
+The current [segmented V2](../segmented/README.md#virtual-instrument) has separate row boards, a different circuit and its own firmware.
 
 [Captured results](virtual.txt) · [Per-sensor transitions](presses.tsv) · [Rust runner](prototype.rs) · [Thermal and field estimates](README.md)
 

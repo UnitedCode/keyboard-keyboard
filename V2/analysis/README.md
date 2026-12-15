@@ -1,5 +1,7 @@
 # Power, temperature and Hall interference
 
+**Historical single-board study.** Use the [segmented V2 analysis](../segmented/README.md#power-heat-sound-and-feedback) for the current controller with the independent 3.3 V converter.
+
 These are engineering estimates for selecting experiments. No live current, thermal, acoustic, magnetic or strain measurements are available. The [Rust model](check.rs) reads the exported V2 schematic netlist and actual PCB positions. The estimates do not include a field solver, measured case resistance, sampled firmware timing or a regulator stability model.
 
 ## Sensor load
