@@ -6787,10 +6787,7 @@
 		(at 715.01 298.45)
 		(uuid "144d4e74-55e4-4b3e-87e8-e6e2a4d662d0")
 	)
-(no_connect
-		(at 715.01 331.47)
-		(uuid "5aeaf5c3-1c65-47e3-8380-0371dd093efd")
-	)
+
 (no_connect
 		(at 656.59 346.71)
 		(uuid "a4ee79c7-4867-47fa-a16d-66a4b75d8f77")
@@ -81318,4 +81315,14 @@
 (symbol(lib_id "Device:C")(at 665.48 599.44 90)(unit 1)(in_bom yes)(on_board yes)(dnp no)(uuid "50c82b75-cc96-49f4-8aeb-00000000009e")(property "Reference" "C307" (at 665.48 593.44 0)(effects(font(size 1.27 1.27))))(property "Value" "100n" (at 665.48 595.98 0)(effects(font(size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 665.48 599.44 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "50c82b75-cc96-49f4-8aeb-00000000009f"))(pin "2"(uuid "50c82b75-cc96-49f4-8aeb-0000000000a0"))(instances(project "keyboard-v2"(path "/a04a08f6-0aff-4526-8b14-085b944c1df1"(reference "C307")(unit 1)))))
 (global_label "+3.3VA" (shape bidirectional)(at 661.6700 599.4400 180)(effects(font(size 1.1 1.1))(justify right))(uuid "50c82b75-cc96-49f4-8aeb-0000000000a1"))
 (global_label "GND" (shape bidirectional)(at 669.2900 599.4400 0)(effects(font(size 1.1 1.1))(justify left))(uuid "50c82b75-cc96-49f4-8aeb-0000000000a2"))
+(symbol(lib_id "Device:R_US")(at 657.86 629.92 90)(unit 1)(in_bom yes)(on_board yes)(dnp no)(uuid "ab39ed55-90da-42c1-84ce-000000000001")(property "Reference" "R12" (at 657.86 624.92 0)(effects(font(size 1.27 1.27))))(property "Value" "1k" (at 657.86 627.38 0)(effects(font(size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 657.86 629.92 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "ab39ed55-90da-42c1-84ce-00000000000e"))(pin "2"(uuid "ab39ed55-90da-42c1-84ce-00000000000f"))(instances(project "keyboard-v2"(path "/a04a08f6-0aff-4526-8b14-085b944c1df1"(reference "R12")(unit 1)))))
+(symbol(lib_id "Device:R_US")(at 657.86 645.16 90)(unit 1)(in_bom yes)(on_board yes)(dnp no)(uuid "ab39ed55-90da-42c1-84ce-000000000010")(property "Reference" "R13" (at 657.86 640.16 0)(effects(font(size 1.27 1.27))))(property "Value" "100k" (at 657.86 642.62 0)(effects(font(size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 657.86 645.16 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "ab39ed55-90da-42c1-84ce-00000000001d"))(pin "2"(uuid "ab39ed55-90da-42c1-84ce-00000000001e"))(instances(project "keyboard-v2"(path "/a04a08f6-0aff-4526-8b14-085b944c1df1"(reference "R13")(unit 1)))))
+(symbol(lib_id "Connector_Generic:Conn_01x02")(at 709.93 629.92 0)(unit 1)(in_bom no)(on_board yes)(dnp no)(uuid "ab39ed55-90da-42c1-84ce-00000000001f")(property "Reference" "J11" (at 709.93 624.92 0)(effects(font(size 1.27 1.27))))(property "Value" "HAPTIC LOGIC" (at 709.93 627.38 0)(effects(font(size 1.27 1.27))))(property "Footprint" "KK2:Haptic_WirePair" (at 709.93 629.92 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "ab39ed55-90da-42c1-84ce-000000000021"))(pin "2"(uuid "ab39ed55-90da-42c1-84ce-000000000022"))(instances(project "keyboard-v2"(path "/a04a08f6-0aff-4526-8b14-085b944c1df1"(reference "J11")(unit 1)))))
+(global_label "HAPTIC_GPIO" (shape bidirectional)(at 715.0100 331.4700 0)(effects(font(size 1.1 1.1))(justify left))(uuid "ab39ed55-90da-42c1-84ce-000000000023"))
+(global_label "HAPTIC_TRIG" (shape bidirectional)(at 654.0500 629.9200 180)(effects(font(size 1.1 1.1))(justify right))(uuid "ab39ed55-90da-42c1-84ce-000000000024"))
+(global_label "HAPTIC_GPIO" (shape bidirectional)(at 661.6700 629.9200 0)(effects(font(size 1.1 1.1))(justify left))(uuid "ab39ed55-90da-42c1-84ce-000000000025"))
+(global_label "GND" (shape bidirectional)(at 654.0500 645.1600 180)(effects(font(size 1.1 1.1))(justify right))(uuid "ab39ed55-90da-42c1-84ce-000000000026"))
+(global_label "HAPTIC_TRIG" (shape bidirectional)(at 661.6700 645.1600 0)(effects(font(size 1.1 1.1))(justify left))(uuid "ab39ed55-90da-42c1-84ce-000000000027"))
+(global_label "HAPTIC_TRIG" (shape bidirectional)(at 704.8500 629.9200 180)(effects(font(size 1.1 1.1))(justify right))(uuid "ab39ed55-90da-42c1-84ce-000000000028"))
+(global_label "GND" (shape bidirectional)(at 704.8500 632.4600 180)(effects(font(size 1.1 1.1))(justify right))(uuid "ab39ed55-90da-42c1-84ce-000000000029"))
 )

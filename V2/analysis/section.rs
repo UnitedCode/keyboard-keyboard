@@ -7,9 +7,9 @@ pub fn draw(parts: &BTreeMap<String, Point>) {
 <rect width="1080" height="550" fill="#f6f7f4"/>
 <style>text{font-family:Arial,sans-serif;fill:#183641;font-size:17px}.head{font-size:28px;font-weight:bold}.small{font-size:15px}.label{font-weight:bold;letter-spacing:1px}</style>
 <text x="48" y="48" class="head">Keyboard Keyboard V2   /   Model M side profile</text>
-<text x="48" y="80">Provisional fit study    ·    272.135 mm PCB radius    ·    4 mm standoffs    ·    1 mm board</text>
+<text x="48" y="80">Provisional fit study    ·    272.135 mm PCB radius    ·    4.25 mm standoffs    ·    0.50 mm board</text>
 <text x="48" y="131" class="label">01    BENT BOARD</text>
-<text x="1032" y="131" text-anchor="end">1,837 µstrain at each face in pure bending</text>
+<text x="1032" y="131" text-anchor="end">919 µstrain at each face in pure bending</text>
 <text x="48" y="332" class="label">02    FLAT ROWS</text>
 <text x="1032" y="332" text-anchor="end">Proposed support angles    /    interconnects omitted</text>
 "##,
@@ -23,7 +23,7 @@ pub fn draw(parts: &BTreeMap<String, Point>) {
             if h == 450. && r == R {
                 continue;
             }
-            writeln!(svg,r#"<path d="M{:.2} {:.2} A{:.2} {:.2} 0 0 0 {:.2} {:.2}" stroke="{c}" fill="none" stroke-width="5.85"/>"#,x(-half,r),y(-half,r,h),r*scale,r*scale,x(half,r),y(half,r,h)).unwrap();
+            writeln!(svg,r#"<path d="M{:.2} {:.2} A{:.2} {:.2} 0 0 0 {:.2} {:.2}" stroke="{c}" fill="none" stroke-width="{}"/>"#,x(-half,r),y(-half,r,h),r*scale,r*scale,x(half,r),y(half,r,h), if r == R { 2.925 } else { 5.85 }).unwrap();
         }
     }
     writeln!(svg,r##"<path d="M71 155 H1009 M540 155 V226" stroke="#5f737a" stroke-dasharray="4 4"/>

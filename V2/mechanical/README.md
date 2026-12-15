@@ -1,8 +1,8 @@
 # Should the Model M PCB bend?
 
-The [routed two-row prototype](../two-row/README.md) now implements this approach for rows 2 and 3. It uses 19.20 mm strips and two separate flex connections to the controller. The five-row illustration below is the earlier concept.
+**Full V2 now models a 0.50 mm four-layer PCB on a supported curve.** At the same center radius, nominal surface strain falls from 1,837 to 919 µε. This is a proposed laminate build pending fabricator and mechanical qualification. The [independently supported 1 mm strips](../two-row/README.md) remain a fallback.
 
-**Keep the curved key surface. Hold the single populated FR-4 board out of fabrication.** My first prototype would put two adjacent rows of switches and sensors on independently supported flat strips, joined by flexible cable. This tests key travel, pitch, clearance and analog noise before committing to a full keyboard. The single-piece KiCad layout is the electrical and outline reference. Changing it into strips requires a new layout.
+The steel-to-PCB gap changes to 4.25 mm to preserve the original center surface. This moves each face 0.25 mm toward that surface. Recheck magnet travel, switch retention and lead clearance. At equal modulus the thickness-cubed plate stiffness estimate is only one eighth of the former value. A close-fitting insulating carrier needs relief for underside components and solder joints and support against playing loads. Check every mounting axis. Never force the Seed module to follow the arc. Verify with a physical coupon before release.
 
 ![Side view of the curved board and proposed flat rows](section.svg)
 
@@ -14,7 +14,7 @@ The [Mod Mmm stack and build procedure](https://github.com/dcpedit/mod-mmm#the-b
 
 ## Fit and strain calculation
 
-Use the reference steel inner radius of 276.635 mm, subtract 4 mm of standoff and half the 1 mm PCB. This gives a neutral surface radius of **272.135 mm**. Assume cylindrical bending about X, a symmetric stack, a flat stress-free assembly and the center of the board depth as the tangent datum. The actual plate and its mounting datums have yet to be measured.
+Use the reference steel inner radius of 276.635 mm, subtract 4.25 mm of standoff and half the 0.50 mm PCB. This gives a neutral surface radius of **272.135 mm**. Assume cylindrical bending about X, a symmetric stack, a flat stress-free assembly and the center of the board depth as the tangent datum. The actual plate and its mounting datums have yet to be measured.
 
 - For flat distance s along depth from the middle, angle = s/R, projected distance = R sin(angle), rise = R (1 − cos(angle)). X stays fixed. For the 162.814 mm developed depth, the projected span is **160.397 mm**, rise **12.086 mm**, and end angles **±17.14°**. Do not shorten the KiCad outline to the chord.
 - Nominal face strain in pure bending is ±t/(2R). At a common radius, the thickness sensitivity is given below. This calculation excludes screw torque, unsupported spans, copper imbalance, solder fillets, board cutouts, module stiffness, thermal cycling and repeated key loads. A local gauge may read higher or lower.
@@ -24,7 +24,7 @@ Use the reference steel inner radius of 276.635 mm, subtract 4 mm of standoff an
 | 1.6 mm | 2,940 µε | V1 file thickness for comparison only |
 | 1.0 mm | 1,837 µε | V2 reference, 0.184% nominal strain |
 | 0.8 mm | 1,470 µε | Still above the screening reference |
-| 0.5 mm | 919 µε | Different stack, support and sensor gap required |
+| 0.5 mm | 919 µε | Current full V2 candidate |
 
 [Murata](https://article.murata.com/en-us/article/strain-crack-mechanism-and-preventive-measures-for-mlcc) reports 1,000 µε as a common consumer assembly process target. It is **not a universal fracture limit** or a continuous-service rating. At this radius that target corresponds to only 0.544 mm of thickness, with zero allowance for local amplification. A thinner board also deflects more under keystrokes. A single installation reduces cycling compared with a moving hinge, while leaving the assembly under load.
 
@@ -48,7 +48,7 @@ Use the reference steel inner radius of 276.635 mm, subtract 4 mm of standoff an
 
 ## Evidence needed to clear a prototype
 
-- Measure the actual plate across several X positions. For chord c and center depth h use R = c²/(8h) + h/2 on the measured surface, then apply stack offsets. Check standoff heights, hole axes, insulation, switch seating and magnet-to-die gap at both endpoints with the steel installed. Changing from 1.6 to 1 mm can change a through-board gap by 0.6 mm even with perfect XY alignment.
+- Measure the actual plate across several X positions. For chord c and center depth h use R = c²/(8h) + h/2 on the measured surface, then apply stack offsets. Check standoff heights, hole axes, insulation, switch seating and magnet-to-die gap at both endpoints with the steel installed. Changing from 1.6 to 0.5 mm can change a through-board gap by 1.1 mm even with perfect XY alignment.
 - For a one-piece trial, first test a representative sacrificial coupon with the actual four-layer stack, copper coverage, solder process, mounting holes and components. Compare current parts with caps rotated so their long axes run left-to-right and with flexible terminations. [Murata's layout guidance](https://www.murata.com/en-global/support/faqs/capacitor/ceramiccapacitor/mnt/0027) and [TDK's termination guidance](https://www.tdk-electronics.tdk.com/en/374108/tech-library/articles/products-technologies/products-technologies/soft-termination-mlccs-with-high-flex-cracking-resistance/980870) identify mitigations. They do not address every failure mode.
 - Obtain supplier strain and strain-rate limits for the actual parts. Follow [IPC/JEDEC-9704A strain-gauge guidance](https://www.electronics.org/TOC/IPC-9704A.pdf) with sensors near mounts, MLCCs, header ends, cutouts and midspan. Record assembly, removal, connector insertion and hard playing. Check daisy-chain continuity, insulation, capacitance and leakage before and after temperature cycling, dwell under load and representative life cycling. Section suspect samples. Reject cracks, intermittency, out-of-limit strain or permanent parameter shifts.
 - Repeat on a full-width assembly before release. Verify the [electrical criteria](../analysis/README.md) in the closed case. A successful initial power-up provides no durability data.

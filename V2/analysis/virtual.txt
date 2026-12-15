@@ -1,0 +1,5 @@
+112 routes verified, 12 pots swept high and low
+nominal: 100 paired transitions, 0 stray, 0 stuck
+pickup: 100 paired transitions, 0 stray, 0 stuck
+weak: 0 paired transitions, 0 stray, 0 stuck
+J11 high at 3 us 3.2640 V, low at 14 us 0.0000 V

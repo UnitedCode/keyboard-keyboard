@@ -58,6 +58,7 @@ fn expected() -> Map {
                 continue;
             }
             let n = match pin {
+                "A1.11" => "HAPTIC_GPIO",
                 "A1.36" => "unconnected-(A1-USB_D_--Pad36)",
                 "A1.37" => "unconnected-(A1-USB_D_+-Pad37)",
                 "U2.8" => "VIN",
@@ -68,6 +69,9 @@ fn expected() -> Map {
         }
     }
     for (n, added) in [
+        ("HAPTIC_GPIO", "R12.2"),
+        ("HAPTIC_TRIG", "R12.1 R13.2 J11.1"),
+        ("GND", "R13.1 J11.2"),
         ("VIN", "J8.1 C301.1 C302.1 C303.1 C306.1 J10.1 U3.6"),
         (
             "GND",
@@ -119,6 +123,9 @@ fn verify(pins: &Map, values: &Map) {
         ("R9", "270k"),
         ("R10", "270k"),
         ("R11", "100k"),
+        ("R12", "1k"),
+        ("R13", "100k"),
+        ("J11", "HAPTIC LOGIC"),
         ("R5", "2.2k"),
         ("C301", "1u"),
         ("C302", "10u"),
@@ -197,7 +204,7 @@ fn anchors(board: &str) -> Map {
 }
 fn mechanical(board: &str, parts: &BTreeMap<String, Point>) {
     assert!(
-        board.contains("(general\n\t\t(thickness 1)"),
+        board.contains("(general\n\t\t(thickness 0.5)"),
         "update the bend model for a new stack"
     );
     let v1 = fs::read_to_string("../keyboard_keyboard/kicad/keyboard_keyboard.kicad_pcb").unwrap();
@@ -292,7 +299,7 @@ fn mechanical(board: &str, parts: &BTreeMap<String, Point>) {
         2. * RADIUS * half.sin(),
         RADIUS * (1. - half.cos()),
         half.to_degrees(),
-        500000. / RADIUS
+        250000. / RADIUS
     );
 }
 fn counts(mt: f64) -> f64 {
@@ -433,7 +440,7 @@ mod tests {
         let half = 81.407 / RADIUS;
         assert!((2. * RADIUS * half.sin() - 160.397).abs() < 0.001);
         assert!((RADIUS * (1. - half.cos()) - 12.086).abs() < 0.001);
-        assert!((500000. / RADIUS - 1837.32).abs() < 0.01);
+        assert!((250000. / RADIUS - 918.66).abs() < 0.01);
     }
     #[test]
     fn monitor_and_leakage() {

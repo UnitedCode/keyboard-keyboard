@@ -4,10 +4,10 @@ use std::{collections::HashMap, env, fs};
 mod stack;
 use stack::{MID, RADIUS};
 type Vertex = [f64; 3];
-/// KiCad exports the board core alone. Map both surfaces to the 1 mm finished stack.
+/// KiCad exports the board core alone. Map both surfaces to the 0.5 mm finished stack.
 fn bend([x, y, z]: Vertex) -> [f32; 3] {
     let a = (y - MID) / RADIUS;
-    let r = RADIUS + 0.5 - z / 0.91;
+    let r = RADIUS + 0.25 - 0.5 * z / 0.41;
     [
         x as f32,
         (MID + r * a.sin()) as f32,
@@ -75,7 +75,7 @@ fn main() {
             let mut c = s.split_whitespace().map(|v| v.parse().unwrap());
             let p: Vertex = std::array::from_fn(|_| c.next().unwrap());
             assert!(
-                (p[2] == 0. || p[2] == 0.91) && (39.82..202.64).contains(&p[1]),
+                (p[2] == 0. || p[2] == 0.41) && (39.82..202.64).contains(&p[1]),
                 "unexpected KiCad core or coordinates"
             );
             p

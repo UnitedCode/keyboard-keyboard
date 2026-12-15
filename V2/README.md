@@ -1,12 +1,16 @@
 # Keyboard Keyboard V2
 
-**[Two-row prototype](two-row/README.md)** · 40 keys on two independently routed rigid strips, with a [support drawing](two-row/support.svg), [angled 3D fit](two-row/pair-fit.stl) and [optional haptic trial](two-row/haptics.md). The full-size layout below remains the reference for the other rows.
+**Full 100-key virtual prototype** · [KiCad PCB](keyboard-v2.kicad_pcb) · [Schematic](keyboard-v2.kicad_sch) · [Electrical simulation](analysis/virtual.md) · [Curved mesh](mechanical/curved-fit.stl)
 
 **Engineering prototype · fabrication on hold.** Start with the [Model M curvature decision](mechanical/README.md) and [power, heat and Hall results](analysis/README.md). Open [keyboard-v2.kicad_pro](keyboard-v2.kicad_pro) in KiCad 9 with the repository intact. The original project stays at its existing path, including its shared HE60 library and historical production files.
 
 ![V2 with the original outline and a wired speaker connection](board.png)
 
 The routed version preserves all 36 edge primitives, 54 mounting holes and the positions and orientations of the 100 switches, 100 sensors, 12 pots, J1–J5 and A1. The flat bounding box is 447.040 × 162.814 mm. **No speaker tab, driver body or speaker mounting holes.** The image is a placement preview with approximate switch, jack and pot models. It omits the case, display assembly, wiring, Seed and some connectors. Use actual mating parts to check clearance.
+
+![V2 underside showing the Hall sensors, filters and muxes](underside.png)
+
+The [two-row experiment](two-row/README.md) is still available as a separate mechanical alternative. The full board has its own controller and all 100 positions.
 
 ## Revision review
 
@@ -28,9 +32,10 @@ The routed version preserves all 36 edge primitives, 54 mounting holes and the p
 | A1.38 | Seed digital 3.3 V feeds the inherited net named +3.3VA. A1.21 remains unused. |
 | J9, JST PH B2B-PH-K, 2 mm | Pin 1 U3.8 OUT−, pin 2 U3.5 OUT+. Use a passive wired 4 Ω speaker, e.g. [3 W enclosed PH example](https://www.adafruit.com/product/3351). Both outputs are driven. Keep both isolated from ground. |
 | J10 | Leave open for shutdown via R11. Fit the shunt to enable. R9 and R10 sum the Seed outputs via 270 kΩ each. C304 and C305 couple the inputs. |
+| J11 | Optional wire pads on the front. Pad 1 is a logic trigger from A1.11 through R12 (1 kΩ), held low by R13 (100 kΩ). Pad 2 is ground. Use a high impedance 3.3 V compatible external driver with separate actuator power. Strain-relieve to the case. Existing firmware leaves this inactive. |
 | J4 / J5 | Five-position PH input / output harnesses. Positions 2 and 4 carry the loop. Position 3 is open on input and grounded on output. Positions 1 and 5 unused. |
 
-The monolithic study uses a symmetric 1 mm four-layer stack with 35 µm copper, 0.14 mm prepregs and 0.56 mm core. In1 is ground, In2 carries 3.3 V with local routing. The [curved fit file](mechanical/curved-fit.stl) models bare board geometry only. The [proposed flat-row alternative](mechanical/section.svg) requires new routing. Neither is released for production. Do not order from V1 manufacturing exports.
+The monolithic study uses a symmetric 0.50 mm four-layer trial stack with 35 µm copper, 0.08 mm prepregs, 0.18 mm core and 0.01 mm mask per face. In1 is ground, In2 carries 3.3 V with local routing. The [curved fit file](mechanical/curved-fit.stl) models bare board geometry only. The [proposed flat-row alternative](mechanical/section.svg) requires new routing. Neither is released for production. Do not order from V1 manufacturing exports.
 
 ## Verification
 
@@ -49,4 +54,4 @@ kicad-cli pcb export stl --board-only -o "$T/flat.stl" keyboard-v2.kicad_pcb
 rustc --edition 2024 -O analysis/curve.rs -o "$T/curve" && "$T/curve" "$T/flat.stl"
 ```
 
-The checks compare 1,150 pin assignments against the frozen repaired baseline plus explicit V2 changes, compare 272 mechanical anchors and the exact edge records, and validate the curved mesh for paired edges. The file readers target KiCad 9 formatting. Review any changes in exports before updating expectations.
+The checks compare 1,156 pin assignments against the frozen repaired baseline plus explicit V2 changes, compare 272 mechanical anchors and the exact edge records, and validate the curved mesh for paired edges. The file readers target KiCad 9 formatting. Review any changes in exports before updating expectations.
