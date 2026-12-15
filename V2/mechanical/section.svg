@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="550" viewBox="0 0 1080 550">
+<title>Model M provisional section, front at left, back at right</title>
+<rect width="1080" height="550" fill="#f6f7f4"/>
+<style>text{font-family:Arial,sans-serif;fill:#183641;font-size:17px}.head{font-size:28px;font-weight:bold}.small{font-size:15px}.label{font-weight:bold;letter-spacing:1px}</style>
+<text x="48" y="48" class="head">Keyboard Keyboard V2   /   Model M side profile</text>
+<text x="48" y="80">Provisional fit study    ·    272.135 mm PCB radius    ·    4 mm standoffs    ·    1 mm board</text>
+<text x="48" y="131" class="label">01    BENT BOARD</text>
+<text x="1032" y="131" text-anchor="end">1,837 µstrain at each face in pure bending</text>
+<text x="48" y="332" class="label">02    FLAT ROWS</text>
+<text x="1032" y="332" text-anchor="end">Proposed support angles    /    interconnects omitted</text>
+<path d="M63.08 180.46 A1618.31 1618.31 0 0 0 1016.92 180.46" stroke="#80909c" fill="none" stroke-width="5.85"/>
+<path d="M70.84 155.30 A1591.99 1591.99 0 0 0 1009.16 155.30" stroke="#ba502b" fill="none" stroke-width="5.85"/>
+<path d="M63.08 404.46 A1618.31 1618.31 0 0 0 1016.92 404.46" stroke="#80909c" fill="none" stroke-width="5.85"/>
+<path d="M71 155 H1009 M540 155 V226" stroke="#5f737a" stroke-dasharray="4 4"/>
+<text x="552" y="192">12.09 mm rise</text>
+<text x="540" y="281" text-anchor="middle">160.40 mm across the bent board    /    162.814 mm flat</text>
+<g transform="translate(179.82 408.72) rotate(13.08)"><path d="M-54.1 0 H54.1" stroke="#00766b" stroke-width="5.85"/><path d="M0 3 V23" stroke="#80909c" stroke-width="6"/></g>
+<text x="179.82" y="366.72" text-anchor="middle" class="small">Row 5</text>
+<text x="179.82" y="388.72" text-anchor="middle">-13.08°</text>
+<g transform="translate(297.94 431.49) rotate(8.75)"><path d="M-54.1 0 H54.1" stroke="#00766b" stroke-width="5.85"/><path d="M0 3 V23" stroke="#80909c" stroke-width="6"/></g>
+<text x="297.94" y="389.49" text-anchor="middle" class="small">Row 4</text>
+<text x="297.94" y="411.49" text-anchor="middle">-8.75°</text>
+<g transform="translate(417.39 445.27) rotate(4.42)"><path d="M-54.1 0 H54.1" stroke="#00766b" stroke-width="5.85"/><path d="M0 3 V23" stroke="#80909c" stroke-width="6"/></g>
+<text x="417.39" y="403.27" text-anchor="middle" class="small">Row 3</text>
+<text x="417.39" y="425.27" text-anchor="middle">-4.42°</text>
+<g transform="translate(537.49 450.00) rotate(0.09)"><path d="M-54.1 0 H54.1" stroke="#00766b" stroke-width="5.85"/><path d="M0 3 V23" stroke="#80909c" stroke-width="6"/></g>
+<text x="537.49" y="408.00" text-anchor="middle" class="small">Row 2</text>
+<text x="537.49" y="430.00" text-anchor="middle">-0.09°</text>
+<g transform="translate(657.68 445.64) rotate(-4.24)"><path d="M-54.1 0 H54.1" stroke="#00766b" stroke-width="5.85"/><path d="M0 3 V23" stroke="#80909c" stroke-width="6"/></g>
+<text x="657.68" y="403.64" text-anchor="middle" class="small">Row 1</text>
+<text x="657.68" y="425.64" text-anchor="middle">+4.24°</text>
+<g transform="translate(865.80 416.31) rotate(-11.81)"><path d="M-140.4 0 H140.4" stroke="#34548a" stroke-width="5.85"/><path d="M0 3 V23" stroke="#80909c" stroke-width="6"/></g>
+<text x="865.80" y="374.31" text-anchor="middle" class="small">Controls</text>
+<text x="865.80" y="396.31" text-anchor="middle">+11.81°</text>
+<text x="48" y="519" class="label">FRONT</text>
+<text x="540" y="519" text-anchor="middle" class="small">Grey shows the reference steel plate. Supports are schematic.</text>
+<text x="1032" y="519" text-anchor="end" class="label">REAR</text></svg>

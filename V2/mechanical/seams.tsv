@@ -1,0 +1,6 @@
+kicad_y_mm	track_segments	distinct_track_nets	mux_centers_within_4mm	mount_centers_within_3mm
+-152	31	19	-	-
+-131	28	22	AM1,AM10,AM2	-
+-110.5	36	23	AM12,AM3,AM4	-
+-90	29	18	AM5,AM6	-
+-69.5	26	14	AM13,AM7,AM8	-
