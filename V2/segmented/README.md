@@ -4,6 +4,8 @@
 
 [Screw and cable map](mounts.svg) · [Mount locations](seats.tsv) · [Board angles](assembly.svg) · [Rigid 3D fit](assembly.stl) · [Full-scale print](fit.svg) · [Assembly list](parts.tsv) · [First article plan](bench.md) · [Virtual test results](#virtual-instrument) · [Firmware](firmware/src/main.rs)
 
+[January sourcing plan for 100 instruments](sourcing/README.md) · [Pilot and production quantities](sourcing/quantities.tsv) · [Supplier quote request](sourcing/rfq.md)
+
 ![Six separate boards, exploded for visibility](six.png)
 
 **Engineering prototype. Hold fabrication.** Verify the physical stack, source current and hot-case margins below. The KiCad views show separated boards with extra space for visibility, simplified switches, and no harness. The module is omitted. Use the 1:1 print for actual spacing.

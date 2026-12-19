@@ -1,0 +1,6 @@
+row	deck	path_mm	model_radius_mm	sample_mm	residual_at_3mm	residual_at_3.5mm	residual_at_4mm	status
+R1	J21	11.536	5.52	30	+12.464	+11.464	+10.464	30 mm comparison only / RFQ flex
+R2	J22	23.530	28.81	30	+0.470	-0.530	-1.530	mock-up only
+R3	J23	44.304	68.45	50	-0.304	-1.304	-2.304	mock-up only
+R4	J24	65.658	12.65	76	+4.342	+3.342	+2.342	mock-up only
+R5	J25	86.633	12.99	101	+8.367	+7.367	+6.367	mock-up only
