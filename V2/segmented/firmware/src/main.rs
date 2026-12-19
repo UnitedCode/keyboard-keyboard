@@ -5,21 +5,31 @@
 use panic_rtt_target as _;
 
 mod calibration;
+#[cfg(feature = "haptic")]
+mod clunk;
 mod constants;
 mod corner;
 #[path = "../../../../keyboard_keyboard/code/src/display/mod.rs"]
 mod display;
+mod engine;
 mod hardware;
-#[path = "../../../../keyboard_keyboard/code/src/midi.rs"]
 mod midi;
 #[path = "../../../../keyboard_keyboard/code/src/settings.rs"]
 mod settings;
 #[path = "../../../../keyboard_keyboard/code/src/switch.rs"]
 mod switch;
-#[path = "../../../../keyboard_keyboard/code/src/types.rs"]
 mod types;
+#[cfg(feature = "usb")]
+mod usb;
+#[cfg(not(feature = "usb"))]
+mod usb {
+    pub type Link = ();
+    pub fn service(_: &mut Link) {}
+}
 #[path = "../../../../keyboard_keyboard/code/src/velocity.rs"]
 mod velocity;
+#[cfg(feature = "usb")]
+mod wire;
 
 #[rtic::app(
     device = stm32h7xx_hal::stm32,
@@ -78,6 +88,7 @@ mod app {
     #[local]
     struct Local {
         audio: audio::Audio,
+        usb_link: crate::usb::Link,
         adc: Adc<stm32::ADC1, adc::Enabled>,
         adc_pins: AdcPins,
         enb_a: Daisy4<Output<PushPull>>, // ROW0 (ENB_A)
@@ -98,6 +109,8 @@ mod app {
         mux_raw: MuxRaw,
         midi_sender: MidiSender,
         midi_rx: Rx<stm32::USART1>,
+        parser: crate::engine::Parser,
+        synth: crate::engine::Engine,
         filters: [ChannelFilter; NUM_SWITCHES],
         velocity_filters: [ChannelFilter<VELOCITY_FILTER_SIZE>; NUM_SWITCHES],
         dynamic_baselines: [u16; NUM_SWITCHES],
@@ -116,8 +129,27 @@ mod app {
         let mut core = ctx.core;
         let device = ctx.device;
 
-        let ccdr = system::System::init_clocks(device.PWR, device.RCC, &device.SYSCFG);
+        #[allow(unused_mut)]
+        let mut ccdr = system::System::init_clocks(device.PWR, device.RCC, &device.SYSCFG);
+        #[cfg(feature = "usb")]
+        ccdr.peripheral
+            .kernel_usb_clk_mux(stm32h7xx_hal::rcc::rec::UsbClkSel::Hsi48);
         let mut system = libdaisy::system_init!(core, device, ccdr, BLOCK_SIZE);
+        #[cfg(not(feature = "usb"))]
+        let usb_link = ();
+        #[cfg(feature = "usb")]
+        let usb_link = {
+            let pins = system.internal_usb.take().unwrap();
+            crate::usb::init(stm32h7xx_hal::usb_hs::USB2::new(
+                device.OTG2_HS_GLOBAL,
+                device.OTG2_HS_DEVICE,
+                device.OTG2_HS_PWRCLK,
+                pins.dm.into_alternate(),
+                pins.dp.into_alternate(),
+                ccdr.peripheral.USB2OTG,
+                &ccdr.clocks,
+            ))
+        };
 
         let mut s0 = system
             .gpio
@@ -298,16 +330,28 @@ mod app {
             .into_alternate::<4>()
             .internal_pull_up(true)
             .set_open_drain();
-        let i2c = device.I2C1.i2c(
+        #[allow(unused_mut)]
+        let mut i2c = device.I2C1.i2c(
             (scl, sda),
-            100_u32.kHz(),
+            400_u32.kHz(),
             ccdr.peripheral.I2C1,
             &ccdr.clocks,
         );
+        crate::midi::FAULT.store(rail_fault, core::sync::atomic::Ordering::Relaxed);
+        #[cfg(feature = "haptic")]
+        {
+            use stm32h7xx_hal::hal::blocking::i2c::Write;
+            for bytes in crate::clunk::PROFILE {
+                if i2c.write(0x5a, &bytes).is_err() {
+                    warn!("haptic driver unavailable");
+                    break;
+                }
+            }
+        }
         let display = Some(
             Ssd1306::new(
                 I2CDisplayInterface::new_custom_address(i2c, 0x3C),
-                DisplaySize128x32,
+                DisplaySize128x64,
                 DisplayRotation::Rotate0,
             )
             .into_buffered_graphics_mode(),
@@ -341,6 +385,7 @@ mod app {
             },
             Local {
                 audio: system.audio,
+                usb_link,
                 adc,
                 adc_pins,
                 enb_a,
@@ -361,6 +406,8 @@ mod app {
                 mux_raw: [[0u16; MUX_CHANNELS]; NUM_MUXES],
                 midi_sender,
                 midi_rx,
+                parser: Default::default(),
+                synth: crate::engine::Engine::new(),
                 filters,
                 velocity_filters,
                 dynamic_baselines: baselines,
@@ -381,6 +428,10 @@ mod app {
         }
     }
 
+    #[task(priority=3,local=[usb_link])]
+    fn usb_poll(ctx: usb_poll::Context) {
+        crate::usb::service(ctx.local.usb_link);
+    }
     // Priority 1 — below process_events so a slow display never blocks key events.
     // First spawn: init hardware + show splash. Subsequent spawns: redraw.
     #[task(
@@ -398,6 +449,7 @@ mod app {
                 Ok(()) => {
                     *ctx.local.initialized = true;
                     crate::display::draw_splash(disp);
+                    crate::types::footer(disp, "STANDALONE", "12 VOICES   48 kHz");
                     info!("display ok");
                 }
                 Err(_) => warn!("display not found"),
@@ -408,6 +460,7 @@ mod app {
         let state = ctx.shared.display_state.lock(|s| *s);
         if state.recalibrating {
             crate::display::draw_recalibrating(disp);
+            crate::types::footer(disp, "HALL SENSORS", "Release all keys");
             return;
         }
 
@@ -416,21 +469,48 @@ mod app {
             let selected = ctx.shared.settings_selected.lock(|s| *s);
             let settings = ctx.shared.settings.lock(|s| *s);
             crate::display::draw_settings(disp, selected, &settings);
+            crate::types::footer(disp, "ARROWS TO EDIT", "Release to play");
         } else {
             crate::display::draw_main(disp, &state);
+            let settings = ctx.shared.settings.lock(|s| *s);
+            crate::types::footer(
+                disp,
+                ["TRIANGLE", "PULSE", "SAW"][settings.melody_program as usize % 3],
+                "STEREO + AUX",
+            );
         }
     }
 
-    #[task(binds = DMA1_STR1, priority = 8, local = [audio])]
-    fn audio_handler(ctx: audio_handler::Context) {
-        ctx.local.audio.for_each(|left, right| (left, right));
+    #[task(binds = DMA1_STR1, priority = 8, local = [audio,synth], shared = [settings])]
+    fn audio_handler(mut ctx: audio_handler::Context) {
+        let engine = ctx.local.synth;
+        engine.drums = ctx.shared.settings.lock(|s| s.drum_channel);
+        while let Some((src, event)) = crate::midi::next() {
+            engine.event(src, event);
+        }
+        let fault = crate::midi::FAULT.load(core::sync::atomic::Ordering::Relaxed);
+        if fault {
+            engine.silence();
+        }
+        let mut buf = [0i32; 128];
+        engine.render(&mut buf);
+        let mut i = 0;
+        ctx.local.audio.for_each(|l, r| {
+            let v = buf[i];
+            i += 1;
+            if fault {
+                (0., 0.)
+            } else {
+                crate::engine::mix(v, l, r)
+            }
+        });
     }
 
     // ── 1 kHz scan loop ───────────────────────────────────────────────────────
     #[task(
         binds = TIM2,
         local  = [timer2, adc, adc_pins, enb_a, enb_b, enb_c, trigger,trigger_ticks, corner,rail_fault, pot_last_cc, s0, s1, s2, mux_raw, filters, velocity_filters, dynamic_baselines,
-                  last_pitch_bend, last_vibrato_cc, led1, led2, led3, midi_rx,
+                  last_pitch_bend, last_vibrato_cc, led1, led2, led3, midi_rx,parser,
                   led1_off_at, led2_off_at,
                   recalibrate_show_until: u32 = 0,
                   recalibrate_flashing: bool = false],
@@ -440,6 +520,8 @@ mod app {
     )]
     fn timer_handler(mut ctx: timer_handler::Context) {
         ctx.local.timer2.clear_irq();
+        #[cfg(feature = "usb")]
+        usb_poll::spawn().ok();
 
         let now = ctx.shared.tick_ms.lock(|t| {
             *t = t.wrapping_add(1);
@@ -478,6 +560,7 @@ mod app {
         );
         if !crate::corner::rails_valid(pots[1][3], ctx.local.mux_raw[0][7]) {
             *ctx.local.rail_fault = true;
+            crate::midi::FAULT.store(true, core::sync::atomic::Ordering::Relaxed);
             ctx.local.trigger.set_low();
             // Reuse the queue-loss recovery path to flush, then release all channels.
             ctx.shared.flush_pending.lock(|flag| *flag = true);
@@ -674,7 +757,10 @@ mod app {
             ctx.local.led1.set_high();
         }
 
-        while ctx.local.midi_rx.read().is_ok() {
+        while let Ok(byte) = ctx.local.midi_rx.read() {
+            if let Some(event) = ctx.local.parser.feed(byte) {
+                crate::midi::receive(crate::engine::DIN, event);
+            }
             *ctx.local.led2_off_at = now.wrapping_add(50);
         }
         if now.wrapping_sub(*ctx.local.led2_off_at) > 0x8000_0000u32 {

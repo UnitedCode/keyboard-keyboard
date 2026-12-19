@@ -12,6 +12,7 @@ doctest = false
 test = false
 
 [dependencies]
+usb-device = { version = "0.3.2", features = ["control-buffer-256"], optional = true }
 cfg-if = "1.0.0"
 cortex-m-rtic = "1.1.4"
 cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
@@ -39,6 +40,8 @@ rotary-encoder-embedded = "0.3.1"
 midly = { version = "0.5.3", default-features = false }
 
 [features]
+usb = ["dep:usb-device"]
+haptic = []
 default = ['defmt-default']
 # these features are required by defmt
 defmt-default = []

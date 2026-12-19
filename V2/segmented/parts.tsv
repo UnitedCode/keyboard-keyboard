@@ -72,7 +72,11 @@ row-5	DRV5053RAQDBZR	Package_TO_SOT_SMD:SOT-23-3	B.Cu	19	HE59, HE60, HE61, HE62,
 row-5	FH12-12S-0.5SH	Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	B.Cu	1	J1
 row-5	MountingHole	MountingHole:MountingHole_2.2mm_M2	F.Cu	9	H1, H2, H3, H4, H5, H6, H7, H8, H9
 row-5	SN74LV4051APWR	Package_SO:TSSOP-16_4.4x5mm_P0.65mm	B.Cu	3	AM1, AM2, AM3
+seed	1u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C31, C32
 seed	3.5mm	KK2:Guide_3.5mm	F.Cu	2	H1, H2
 seed	4mm	MountingHole:MountingHole_4mm	F.Cu	2	H3, H4
-seed	Electrosmith_Daisy_Seed_Rev4	Module:Electrosmith_Daisy_Seed	F.Cu	1	A1
+seed	LM66100DCKR	Package_TO_SOT_SMD:SOT-363_SC-70-6	F.Cu	1	U31
+seed	PACK_5V_IN	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J32
+seed	Seed3	Module:Electrosmith_Daisy_Seed	F.Cu	1	A1
 seed	TO DECK	Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical	F.Cu	1	J31
+seed	TO_J8	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J33

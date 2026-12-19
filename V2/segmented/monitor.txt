@@ -1,0 +1,4 @@
+Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 df4cc26fc348fb81f2808469536864395e60a82c8c14e64b47be990960e35a9c
+Linear J9 reference 0.26775 W vs ngspice 0.26736 W
+34018 frames, 9 trigger rises. 5 V stress budget, 150 mA for 15 ms per trigger, quasi-static 1 ms bins.
+131 bins with actuator load and >0.1 mW audio. Peak window 75.30 mW into 4 ohms, 940.4 mA at pack, minimum 4.8021 V at J8.

@@ -16,8 +16,12 @@ For each line please include manufacturer, exact part and revision, packing, MOQ
 | Diodes PAM8302AADCR | 3 | 105 | Exact version |
 | Alps EC11E18244AU | 3 | 105 | Confirm shaft and switch |
 | Lite-On 6N138 DIP-8 | 3 | 105 | Qualification sample |
-| Daisy Seed Rev4 | 3 | 105 | Confirm availability and codec |
-| Daisy Seed3 65 MB | 3 | 105 | Alternate only, specify header configuration and hardware revision |
+| Daisy Seed3 65 MB | 3 | 105 | Primary, confirm header configuration and hardware revision |
+| TI LM66100DCKR | 3 | 105 | U31, SC-70-6 |
+| JST B2B-PH-SM4-TB | 6 | 210 | Carrier J32 and J33, include mating harnesses |
+| 128 × 64 SSD1306 display | 3 | 105 | 3.3 V I²C, 0x3C |
+| Enclosed protected V50 pack | 3 | 105 | Confirm fixed 5 V output under load, revision, dimensions, safety and transport documents |
+| DRV2605L module and VG1036001D trial LRA | 3 | 105 | Optional, external edge input, 3.3 V logic |
 
 ## Row jumpers
 
@@ -37,4 +41,12 @@ Please supply a dimensioned drawing showing seated depth, length outside each mo
 
 ## Separate controller harness
 
-Quote 3 and 105 keyed 40-position 2.54 mm IDC socket breakouts for a 2 × 20 header with 26 individually identified, solderable tails to the control PCB. Map positions 2–20, 22–26, 39 and 40 straight through by number. Individually insulate unused conductors including pin 38. Quote strain relief and 100% continuity and isolation test. Cable length, conductor size and termination drawing remain subject to fit and voltage-drop approval.
+Quote 3 and 105 keyed 40-position 2.54 mm IDC socket breakouts for a 2 × 20 header with 25 individually identified, solderable tails to the control PCB. Map positions 2–20, 22–26 and 40 straight through by number. Individually insulate unused conductors including pins 38 and 39. Quote strain relief and 100% continuity and isolation test. Cable length, conductor size and termination drawing remain subject to fit and voltage-drop approval.
+
+## Power and speaker harnesses
+
+Quote 3 and 105 of each assembly. Include conductor size, contact resistance, strain relief and keyed plug drawings. Test polarity, continuity, and isolation on each unit. Final lengths depend on the shell trial.
+
+- From the fixed 5 V USB-A output to J32, include a fuse near the source and a DC master switch in the positive line. Target at most 65 mΩ round trip including fuse, switch and contacts. Confirm cold and warm resistance before selecting the fuse.
+- From J33 to J8, use JST PH to Micro-Fit 3.0. Target at most 40 mΩ round trip. Label the two PH plugs separately for input and output. Pin 1 is positive on J32, J33 and J8.
+- From J9 to the rear speaker, use a separate floating twisted pair with JST PH at the board. Pin 1 is OUT− and pin 2 is OUT+. Keep this plug physically segregated from all power leads.

@@ -6,7 +6,7 @@ A hall-effect MIDI keyboard controller built around the Electrosmith Daisy Seed 
 
 ## Hardware
 
-[Segmented Keyboard Keyboard V2](V2/segmented/README.md) has five rigid key rows, a control deck with a push encoder, and a Model M daughterboard option for the Daisy Seed. It is a virtual prototype. V1 files stay in their original locations.
+[Segmented Keyboard Keyboard V2](V2/segmented/README.md) is a standalone Seed3 instrument prototype with five rigid key rows, a control deck and a Model M daughterboard. [Listen to the synth](V2/segmented/listen.wav). The specifications below are for V1.
 
 Test existing revisions and isolated redesigns in the [virtual circuit lab](circuits/README.md).
 

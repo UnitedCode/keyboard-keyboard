@@ -1,8 +1,8 @@
 # Keyboard Keyboard V2
 
-**Current design · [five rigid rows and one control deck](segmented/README.md)**
+**Current design · [five rigid rows, one control deck and a Seed3 carrier](segmented/README.md)**
 
-[Controller PCB](segmented/controller/controller.kicad_pcb) · [Model M Seed daughterboard](segmented/seed/README.md) · [Top-left encoder](segmented/README.md#top-left-control) · [Power and heat](segmented/README.md#power-heat-sound-and-feedback) · [Virtual tests](segmented/verify.md)
+[Controller PCB](segmented/controller/controller.kicad_pcb) · [Model M Seed3 daughterboard](segmented/seed/README.md) · [Top-left encoder](segmented/README.md#top-left-control) · [Power and heat](segmented/README.md#power-heat-sound-and-feedback) · [Virtual tests](segmented/verify.md)
 
 ![Segmented V2](segmented/six.png)
 

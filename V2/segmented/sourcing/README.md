@@ -1,6 +1,6 @@
 # January 2027 purchase plan · 100 instruments
 
-**Hold volume orders.** Get dated offers for the Hall sensors and Seed first. Build a cable fixture before freezing lengths. January is the intended purchase month. No supplier has committed to a delivery date.
+**Hold volume orders.** Get dated offers for the Hall sensors, Seed3 and battery first. Build a cable fixture before freezing lengths. January is the intended purchase month. No supplier has committed to a delivery date.
 
 [Quantity sheet](quantities.tsv) · [Cable fit calculations](cable-fit.tsv) · [Request for quotes](rfq.md) · [First article tests](../bench.md)
 
@@ -50,7 +50,9 @@ Length residual = cut length − curved path between mouths − both seated dept
 
 Also quote [DRV5053RAQDBZRQ1](https://www.ti.com/product/DRV5053-Q1/part-details/DRV5053RAQDBZRQ1) for qualification. The [industrial](https://www.ti.com/lit/ds/symlink/drv5053.pdf#page=6) and [automotive](https://www.ti.com/lit/ds/symlink/drv5053-q1.pdf#page=6) RA versions share nominal −45 mV/mT sensitivity and DBZ package. Compare drawing, orientation, supply current, gain spread, offset, settling and thermal drift. Test full key travel and velocity on every row, adjacent keys, speaker and haptics under load. Keep pilot lots identifiable. No substitutions by distributor description.
 
-**Seed revision.** The footprint says Rev4. [Daisy's discussion of the older codec](https://community.daisy.audio/t/rev5-seed-producing-13db-higher-noise-floor/3963) makes that a weak production assumption. Request written revision and quantity confirmation. [Seed3 65 MB](https://daisy.audio/products/seed3) listed $33.99 at 100 ($3,399), out of stock with estimated replenishment including late January. Its [pinout and hardware](https://docs.daisy.audio/hardware/Seed3/) make it a candidate. Check USB-C case clearance, module height, firmware startup, codec, MIDI timing, all ADC channels, power sequencing, noise and thermal limits before changing the BOM.
+**Battery fit and price.** The [Voltaic V50 listing](https://voltaicsystems.com/V50/) gives 118 × 82 × 24 mm, 368 g and $65.12 each at 100 ($6,512). Add cable exit, retention, ventilation and a charging-port opening to the fit study. This pack alone costs more than the Seed3. Verify capacity and revision, request availability and qualify the tray before ordering.
+
+**Seed3 carrier.** Quote the [65 MB Seed3](https://daisy.audio/products/seed3), listed at $33.99 at 100 ($3,399). The December snapshot showed a possible late-January replenishment. Confirm allocation and revision directly. The deck A1 is a harness landing only. Verify the [module](https://docs.daisy.audio/hardware/Seed3/) height, codec and USB-C clearance before release.
 
 | Other items to quote | Indexed inventory | Production need incl. spares | USD each at indicated quantity | Factory lead |
 |---|---:|---:|---:|---:|
@@ -60,7 +62,7 @@ Also quote [DRV5053RAQDBZRQ1](https://www.ti.com/product/DRV5053-Q1/part-details
 | [Alps EC11E18244AU](https://www.mouser.com/en/c/passive-components/encoders/?series=EC11) | 810 | 105 | 2.82 at 100 | confirm |
 | [Lite-On 6N138 candidate](https://www.digikey.com/en/products/detail/lite-on-inc/6N138/1969179) | 4,146 | 105 | 0.85920 at 100 | 24 wk |
 
-**Open before release.** Select the switch and magnet, pot shaft, LED, jacks, passives including voltage ratings, amplifier load and exact mating harness parts. Price case, frame, carrier hardware, keycaps, knobs, display if fitted, panel MIDI wiring, J8 fused external supply, J9 wired 4 Ω speaker, J10 shunt and any separately powered haptic assembly. The [J31 breakout](../seed/README.md) uses 40 positions and 26 wired conductors, with pin 38 isolated. Include assembly, test fixture, programming, rework, packaging and freight. The tables are a partial cost screen.
+**Open before release.** Select the switch and magnet, pot shaft, LED, jacks, passives including voltage ratings, amplifier load and exact mating harness parts. Price case, frame, carrier hardware, keycaps, knobs, 128 × 64 display, panel MIDI wiring, J32 fused pack supply, J9 wired 4 Ω speaker, J10 shunt and the optional haptic assembly. The [J31 breakout](../seed/README.md) uses 40 positions and 25 wired conductors. Omit 38 and 39. Include separate switched J32 input and J33 to J8 power harnesses. Include assembly, test fixture, programming, rework, packaging and freight. The tables are a partial cost screen.
 
 Before committing in January, refresh inventory and prices against the exact manufacturing revisions. Require written, non-overlapping allocated quantities and delivery windows for all critical lines. If one line is short, split the run into complete kits or wait for an approved equivalent. Run the [bench plan](../bench.md) on the pilots including the [partial-power and heat checks](../README.md#power-heat-sound-and-feedback). Hold volume fabrication until the fit, electrical and test issues close.
 

@@ -8,7 +8,7 @@ PCB component	10u	Capacitor_SMD:C_1206_3216Metric	3	9	300	15	315	324
 PCB component	1N4148	Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal	1	3	100	5	105	108
 PCB component	1k	Resistor_SMD:R_0805_2012Metric	1	3	100	5	105	108
 PCB component	1k	Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal	3	9	300	15	315	324
-PCB component	1u	Capacitor_SMD:C_0805_2012Metric	1	3	100	5	105	108
+PCB component	1u	Capacitor_SMD:C_0805_2012Metric	3	9	300	15	315	324
 PCB component	2.2k	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal	1	3	100	5	105	108
 PCB component	220	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal	1	3	100	5	105	108
 PCB component	270k	Resistor_SMD:R_0805_2012Metric	2	6	200	10	210	216
@@ -25,13 +25,20 @@ PCB component	EC11E18244AU	Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertic
 PCB component	EXT 4R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	1	3	100	5	105	108
 PCB component	FH12-12S-0.5SH	Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	10	30	1000	50	1050	1080
 PCB component	LED	LED_THT:LED_D3.0mm	3	9	300	15	315	324
+PCB component	LM66100DCKR	Package_TO_SOT_SMD:SOT-363_SC-70-6	1	3	100	5	105	108
+PCB component	PACK_5V_IN	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	1	3	100	5	105	108
 PCB component	PAM8302AADCR	Package_SO:SOIC-8_3.9x4.9mm_P1.27mm	1	3	100	5	105	108
 PCB component	PJ320E	Connector_Audio:Jack_3.5mm_PJ320E_Horizontal	2	6	200	10	210	216
 PCB component	RUN	Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical	1	3	100	5	105	108
 PCB component	SN74LV4051APWR	Package_SO:TSSOP-16_4.4x5mm_P0.65mm	20	60	2000	100	2100	2160
 PCB component	Screen Connector	Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical	1	3	100	5	105	108
 PCB component	TO DECK	Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical	1	3	100	5	105	108
+PCB component	TO_J8	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	1	3	100	5	105	108
 PCB component	TSR_1-2433	Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT	1	3	100	5	105	108
+Seed3 65MB	Seed3	Module:Electrosmith_Daisy_Seed	1	3	100	5	105	108
+accessory	OLED	SSD1306 128x64 3.3 V I2C 0x3C	1	3	100	5	105	108
+accessory	protected battery	V50 fixed 5 V USB-A, qualification pending	1	3	100	5	105	108
+accessory	rear speaker	4 ohm wired, magnetic test pending	1	3	100	5	105	108
 bare PCB	controller		1	3	100	5	105	108
 bare PCB	row-1		1	3	100	5	105	108
 bare PCB	row-2		1	3	100	5	105	108
@@ -40,10 +47,15 @@ bare PCB	row-4		1	3	100	5	105	108
 bare PCB	row-5		1	3	100	5	105	108
 bare PCB	seed		1	3	100	5	105	108
 hardware	M2 screw and frame seat	deck and rows only	62	186	6200	310	6510	6696
-harness	J31 keyed IDC breakout	40 positions / 26 wired	1	3	100	5	105	108
+harness	5 V pack to J32	switched, fused to PH, 1 positive	1	3	100	5	105	108
+harness	J31 keyed IDC breakout	40 positions / 25 wired	1	3	100	5	105	108
+harness	J33 to J8	PH to Micro-Fit 3.0, 1 positive	1	3	100	5	105	108
+harness	J9 to speaker	PH, 4 ohm floating load	1	3	100	5	105	108
 magnetic key site	1.5U	HE60:MX-1.5U	5	15	500	25	525	540
 magnetic key site	1U	HE60:MX-1U	95	285	9500	475	9975	10260
-revision HOLD	Electrosmith_Daisy_Seed_Rev4	Module:Electrosmith_Daisy_Seed	1	3	100	5	105	108
+option	LRA	VG1036001D trial, match driver profile	1	3	100	5	105	108
+option	haptic driver	DRV2605L 3.3 V I2C 0x5A, edge IN	1	3	100	5	105	108
+option	headphone stage	active stereo line-input module at J2	1	3	100	5	105	108
 row cable HOLD	J21	12 way same face 0.5 mm	1	3	100	5	105	108
 row cable HOLD	J22	12 way same face 0.5 mm	1	3	100	5	105	108
 row cable HOLD	J23	12 way same face 0.5 mm	1	3	100	5	105	108

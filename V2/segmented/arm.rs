@@ -1,5 +1,10 @@
+#[path = "firmware/src/clunk.rs"]
+mod clunk;
+#[path = "oled64.rs"]
+mod oled64;
 use super::*;
-use circuit_workbench::{carrier::shared, electrical::adc_index, oled::Oled};
+use circuit_workbench::{carrier::shared, electrical::adc_index};
+use oled64::Oled;
 use virtual_daisy::{
     board::Board,
     machine::{Carrier, Error, Machine},
@@ -8,6 +13,7 @@ use virtual_daisy::{
 struct Rack {
     net: Network,
     oled: Oled,
+    config: usize,
     start: u64,
     moving: bool,
     frames: usize,
@@ -42,6 +48,13 @@ impl Carrier for Rack {
         [(0, 0); 11]
     }
     fn i2c_write(&mut self, b: u8, a: u8, bytes: &[u8]) -> std::result::Result<(), Error> {
+        if (b, a) == (1, 0x5a) {
+            if clunk::PROFILE.get(self.config).map(|x| x.as_slice()) != Some(bytes) {
+                return Err("unexpected haptic register write".into());
+            }
+            self.config += 1;
+            return Ok(());
+        }
         if (b, a) != (1, 0x3c) {
             return Err("wrong display".into());
         }
@@ -124,19 +137,28 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
         settle: u64::MAX,
         ..Default::default()
     });
+    let hash = circuit_workbench::sha256(elf.as_ref())?;
     let mut m = Machine::from_elf(Board::Rev4, &fs::read(elf)?)?;
     m.attach(carrier);
     let mut audio = 0;
     let mut samples = 0;
+    let mut pcm_out = vec![];
     let mut sum = 0.;
     let mut input = 0;
     let mut midi = vec![];
     for ms in 1..=800 {
+        if moving && ms == 590 {
+            m.receive_serial(&[0x91, 72, 120])?;
+        }
         if m.queued_input_frames() < 128 {
             let pcm: Vec<_> = (0..480)
                 .map(|_| {
                     input += 1;
-                    let x = 0.25 * (std::f32::consts::TAU * 440. * input as f32 / 48014.).sin();
+                    let x = if moving {
+                        0.25 * (std::f32::consts::TAU * 440. * input as f32 / 48014.).sin()
+                    } else {
+                        0.
+                    };
                     [x, x]
                 })
                 .collect();
@@ -145,6 +167,7 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
         m.run_until(ms * 1_000_000, 3_000_000)?;
         for [l, r] in m.take_audio() {
             audio += 1;
+            pcm_out.push([l, r]);
             if ms > 200 {
                 samples += 1;
                 sum += f64::from((l + r) * 0.5).powi(2);
@@ -167,13 +190,48 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
         }
     }
     let d = h.borrow();
-    let mut report=format!("Virtual Daisy Rev4, segmented ARM ELF SHA256 {}\n{} ns virtual, {} scans including {} boot, {} ADC reads, minimum settling {} ns, maximum live frame interval {} ns\n{} audio frames, {} OLED data bytes, J11 edges (ns) {:?}\n",circuit_workbench::sha256(elf.as_ref())?,m.time_ns(),d.frames,CALIBRATION_SAMPLES,d.samples,d.settle,d.worst,audio,d.oled.data_bytes,d.edges);
+    let mut report=format!("Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 {}\n{} ns virtual, {} scans including {} boot, {} ADC reads, minimum settling {} ns, maximum live frame interval {} ns\n{} audio frames, {} OLED data bytes, J11 edges (ns) {:?}\n",hash,m.time_ns(),d.frames,CALIBRATION_SAMPLES,d.samples,d.settle,d.worst,audio,d.oled.data_bytes,d.edges);
     writeln!(report, "Motion during boot calibration = {moving}")?;
     let rms = (sum / samples as f64).sqrt();
     writeln!(
         report,
-        "Stereo mean output RMS {rms:.5} FS (440 Hz input, peak 0.25 FS)"
+        "Stereo mean output RMS {rms:.5} FS, AUX 440 Hz present = {moving}"
     )?;
+    assert_eq!(d.config, clunk::PROFILE.len());
+    let peak = |frames: &[[f32; 2]]| {
+        frames
+            .iter()
+            .flatten()
+            .map(|x| x.abs())
+            .fold(0.0_f32, f32::max)
+    };
+    let end = peak(&pcm_out[pcm_out.len() - 400..]);
+    let loudest = peak(&pcm_out);
+    writeln!(report,"Peak {loudest:.5}, last 400 peak {end:.6}, DRV2605L writes {}, SSD1306 64 rows {} lower pixels {}",d.config,d.oled.tall,d.oled.lower_pixels())?;
+    assert!(loudest <= 0.401 && end < 0.0002);
+    if !moving {
+        assert_eq!(peak(&pcm_out[..7000]), 0.0);
+        save_audio(&pcm_out)?;
+    }
+    if moving {
+        let tone = |hz: f64| {
+            let (mut x, mut y) = (0., 0.);
+            let frames = &pcm_out[29100..31900];
+            for (i, v) in frames.iter().enumerate() {
+                let (s, c) = (i as f64 * hz * std::f64::consts::TAU / 48014.).sin_cos();
+                x += s * v[0] as f64;
+                y += c * v[0] as f64;
+            }
+            2. * x.hypot(y) / frames.len() as f64
+        };
+        writeln!(
+            report,
+            "AUX 440 Hz {:.5} and held DIN C5 {:.5} before rail fault",
+            tone(440.),
+            tone(523.25)
+        )?;
+        assert!(tone(440.) > 0.06 && tone(523.25) > 0.025);
+    }
     let mut notes = vec![];
     let mut pc = vec![];
     let mut cc = vec![];
@@ -263,7 +321,8 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
     assert_eq!(pc, programs);
     assert!(bend.iter().any(|&v| v > 8192) && bend.iter().any(|&v| v < 8192));
     assert!(cc.iter().any(|&(_, n, v)| n == 1 && v > 0));
-    assert!((0.15..0.20).contains(&rms));
+    assert!(rms > 0.001 && rms <= 0.401);
+    assert!(d.oled.tall && d.oled.lower_pixels());
     fs::write(
         if moving {
             "segmented/moving.txt"
@@ -292,4 +351,23 @@ fn strike(k: usize) -> f64 {
             58. + 28. * (before / 10) as f64
         }
     }
+}
+
+fn save_audio(frames: &[[f32; 2]]) -> Result<()> {
+    let bytes = frames.len() as u32 * 4;
+    let mut wav = b"RIFF".to_vec();
+    wav.extend((bytes + 36).to_le_bytes());
+    wav.extend(b"WAVEfmt ");
+    wav.extend(16u32.to_le_bytes());
+    wav.extend([1, 0, 2, 0]);
+    wav.extend(48014u32.to_le_bytes());
+    wav.extend((48014u32 * 4).to_le_bytes());
+    wav.extend([4, 0, 16, 0]);
+    wav.extend(b"data");
+    wav.extend(bytes.to_le_bytes());
+    for v in frames.iter().flatten() {
+        wav.extend(((v * 32767.).round() as i16).to_le_bytes());
+    }
+    fs::write("segmented/standalone.wav", wav)?;
+    Ok(())
 }

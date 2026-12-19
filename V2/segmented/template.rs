@@ -165,7 +165,7 @@ pub fn seed(pcb: &str) {
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="148mm" viewBox="0 0 210 148">
 <rect width="210" height="148" fill="white"/>
 <style>text{font-family:Helvetica,Arial,sans-serif;font-size:3.4px;fill:#173644}.h{font-size:5.2px;font-weight:bold}</style>
-<text x="20" y="15" class="h">Keyboard Keyboard   /   V2 remote Seed</text>
+<text x="20" y="15" class="h">Keyboard Keyboard   /   V2 Seed3</text>
 <text x="20" y="22">Mod Mmm pocket   •   1.2 mm FR-4   •   Component side up   •   Rear edge and USB at top</text>
 <text x="105" y="34" text-anchor="middle">150.000 mm</text>
 <text x="187" y="65">50.00</text><text x="187" y="70">mm</text>
@@ -205,6 +205,13 @@ pub fn seed(pcb: &str) {
         let angle = nums(sub(g, "at ")).get(2).copied().unwrap_or(0.);
         for p in groups(g).into_iter().filter(|s| s.starts_with("(pad ")) {
             let (u, v) = loc(p);
+            if p.contains(" smd ") {
+                let size = nums(sub(p, "size "));
+                let (w, h) = (size[0], size[1]);
+                let (a, b) = (u - w * 0.5, v - h * 0.5);
+                writeln!(drawing,r##"<rect transform="translate({x} {y}) rotate({})" x="{a}" y="{b}" width="{w}" height="{h}" fill="#c78c47"/>"##,-angle).unwrap();
+                continue;
+            }
             let r = nums(sub(p, "drill "))[0] / 2.;
             writeln!(
                 drawing,
@@ -217,7 +224,7 @@ pub fn seed(pcb: &str) {
     }
     assert_eq!((edges, holes), (16, 86));
     drawing += r##"</g>
-<text x="54" y="66" text-anchor="middle">Seed</text><text x="110" y="78" text-anchor="middle">J31   /   To control deck</text>
+<text x="54" y="66" text-anchor="middle">Seed3</text><text x="110" y="78" text-anchor="middle">J31   /   To control deck</text>
 <text x="20" y="102">51.816 mm overall depth with tab   •   3 mm corner radii   •   Keep clear of both 3.5 mm guides</text>
 <text x="20" y="110">Print at 100% and check the scale line. Shaded areas are approximate. Dry fit only.</text>
 <path d="M20 120v6M20 123h100M120 120v6" stroke="#173644" fill="none" stroke-width=".2"/>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 736" width="1140" height="736" role="img" aria-labelledby="title desc">
+<title id="title">Keyboard Keyboard V2 standalone wiring</title>
+<desc id="desc">A switched and fused battery feeds the Seed3 carrier. Its protected output feeds the deck. Five row ribbons connect to the deck, along with the display, haptic driver, MIDI and speaker.</desc>
+<style>
+text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
+.head {font-size:28px;font-weight:bold}
+.b {font-size:19px;font-weight:bold}
+.t {font-size:14px}
+.w {fill:#fff}
+.a {fill:#b03c1e;font-weight:bold}
+.k {fill:#006957;font-weight:bold}
+.h {font-size:13px;letter-spacing:2px;font-weight:bold}
+</style>
+<rect width="1140" height="736" fill="#f5f7f6"/>
+<text class="head" x="38" y="49">Keyboard Keyboard V2</text>
+<text x="1102" y="46" text-anchor="end" class="h">STANDALONE WIRING   /   ENGINEERING PROTOTYPE</text>
+<path d="M38 71H1102" stroke="#a5b7b7"/>
+<g fill="none" stroke="#c14d2f" stroke-width="4">
+<path d="M266 149H520 M485 207V350"/>
+</g>
+<g stroke="#167867" stroke-width="3" fill="none">
+<path d="M678 207V350 M774 149H856 M258 371H350 M258 454H350 M258 537H350 M258 620H350 M790 371H865 M790 432H865 M790 493H865 M790 554H865 M790 615H865"/>
+</g>
+<g fill="#fff" stroke="#bbc9c7">
+<rect x="38" y="102" width="228" height="98" rx="8"/>
+<rect x="860" y="102" width="242" height="98" rx="8"/>
+<rect x="38" y="337" width="220" height="69" rx="8"/>
+<rect x="38" y="420" width="220" height="69" rx="8"/>
+<rect x="38" y="503" width="220" height="69" rx="8"/>
+<rect x="38" y="586" width="220" height="69" rx="8"/>
+</g>
+<text x="54" y="130" class="b">Internal pack</text><text x="54" y="158">Voltaic V50 candidate</text><text x="54" y="182" class="a">USB-A   ·   fixed 5 V</text>
+<text x="332" y="136" text-anchor="middle" class="a">Fuse + switch</text>
+<text x="332" y="175" text-anchor="middle" class="t">Positive lead</text>
+<rect x="396" y="96" width="390" height="122" rx="8" fill="#163643"/>
+<text x="415" y="128" class="w b">Seed3 daughterboard</text>
+<text x="415" y="157" class="w">J32 → U31 → VIN and J33</text>
+<text x="415" y="195" class="w">J33   ·   5 V out</text><text x="622" y="195" class="w">J31   ·   signals</text>
+<text x="875" y="131" class="b">USB-C   ·   optional</text>
+<text x="875" y="158">MIDI 1.0 / 2.0</text><text x="875" y="182" class="t">Check partial power first</text>
+<path d="M786 149H860" stroke="#167867" stroke-width="3"/>
+<text x="467" y="260" class="a" text-anchor="end">PH → Micro-Fit</text><text x="467" y="283" class="t" text-anchor="end">Pin 1 positive</text>
+<text x="696" y="260" class="k">25 conductors</text><text x="696" y="283" class="t">Insulate pins 38 and 39</text>
+<rect x="350" y="319" width="440" height="336" rx="9" fill="#00594f"/>
+<text x="439" y="349" class="w">J8   ·   5 V</text><text x="586" y="349" class="w">A1   ·   harness only</text>
+<text x="570" y="422" class="w head" text-anchor="middle">Control deck</text>
+<text x="570" y="462" class="w" text-anchor="middle">12 pots   /   push encoder</text>
+<text x="570" y="493" class="w" text-anchor="middle">U4   ·   3.3 V to rows and display</text>
+<text x="570" y="524" class="w" text-anchor="middle">U3   ·   mono speaker amplifier</text>
+<text x="570" y="608" class="w" text-anchor="middle">J10 open mutes the speaker</text>
+<text x="54" y="364" class="b">Stereo line audio</text><text x="54" y="389" class="t">J1 input   /   J2 output</text>
+<text x="54" y="447" class="b">5-pin DIN MIDI</text><text x="54" y="472" class="t">J4 input   /   J5 output</text>
+<text x="54" y="530" class="b">128 × 64 OLED</text><text x="54" y="555" class="t">J3 bus + optional driver</text>
+<text x="54" y="613" class="b">Rear speaker</text><text x="54" y="638" class="t">4 Ω   /   floating pair</text>
+<g text-anchor="middle">
+<rect x="263" y="350" width="82" height="30" fill="#f5f7f6"/><text x="304" y="371" class="k">J1 / J2</text>
+<rect x="263" y="433" width="82" height="30" fill="#f5f7f6"/><text x="304" y="454" class="k">J4 / J5</text>
+<rect x="263" y="516" width="82" height="30" fill="#f5f7f6"/><text x="304" y="537" class="k">J3 / J11</text>
+<rect x="275" y="599" width="58" height="30" fill="#f5f7f6"/><text x="304" y="620" class="k">J9</text>
+</g>
+<g fill="#d8ece6">
+<rect x="865" y="347" width="237" height="48" rx="6"/><rect x="865" y="408" width="237" height="48" rx="6"/><rect x="865" y="469" width="237" height="48" rx="6"/><rect x="865" y="530" width="237" height="48" rx="6"/><rect x="865" y="591" width="237" height="48" rx="6"/>
+</g>
+<text x="865" y="326" class="h">12-WAY RIBBONS</text>
+<text x="882" y="377" class="k">J21 → Row 1   ·   21 keys</text>
+<text x="882" y="438" class="k">J22 → Row 2   ·   22 keys</text>
+<text x="882" y="499" class="k">J23 → Row 3   ·   18 keys</text>
+<text x="882" y="560" class="k">J24 → Row 4   ·   20 keys</text>
+<text x="882" y="621" class="k">J25 → Row 5   ·   19 keys</text>
+<text x="38" y="704" class="t">J11 triggers a separate DRV2605L on the J3 bus. Connect the actuator only to the driver.</text>
+<text x="1102" y="704" text-anchor="end" class="t">Row J1 pin n → deck pin 13 − n</text>
+</svg>

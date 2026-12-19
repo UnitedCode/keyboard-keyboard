@@ -8,6 +8,7 @@ use constants::*;
 mod arm;
 #[path = "firmware/src/corner.rs"]
 mod corner;
+mod monitor;
 mod rotation;
 const CORNER: usize = 113;
 const X: [usize; 8] = [13, 14, 15, 12, 1, 5, 2, 4];
@@ -195,12 +196,32 @@ fn main() -> Result<()> {
     let n = connect(&boards, cables, false)?;
     assert!(connect(&boards, cables, true).is_err());
     assert!(connect(&boards, [1, 0, 2, 3, 4], false).is_err());
+    let card = &boards[6];
+    assert_eq!(card.components["A1"], "Seed3");
+    assert_eq!(card.components["U31"], "LM66100DCKR");
+    for p in ["J32.1", "U31.1", "C31.1"] {
+        pin(card, p, "PACK_5V")?;
+    }
+    for p in ["J33.1", "U31.3", "U31.6", "C32.1", "A1.39", "J31.39"] {
+        pin(card, p, "VIN")?;
+    }
+    for p in [
+        "J32.2", "J33.2", "U31.2", "U31.4", "U31.5", "C31.2", "C32.2",
+    ] {
+        pin(card, p, "GND")?;
+    }
+    assert_eq!(card.net("J33.1")?, boards[5].net("J8.1")?);
     let map = harness(&boards[5], &boards[6], false)?;
     assert!(harness(&boards[5], &boards[6], true).is_err());
     fs::write("segmented/seed/harness.tsv", map)?;
     bench(n.clone(), &boards[5])?;
     if let Some(elf) = env::args().nth(2) {
-        return arm::run(n, &elf);
+        if elf == "--monitor" {
+            return monitor::replay(&boards[5]);
+        }
+        let mut loaded = n;
+        loaded.harness_pf = 60.;
+        return arm::run(loaded, &elf);
     }
     Ok(())
 }
@@ -399,7 +420,7 @@ fn bench(mut n: Network, g: &Graph) -> Result<()> {
     }
     writeln!(
         report,
-        "J8 to Seed VIN, U4 to all external 3.3 V loads. No Seed pin 38 supply connection."
+        "J32 via U31 to Seed3 VIN and J33 to J8, U4 to all external 3.3 V loads. No Seed pin 38 supply connection."
     )?;
     let mut encoder = corner::Encoder::default();
     let mut presses = 0;
@@ -512,8 +533,7 @@ Rsp pos neg 4
     Ok(())
 }
 
-// The optional daughtercard replaces the module at the deck's A1 pattern.
-// Its only active part is the same Seed. Check even the omitted contacts.
+// The Seed3 carrier replaces the module at the deck's A1 pattern.
 fn harness(deck: &Graph, carrier: &Graph, reverse: bool) -> Result<String> {
     let mut map = String::from("J31\tdeck_A1_pad\tseed_pin\tnet\n");
     let mut wires = 0;
@@ -523,6 +543,13 @@ fn harness(deck: &Graph, carrier: &Graph, reverse: bool) -> Result<String> {
         let b = format!("J31.{i}");
         let name = deck.net(&format!("A1.{dest}"))?;
         let unused = name.starts_with("unconnected-");
+        if i == 39 {
+            writeln!(
+                map,
+                "39\t-\t39\tVIN - omit wire, deck powered via J33 to J8"
+            )?;
+            continue;
+        }
         if i == 38 {
             pin(deck, &a, "unconnected-(A1-3V3_D-Pad38)")?;
             carrier.connected(&a, &b)?;
@@ -545,6 +572,6 @@ fn harness(deck: &Graph, carrier: &Graph, reverse: bool) -> Result<String> {
             wires += 1;
         }
     }
-    assert_eq!(wires, 26);
+    assert_eq!(wires, 25);
     Ok(map)
 }

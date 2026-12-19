@@ -1,0 +1,14 @@
+[package]
+name = "kk2-usb-bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[[test]]
+name = "enumerate"
+path = "enumerate.rs"
+
+[dependencies]
+usb-device = { version = "0.3.2", features = ["control-buffer-256"] }

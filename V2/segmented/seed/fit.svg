@@ -1,13 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="148mm" viewBox="0 0 210 148">
 <rect width="210" height="148" fill="white"/>
 <style>text{font-family:Helvetica,Arial,sans-serif;font-size:3.4px;fill:#173644}.h{font-size:5.2px;font-weight:bold}</style>
-<text x="20" y="15" class="h">Keyboard Keyboard   /   V2 remote Seed</text>
+<text x="20" y="15" class="h">Keyboard Keyboard   /   V2 Seed3</text>
 <text x="20" y="22">Mod Mmm pocket   •   1.2 mm FR-4   •   Component side up   •   Rear edge and USB at top</text>
 <text x="105" y="34" text-anchor="middle">150.000 mm</text>
 <text x="187" y="65">50.00</text><text x="187" y="70">mm</text>
 <g transform="translate(-34.77 -6.99)" fill="none" stroke="#18384a" stroke-width=".16">
 <rect x="79.4" y="47.1" width="18.64" height="51.4" fill="#d0ebe5" stroke="none"/>
-<rect x="114.7" y="67.4" width="58.86" height="9.2" fill="#e2e5ef" stroke="none"/><circle transform="translate(81.15 48.768) rotate(-0)" cx="0" cy="0" r="0.55"/>
+<rect x="114.7" y="67.4" width="58.86" height="9.2" fill="#e2e5ef" stroke="none"/><rect transform="translate(171.5 59) rotate(90)" x="-1.5" y="-2.25" width="1" height="5.5" fill="#c78c47"/>
+<rect transform="translate(171.5 59) rotate(90)" x="0.5" y="-2.25" width="1" height="5.5" fill="#c78c47"/>
+<rect transform="translate(171.5 59) rotate(90)" x="-4.2" y="-3.25" width="1.6" height="3" fill="#c78c47"/>
+<rect transform="translate(171.5 59) rotate(90)" x="2.5999999999999996" y="-3.25" width="1.6" height="3" fill="#c78c47"/>
+<rect transform="translate(180 59.05) rotate(90)" x="-1.45" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(180 59.05) rotate(90)" x="0.44999999999999996" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(184 60) rotate(-0)" x="-1.5499999999999998" y="-0.8500000000000001" width="1.325" height="0.4" fill="#c78c47"/>
+<rect transform="translate(184 60) rotate(-0)" x="-1.5499999999999998" y="-0.2" width="1.325" height="0.4" fill="#c78c47"/>
+<rect transform="translate(184 60) rotate(-0)" x="-1.5499999999999998" y="0.45" width="1.325" height="0.4" fill="#c78c47"/>
+<rect transform="translate(184 60) rotate(-0)" x="0.22499999999999998" y="0.45" width="1.325" height="0.4" fill="#c78c47"/>
+<rect transform="translate(184 60) rotate(-0)" x="0.22499999999999998" y="-0.2" width="1.325" height="0.4" fill="#c78c47"/>
+<rect transform="translate(184 60) rotate(-0)" x="0.22499999999999998" y="-0.8500000000000001" width="1.325" height="0.4" fill="#c78c47"/>
+<rect transform="translate(188 59.05) rotate(90)" x="-1.45" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(188 59.05) rotate(90)" x="0.44999999999999996" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(194.5 59) rotate(90)" x="-1.5" y="-2.25" width="1" height="5.5" fill="#c78c47"/>
+<rect transform="translate(194.5 59) rotate(90)" x="0.5" y="-2.25" width="1" height="5.5" fill="#c78c47"/>
+<rect transform="translate(194.5 59) rotate(90)" x="-4.2" y="-3.25" width="1.6" height="3" fill="#c78c47"/>
+<rect transform="translate(194.5 59) rotate(90)" x="2.5999999999999996" y="-3.25" width="1.6" height="3" fill="#c78c47"/>
+<circle transform="translate(81.15 48.768) rotate(-0)" cx="0" cy="0" r="0.55"/>
 <circle transform="translate(81.15 48.768) rotate(-0)" cx="0" cy="2.54" r="0.55"/>
 <circle transform="translate(81.15 48.768) rotate(-0)" cx="0" cy="5.08" r="0.55"/>
 <circle transform="translate(81.15 48.768) rotate(-0)" cx="0" cy="7.62" r="0.55"/>
@@ -110,7 +128,7 @@
 <path d="M214.77 49.99 L 214.77 93.99"/>
 <path d="M214.77 93.99 A3 3 0 0 1 211.77 96.99"/>
 </g>
-<text x="54" y="66" text-anchor="middle">Seed</text><text x="110" y="78" text-anchor="middle">J31   /   To control deck</text>
+<text x="54" y="66" text-anchor="middle">Seed3</text><text x="110" y="78" text-anchor="middle">J31   /   To control deck</text>
 <text x="20" y="102">51.816 mm overall depth with tab   •   3 mm corner radii   •   Keep clear of both 3.5 mm guides</text>
 <text x="20" y="110">Print at 100% and check the scale line. Shaded areas are approximate. Dry fit only.</text>
 <path d="M20 120v6M20 123h100M120 120v6" stroke="#173644" fill="none" stroke-width=".2"/>

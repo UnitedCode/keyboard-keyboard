@@ -10,7 +10,7 @@ const PILOT: usize = 3;
 const SPARE: usize = 5;
 const FFC: &str = "FH12-12S-0.5SH";
 const HALL: &str = "DRV5053RAQDBZR";
-const SEED: &str = "Electrosmith_Daisy_Seed_Rev4";
+const SEED: &str = "Seed3";
 
 fn tables(parts: &str, routes: &str) -> (String, String) {
     let mut items = BTreeMap::new();
@@ -37,7 +37,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         if footprint.starts_with("MountingHole:")
             || footprint.starts_with("KK2:Guide_")
             || footprint == "KK2:Haptic_WirePair"
-            || (value == SEED && board == "controller")
+            || (value == "Electrosmith_Daisy_Seed_Rev4" && board == "controller")
         {
             continue;
         }
@@ -49,7 +49,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
             )
         } else if value == SEED {
             assert_eq!(board, "seed");
-            ("revision HOLD", value)
+            ("Seed3 65MB", value)
         } else {
             ("PCB component", value)
         };
@@ -87,7 +87,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         (
             "harness",
             "J31 keyed IDC breakout",
-            "40 positions / 26 wired",
+            "40 positions / 25 wired",
         ),
         1,
     );
@@ -95,6 +95,39 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         ("hardware", "M2 screw and frame seat", "deck and rows only"),
         mounts,
     );
+    for (kind, part, spec) in [
+        (
+            "harness",
+            "5 V pack to J32",
+            "switched, fused to PH, 1 positive",
+        ),
+        ("harness", "J33 to J8", "PH to Micro-Fit 3.0, 1 positive"),
+        ("harness", "J9 to speaker", "PH, 4 ohm floating load"),
+        (
+            "accessory",
+            "protected battery",
+            "V50 fixed 5 V USB-A, qualification pending",
+        ),
+        ("accessory", "OLED", "SSD1306 128x64 3.3 V I2C 0x3C"),
+        (
+            "accessory",
+            "rear speaker",
+            "4 ohm wired, magnetic test pending",
+        ),
+        (
+            "option",
+            "haptic driver",
+            "DRV2605L 3.3 V I2C 0x5A, edge IN",
+        ),
+        ("option", "LRA", "VG1036001D trial, match driver profile"),
+        (
+            "option",
+            "headphone stage",
+            "active stereo line-input module at J2",
+        ),
+    ] {
+        items.insert((kind, part, spec), 1);
+    }
     let mut fit = String::from(
         "row\tdeck\tpath_mm\tmodel_radius_mm\tsample_mm\tresidual_at_3mm\tresidual_at_3.5mm\tresidual_at_4mm\tstatus\n",
     );

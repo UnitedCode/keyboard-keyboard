@@ -365,6 +365,7 @@ dependencies = [
  "stm32-fmc",
  "stm32h7xx-hal",
  "tinybmp",
+ "usb-device",
 ]
 
 [[package]]
