@@ -91,8 +91,62 @@ fn convert(name: &str) -> String {
     out
 }
 
+fn compare_field(a: &str, b: &str, path: &str) {
+    assert_eq!(a.lines().next(), b.lines().next());
+    let notes = |trace: &str| {
+        let mut events = BTreeMap::new();
+        let mut active = BTreeMap::new();
+        let mut occurrences = BTreeMap::new();
+        for (t, msg) in trace.lines().filter_map(uart) {
+            let id = ((msg[0] & 15) + 1, msg[1]);
+            match msg[0] & 0xf0 {
+                0x90 => {
+                    assert!(msg[2] > 0 && active.insert(id, (t, msg[2])).is_none());
+                }
+                0x80 => {
+                    let (start, v) = active.remove(&id).unwrap();
+                    let i = occurrences.entry(id).or_insert(0);
+                    *i += 1;
+                    assert!(t > start);
+                    events.insert((id, *i), (start, t, v));
+                }
+                _ => (),
+            }
+        }
+        assert!(active.is_empty());
+        assert_eq!(events.len(), 90);
+        events
+    };
+    let mut other = notes(b);
+    let mut out = String::from(
+        "channel\tpitch\toccurrence\ton_shift_ns\toff_shift_ns\tvelocity_control\tvelocity_field\n",
+    );
+    for (((channel, key), i), (start, end, v)) in notes(a) {
+        let (on, off, vel) = other.remove(&((channel, key), i)).unwrap();
+        writeln!(
+            out,
+            "{channel}\t{key}\t{i}\t{}\t{}\t{v}\t{vel}",
+            on as i64 - start as i64,
+            off as i64 - end as i64
+        )
+        .unwrap();
+    }
+    assert!(other.is_empty());
+    fs::write(path, out).unwrap();
+}
+
 fn main() {
     let a = fs::read_to_string("segmented/arm.txt").unwrap();
+    compare_field(
+        &a,
+        &fs::read_to_string("segmented/controller/magnetic-arm.txt").unwrap(),
+        "segmented/controller/note-deltas.tsv",
+    );
+    compare_field(
+        &a,
+        &fs::read_to_string("segmented/controller/half-field-arm.txt").unwrap(),
+        "segmented/controller/half-field-deltas.tsv",
+    );
     let b = fs::read_to_string("segmented/moving.txt").unwrap();
     assert_eq!(
         a.lines().next(),

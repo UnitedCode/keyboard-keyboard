@@ -1,4 +1,6 @@
 //! Compare installed pad geometry and collect a project-qualified assembly list.
+#[path = "controller/copper.rs"]
+mod copper;
 mod frame;
 mod template;
 use std::{collections::BTreeMap, env, fmt::Write, fs};
@@ -115,6 +117,8 @@ fn main() {
         let pcb = read(&format!("{root}/{d}/{d}.kicad_pcb"));
         if i == 7 {
             template::seed(&pcb);
+        } else if i == 6 {
+            copper::audit(&pcb);
         }
         if i != 7 {
             let start = drawing.len();

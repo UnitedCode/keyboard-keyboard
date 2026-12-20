@@ -1028,7 +1028,6 @@
 <rect x="-39" y="69" width="11" height="11" rx="1" fill="#15374d"/>
 <rect x="-91" y="52" width="61" height="12" rx="1" fill="#15374d"/>
 <rect x="-126.1" y="33.9" width="18.1" height="52.5" rx="1" fill="#15374d"/>
-<rect x="12" y="49" width="55" height="27" rx="1" fill="#594987"/>
 <rect x="-188" y="54" width="28" height="28" rx="1" fill="#594987"/>
 <rect x="166" y="45" width="26" height="34" rx="1" fill="#b8551e"/>
 <rect x="148" y="28.5" width="30" height="5" rx="1" fill="#b8551e"/>
@@ -1037,7 +1036,6 @@
 <text x="-59" y="-43" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Carrier</text>
 <text x="-60" y="-56" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">25 wires</text>
 <text x="-174" y="-66" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Speaker</text>
-<text x="39" y="-61" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Row drivers</text>
 <text x="179" y="-61" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">5 V</text>
 <text x="120" y="-59" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">PKCELL</text>
 <text x="120" y="-51" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">63 × 50.5 × 8</text>

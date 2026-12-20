@@ -1,24 +1,44 @@
 board	value	footprint	side	qty	references
+controller	1.8k	Resistor_SMD:R_0402_1005Metric	B.Cu	2	R422, R423
 controller	10	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal	F.Cu	1	R8
 controller	100k	Resistor_SMD:R_0805_2012Metric	F.Cu	2	R11, R13
 controller	100n	Capacitor_SMD:C_0402_1005Metric	B.Cu	5	C150, C151, C311, C312, C313
+controller	100n	Capacitor_SMD:C_0603_1608Metric	B.Cu	5	C420, C421, C422, C423, C424
 controller	100n	Capacitor_SMD:C_0805_2012Metric	F.Cu	3	C304, C305, C306
+controller	10k	Resistor_SMD:R_0402_1005Metric	B.Cu	2	R420, R421
 controller	10k linear	Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical	F.Cu	12	RV1, RV10, RV11, RV12, RV2, RV3, RV4, RV5, RV6, RV7, RV8, RV9
+controller	10u	Capacitor_SMD:C_1206_3216Metric	B.Cu	1	C425
 controller	10u	Capacitor_SMD:C_1206_3216Metric	F.Cu	3	C302, C314, C315
+controller	1L	KK2:Haptic_WirePair	B.Cu	1	J41
 controller	1N4148	Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal	F.Cu	1	D13
+controller	1R	KK2:Haptic_WirePair	B.Cu	1	J42
+controller	1S+	KK2:Haptic_WirePair	B.Cu	1	J40
 controller	1k	Resistor_SMD:R_0805_2012Metric	F.Cu	1	R12
 controller	1k	Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal	F.Cu	3	R1, R2, R3
+controller	1u	Capacitor_SMD:C_0603_1608Metric	B.Cu	10	C400, C402, C404, C406, C408, C410, C412, C414, C416, C418
 controller	1u	Capacitor_SMD:C_0805_2012Metric	F.Cu	1	C301
 controller	2.2k	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal	F.Cu	1	R5
+controller	2.2u	Capacitor_SMD:C_0603_1608Metric	B.Cu	10	C401, C403, C405, C407, C409, C411, C413, C415, C417, C419
 controller	220	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal	F.Cu	1	R4
+controller	2L	KK2:Haptic_WirePair	B.Cu	1	J43
+controller	2R	KK2:Haptic_WirePair	B.Cu	1	J44
 controller	33	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal	F.Cu	1	R7
+controller	3L	KK2:Haptic_WirePair	B.Cu	1	J45
+controller	3R	KK2:Haptic_WirePair	B.Cu	1	J46
+controller	4.7k	Resistor_SMD:R_0402_1005Metric	B.Cu	20	R400, R401, R402, R403, R404, R405, R406, R407, R408, R409, R410, R411, R412, R413, R414, R415, R416, R417, R418, R419
 controller	4.7k	Resistor_SMD:R_0805_2012Metric	F.Cu	3	R14, R15, R16
 controller	4.7k	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal	F.Cu	1	R6
 controller	47u	Capacitor_SMD:C_1210_3225Metric	F.Cu	1	C303
+controller	4L	KK2:Haptic_WirePair	B.Cu	1	J47
+controller	4R	KK2:Haptic_WirePair	B.Cu	1	J48
 controller	560k	Resistor_SMD:R_0805_2012Metric	F.Cu	2	R10, R9
+controller	5L	KK2:Haptic_WirePair	B.Cu	1	J49
+controller	5R	KK2:Haptic_WirePair	B.Cu	1	J50
 controller	5V WIRE	Connector_Molex:Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical	F.Cu	1	J8
 controller	6N138	Package_DIP:DIP-8_W7.62mm	F.Cu	1	U2
+controller	74HC238PW	Package_SO:TSSOP-16_4.4x5mm_P0.65mm	B.Cu	2	U52, U53
 controller	DIN WIRE	Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical	B.Cu	2	J4, J5
+controller	DRV2605LDGSR	Package_SO:VSSOP-10_3x3mm_P0.5mm	B.Cu	10	U40, U41, U42, U43, U44, U45, U46, U47, U48, U49
 controller	EC11E18244AU	Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm	F.Cu	1	SW1
 controller	EXT 4R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	F.Cu	1	J9
 controller	Electrosmith_Daisy_Seed_Rev4	Module:Electrosmith_Daisy_Seed	B.Cu	1	A1
@@ -30,8 +50,10 @@ controller	PAM8302AADCR	Package_SO:SOIC-8_3.9x4.9mm_P1.27mm	F.Cu	1	U3
 controller	PJ320E	Connector_Audio:Jack_3.5mm_PJ320E_Horizontal	F.Cu	2	J1, J2
 controller	RUN	Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical	F.Cu	1	J10
 controller	SN74LV4051APWR	Package_SO:TSSOP-16_4.4x5mm_P0.65mm	B.Cu	5	AM14, AM15, AM16, AM17, AM18
+controller	SN74LVC1G04DBVR	Package_TO_SOT_SMD:SOT-23-5	B.Cu	1	U54
 controller	SWITCH WIRE	MountingHole:MountingHole_3mm	F.Cu	2	W1, W2
 controller	Screen Connector	Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical	F.Cu	1	J3
+controller	TCA9548APWR	Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm	B.Cu	2	U50, U51
 controller	TSR_1-2433	Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT	F.Cu	1	U4
 row-1	1.5U	HE60:MX-1.5U	F.Cu	1	MX14
 row-1	100n	Capacitor_SMD:C_0402_1005Metric	B.Cu	24	C1, C3, C5, C7, C9, C11, C13, C201, C15, C17, C19, C21, C23, C25, C27, C202, C141, C143, C145, C161, C163, C165, C167, C203

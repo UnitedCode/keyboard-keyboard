@@ -12,6 +12,9 @@ use virtual_daisy::{
 };
 #[derive(Default)]
 struct Rack {
+    coupling: Option<magnetic::Matrix>,
+    field_mt: f64,
+    peak_pickup: f64,
     net: Network,
     oled: Oled,
     config: usize,
@@ -132,6 +135,7 @@ impl Carrier for Rack {
             return Ok(1_650_000);
         }
         let omitted = self.moving;
+        let mut pickup = 0.;
         let v = self.net.sample(r, s, b, dt as f64 * 1e-9, |k| {
             if k >= CORNER {
                 let pressed = match ms as u32 {
@@ -150,14 +154,37 @@ impl Carrier for Rack {
                 return if k == 101 && ms >= 62. { 0.2 } else { 1.65 };
             }
             let age = ms - strike(k);
-            2.18 - 0.359676 * age.min(18. - age).clamp(0., 6.) / 6.
+            if let Some(matrix) = &self.coupling {
+                let edges = self
+                    .fired
+                    .iter()
+                    .zip(self.edges.iter().step_by(2))
+                    .map(|(&z, &(ns, _))| (ns, z));
+                let waves = magnetic::drive(edges, t, 0.);
+                pickup = magnetic::volts(&matrix[k - 1], &waves, self.field_mt);
+            }
+            2.18 - 0.359676 * age.min(18. - age).clamp(0., 6.) / 6. + pickup
         });
+        self.peak_pickup = self.peak_pickup.max(pickup.abs());
         Ok((v * 1e6).round() as u32)
     }
 }
 pub(super) fn run(n: Network, elf: &str) -> Result<()> {
     let moving = env::args().nth(3).as_deref() == Some("moving");
+    let (field_mt, output) = match env::args().nth(3).as_deref() {
+        Some("magnetic") => (magnetic::TRIAL, "magnetic-arm"),
+        Some("half-field") => (0.5 * magnetic::TRIAL, "half-field-arm"),
+        Some("moving") | None => (0., ""),
+        _ => return Err("unknown ARM scenario".into()),
+    };
+    let magnetic = field_mt > 0.;
     let (h, carrier) = shared(Rack {
+        field_mt,
+        coupling: if magnetic {
+            Some(magnetic::matrix()?)
+        } else {
+            None
+        },
         net: n,
         moving,
         settle: u64::MAX,
@@ -396,6 +423,18 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
         first > 10_180_000,
         "scan starts before U32 maximum soft start interval"
     );
+    if magnetic {
+        assert!(d.peak_pickup > 0.);
+        writeln!(
+            report,
+            "Closed loop, assumed {} mT at 10 mm, peak injected {:.4} mV, {} paired notes",
+            field_mt,
+            1000. * d.peak_pickup,
+            notes.len() / 2
+        )?;
+        fs::write(format!("segmented/controller/{output}.txt"), report)?;
+        return Ok(());
+    }
     save_audio(&pcm_out, moving)?;
     fs::write(
         if moving {
@@ -408,7 +447,7 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
     Ok(())
 }
 // Ten-key groups, starting with two inputs from each strip.
-fn strike(k: usize) -> f64 {
+pub(super) fn strike(k: usize) -> f64 {
     match k {
         71..=73 => 290.,
         76 => 318.,

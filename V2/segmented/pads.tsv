@@ -1,7 +1,8 @@
 footprint	instances	pads
 Capacitor_SMD:C_0402_1005Metric	220	440
+Capacitor_SMD:C_0603_1608Metric	25	50
 Capacitor_SMD:C_0805_2012Metric	10	20
-Capacitor_SMD:C_1206_3216Metric	3	6
+Capacitor_SMD:C_1206_3216Metric	4	8
 Capacitor_SMD:C_1210_3225Metric	2	4
 Connector_Audio:Jack_3.5mm_PJ320E_Horizontal	2	14
 Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	10	140
@@ -17,7 +18,7 @@ Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal	1	2
 HE60:MX-1.5U	5	10
 HE60:MX-1U	95	190
 KK2:Guide_3.5mm	2	2
-KK2:Haptic_WirePair	1	2
+KK2:Haptic_WirePair	12	24
 KK3:SIU0008A	1	8
 LED_THT:LED_D3.0mm	3	6
 Module:Electrosmith_Daisy_Seed	2	80
@@ -26,11 +27,14 @@ MountingHole:MountingHole_3mm	2	2
 MountingHole:MountingHole_4mm	2	2
 Package_DIP:DIP-8_W7.62mm	1	8
 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm	1	8
-Package_SO:TSSOP-16_4.4x5mm_P0.65mm	20	320
+Package_SO:TSSOP-16_4.4x5mm_P0.65mm	22	352
+Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm	2	48
+Package_SO:VSSOP-10_3x3mm_P0.5mm	10	100
 Package_TO_SOT_SMD:SOT-23-3	100	300
+Package_TO_SOT_SMD:SOT-23-5	1	5
 Package_TO_SOT_SMD:SOT-363_SC-70-6	1	6
 Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical	12	60
-Resistor_SMD:R_0402_1005Metric	2	4
+Resistor_SMD:R_0402_1005Metric	26	52
 Resistor_SMD:R_0805_2012Metric	8	16
 Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal	3	6
 Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal	5	10

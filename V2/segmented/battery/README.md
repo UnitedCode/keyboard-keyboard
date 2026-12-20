@@ -1,6 +1,6 @@
 # AC307046 and ten selectively triggered actuators
 
-**Engineering candidate. Hold fabrication and live-cell testing.** The supplied lower STEP clears the modeled parts. The guard, mounts, thermal contacts and haptic electronics below are proposed accessory assemblies. The seven KiCad boards keep their existing outlines and copper. The simulation exercises firmware and checks performance targets for the attached assemblies. It cannot certify them.
+**Engineering candidate. Hold fabrication and live-cell testing.** The supplied lower STEP clears the modeled parts. The guard, mounts and thermal contacts still require engineering. The [ten drivers](../controller/README.md) are routed on the control deck. All seven board outlines are unchanged.
 
 [Case plan](../case/plan.svg) · [Full-load results](design.tsv) · [Startup](ramp.tsv) · [ARM playback](standalone.tsv) · [Fault playback](moving.tsv) · [Combined USB, DIN and AUX](usb_din_aux.tsv) · [Reproduce](../verify.md)
 
@@ -58,7 +58,7 @@ The PCM trips well outside normal operating limits. Never use it as routine cuto
 ```text
 XH → fuse → DC master switch → current and thermal guard → protected 1S bus
    ├── Pololu U3V40F5 → regulated 5 V → J32 → U31 → Seed3 and U32 → J33 → J8
-   └── ten DRV2605L supplies → ten floating pairs → two LRAs per row
+   └── J40 on the deck → ten DRV2605L supplies → ten floating pairs → two LRAs per row
 J3 → selector logic, I²C and OLED       J11 + ROW[2:0] + SEL0 → two 74HC238 decoders → IN/TRIG
 ```
 
@@ -90,8 +90,8 @@ Mount two wired [VG0825001U](https://www.vybronics.com/coin-vibration-motors/lra
 
 | Connection | Assignment |
 |---|---|
-| J3.1–4 | 3.3 V logic, GND, SDA, SCL. OLED upstream. Two [TCA9548A](https://www.ti.com/product/TCA9548A) switches, left at 0x70 and right at 0x71. Strap A0 accordingly with A1/A2 low, pull RESET high. Check bus capacitance and pull-ups per segment at 400 kHz. |
-| Ports 0–4 | One [DRV2605L](https://www.ti.com/lit/ds/symlink/drv2605l.pdf) at 0x5A per port. VDD from protected 1S. Qualify EN, power-off isolation and local bypass independently. |
+| J3.1–4 | 3.3 V logic, GND, SDA, SCL. OLED upstream. Two [TCA9548A](https://www.ti.com/product/TCA9548A) switches, left at 0x70 and right at 0x71. U50 and U51 have strapped addresses and 10 kΩ RESET pull-ups. Check bus capacitance and pull-ups per segment at 400 kHz. |
+| Ports 0–4 | One [DRV2605L](https://www.ti.com/lit/ds/symlink/drv2605l.pdf) at 0x5A per port. VDD from guarded J40, EN on deck 3.3 V. Qualify EN, power-off isolation and local bypass independently. |
 | Deck A1 pads 5, 4, 3 | High impedance taps on ROW0, ROW1, ROW2 to A0, A1, A2 on both 3.3 V [74HC238](https://www.nexperia.com/product/74HC238D) decoders. Y0–Y4 on each side drive rows 1–5. Leave the other outputs open. |
 | J11.1, J11.2 | Strobe to both active-high E3 inputs, common ground. Tie E2 low on both. Hold the strobe low through reset. |
 | Deck A1 pad 8 | SEL0 to left active-low E1, inverted SEL0 to right active-low E1. SEL0 low selects left. Verify loading and setup/hold at the farthest driver. |

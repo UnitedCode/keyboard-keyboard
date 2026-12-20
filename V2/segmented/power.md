@@ -4,7 +4,7 @@
 
 [Carrier PCB](seed/seed.kicad_pcb) · [Schematic](seed/seed.kicad_sch) · [Wiring](wiring.svg) · [Reproduce](verify.md) · [Bench checks](bench.md)
 
-The speaker, sensor rows, display and haptics now have their own regulated supply from **U32 on the Seed3 carrier**. With the previous direct feed, losses in the protection path and harness left 52 mV above the [TSR 1-2433 minimum input of 4.75 V](https://www.tracopower.com/model/tsr-1-2433). The new design targets at least 250 mV at steady load and 150 mV through a fast load step. These are project targets.
+The speaker, sensor rows, display and haptic logic have their own regulated supply from **U32 on the Seed3 carrier**. With the previous direct feed, losses in the protection path and harness left 52 mV above the [TSR 1-2433 minimum input of 4.75 V](https://www.tracopower.com/model/tsr-1-2433). The new design targets at least 250 mV at steady load and 150 mV through a fast load step. These are project targets.
 
 ## Electrical changes
 

@@ -23,7 +23,7 @@ The plan uses five separate flat strips, the deck and the remote Seed carrier. B
 | Protected AC307046 and Pololu #4012, each | 3 | 100 | 105 |
 | DRV2605L and VG0825001U, each | 30 | 1000 | 1050 |
 
-The [footprint audit](../parts.tsv) includes two A1 sites. Fit one module on the carrier. Retain the deck holes for the harness. Group passives by package **and** value. Key sites describe cap widths. Each instrument needs 95 singles and five 1.5U positions. The sheet excludes guide and wire holes and J11 logic pads.
+The [footprint audit](../parts.tsv) includes two A1 sites. Fit one module on the carrier. Retain the deck holes for the harness. Group passives by package **and** value. Key sites describe cap widths. Each instrument needs 95 singles and five 1.5U positions. The sheet excludes guide and wire holes and the solder pads at J11 and J40–50.
 
 ## Buy samples before choosing lengths
 
@@ -62,7 +62,7 @@ Length residual = cut length − curved path between mouths − both seated dept
 | [Alps EC11E18244AU](https://www.mouser.com/en/c/passive-components/encoders/?series=EC11) | 810 | 105 | 2.82 at 100 | confirm |
 | [Lite-On 6N138 candidate](https://www.digikey.com/en/products/detail/lite-on-inc/6N138/1969179) | 4,146 | 105 | 0.85920 at 100 | 24 wk |
 
-**Open before release.** Select the switch and magnet, pot shaft, LED, jacks, passives including voltage ratings, amplifier load and exact mating harness parts. Price case, frame, carrier hardware, keycaps, knobs, 128 × 64 display, panel MIDI wiring, J32 fused pack supply, J9 wired 4 Ω speaker, J10 shunt and the optional haptic assembly. The [J31 breakout](../seed/README.md) uses 40 positions and 25 wired conductors. Omit 38 and 39. Include separate switched J32 input and J33 to J8 power harnesses. Include assembly, test fixture, programming, rework, packaging and freight. The tables are a partial cost screen.
+**Open before release.** Select the switch and magnet, pot shaft, LED, jacks, passives including voltage ratings, amplifier load and exact mating harness parts. Price case, frame, carrier hardware, keycaps, knobs, 128 × 64 display, panel MIDI wiring, J32 fused pack supply, J9 wired 4 Ω speaker, J10 shunt and the ten wired actuators and mounting tabs. The [J31 breakout](../seed/README.md) uses 40 positions and 25 wired conductors. Omit 38 and 39. Include separate switched J32 input and J33 to J8 power harnesses. Include assembly, test fixture, programming, rework, packaging and freight. The tables are a partial cost screen.
 
 Before committing in January, refresh inventory and prices against the exact manufacturing revisions. Require written, non-overlapping allocated quantities and delivery windows for all critical lines. If one line is short, split the run into complete kits or wait for an approved equivalent. Run the [bench plan](../bench.md) on the pilots including the [partial-power and heat checks](../README.md#power-heat-sound-and-feedback). Hold volume fabrication until the fit, electrical and test issues close.
 

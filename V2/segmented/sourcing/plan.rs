@@ -124,11 +124,6 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         ),
         (
             "option",
-            "row selector",
-            "Two TCA9548A, two 74HC238, SEL0 inverter, 10 driver sites, HOLD",
-        ),
-        (
-            "option",
             "headphone stage",
             "active stereo line-input module at J2",
         ),
@@ -136,10 +131,6 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         items.insert((kind, part, spec), 1);
     }
     items.insert(("option", "LRA", "VG0825001U wired, row mount HOLD"), 10);
-    items.insert(
-        ("option", "haptic driver", "DRV2605L, 0x5A on isolated port"),
-        10,
-    );
     let mut fit = String::from(
         "row\tdeck\tpath_mm\tmodel_radius_mm\tsample_mm\tresidual_at_3mm\tresidual_at_3.5mm\tresidual_at_4mm\tstatus\n",
     );
@@ -218,6 +209,9 @@ mod tests {
         assert!(qty.contains("1u\tCapacitor_SMD"));
         assert_eq!(qty.matches("row cable HOLD").count(), 5);
         assert!(qty.contains("VG0825001U wired, row mount HOLD\t10\t30\t1000\t50\t1050\t1080"));
+        assert_eq!(qty.matches("DRV2605L").count(), 1);
+        assert!(qty.contains("VSSOP-10_3x3mm_P0.5mm\t10\t30\t1000\t50\t1050\t1080"));
+        assert!(qty.contains("TCA9548APWR"));
         assert!(fit.contains("30\t+12.464\t+11.464\t+10.464"));
         assert!(fit.contains("50\t-0.304\t-1.304\t-2.304"));
     }

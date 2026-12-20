@@ -6,9 +6,8 @@ use std::{
     fs,
 };
 
+use super::pack;
 use super::speaker::{speaker, RATE};
-#[path = "pack.rs"]
-mod pack;
 pub fn replay(g: &Graph) -> Result<()> {
     let mut results = String::new();
     for (trace_name, wav_name) in [("arm", "standalone"), ("moving", "moving")] {

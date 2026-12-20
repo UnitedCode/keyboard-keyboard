@@ -28,8 +28,15 @@ For each line please include manufacturer, exact part and revision, packing, MOQ
 | 128 × 64 SSD1306 display | 3 | 105 | 3.3 V I²C, 0x3C |
 | PKCELL LP785060 AC307046 | 3 | 105 | 20230717 protected assembly only, XHR-2P, 2.5 A continuous. Supply drawings, discharge and temperature data, swelling clearance and charger details. |
 | Pololu U3V40F5 #4012 and input guard | 3 each | 105 each | Separate quote for the [guard and thermal fixture](../battery/README.md). |
-| DRV2605L and VG0825001U | 30 each | 1050 each | Ten channels per unit. Require lead and adhesive dimensions and field data. |
-| TCA9548A and 74HC238 | 6 each | 210 each | Include one SEL0 inverter per unit. Selector assembly, separate price for mounting and wire harness. |
+| DRV2605LDGSR and VG0825001U | 30 each | 1050 each | Ten channels per unit. Include lead and adhesive dimensions, static field and peak field change at 10 mm during start, rated drive and braking on all three axes. |
+| TCA9548APWR and 74HC238PW | 6 each | 210 each | Two banks on the deck |
+| SN74LVC1G04DBVR | 3 | 105 | Side select inverter |
+| 1.8 kΩ 0402 ±1% | 6 | 210 | R422 and R423, verify display pull-ups |
+| 4.7 kΩ 0402 ±1% | 60 | 2100 | R400–419 |
+| 10 kΩ 0402 ±1% | 6 | 210 | R420 and R421 |
+| 1 µF and 2.2 µF 0603 X7R | 30 each | 1050 each | C400–419, supply bias and temperature curves |
+| 100 nF 0603 X7R | 15 | 525 | C420–424 |
+| 10 µF 1206 X7R | 3 | 105 | C425 only, haptic bulk |
 
 For MLCCs include bias curves and worst-case effective capacitance after tolerance, temperature and aging. Require at least 10 µF total at 5.25 V across C33 and C35, at least 40 µF total at 5.4 V across C34, C36 and C37, and at least 20 µF total at 5.4 V across deck C303 and C314.
 

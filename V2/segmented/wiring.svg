@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 736" width="1140" height="736" role="img" aria-labelledby="title desc">
 <title id="title">Keyboard Keyboard V2 standalone wiring</title>
-<desc id="desc">A switched and fused battery feeds the Seed3 carrier. Its protected output feeds the deck. Five row ribbons connect to the deck, along with the display, haptic driver, MIDI and speaker.</desc>
+<desc id="desc">A switched and fused battery feeds the Seed3 carrier. Its protected output feeds the deck. Five row ribbons connect to the deck, along with the display, ten onboard haptic drivers, MIDI and speaker.</desc>
 <style>
 text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 .head {font-size:28px;font-weight:bold}
@@ -16,7 +16,7 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="1102" y="46" text-anchor="end" class="h">STANDALONE WIRING   /   ENGINEERING PROTOTYPE</text>
 <path d="M38 71H1102" stroke="#a5b7b7"/>
 <g fill="none" stroke="#c14d2f" stroke-width="4">
-<path d="M266 149H520 M485 207V350"/>
+<path d="M266 149H520 M485 207V350 M288 149V315H365V340"/>
 </g>
 <g stroke="#167867" stroke-width="3" fill="none">
 <path d="M678 207V350 M774 149H856 M258 371H350 M258 454H350 M258 537H350 M258 620H350 M790 371H865 M790 432H865 M790 493H865 M790 554H865 M790 615H865"/>
@@ -42,20 +42,22 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="467" y="260" class="a" text-anchor="end">PH → wire tails</text><text x="467" y="283" class="t" text-anchor="end">Pin 1 positive</text>
 <text x="696" y="260" class="k">25 conductors</text><text x="696" y="283" class="t">Insulate pins 38 and 39</text>
 <rect x="350" y="319" width="440" height="336" rx="9" fill="#00594f"/>
+<text x="274" y="260" text-anchor="end" class="a">Guarded 1S</text><text x="274" y="283" text-anchor="end" class="t">to J40</text>
 <text x="439" y="349" class="w">J8   ·   deck</text><text x="586" y="349" class="w">A1   ·   harness only</text>
 <text x="570" y="422" class="w head" text-anchor="middle">Control deck</text>
 <text x="570" y="462" class="w" text-anchor="middle">12 pots   /   push encoder</text>
 <text x="570" y="493" class="w" text-anchor="middle">U4   ·   3.3 V to rows and display</text>
 <text x="570" y="524" class="w" text-anchor="middle">U3   ·   mono speaker amplifier</text>
+<text x="570" y="562" class="w" text-anchor="middle">U40–49   ·   J41–50 to row motors</text>
 <text x="570" y="608" class="w" text-anchor="middle">J10 open mutes the speaker</text>
 <text x="54" y="364" class="b">Stereo line audio</text><text x="54" y="389" class="t">J1 input   /   J2 output</text>
 <text x="54" y="447" class="b">5-pin DIN MIDI</text><text x="54" y="472" class="t">J4 input   /   J5 output</text>
-<text x="54" y="530" class="b">128 × 64 OLED</text><text x="54" y="555" class="t">J3 bus + row selector</text>
+<text x="54" y="530" class="b">128 × 64 OLED</text><text x="54" y="555" class="t">J3 display bus</text>
 <text x="54" y="613" class="b">Rear speaker</text><text x="54" y="638" class="t">4 Ω   /   floating pair</text>
 <g text-anchor="middle">
 <rect x="263" y="350" width="82" height="30" fill="#f5f7f6"/><text x="304" y="371" class="k">J1 / J2</text>
 <rect x="263" y="433" width="82" height="30" fill="#f5f7f6"/><text x="304" y="454" class="k">J4 / J5</text>
-<rect x="263" y="516" width="82" height="30" fill="#f5f7f6"/><text x="304" y="537" class="k">J3 / J11</text>
+<rect x="263" y="516" width="82" height="30" fill="#f5f7f6"/><text x="304" y="537" class="k">J3</text>
 <rect x="275" y="599" width="58" height="30" fill="#f5f7f6"/><text x="304" y="620" class="k">J9</text>
 </g>
 <g fill="#d8ece6">
@@ -67,6 +69,6 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="882" y="499" class="k">J23 → Row 3   ·   18 keys</text>
 <text x="882" y="560" class="k">J24 → Row 4   ·   20 keys</text>
 <text x="882" y="621" class="k">J25 → Row 5   ·   19 keys</text>
-<text x="38" y="704" class="t">J11 + ROW + SEL0 select one of ten drivers on the guarded 1S branch before boost.</text>
+<text x="38" y="704" class="t">Guarded 1S feeds J40 before boost. J41–50 are floating motor pairs. J11 carries logic only.</text>
 <text x="1102" y="704" text-anchor="end" class="t">Row J1 pin n → deck pin 13 − n</text>
 </svg>

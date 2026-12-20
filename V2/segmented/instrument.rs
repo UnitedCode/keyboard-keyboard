@@ -8,7 +8,9 @@ use constants::*;
 mod arm;
 #[path = "firmware/src/corner.rs"]
 mod corner;
+mod magnetic;
 mod monitor;
+mod pack;
 mod rails;
 mod rotation;
 mod speaker;
@@ -197,6 +199,10 @@ fn main() -> Result<()> {
         .collect::<Result<Vec<_>>>()?;
     let cables = [0, 1, 2, 3, 4];
     let n = connect(&boards, cables, false)?;
+    magnetic::check(&boards[5], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])?;
+    magnetic::bus(&boards[5])?;
+    assert!(magnetic::check(&boards[5], [1, 0, 2, 3, 4, 5, 6, 7, 8, 9]).is_err());
+    assert!(magnetic::check(&boards[5], [2, 1, 0, 3, 4, 5, 6, 7, 8, 9]).is_err());
     assert!(connect(&boards, cables, true).is_err());
     assert!(connect(&boards, [1, 0, 2, 3, 4], false).is_err());
     let card = &boards[6];
@@ -252,7 +258,7 @@ fn main() -> Result<()> {
         loaded.harness_pf = 60.;
         return arm::run(loaded, &elf);
     }
-    Ok(())
+    magnetic::screen(n)
 }
 
 mod power;
