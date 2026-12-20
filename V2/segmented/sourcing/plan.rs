@@ -125,7 +125,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         (
             "option",
             "row selector",
-            "TCA9548A and 74HC238 with 5 driver sites, HOLD",
+            "Two TCA9548A, two 74HC238, SEL0 inverter, 10 driver sites, HOLD",
         ),
         (
             "option",
@@ -135,10 +135,10 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
     ] {
         items.insert((kind, part, spec), 1);
     }
-    items.insert(("option", "LRA", "VG0825001U wired, row mount HOLD"), 5);
+    items.insert(("option", "LRA", "VG0825001U wired, row mount HOLD"), 10);
     items.insert(
         ("option", "haptic driver", "DRV2605L, 0x5A on isolated port"),
-        5,
+        10,
     );
     let mut fit = String::from(
         "row\tdeck\tpath_mm\tmodel_radius_mm\tsample_mm\tresidual_at_3mm\tresidual_at_3.5mm\tresidual_at_4mm\tstatus\n",
@@ -217,7 +217,7 @@ mod tests {
         assert!(qty.contains("MX-1U\t95\t285\t9500\t475\t9975\t10260"));
         assert!(qty.contains("1u\tCapacitor_SMD"));
         assert_eq!(qty.matches("row cable HOLD").count(), 5);
-        assert!(qty.contains("VG0825001U wired, row mount HOLD\t5\t15\t500\t25\t525\t540"));
+        assert!(qty.contains("VG0825001U wired, row mount HOLD\t10\t30\t1000\t50\t1050\t1080"));
         assert!(fit.contains("30\t+12.464\t+11.464\t+10.464"));
         assert!(fit.contains("50\t-0.304\t-1.304\t-2.304"));
     }

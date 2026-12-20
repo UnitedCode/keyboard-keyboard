@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="578" viewBox="0 0 1160 578">
+<rect width="1160" height="578" fill="#f7f6f0"/><g font-family="Arial" fill="#142f36">
+<text x="44" y="55" font-size="32" font-weight="bold">Keyboard Keyboard   /   Which motors fired?</text>
+<text x="44" y="89" font-size="18">Nine ten-note chords   ·   Edges from the virtual ARM run   ·   Bar lengths assume 15 ms of drive</text>
+<rect x="863" y="34" width="18" height="18" rx="3" fill="#0b756c"/><text x="890" y="49" font-size="18">Left</text>
+<rect x="958" y="34" width="18" height="18" rx="3" fill="#645095"/><text x="985" y="49" font-size="18">Right</text><text x="44" y="192" font-weight="bold" font-size="18">Row 1</text><rect x="120" y="157" width="970" height="58" fill="#e5ebe7"/>
+<text x="44" y="262" font-weight="bold" font-size="18">Row 2</text><rect x="120" y="227" width="970" height="58" fill="#e5ebe7"/>
+<text x="44" y="332" font-weight="bold" font-size="18">Row 3</text><rect x="120" y="297" width="970" height="58" fill="#e5ebe7"/>
+<text x="44" y="402" font-weight="bold" font-size="18">Row 4</text><rect x="120" y="367" width="970" height="58" fill="#e5ebe7"/>
+<text x="44" y="472" font-weight="bold" font-size="18">Row 5</text><rect x="120" y="437" width="970" height="58" fill="#e5ebe7"/>
+<path stroke="#becdc5" d="M120 149v348"/><text x="120" y="136" font-size="16">10 active</text><text x="120" y="524" font-size="15">0 ms</text>
+<path stroke="#becdc5" d="M227.77777777777777 149v348"/><text x="227.77777777777777" y="136" font-size="16">1 active</text><text x="227.77777777777777" y="524" font-size="15">28 ms</text>
+<path stroke="#becdc5" d="M335.55555555555554 149v348"/><text x="335.55555555555554" y="136" font-size="16">3 active</text><text x="335.55555555555554" y="524" font-size="15">56 ms</text>
+<path stroke="#becdc5" d="M443.3333333333333 149v348"/><text x="443.3333333333333" y="136" font-size="16">3 active</text><text x="443.3333333333333" y="524" font-size="15">84 ms</text>
+<path stroke="#becdc5" d="M551.1111111111111 149v348"/><text x="551.1111111111111" y="136" font-size="16">2 active</text><text x="551.1111111111111" y="524" font-size="15">112 ms</text>
+<path stroke="#becdc5" d="M658.8888888888889 149v348"/><text x="658.8888888888889" y="136" font-size="16">1 active</text><text x="658.8888888888889" y="524" font-size="15">140 ms</text>
+<path stroke="#becdc5" d="M766.6666666666666 149v348"/><text x="766.6666666666666" y="136" font-size="16">2 active</text><text x="766.6666666666666" y="524" font-size="15">168 ms</text>
+<path stroke="#becdc5" d="M874.4444444444445 149v348"/><text x="874.4444444444445" y="136" font-size="16">4 active</text><text x="874.4444444444445" y="524" font-size="15">196 ms</text>
+<path stroke="#becdc5" d="M982.2222222222222 149v348"/><text x="982.2222222222222" y="136" font-size="16">4 active</text><text x="982.2222222222222" y="524" font-size="15">224 ms</text>
+<rect x="120.00" y="162" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="120.03" y="188" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="120.06" y="232" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="120.09" y="258" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="120.13" y="302" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="120.16" y="328" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="120.19" y="372" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="120.22" y="398" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="120.25" y="442" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="120.28" y="468" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="223.91" y="162" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="331.70" y="188" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="331.73" y="232" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="335.55" y="162" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="439.47" y="258" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="443.34" y="232" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="443.37" y="302" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="547.26" y="302" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="547.29" y="328" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="655.04" y="372" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="762.81" y="398" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="766.68" y="442" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="870.59" y="188" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="874.46" y="258" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="874.49" y="442" width="57.74" height="22" rx="4" fill="#0b756c"/>
+<rect x="874.52" y="468" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="978.37" y="258" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="978.40" y="468" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="982.24" y="328" width="57.74" height="22" rx="4" fill="#645095"/>
+<rect x="982.27" y="398" width="57.74" height="22" rx="4" fill="#645095"/>
+<text x="44" y="559" font-size="17">90 Note Ons   ·   30 motor triggers   ·   Simultaneous strikes in one zone share a click.</text></g></svg>

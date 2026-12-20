@@ -20,7 +20,7 @@ All dimensions in mm. The supplied Part Studio 1.step has SHA-256 b7556c63565f23
 
 The [AC307046 assembly](../battery/README.md) occupies X 89–152 and Y 34–84.5 at Z 1–9. Its protection strip faces +X and the leads exit toward −Y. Reserve X 148–178, Y 28.5–33.5 for the bend, then turn toward the power assembly at X 166–192, Y 45–79. The nominal 70 ±5 lead reaches this region. Confirm plug access, strain relief, wire bend and a dielectric guard in a fit fixture. The allowance below the pack is 1 mm and the nominal gap above is 3.79 mm. Require supplier swelling and assembly tolerances before making a removable restraint. Never apply preload. A 24 mm thick pack fails by 12.21 mm.
 
-Reserve 28 × 28 × 8 for the floating speaker at (−174, 68) and 55 × 27 × 6 for the five-channel driver assembly. The numbered purple boxes reserve 9 × 9 × 2.8 per mounted row actuator. These are horizontal envelopes, including adhesive. Verify tilt and casing tolerances. The minimum motor-to-sensor distance drops to 10.31 mm. [Compare coupling, magnetic budget and test method](../battery/README.md#row-feedback-fixture).
+Reserve 28 × 28 × 8 for the floating speaker at (−174, 68) and 55 × 27 × 6 for the ten-channel driver assembly, pending layout and connector checks. The left and right purple boxes reserve 9 × 9 × 2.8 per mounted row actuator. These are horizontal envelopes, including adhesive. Verify tilt and casing tolerances. The minimum motor-to-sensor distance is 10.14 mm. The [key routing table](routes.tsv) uses key centers for left or right selection. [Compare coupling, magnetic budget and test method](../battery/README.md#row-feedback-fixture).
 
 ## What passed
 

@@ -41,7 +41,7 @@ pub fn screen() {
         .flat_map(|r| {
             rows(&format!("row-{}/channels.tsv", r + 1))
                 .into_iter()
-                .map(move |line| (r, n(&line[6]) - CENTER))
+                .map(move |line| (r, n(&line[4]) - CENTER))
         })
         .collect();
     assert_eq!(keys.len(), 100);
@@ -77,8 +77,8 @@ pub fn screen() {
                             }
                             a[node(r, x)][2 * D + r] = 1.;
                             // Alternate fixture with independent left and right drive.
-                            a[node(r, -111.76)][2 * D + 5 + r] = 1.;
-                            a[node(r, 111.76)][2 * D + 10 + r] = 1.;
+                            a[node(r, PAIRS[2 * r][0])][2 * D + 5 + r] = 1.;
+                            a[node(r, PAIRS[2 * r + 1][0])][2 * D + 10 + r] = 1.;
                         }
                         let inertia = mass * w * w / N as f64;
                         for i in 0..D {
@@ -101,7 +101,7 @@ pub fn screen() {
                                     + r
                                     + if !split {
                                         0
-                                    } else if col < 0. {
+                                    } else if 2. * col <= PAIRS[2 * r][0] + PAIRS[2 * r + 1][0] {
                                         5
                                     } else {
                                         10

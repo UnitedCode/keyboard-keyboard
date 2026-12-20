@@ -4,9 +4,9 @@
 
 ![Seed3 carrier with rear USB-C and protected power](seed/seed.png)
 
-**[Battery and row haptics](battery/README.md)** · [Lower case fit](case/README.md) · [Placement drawing](case/plan.svg) · [Full-load results](battery/design.tsv). The protected PKCELL AC307046 and five motor envelopes clear the sampled lower shell. With the underside clear at 40 °C ambient the model gives 50.8 °C at the pack, rising to 52.7 °C in weaker cooling. The lid, harness, actual thermal paths, protection assembly, Hall pickup and feel still require verification. Hold fabrication.
+**[Battery and paired row haptics](battery/README.md)** · [Placement](case/plan.svg) · [Trigger timing](battery/timing.svg) · [Pulsed load results](battery/pulses.tsv). Each musical key selects the closer motor on its row. With the recorded chords repeated, 15 ms drive windows and 40 °C ambient, predicted pack temperature is 49.4 °C normally and 51.0 °C with weak cooling. The protected PKCELL AC307046 and ten motor envelopes clear the sampled lower shell. The lid, mounts, driver assembly, harness, actual thermal paths, protection, Hall pickup and feel still require physical verification. Hold fabrication.
 
-The [separately regulated deck supply](power.md) raised the minimum modeled voltage from **4.805 V to 5.134 V** during the same standalone performance. Under continuous full load with the new battery branch it held 5.042 V at the low corner. [Playback plot](replay.svg) · [Power qualification before fabrication](bench.md#supply-checks)
+The [separately regulated deck supply](power.md) raised the minimum modeled voltage from **4.805 V to 5.134 V** during the same standalone performance. The ten-zone model includes both logic banks on the deck and powers the motors separately from the guarded branch. [Playback plot](replay.svg) · [Power qualification before fabrication](bench.md#supply-checks)
 
 [Screw and cable map](mounts.svg) · [Mount locations](seats.tsv) · [Board angles](assembly.svg) · [Rigid 3D fit](assembly.stl) · [Full-scale print](fit.svg) · [Assembly list](parts.tsv) · [First article plan](bench.md) · [Virtual test results](#virtual-instrument) · [Firmware](firmware/src/main.rs)
 
@@ -96,9 +96,9 @@ The [test fixture](arm.rs) uses the carrier path with 60 pF extra per return. Th
 | Encoder installed | Turning one detent each way moved program 2 → 3 → 2. A single press sent CC123 to all 16 channels. |
 | SW1 omitted, simulated moving keys at startup | No encoder messages. Forcing ADC readings to 1.65 V at 520 ms of live scanning sent CC123 to all 16 channels. No further notes appeared before the trial ended. |
 
-Both ARM runs returned 70 melody and 20 percussion note pairs across nine ten-note groups. Maximum spacing between the first and last serial Note On of a group was 9.661 ms. The longest scan interval was 1.005356 ms. These timings describe the simulated processor and UART. They do not measure key-to-sound latency.
+Both ARM runs returned 70 melody and 20 percussion note pairs across nine ten-note groups. Maximum spacing between the first and last serial Note On of a group was 9.662 ms. The longest scan interval was 1.005425 ms. These timings describe the simulated processor and UART. They do not measure key-to-sound latency.
 
-Each run captured 34,018 stereo frames and ended with 400 silent frames. With AUX silent the internal synth reached 0.08839 full-scale RMS over the measurement interval. Both runs used the lower half of the OLED, sent 50 driver setup writes and triggered the expected 21 row pulses across nine groups. The [combined replay](monitor.txt) applies the audio and trigger times of both runs to the original and regulated deck supplies. The [new regulator](power.md) also passed the 4.75 V source test at full continuous load. The [fault run audio](moving.wav) includes a held DIN note and stereo AUX before the forced sensor fault.
+Each run captured 34,018 stereo frames and ended with 400 silent frames. With AUX silent the internal synth reached 0.08838 full-scale RMS over the measurement interval. Both runs used the lower half of the OLED, sent 100 driver setup writes and triggered the expected 30 zone pulses across nine groups. The [combined replay](monitor.txt) applies the audio and trigger times of both runs to the original and regulated deck supplies. The [new regulator](power.md) also passed the 4.75 V source test at full continuous load. The [fault run audio](moving.wav) includes a held DIN note and stereo AUX before the forced sensor fault.
 
 The fault came after the note groups while the processor remained powered. CC123 requests All Notes Off and can leave sustained notes sounding. Test a real receiver with sustain held. The rail test does not simulate physically switching off the supply.
 
@@ -118,7 +118,7 @@ Use the [Seed3 power path, monitoring limits and battery instructions](standalon
 
 J1 is a stereo line input. J2 carries the mix of synth and AUX. J9 is for a floating 4 Ω wired speaker only. Leave J10 open for mute, shunt to run. Read the [audio limits](standalone.md) before connection.
 
-J11 strobes the row decoder after the ADC scan. Its logic model reached 3.264 V into 1 MΩ and 200 pF. See the [five-driver trial](battery/README.md#row-feedback-fixture).
+J11 strobes the row and side decoders after the ADC scan. Its logic model reached 3.264 V into 1 MΩ and 200 pF. See the [ten-zone trial](battery/README.md#row-feedback-fixture).
 
 The [installed field screen](case/field.tsv) places the wired speaker at the left rear, at least 49.8 mm from any sensor. Scaling assumed leakage from 0.5 mT at 30 mm by inverse distance cubed, the worst combined change from the speaker, wiring and 99 other keys is 5.13 counts. The [100 mm reference](hall.tsv) gives 3.42 counts. The 20-count allocation must also cover the actuator, power wiring, converters, magnet tolerances and drift. Measure these before freezing the frame.
 

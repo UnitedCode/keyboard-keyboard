@@ -15,7 +15,7 @@ struct Rack {
     net: Network,
     oled: Oled,
     config: usize,
-    selected: u8,
+    selected: [u8; 2],
     fired: Vec<usize>,
     start: u64,
     first_adc: Option<u64>,
@@ -45,15 +45,16 @@ impl Carrier for Rack {
             self.addr = a;
         }
         let high = g[1] & (1 << 5) != 0;
+        let zone = 2 * a.0 + (a.1 & 1);
         if self.trigger {
             assert_eq!(
                 self.fired.last(),
-                Some(&a.0),
+                Some(&zone),
                 "address changed during click"
             );
         } else if high {
             assert!(a.0 < 5 && t - self.changed >= 500);
-            self.fired.push(a.0);
+            self.fired.push(zone);
         }
         if self.trigger != high {
             self.edges.push((t, high));
@@ -63,18 +64,17 @@ impl Carrier for Rack {
     }
     fn i2c_write(&mut self, b: u8, a: u8, bytes: &[u8]) -> std::result::Result<(), Error> {
         let n = clunk::PROFILE.len();
-        if (b, a) == (1, 0x70) {
+        if b == 1 && matches!(a, 0x70 | 0x71) {
             assert_eq!(self.config % n, 0);
-            self.selected = if self.config == 5 * n {
-                0
-            } else {
-                1 << (self.config / n)
-            };
-            assert_eq!(bytes, [self.selected]);
+            assert_eq!(bytes.len(), 1);
+            self.selected[(a & 1) as usize] = bytes[0];
+            assert!(self.selected.iter().map(|b| b.count_ones()).sum::<u32>() <= 1);
             return Ok(());
         }
         if (b, a) == (1, 0x5a) {
-            if self.selected != 1 << (self.config / n) || clunk::PROFILE[self.config % n] != bytes {
+            let mut expected = [0; 2];
+            expected[self.config / n / 5] = 1 << (self.config / n % 5);
+            if self.selected != expected || clunk::PROFILE[self.config % n] != bytes {
                 return Err("unexpected haptic register write".into());
             }
             self.config += 1;
@@ -223,18 +223,28 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
         report,
         "Stereo mean output RMS {rms:.5} FS, AUX 440 Hz present = {moving}"
     )?;
-    assert_eq!(d.config, 5 * clunk::PROFILE.len());
-    assert_eq!(d.selected, 0);
-    assert!((0..5).all(|r| d.fired.contains(&r)));
-    // Derive expected rows from the physical channel tables and independent
-    // key stimulus. The two voices on a single row must produce one edge.
+    assert_eq!(d.config, 10 * clunk::PROFILE.len());
+    assert_eq!(d.selected, [0; 2]);
+    assert!((0..10).all(|r| d.fired.contains(&r)));
+    // Compute nearest motor independently of the embedded lookup table.
+    let positions = fs::read_to_string("segmented/case/routes.tsv")?;
     let mut chords = std::collections::BTreeMap::new();
     for r in 0..5 {
         let channels = fs::read_to_string(format!("segmented/row-{}/channels.tsv", r + 1))?;
         for line in channels.lines().skip(1) {
             let key: usize = line.split('\t').nth(3).unwrap().parse()?;
             if !(71..=80).contains(&key) {
-                *chords.entry(strike(key) as u64).or_insert(0u8) |= 1 << r;
+                let pos = positions
+                    .lines()
+                    .skip(1)
+                    .find(|s| s.starts_with(&format!("{key}\t")))
+                    .unwrap();
+                let mut coords = pos.split('\t').skip(3);
+                let x = line.split('\t').nth(4).unwrap().parse::<f64>()? - 188.30427;
+                let l = coords.next().unwrap().parse::<f64>()?;
+                let right = coords.next().unwrap().parse::<f64>()?;
+                let z = 2 * r + usize::from((right - x).abs() < (l - x).abs());
+                *chords.entry(strike(key) as u64).or_insert(0u16) |= 1 << z;
             }
         }
     }
@@ -243,17 +253,17 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
     let mut start = 0;
     for (&r, pair) in d.fired.iter().zip(d.edges.chunks_exact(2)) {
         if pair[0].0 - start > 10_000_000 {
-            observed.push(0u8);
+            observed.push(0u16);
             start = pair[0].0;
         }
         let mask = observed.last_mut().unwrap();
-        assert_eq!(*mask & (1 << r), 0, "double click on row {}", r + 1);
+        assert_eq!(*mask & (1 << r), 0, "double click on zone {}", r + 1);
         *mask |= 1 << r;
     }
     assert_eq!(observed, chords.into_values().collect::<Vec<_>>());
     writeln!(
         report,
-        "J11 physical rows (1-based) {:?}",
+        "J11 zones (1L=1,1R=2,...,5R=10) {:?}",
         d.fired.iter().map(|r| r + 1).collect::<Vec<_>>()
     )?;
     let peak = |frames: &[[f32; 2]]| {

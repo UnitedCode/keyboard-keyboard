@@ -21,7 +21,7 @@ The plan uses five separate flat strips, the deck and the remote Seed carrier. B
 | Pots | 36 | 1,200 | 1,260 |
 | Encoder | 3 | 100 | 105 |
 | Protected AC307046 and Pololu #4012, each | 3 | 100 | 105 |
-| DRV2605L and VG0825001U, each | 15 | 500 | 525 |
+| DRV2605L and VG0825001U, each | 30 | 1000 | 1050 |
 
 The [footprint audit](../parts.tsv) includes two A1 sites. Fit one module on the carrier. Retain the deck holes for the harness. Group passives by package **and** value. Key sites describe cap widths. Each instrument needs 95 singles and five 1.5U positions. The sheet excludes guide and wire holes and J11 logic pads.
 

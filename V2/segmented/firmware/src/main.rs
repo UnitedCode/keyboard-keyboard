@@ -21,6 +21,7 @@ mod switch;
 mod types;
 #[cfg(feature = "usb")]
 mod usb;
+mod zones;
 #[cfg(not(feature = "usb"))]
 mod usb {
     pub type Link = ();
@@ -96,7 +97,7 @@ mod app {
         enb_c: Daisy2<Output<PushPull>>, // ROW2 (ENB_C)
         trigger: Daisy10<Output<PushPull>>,
         rows_ready: bool,
-        row_lockout: [u8; 5],
+        zone_lockout: [u8; 10],
         corner: crate::corner::Encoder,
         rail_fault: bool,
         pot_last_cc: [u8; NUM_POTS],
@@ -395,7 +396,7 @@ mod app {
                 enb_c,
                 trigger,
                 rows_ready,
-                row_lockout: [0; 5],
+                zone_lockout: [0; 10],
                 corner: crate::corner::Encoder::default(),
                 rail_fault,
                 pot_last_cc: [255u8; NUM_POTS],
@@ -513,7 +514,7 @@ mod app {
     // ── 1 kHz scan loop ───────────────────────────────────────────────────────
     #[task(
         binds = TIM2,
-        local  = [timer2, adc, adc_pins, enb_a, enb_b, enb_c, trigger,rows_ready, row_lockout, corner,rail_fault, pot_last_cc, s0, s1, s2, mux_raw, filters, velocity_filters, dynamic_baselines,
+        local  = [timer2, adc, adc_pins, enb_a, enb_b, enb_c, trigger,rows_ready, zone_lockout, corner,rail_fault, pot_last_cc, s0, s1, s2, mux_raw, filters, velocity_filters, dynamic_baselines,
                   last_pitch_bend, last_vibrato_cc, led1, led2, led3, midi_rx,parser,
                   led1_off_at, led2_off_at,
                   recalibrate_show_until: u32 = 0,
@@ -735,25 +736,36 @@ mod app {
             }
         }
 
-        // J11 enables a 3-to-8 decoder only between ADC scans. No I2C in this ISR.
+        // J11 gates the two decoder banks between scans. SEL0 selects the side.
         if *ctx.local.rows_ready {
-            let mut rows = 0_u8;
+            let mut zones = 0_u16;
             for &(i, ref e) in pending.iter() {
                 if (i < VOICE_KEY_A || (DRUM_SWITCH_START..NUM_SWITCHES).contains(&i))
                     && matches!(e, SwitchEvent::NoteOn { .. })
                 {
-                    rows |= 1 << (SWITCH_MAP[i].0 / 3);
+                    zones |= 1 << crate::zones::ZONE[i];
                 }
             }
-            // A chord can straddle scans. Coalesce per row without delaying MIDI.
-            for (r, remaining) in ctx.local.row_lockout.iter_mut().enumerate() {
+            // Coalesce a chord per physical actuator, independently of the opposite side.
+            for (zone, remaining) in ctx.local.zone_lockout.iter_mut().enumerate() {
                 *remaining = remaining.saturating_sub(1);
-                if *remaining == 0 && rows & (1 << r) != 0 {
+                if *remaining == 0 && zones & (1 << zone) != 0 {
                     *remaining = 24;
-                    crate::hardware::set_row(r as u8, ctx.local.enb_a, ctx.local.enb_b, ctx.local.enb_c);
+                    crate::hardware::set_mux_channel(
+                        zone & 1,
+                        ctx.local.s0,
+                        ctx.local.s1,
+                        ctx.local.s2,
+                    );
+                    crate::hardware::set_row(
+                        (zone / 2) as u8,
+                        ctx.local.enb_a,
+                        ctx.local.enb_b,
+                        ctx.local.enb_c,
+                    );
                     cortex_m::asm::delay(480);
                     ctx.local.trigger.set_high();
-                    cortex_m::asm::delay(480 * 4);
+                    cortex_m::asm::delay(480 * 2);
                     ctx.local.trigger.set_low();
                     cortex_m::asm::delay(480);
                 }

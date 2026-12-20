@@ -67,6 +67,6 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="882" y="499" class="k">J23 → Row 3   ·   18 keys</text>
 <text x="882" y="560" class="k">J24 → Row 4   ·   20 keys</text>
 <text x="882" y="621" class="k">J25 → Row 5   ·   19 keys</text>
-<text x="38" y="704" class="t">J11 + ROW bits select one of five drivers on the guarded 1S branch before boost.</text>
+<text x="38" y="704" class="t">J11 + ROW + SEL0 select one of ten drivers on the guarded 1S branch before boost.</text>
 <text x="1102" y="704" text-anchor="end" class="t">Row J1 pin n → deck pin 13 − n</text>
 </svg>

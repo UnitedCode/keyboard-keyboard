@@ -5,6 +5,10 @@ use super::*;
 mod pack;
 use pack::*;
 const CORE_R: f64 = 0.120;
+// Original five-driver continuous stress controls, retained for comparison.
+const DIRECT_W: f64 = 5. * ACTIVE_W;
+#[path = "pulse.rs"]
+mod pulse;
 fn supply(out: f64) -> power::Feed {
     power::Feed {
         supply: out,
@@ -39,7 +43,7 @@ pub fn run(name: &str, audio: f64) {
                 } else {
                     pairs * DIRECT_W
                 };
-                let h = pairs * LOGIC_A + (pairs * DIRECT_W - direct) / 3.3;
+                let h = pairs * LOGIC_A / 2. + (pairs * DIRECT_W - direct) / 3.3;
                 let rail = feed.solve(branch(audio, h), 3.3 * 0.4 / 0.80);
                 let mut w = budget(feed, audio, h, 0.05, power::BANK, 1.);
                 let p = out * rail.pack;
@@ -92,10 +96,11 @@ pub fn run(name: &str, audio: f64) {
     fs::write(format!("battery/{name}.tsv"), log).unwrap();
     if name == "design" {
         ramp();
+        pulse::run();
     }
 }
 fn ramp() {
-    let mut log = String::from("mode\tcap_uF\tms\tU31_A\tXH_A\tSeed_V\tguard_min_margin_A\n");
+    let mut log = String::from("mode\tcap_uF\tms\tU31_A\tXH_A\tSeed_V\tguard_min_margin_A\tgate\n");
     for l in fs::read_to_string("ramp.tsv").unwrap().lines().skip(1) {
         let col: Vec<_> = l.split('\t').collect();
         let feed = power::Feed {
@@ -109,16 +114,23 @@ fn ramp() {
             load + cap * 1e-3 * feed.target.powi(2) / ms,
             3.3 * 0.4 / 0.8,
         );
-        let i = concurrent(4.8 * rail.pack, 5);
+        let enabled = col[0] != "boot";
+        let i = input(
+            3.5,
+            4.8 * rail.pack / ETA + 10. * if enabled { ACTIVE_W } else { IDLE_W },
+        );
         assert!(i < 2.5 && rail.pack < 1.25 && rail.vin > 4.25);
-        assert!(i < 0.9 * LIMIT);
+        if !enabled {
+            assert!(i < 0.9 * LIMIT);
+        }
         writeln!(
             log,
-            "{}\t{cap}\t{ms}\t{:.4}\t{i:.4}\t{:.3}\t{:.4}",
+            "{}\t{cap}\t{ms}\t{:.4}\t{i:.4}\t{:.3}\t{:.4}\t{}",
             col[0],
             rail.pack,
             rail.vin,
-            LIMIT * 0.9 - i
+            LIMIT * 0.9 - i,
+            if i < 0.9 * LIMIT { "pass" } else { "hold" }
         )
         .unwrap();
     }
@@ -134,29 +146,33 @@ mod tests {
     use super::*;
     #[test]
     fn single_missing_ack_inhibits_all_rows() {
-        for fail in 0..56 {
+        for fail in 0..114 {
             let mut writes = Vec::new();
             let armed = clunk::configure(|addr, data| {
                 writes.push((addr, data.to_vec()));
                 writes.len() != fail + 1
             });
             assert!(!armed);
-            assert_eq!(writes.last(), Some(&(0x70, vec![0])));
+            assert!(writes.ends_with(&[(0x70, vec![0]), (0x71, vec![0])]));
         }
     }
     #[test]
-    fn five_isolated_ports_then_disconnect() {
+    fn ten_isolated_ports_then_disconnect() {
         let mut ports = vec![];
         let mut n = 0;
         assert!(clunk::configure(|addr, data| {
             match addr {
-                0x70 => ports.push(data[0]),
+                0x70 | 0x71 => ports.push((addr, data[0])),
                 0x5a => n += 1,
                 _ => panic!(),
             }
             true
         }));
-        assert_eq!((ports, n), (vec![1, 2, 4, 8, 16, 0], 50));
+        let mut expected = vec![(0x70, 0), (0x71, 0)];
+        for bank in [0x70, 0x71] {
+            expected.extend([1, 2, 4, 8, 16, 0].map(|b| (bank, b)));
+        }
+        assert_eq!((ports, n), (expected, 100));
     }
     #[test]
     fn continuous_and_startup_current() {

@@ -247,7 +247,7 @@ mod pack;
 mod power;
 
 // Combine time-stamped panel traffic, simultaneous USB and DIN notes, AUX,
-// full-load haptic current and the optional accessory. No STM32 USB timing model.
+// measured strobes with assumed 15 ms pulses and accessory. No STM32 USB timing model.
 #[test]
 fn concurrent_inputs_under_load() {
     let _guard = SERIAL.lock().unwrap();
@@ -332,7 +332,12 @@ fn concurrent_inputs_under_load() {
     assert!(sounded >= 85);
     assert_eq!(block, [0; 128]);
     let mut peak_xh = 0_f64;
-    for window in speaker::speaker(output.into_iter()).chunks(48) {
+    let pulses = pack::events(include_str!("../arm.txt"));
+    let mut max_active = 0;
+    for (i, window) in speaker::speaker(output.into_iter()).chunks(48).enumerate() {
+        let t = i as u64 * 48 * 1_000_000_000 / 48014;
+        let count = pack::active_mask(&pulses, t, t + 1_000_000, 15).count_ones() as usize;
+        max_active = max_active.max(count);
         let watts = window.iter().sum::<f64>() / window.len() as f64;
         let row_supply = power::Feed {
             supply: 4.8,
@@ -343,14 +348,15 @@ fn concurrent_inputs_under_load() {
             1.65,
         );
         assert!(row_supply.j8 >= 5. && row_supply.vin >= 4.25);
-        peak_xh = peak_xh.max(pack::concurrent(4.8 * row_supply.pack, 5));
+        peak_xh = peak_xh.max(pack::concurrent(4.8 * row_supply.pack, count));
         let rail = feed.solve(power::stress_branch(watts, true, true), 1.65);
         assert!(rail.vin >= 4.25 && rail.pack <= 1.25 && rail.output <= 0.8);
         hottest = hottest.max(watts);
         worst = worst.min(rail.j8);
     }
     assert!(hottest > 0.005 && hottest <= 0.10 && worst >= 5.);
-    println!("USB + DIN + AUX + {panel} panel notes, continuous actuator and accessory, {hottest:.5} W peak, {worst:.4} V minimum J8 control, AC307046 all five rows {peak_xh:.4} A");
+    assert_eq!(max_active, 10);
+    println!("USB + DIN + AUX + {panel} panel notes, zone replay and accessory, {hottest:.5} W peak, {worst:.4} V minimum J8 control, AC307046 timed ten-zone peak {peak_xh:.4} A");
 }
 #[path = "../speaker.rs"]
 mod speaker;

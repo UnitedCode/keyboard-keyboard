@@ -1,9 +1,9 @@
 trial	limiter	gap_mm
 front_trial	row-5	-3.692
-nominal	above/R5	0.782
-front_low	above/R5	0.256
-rear_low	above/R3	0.239
-front_high	above/R5	1.256
-rear_high	above/R3	1.239
+nominal	above/5L	0.782
+front_low	above/5L	0.256
+rear_low	above/3L	0.239
+front_high	above/5L	1.256
+rear_high	above/3L	1.239
 10.5mm spacer envelope	above/Seed3	-5.414
 24mm pack thickness alone	above/pack	-12.214

@@ -2,7 +2,7 @@
 
 [Seed3 carrier](seed/README.md) · [Full wiring](README.md) · [Synth example](listen.wav) · [ARM output with silent AUX](standalone.wav) · [Pilot plan](bench.md)
 
-**Engineering build only.** The five row boards and the full-width deck retain their original outlines. See the [lower shell placement](case/README.md) for the revised harness and module heights. The rear speaker, battery, display, haptic driver and headphone option mount to the case. The five motors mount to the row supports. Reserve their volumes in the actual shell before approving any order.
+**Engineering build only.** The five row boards and the full-width deck retain their original outlines. See the [lower shell placement](case/README.md) for the revised harness and module heights. The rear speaker, battery, display, haptic driver and headphone option mount to the case. The ten motors mount to the row supports. Reserve their volumes in the actual shell before approving any order.
 
 ![Standalone signal and power paths](wiring.svg)
 
@@ -48,7 +48,7 @@ Keep the rear monitor within 100 mW during qualification. The linear speaker mod
 
 ## Haptic option
 
-Use the [five-row fixture, driver wiring and calibration procedure](battery/README.md#row-feedback-fixture). The optional firmware now expects a bus switch at 0x70 and a logic decoder gated by J11. A single legacy breakout will fail the startup check. Keep this feature disabled on hardware until qualified.
+Use the [ten-zone fixture, driver wiring and calibration procedure](battery/README.md#row-feedback-fixture). The optional firmware now expects two bus switches at 0x70 and 0x71 and row decoders gated by J11 and SEL0. A single legacy breakout will fail the startup check. Keep this feature disabled on hardware until qualified.
 
 ## MIDI and virtual coverage
 

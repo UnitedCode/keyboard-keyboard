@@ -16,6 +16,16 @@ pub const PROFILE: [[u8; 2]; 10] = [
 // Each fixed-address driver is alone behind a TCA9548A port. Always try
 // to isolate the downstream bus before handing the bus back to the OLED.
 pub fn configure(mut write: impl FnMut(u8, &[u8]) -> bool) -> bool {
-    let ok = (0..5).all(|r| write(0x70, &[1 << r]) && PROFILE.iter().all(|b| write(0x5a, b)));
-    write(0x70, &[0]) && ok
+    // Clear stale port selections after a processor-only reset.
+    let ok = write(0x70, &[0])
+        && write(0x71, &[0])
+        && [0x70, 0x71].into_iter().all(|mux| {
+            (0..5).all(|r| write(mux, &[1 << r]) && PROFILE.iter().all(|b| write(0x5a, b)))
+                && write(mux, &[0])
+        });
+    if !ok {
+        write(0x70, &[0]);
+        write(0x71, &[0]);
+    }
+    ok
 }

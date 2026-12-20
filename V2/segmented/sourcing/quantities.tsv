@@ -58,10 +58,10 @@ harness	J9 to speaker	PH, 4 ohm floating load	1	3	100	5	105	108
 harness	power harness	XH to guard and boost, PH at J32 1 positive, independent actuator feed	1	3	100	5	105	108
 magnetic key site	1.5U	HE60:MX-1.5U	5	15	500	25	525	540
 magnetic key site	1U	HE60:MX-1U	95	285	9500	475	9975	10260
-option	LRA	VG0825001U wired, row mount HOLD	5	15	500	25	525	540
-option	haptic driver	DRV2605L, 0x5A on isolated port	5	15	500	25	525	540
+option	LRA	VG0825001U wired, row mount HOLD	10	30	1000	50	1050	1080
+option	haptic driver	DRV2605L, 0x5A on isolated port	10	30	1000	50	1050	1080
 option	headphone stage	active stereo line-input module at J2	1	3	100	5	105	108
-option	row selector	TCA9548A and 74HC238 with 5 driver sites, HOLD	1	3	100	5	105	108
+option	row selector	Two TCA9548A, two 74HC238, SEL0 inverter, 10 driver sites, HOLD	1	3	100	5	105	108
 row cable HOLD	J21	12 way same face 0.5 mm	1	3	100	5	105	108
 row cable HOLD	J22	12 way same face 0.5 mm	1	3	100	5	105	108
 row cable HOLD	J23	12 way same face 0.5 mm	1	3	100	5	105	108

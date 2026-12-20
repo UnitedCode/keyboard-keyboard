@@ -41,27 +41,13 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         .parse()?;
     assert!((spice_ref - reference).abs() < 0.001);
     let trace = fs::read_to_string(format!("segmented/{trace_name}.txt"))?;
-    let (_, edges) = trace.split_once("J11 edges (ns) [").unwrap();
-    let rising: Vec<u64> = edges
-        .split(']')
-        .next()
-        .unwrap()
-        .split('(')
-        .filter_map(|s| s.split_once(", true)").map(|(t, _)| t.parse().unwrap()))
-        .collect();
-    assert!(rising.len() >= 9);
-    let rows: Vec<usize> = trace
-        .split_once("J11 physical rows (1-based) [")
-        .unwrap()
-        .1
-        .split(']')
-        .next()
-        .unwrap()
-        .split(", ")
-        .map(str::parse)
-        .collect::<std::result::Result<_, _>>()?;
-    assert_eq!(rows.len(), rising.len());
-    assert_eq!(&rows[..5], &[1, 2, 3, 4, 5]);
+    let events = pack::events(&trace);
+    let rising: Vec<_> = events.iter().map(|e| e.0).collect();
+    assert!(rising.len() >= 10);
+    assert_eq!(
+        pack::active_mask(&events, rising[0], rising[0] + 2_000_000, 15),
+        0x3ff
+    );
     let mut pack_peak = 0_f64;
     let wav = fs::read(format!("segmented/{wav_name}.wav"))?;
     assert_eq!(&wav[20..24], &[1, 0, 2, 0]);
@@ -80,7 +66,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         trace.lines().next().unwrap(),
         spice_ref
     );
-    writeln!(report,"{} frames, {} row triggers. Historical 150 mA merged control vs 150 mW per row on protected supply, 15 ms windows.",watts.len(),rising.len())?;
+    writeln!(report,"{} frames, {} zone triggers. Historical 150 mA merged control vs 150 mW per active zone on protected supply, 15 ms windows.",watts.len(),rising.len())?;
     let mut minimum = 6_f64;
     let mut original = 6_f64;
     let mut worst = 6_f64;
@@ -96,12 +82,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
             .iter()
             .any(|&edge| edge < t + 1_000_000 && edge + 15_000_000 > t);
         let audio = window.iter().sum::<f64>() / window.len() as f64;
-        let mut motors = [false; 5];
-        for (&edge, &row) in rising.iter().zip(&rows) {
-            if edge < t + 1_000_000 && edge + 15_000_000 > t {
-                motors[row - 1] = true;
-            }
-        }
+        let motors = pack::active_mask(&events, t, t + 1_000_000, 15);
         let current = power::Feed {
             supply: 4.8,
             target: power::setpoint(-1.),
@@ -113,7 +94,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         );
         pack_peak = pack_peak.max(pack::concurrent(
             4.8 * current.pack,
-            motors.into_iter().filter(|v| *v).count(),
+            motors.count_ones() as usize,
         ));
         if click && audio > 1e-4 {
             active += 1;
@@ -156,7 +137,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         "{active} bins with actuator load and >0.1 mW audio. Peak window {:.2} mW into 4 ohms.",
         peak * 1000.
     )?;
-    writeln!(report,"AC307046 at 3.50 V loaded, 4.80 V converter, XH peak {pack_peak:.4} A with timed rows and accessory. Matched controls follow.")?;
+    writeln!(report,"AC307046 at 3.50 V loaded, 4.80 V converter, XH peak {pack_peak:.4} A with timed zones and accessory. Matched controls follow.")?;
     writeln!(report,"5 V replay, prior J8 {original:.4} V, regulated J8 {minimum:.4} V, {:.1} mV margin, pack {:.1} mA peak.",(minimum-power::FLOOR)*1000.,maximum*1000.)?;
     writeln!(report,"4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 {worst:.4} V, {:.1} mV margin, Seed3 {seed:.4} V, pack {:.1} mA peak.",(worst-power::FLOOR)*1000.,max_input*1000.)?;
     Ok(report)
