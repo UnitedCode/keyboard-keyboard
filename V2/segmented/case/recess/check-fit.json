@@ -1,0 +1,109 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -112.65,
+          88,
+          7.2
+        ],
+        "length": 4.1,
+        "width": 3.6,
+        "height": 1.8,
+        "body_name": "CCSpace"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -126,
+          88,
+          8.8
+        ],
+        "length": 6,
+        "width": 4,
+        "height": 3.8,
+        "body_name": "FeedSpace"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -123,
+          109.95,
+          6.35
+        ],
+        "length": 12,
+        "width": 28,
+        "height": 7,
+        "body_name": "USB_MIDI_PowerPlug"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -100.5,
+          110.05,
+          9.85
+        ],
+        "axis": "Y",
+        "diameter": 8.5,
+        "height": 32,
+        "body_name": "Plug0"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -133.5,
+          110.05,
+          9.85
+        ],
+        "axis": "Y",
+        "diameter": 8.5,
+        "height": 32,
+        "body_name": "Plug1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -25.4,
+          112.3,
+          24.9
+        ],
+        "axis": "Y",
+        "diameter": 21,
+        "height": 32,
+        "body_name": "Plug2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          25.4,
+          112.3,
+          24.9
+        ],
+        "axis": "Y",
+        "diameter": 21,
+        "height": 32,
+        "body_name": "Plug3"
+      }
+    },
+    {
+      "command": "inspect.interference",
+      "params": {
+        "skip_within": "occurrence",
+        "budget_s": 225
+      }
+    }
+  ]
+}

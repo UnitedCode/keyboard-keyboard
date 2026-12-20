@@ -1,5 +1,7 @@
 // Run from V2/segmented. Trace the current USB-C revision and model paired returns.
 use std::{f64::consts::PI, fmt::Write, fs};
+#[path = "../case/recess/offsets.rs"]
+mod offsets;
 type P = [f64; 3];
 fn sub(a: P, b: P) -> P {
     std::array::from_fn(|i| a[i] - b[i])
@@ -104,6 +106,18 @@ fn paired(p: P, a: P, b: P, i: f64, t: usize, gap: f64) -> f64 {
     ))
 }
 fn main() {
+    let pocket = std::env::args().any(|a| a == "--recess");
+    let place = |board: &str, pos, back| {
+        let mut p = place(board, pos, back);
+        if pocket {
+            match board {
+                "seed" => p = shifted(p),
+                "inlet" => p[1] += offsets::INLET_Y,
+                _ => {}
+            }
+        }
+        p
+    };
     let keys = keys();
     let mut pickup = [0.; 100];
     let mut bare = [0.; 100];
@@ -118,7 +132,9 @@ fn main() {
         &mut routes,
         "usb",
     );
-    fs::write("rear/routes.tsv", routes).unwrap();
+    if !pocket {
+        fs::write("rear/routes.tsv", routes).unwrap();
+    }
     let mut table=String::from("design\tboard\tnet\tlength_mm\tmin_mm\tmax_mm\tvias\tall_series_mohm\tstress_A\tall_series_mV\tall_series_mW\n");
     for (b, n, name, i) in [
         ("inlet", 2, "VBUS", 1.6),
@@ -174,15 +190,20 @@ fn main() {
         let design = "usb";
         writeln!(table,"{design}\t{b}\t{name}\t{len:.2}\t{min:.2}\t{max:.2}\t{vias}\t{r:.2}\t{i:.2}\t{:.2}\t{:.2}",i*r,i*i*r).unwrap();
     }
-    fs::write("rear/traces.tsv", table).unwrap();
-    fields(&keys, &pickup, &bare);
+    if !pocket {
+        fs::write("rear/traces.tsv", table).unwrap();
+    }
+    fields(&keys, &pickup, &bare, pocket);
 }
 
-fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
+fn shifted(p: P) -> P {
+    std::array::from_fn(|i| p[i] + offsets::SHIFT[i])
+}
+fn fields(keys: &[P], pickup: &[f64], bare: &[f64], pocket: bool) {
     let mut t=String::from("key\tpaired_PCB_uT\tno_return_PCB_uT\tpaired_leads_uT\tloose_leads_uT\tconverter_uT\tadditional_counts\tcombined_counts\n");
     let old = fs::read_to_string("shield/combined.tsv").unwrap();
     // Coordinates of routing corridors, not measured harness paths. DC-DC magnetic moment is a test input.
-    let cables = [
+    let mut cables = [
         ([-124.6, 91.8, 8.], [-102., 90., 11.], 1.6),
         ([-102., 90., 11.], [76., 90., 11.], 1.6),
         ([76., 90., 11.], [90., 91.3, 9.], 1.6),
@@ -191,7 +212,13 @@ fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
         ([-2., 74., 4.], [25., 62., 17.], 0.45),
         ([102., 45., 6.], [-56., 75., 30.], 0.46),
     ];
-    let inductors = [[102., 45., 6.], [-14., 79., 3.]];
+    let mut inductors = [[102., 45., 6.], [-14., 79., 3.]];
+    if pocket {
+        cables[0].0[1] += offsets::INLET_Y;
+        cables[4].1 = shifted(cables[4].1);
+        cables[5].0 = shifted(cables[5].0);
+        inductors[1] = shifted(inductors[1]);
+    }
     for ((k, &p), line) in keys.iter().enumerate().zip(old.lines().skip(1)) {
         let prev: f64 = line.split_whitespace().last().unwrap().parse().unwrap();
         let harness = |gap| {
@@ -224,6 +251,10 @@ fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
         .unwrap();
     }
     assert_eq!(t.lines().count(), 101);
+    if pocket {
+        fs::write("case/recess/stray.tsv", t).unwrap();
+        return;
+    }
     fs::write("rear/stray.tsv", t).unwrap();
     let mut e=String::from("source\tHz\tpeak_uT\tradius_mm\tR_mohm\tL_nH\tpeak_emf_mV\tpeak_mA\tmean_mW\taxis_at_5mm_uT\tskin_um\n");
     // One closed copper annulus of 1 mm radial width, 35 um thickness. Free-space inductance.

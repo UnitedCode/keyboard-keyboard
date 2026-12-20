@@ -1,10 +1,34 @@
 //! Assemble native KiCad 9 exports in a STEP product tree for placement in SolidCraft.
+mod recess;
 mod solids;
 use solids::*;
 use std::{env, fs, path::Path, process::Command};
 #[path = "../../analysis/stack.rs"]
 mod stack;
-fn boards(tmp: &Path, parts: &Path) {
+// Match only the exact known KiCad model references in the disposable
+// export copy. Refuse to silently drop another model if the PCB changes.
+fn omit_models(pcb: &mut String, model: &str, count: usize) {
+    let key = format!("(model \"{model}\"");
+    assert_eq!(pcb.matches(&key).count(), count);
+    for _ in 0..count {
+        let pos = pcb.find(&key).unwrap();
+        let mut depth = 0;
+        let end = pcb[pos..]
+            .char_indices()
+            .find(|&(_, c)| {
+                match c {
+                    '(' => depth += 1,
+                    ')' => depth -= 1,
+                    _ => {}
+                }
+                depth == 0
+            })
+            .expect("unterminated KiCad model")
+            .0;
+        pcb.replace_range(pos..=pos + end, "");
+    }
+}
+fn boards(tmp: &Path, parts: &Path, shared: bool) {
     let reuse_seed = env::args().any(|arg| arg == "--reuse-seed");
     if reuse_seed {
         assert!(parts.join("seed.step").is_file());
@@ -40,6 +64,11 @@ fn boards(tmp: &Path, parts: &Path) {
             continue;
         }
         let mut pcb = fs::read_to_string(format!("{d}/{d}.kicad_pcb")).unwrap();
+        if shared && d == "rear" {
+            // Off-board assembly option. Only suppress the original jack bodies
+            // in this disposable STEP export. Retain the pads on the power board.
+            omit_models(&mut pcb, "${KIPRJMOD}/../../jack-envelope.wrl", 2);
+        }
         for (prefix, name, _) in local {
             pcb = pcb.replace(
                 &format!("${{KIPRJMOD}}/{prefix}{name}.wrl"),
@@ -51,23 +80,11 @@ fn boards(tmp: &Path, parts: &Path) {
             // Use only for the CAD envelope. This KiCad install lacks the VSSOP body.
             assert_eq!(pcb.matches("VSSOP-10_3x3mm_P0.5mm.step").count(), 10);
             pcb = pcb.replace("VSSOP-10_3x3mm_P0.5mm.step", "MSOP-10_3x3mm_P0.5mm.step");
-            let pos = pcb
-                .find(
-                    "(model \"${KICAD9_3DMODEL_DIR}/Module.3dshapes/Electrosmith_Daisy_Seed.step\"",
-                )
-                .unwrap();
-            let mut depth = 0;
-            for (i, c) in pcb[pos..].char_indices() {
-                match c {
-                    '(' => depth += 1,
-                    ')' => depth -= 1,
-                    _ => {}
-                }
-                if depth == 0 {
-                    pcb.replace_range(pos..=pos + i, "");
-                    break;
-                }
-            }
+            omit_models(
+                &mut pcb,
+                "${KICAD9_3DMODEL_DIR}/Module.3dshapes/Electrosmith_Daisy_Seed.step",
+                1,
+            );
         }
         let path = tmp.join(format!("{d}.kicad_pcb"));
         fs::write(&path, pcb).unwrap();
@@ -101,8 +118,8 @@ fn boards(tmp: &Path, parts: &Path) {
 fn main() {
     let args: Vec<_> = env::args().collect();
     assert!(
-        matches!(args.len(), 4 | 5),
-        "solidcraft shell.step scratch-directory delivery-directory [--reuse|--reuse-seed]"
+        args.len() >= 4 && args[4..].iter().all(|a|matches!(a.as_str(), "--reuse"|"--reuse-seed"|"--recess")),
+        "solidcraft shell.step scratch-directory delivery-directory [--reuse|--reuse-seed] [--recess]"
     );
     let tmp = Path::new(&args[2]);
     assert!(tmp.is_absolute() && tmp.is_dir());
@@ -110,10 +127,24 @@ fn main() {
     let parts = dest.join("Parts");
     assert!(parts.is_absolute() && !parts.to_str().unwrap().contains(['"', '\\', '\n']));
     fs::create_dir_all(&parts).unwrap();
+    let shared = args.iter().any(|a| a == "--recess");
+    let marker = parts.join("rear-population.txt");
+    let population = if shared {
+        "off-board jacks"
+    } else {
+        "board jacks"
+    };
     if !args.iter().any(|a| a == "--reuse") {
-        boards(tmp, &parts);
+        boards(tmp, &parts, shared);
+        fs::write(marker, population).unwrap();
+    } else {
+        let previous = fs::read_to_string(marker).unwrap_or_else(|_| "board jacks".into());
+        assert_eq!(
+            previous, population,
+            "re-export the boards for this jack population"
+        );
     }
-    assemble(Path::new(&args[1]), dest, &parts, tmp);
+    assemble(Path::new(&args[1]), dest, &parts, tmp, shared);
 }
 
 use stack::{MID, RADIUS as R};
@@ -281,8 +312,11 @@ fn parts_list(parts: &Path) -> Vec<Part> {
     assert_eq!(list.len(), 34);
     list
 }
-fn assemble(case: &Path, dest: &Path, parts: &Path, tmp: &Path) {
-    let list = parts_list(parts);
+fn assemble(case: &Path, dest: &Path, parts: &Path, tmp: &Path, shared: bool) {
+    let mut list = parts_list(parts);
+    if shared {
+        recess::layout(&mut list, parts);
+    }
     fs::copy(case, parts.join("Shell.step")).unwrap();
     write_assembly(&list, dest, parts);
     fixtures(&list, parts, tmp);

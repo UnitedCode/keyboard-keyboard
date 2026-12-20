@@ -1,5 +1,7 @@
 # Keyboard Keyboard V2 in SolidCraft
 
+Open **Keyboard-Keyboard-V2-Pocket.sc** for the [relocated carrier and three-port insert](recess/README.md). Its separate export uses the same nine routed boards and different jack population. The original Rev C procedure follows.
+
 Use **Keyboard-Keyboard-V2-RevC.sc** for the nine-board revision. **Keyboard-Keyboard-V2-Interior.sc** hides the key rows, deck and flex cables to expose the power components. The STEP below is the starting geometry before the two panels, five rear supports, inlet support and cuts. The user's original shell export remains intact.
 
 Open **Keyboard-Keyboard-V2.step** as one assembly. The STEP file embeds all its components. Save a working copy as a SolidCraft design. Select an occurrence in the browser, use **Move**, then **Capture Position** to keep the change. Use **Revert** to undo a trial placement. Keep the base fixed. If a part is grounded, use **Placement → Unground** on that occurrence first.

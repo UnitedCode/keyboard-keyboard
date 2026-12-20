@@ -1,6 +1,8 @@
 # Keyboard Keyboard V2 · segmented instrument
 
-**[Battery-free USB-C power, MIDI and line I/O](rear/README.md)** · [KiCad](rear/rear.kicad_pro) · [SolidCraft](case/solidcraft.md) · [Thermal and electrical limits](rear/qualification.md) · [Round openings](rear/wall.tsv). [One USB-C cable](inlet/README.md) powers the instrument and carries USB MIDI in the factory recess. Use a 5 V source advertising 3 A. Steady amber means the protected supply is down. Only LINE IN and OUT need new round holes.
+**[Current mechanical trial · relocated Seed and shared rear recess](case/recess/README.md)**. The removable insert holds LINE IN, USB-C and LINE OUT. Keep the existing DIN positions. Leave the shell undrilled for this trial.
+
+**[Rev C electronics](rear/README.md)** · [KiCad](rear/rear.kicad_pro) · [SolidCraft](case/solidcraft.md) · [Thermal and electrical limits](rear/qualification.md). [One USB-C cable](inlet/README.md) powers the instrument and carries USB MIDI in the factory recess. Use a 5 V source advertising 3 A. Steady amber means the protected supply is down. The [two additional round openings](rear/wall.tsv) apply only to the previous board-mounted jack layout.
 
 **[Speaker fit](case/README.md#occupied-space)** · One wired SparkFun COM-09151 at the factory grille. Confirm basket clearance and Hall pickup before fabrication.
 
