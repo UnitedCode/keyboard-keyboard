@@ -7,6 +7,8 @@ use std::{
 };
 
 use super::speaker::{speaker, RATE};
+#[path = "pack.rs"]
+mod pack;
 pub fn replay(g: &Graph) -> Result<()> {
     let mut results = String::new();
     for (trace_name, wav_name) in [("arm", "standalone"), ("moving", "moving")] {
@@ -48,6 +50,19 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         .filter_map(|s| s.split_once(", true)").map(|(t, _)| t.parse().unwrap()))
         .collect();
     assert!(rising.len() >= 9);
+    let rows: Vec<usize> = trace
+        .split_once("J11 physical rows (1-based) [")
+        .unwrap()
+        .1
+        .split(']')
+        .next()
+        .unwrap()
+        .split(", ")
+        .map(str::parse)
+        .collect::<std::result::Result<_, _>>()?;
+    assert_eq!(rows.len(), rising.len());
+    assert_eq!(&rows[..5], &[1, 2, 3, 4, 5]);
+    let mut pack_peak = 0_f64;
     let wav = fs::read(format!("segmented/{wav_name}.wav"))?;
     assert_eq!(&wav[20..24], &[1, 0, 2, 0]);
     assert_eq!(&wav[24..28], &48014_u32.to_le_bytes());
@@ -65,7 +80,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         trace.lines().next().unwrap(),
         spice_ref
     );
-    writeln!(report,"{} frames, {} trigger rises. 5 V stress budget, 150 mA for 15 ms per trigger, quasi-static 1 ms bins.",watts.len(),rising.len())?;
+    writeln!(report,"{} frames, {} row triggers. Historical 150 mA merged control vs 150 mW per row on protected supply, 15 ms windows.",watts.len(),rising.len())?;
     let mut minimum = 6_f64;
     let mut original = 6_f64;
     let mut worst = 6_f64;
@@ -81,6 +96,25 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
             .iter()
             .any(|&edge| edge < t + 1_000_000 && edge + 15_000_000 > t);
         let audio = window.iter().sum::<f64>() / window.len() as f64;
+        let mut motors = [false; 5];
+        for (&edge, &row) in rising.iter().zip(&rows) {
+            if edge < t + 1_000_000 && edge + 15_000_000 > t {
+                motors[row - 1] = true;
+            }
+        }
+        let current = power::Feed {
+            supply: 4.8,
+            target: power::setpoint(-1.),
+            ..power::STRESS
+        }
+        .solve(
+            power::stress_branch(audio, false, true) + pack::LOGIC_A * 3.3 / 0.8,
+            1.65,
+        );
+        pack_peak = pack_peak.max(pack::concurrent(
+            4.8 * current.pack,
+            motors.into_iter().filter(|v| *v).count(),
+        ));
         if click && audio > 1e-4 {
             active += 1;
         }
@@ -122,6 +156,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         "{active} bins with actuator load and >0.1 mW audio. Peak window {:.2} mW into 4 ohms.",
         peak * 1000.
     )?;
+    writeln!(report,"AC307046 at 3.50 V loaded, 4.80 V converter, XH peak {pack_peak:.4} A with timed rows and accessory. Matched controls follow.")?;
     writeln!(report,"5 V replay, prior J8 {original:.4} V, regulated J8 {minimum:.4} V, {:.1} mV margin, pack {:.1} mA peak.",(minimum-power::FLOOR)*1000.,maximum*1000.)?;
     writeln!(report,"4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 {worst:.4} V, {:.1} mV margin, Seed3 {seed:.4} V, pack {:.1} mA peak.",(worst-power::FLOOR)*1000.,max_input*1000.)?;
     Ok(report)

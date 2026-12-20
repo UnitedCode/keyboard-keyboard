@@ -1,0 +1,145 @@
+// Linear harmonic sensitivity, not a calibrated model. Five free-ended rails.
+// Real and imaginary components of (K - omega^2 M + i omega C)x = F.
+use super::*;
+const N: usize = 25;
+const D: usize = 5 * N;
+const PITCH: f64 = 447.04 / (N - 1) as f64;
+fn node(r: usize, x: f64) -> usize {
+    assert!(x.abs() <= 224.);
+    r * N + ((x + 223.52) / PITCH).round() as usize
+}
+fn solve(mut a: Vec<Vec<f64>>) -> Vec<Vec<f64>> {
+    let n = a.len();
+    for j in 0..n {
+        let p = (j..n)
+            .max_by(|&x, &y| a[x][j].abs().total_cmp(&a[y][j].abs()))
+            .unwrap();
+        a.swap(j, p);
+        let d = a[j][j];
+        assert!(d.abs() > 1e-10);
+        for v in &mut a[j][j..] {
+            *v /= d;
+        }
+        let pivot = a[j].clone();
+        for (i, row) in a.iter_mut().enumerate() {
+            if i == j {
+                continue;
+            }
+            let k = row[j];
+            if k != 0. {
+                for (v, b) in row[j..].iter_mut().zip(&pivot[j..]) {
+                    *v -= k * b;
+                }
+            }
+        }
+    }
+    a
+}
+pub fn screen() {
+    let seats = rows("seats.tsv");
+    let keys: Vec<_> = (0..5)
+        .flat_map(|r| {
+            rows(&format!("row-{}/channels.tsv", r + 1))
+                .into_iter()
+                .map(move |line| (r, n(&line[6]) - CENTER))
+        })
+        .collect();
+    assert_eq!(keys.len(), 100);
+    let mut table=String::from("row_mass_kg\tEI_Nm2\tseat_N_m\tcross_fraction\tfreq_Hz\tP10_over_P90_dB\tkeys_with_stronger_neighbor\tP10_local_over_neighbor_dB\tfixture\tP10_dB_re_1m_s2_per_N\n");
+    for mass in [0.09, 0.18] {
+        for ei in [0.2, 2.0, 20.0] {
+            for support in [5000., 50000.] {
+                for cross in [0., 0.05, 0.5] {
+                    for hz in [220., 240., 260.] {
+                        let w = hz * std::f64::consts::TAU;
+                        let mut a = vec![vec![0.; 2 * D + 15]; 2 * D];
+                        for (r, [x, _, _]) in MOTORS.into_iter().enumerate() {
+                            // Curvature energy EI/(2 dx^3) sum (y_i-1 - 2y_i + y_i+1)^2.
+                            for j in 1..N - 1 {
+                                for (u, b) in [1., -2., 1.].into_iter().enumerate() {
+                                    for (v, c) in [1., -2., 1.].into_iter().enumerate() {
+                                        a[r * N + j - 1 + u][r * N + j - 1 + v] +=
+                                            ei * b * c / (PITCH * 0.001).powi(3);
+                                    }
+                                }
+                            }
+                            let label = format!("row-{}", r + 1);
+                            for s in seats.iter().filter(|s| s[0] == label) {
+                                let i = node(r, n(&s[4]) - CENTER);
+                                a[i][i] += support;
+                                if r < 4 {
+                                    let k = cross * support;
+                                    a[i][i] += k;
+                                    a[i + N][i + N] += k;
+                                    a[i][i + N] -= k;
+                                    a[i + N][i] -= k;
+                                }
+                            }
+                            a[node(r, x)][2 * D + r] = 1.;
+                            // Alternate fixture with independent left and right drive.
+                            a[node(r, -111.76)][2 * D + 5 + r] = 1.;
+                            a[node(r, 111.76)][2 * D + 10 + r] = 1.;
+                        }
+                        let inertia = mass * w * w / N as f64;
+                        for i in 0..D {
+                            for j in 0..D {
+                                let k = a[i][j];
+                                assert!((k - a[j][i]).abs() < 0.001);
+                                a[i + D][j + D] = k;
+                            }
+                            a[i][i] -= inertia;
+                            a[i + D][i + D] -= inertia;
+                            a[i + D][i] = 0.12 * inertia;
+                            a[i][i + D] = -0.12 * inertia;
+                        }
+                        let x = solve(a);
+                        for split in [false, true] {
+                            let mut local = vec![];
+                            let mut contrast = vec![];
+                            for &(r, col) in &keys {
+                                let input = 2 * D
+                                    + r
+                                    + if !split {
+                                        0
+                                    } else if col < 0. {
+                                        5
+                                    } else {
+                                        10
+                                    };
+                                let amp = |row| {
+                                    let i = node(row, col);
+                                    x[i][input].hypot(x[i + D][input])
+                                };
+                                let other = (0..5)
+                                    .filter(|&j| r.abs_diff(j) == 1)
+                                    .map(amp)
+                                    .fold(0., f64::max);
+                                if cross == 0. {
+                                    assert!(other < 1e-12);
+                                }
+                                local.push(amp(r));
+                                contrast.push(20. * (amp(r) / other.max(1e-20)).log10());
+                            }
+                            local.sort_by(f64::total_cmp);
+                            contrast.sort_by(f64::total_cmp);
+                            let db = 20. * (local[9] / local[89]).log10();
+                            let worse = contrast.iter().filter(|&&v| v < 0.).count();
+                            let c = if cross == 0. {
+                                "isolated".to_string()
+                            } else {
+                                format!("{:.2}", contrast[9])
+                            };
+                            writeln!(
+                            table,
+                            "{mass}\t{ei}\t{support}\t{cross}\t{hz}\t{db:.2}\t{worse}\t{c}\t{}\t{:.3}",if split{"pair"}else{"single"},20.*(local[9]*w*w).log10()
+                        )
+                        .unwrap();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(table.lines().count(), 217);
+    fs::write("case/response.tsv", table).unwrap();
+}

@@ -39,7 +39,9 @@ PCB component	TSR_1-2433	Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT	1	3	100	5
 PCB component	XL40L	Package_TO_SOT_SMD:SOT-23-3	100	300	10000	500	10500	10800
 Seed3 65MB	Seed3	Module:Electrosmith_Daisy_Seed	1	3	100	5	105	108
 accessory	OLED	SSD1306 128x64 3.3 V I2C 0x3C	1	3	100	5	105	108
-accessory	protected battery	105 x 50 x 8 mm max, 5 V 2 A, >=90% RFQ HOLD	1	3	100	5	105	108
+accessory	boost	Pololu U3V40F5 #4012	1	3	100	5	105	108
+accessory	guard assembly	TPS25947 input, fuse, thermal and UV latch, switch, HOLD	1	3	100	5	105	108
+accessory	protected battery	PKCELL AC307046 20230717 XHR-2P 2.5 A RFQ HOLD	1	3	100	5	105	108
 accessory	rear speaker	4 ohm wired, magnetic test pending	1	3	100	5	105	108
 bare PCB	controller		1	3	100	5	105	108
 bare PCB	row-1		1	3	100	5	105	108
@@ -49,16 +51,17 @@ bare PCB	row-4		1	3	100	5	105	108
 bare PCB	row-5		1	3	100	5	105	108
 bare PCB	seed		1	3	100	5	105	108
 hardware	M2 screw and frame seat	deck and rows only	62	186	6200	310	6510	6696
-harness	5 V pack to J32	switched, fused to PH, 1 positive	1	3	100	5	105	108
 harness	DIN wired tails	J4 and J5, low profile	2	6	200	10	210	216
 harness	J31 low profile wire loom	40 positions / 25 wired	1	3	100	5	105	108
 harness	J33 to J8	PH to soldered pair, 1 positive	1	3	100	5	105	108
 harness	J9 to speaker	PH, 4 ohm floating load	1	3	100	5	105	108
+harness	power harness	XH to guard and boost, PH at J32 1 positive, independent actuator feed	1	3	100	5	105	108
 magnetic key site	1.5U	HE60:MX-1.5U	5	15	500	25	525	540
 magnetic key site	1U	HE60:MX-1U	95	285	9500	475	9975	10260
-option	LRA	VG1036001D trial, match driver profile	1	3	100	5	105	108
-option	haptic driver	DRV2605L 3.3 V I2C 0x5A, edge IN	1	3	100	5	105	108
+option	LRA	VG0825001U wired, row mount HOLD	5	15	500	25	525	540
+option	haptic driver	DRV2605L, 0x5A on isolated port	5	15	500	25	525	540
 option	headphone stage	active stereo line-input module at J2	1	3	100	5	105	108
+option	row selector	TCA9548A and 74HC238 with 5 driver sites, HOLD	1	3	100	5	105	108
 row cable HOLD	J21	12 way same face 0.5 mm	1	3	100	5	105	108
 row cable HOLD	J22	12 way same face 0.5 mm	1	3	100	5	105	108
 row cable HOLD	J23	12 way same face 0.5 mm	1	3	100	5	105	108

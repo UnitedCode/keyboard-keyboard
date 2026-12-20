@@ -1,14 +1,16 @@
 arm
-Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 f9a22903220072e73907ed477d5c5197afc70eb7479489eebd7dfeac2588faf3
+Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 d290fa5a852662cee652629b58dd907a9c82b1cff3c0c80ed895efdc7853f4bd
 Linear J9 reference 0.06692 W vs ngspice 0.06687 W
-34018 frames, 9 trigger rises. 5 V stress budget, 150 mA for 15 ms per trigger, quasi-static 1 ms bins.
-114 bins with actuator load and >0.1 mW audio. Peak window 21.07 mW into 4 ohms.
-5 V replay, prior J8 4.8054 V, regulated J8 5.1338 V, 383.8 mV margin, pack 765.8 mA peak.
-4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 5.0364 V, 286.4 mV margin, Seed3 4.5255 V, pack 863.6 mA peak.
+34018 frames, 21 row triggers. Historical 150 mA merged control vs 150 mW per row on protected supply, 15 ms windows.
+117 bins with actuator load and >0.1 mW audio. Peak window 22.77 mW into 4 ohms.
+AC307046 at 3.50 V loaded, 4.80 V converter, XH peak 1.3220 A with timed rows and accessory. Matched controls follow.
+5 V replay, prior J8 4.8054 V, regulated J8 5.1338 V, 383.8 mV margin, pack 765.5 mA peak.
+4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 5.0364 V, 286.4 mV margin, Seed3 4.5256 V, pack 863.2 mA peak.
 moving
-Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 f9a22903220072e73907ed477d5c5197afc70eb7479489eebd7dfeac2588faf3
+Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 d290fa5a852662cee652629b58dd907a9c82b1cff3c0c80ed895efdc7853f4bd
 Linear J9 reference 0.06692 W vs ngspice 0.06687 W
-34018 frames, 9 trigger rises. 5 V stress budget, 150 mA for 15 ms per trigger, quasi-static 1 ms bins.
-143 bins with actuator load and >0.1 mW audio. Peak window 23.74 mW into 4 ohms.
-5 V replay, prior J8 4.8054 V, regulated J8 5.1338 V, 383.8 mV margin, pack 765.7 mA peak.
-4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 5.0364 V, 286.4 mV margin, Seed3 4.5255 V, pack 863.5 mA peak.
+34018 frames, 21 row triggers. Historical 150 mA merged control vs 150 mW per row on protected supply, 15 ms windows.
+146 bins with actuator load and >0.1 mW audio. Peak window 22.23 mW into 4 ohms.
+AC307046 at 3.50 V loaded, 4.80 V converter, XH peak 1.3226 A with timed rows and accessory. Matched controls follow.
+5 V replay, prior J8 4.8055 V, regulated J8 5.1338 V, 383.8 mV margin, pack 765.4 mA peak.
+4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 5.0364 V, 286.4 mV margin, Seed3 4.5256 V, pack 863.2 mA peak.

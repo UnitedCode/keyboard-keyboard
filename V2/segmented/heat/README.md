@@ -1,5 +1,7 @@
 # Heat in the original case envelope
 
+**Comparison baseline.** This page retains the earlier integrated 5 V supply and single actuator. Use the [AC307046 and five-row analysis](../battery/README.md) for the current candidate.
+
 [Full load sweep](sweep.tsv) · [Six-hour step response](soak.tsv) · [Audio replays](replay.tsv) · [Lower shell](../case/README.md) · [Bench procedure](../bench.md#closed-case-qualification)
 
 **Conditional simulation result.** No external fins, metal base, vents or taller feet. At 40 °C ambient and 4.75 V input, all loads together draw 0.889 A from the pack output. At 90% net pack efficiency the instrument dissipates 4.694 W including conversion inside the pack. The weaker cooling trial leaves only **0.66 °C** to the 55 °C project pack limit. Actual component limits take precedence. Require measured margin before release.

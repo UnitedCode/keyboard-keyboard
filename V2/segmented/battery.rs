@@ -1,0 +1,167 @@
+// Protected AC307046, switch, input guard and separate U3V40F5 ahead of J32.
+// Loaded voltages at the XH plug. The pack's internal drop is already upstream.
+use super::*;
+#[path = "pack.rs"]
+mod pack;
+use pack::*;
+const CORE_R: f64 = 0.120;
+fn supply(out: f64) -> power::Feed {
+    power::Feed {
+        supply: out,
+        target: power::setpoint(if out < 5. { -1. } else { 1. }),
+        ..power::STRESS
+    }
+}
+fn branch(audio: f64, h: f64) -> f64 {
+    power::stress_branch(audio, false, true) + 3.3 * h / 0.80
+}
+pub fn run(name: &str, audio: f64) {
+    let mut log=String::from("case\tambient_C\tXH_V\tboost_out_V\teta\tpack_DC_ohm\tXH_A\tboost_in_V\tJ32_A\tSeed_V\tJ8_V\tcell_W\tboost_W\ttotal_W\tair_C\tcell_C\tLRA_C\tboost_C\thottest_IC_C\tgate\n");
+    for (case, kit, ambient, eta, r, rb) in [
+        ("stock", Kit::Stock, 40., ETA, CORE_R, 65.),
+        ("weak", Kit::Weak, 40., ETA, CORE_R, 65.),
+        ("deck_control", Kit::Weak, 40., ETA, CORE_R, 65.),
+        ("ten_continuous", Kit::Weak, 40., ETA, CORE_R, 65.),
+        ("desk", Kit::Stock, 25., ETA, CORE_R, 65.),
+        ("blocked", Kit::Blocked, 40., ETA, CORE_R, 65.),
+        ("stagnant", Kit::Stagnant, 40., ETA, CORE_R, 65.),
+        ("aged", Kit::Weak, 40., ETA, 0.20, 65.),
+        ("lossy", Kit::Weak, 40., 0.85, CORE_R, 65.),
+        ("unseated", Kit::Stock, 40., ETA, CORE_R, 1e9),
+        ("hot", Kit::Stock, 45., ETA, CORE_R, 65.),
+    ] {
+        for xh in [3.3, 3.5, 3.7, 4.2] {
+            for out in [4.8, 5., 5.2] {
+                let feed = supply(out);
+                let pairs = if case == "ten_continuous" { 2. } else { 1. };
+                let direct = if case == "deck_control" {
+                    0.
+                } else {
+                    pairs * DIRECT_W
+                };
+                let h = pairs * LOGIC_A + (pairs * DIRECT_W - direct) / 3.3;
+                let rail = feed.solve(branch(audio, h), 3.3 * 0.4 / 0.80);
+                let mut w = budget(feed, audio, h, 0.05, power::BANK, 1.);
+                let p = out * rail.pack;
+                let i = input(xh, p / eta + direct);
+                let vi = xh - i * INPUT_R;
+                let boost = p * (1. / eta - 1.);
+                w[CELL] = r * i * i;
+                // Include switches, eFuse and leads at the boost hotspot. The
+                // two thermal paths are eliminated exactly at equilibrium.
+                let q = boost + INPUT_R * i * i;
+                let ra = if kit == Kit::Stagnant { 200. } else { 100. };
+                let mut m = Model::build(kit, true);
+                if pairs > 1. {
+                    m.link(LRA, KEYS, 125. / 5.);
+                }
+                m.link(AIR, BASE, ra + rb);
+                w[AIR] += q * rb / (ra + rb);
+                w[BASE] += q * ra / (ra + rb);
+                let motors = pairs * 5. * 1.2 * 0.080;
+                w[DECK] += w[LRA] + direct - motors;
+                w[LRA] = motors;
+                let total = w.iter().sum::<f64>();
+                assert!((total - (xh + i * r) * i).abs() < 1e-7);
+                let t = m.steady(w).map(|x| x + ambient);
+                let tb = (t[AIR] * rb + t[BASE] * ra + q * ra * rb) / (ra + rb);
+                let ic = peak(t).max(tb);
+                let pass = xh >= 3.5
+                    && passes(t)
+                    && ic < 85.
+                    && rail.vin >= 4.25
+                    && (5.0..=5.25).contains(&rail.j8)
+                    && rail.pack <= 1.25
+                    && rail.output <= 0.8
+                    && i < LIMIT * 0.9
+                    && vi >= 2.7;
+                if matches!(case, "stock" | "weak" | "desk") && xh >= 3.5 {
+                    assert!(pass, "{case} {xh} {out} {name}");
+                }
+                if name == "design"
+                    && xh == 3.5
+                    && out == 4.8
+                    && matches!(case, "blocked" | "aged" | "unseated" | "deck_control")
+                {
+                    assert!(!pass, "lost failure control {case}");
+                }
+                writeln!(log,"{case}\t{ambient}\t{xh}\t{out}\t{eta}\t{r}\t{i:.4}\t{vi:.3}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{boost:.4}\t{total:.4}\t{:.2}\t{:.2}\t{:.2}\t{tb:.2}\t{ic:.2}\t{}",rail.pack,rail.vin,rail.j8,w[CELL],t[AIR],t[CELL],t[LRA],if pass{"pass"}else{"hold"}).unwrap();
+            }
+        }
+    }
+    fs::write(format!("battery/{name}.tsv"), log).unwrap();
+    if name == "design" {
+        ramp();
+    }
+}
+fn ramp() {
+    let mut log = String::from("mode\tcap_uF\tms\tU31_A\tXH_A\tSeed_V\tguard_min_margin_A\n");
+    for l in fs::read_to_string("ramp.tsv").unwrap().lines().skip(1) {
+        let col: Vec<_> = l.split('\t').collect();
+        let feed = power::Feed {
+            target: power::setpoint(1.),
+            ..supply(4.8)
+        };
+        let cap = col[1].parse::<f64>().unwrap();
+        let ms = col[2].parse::<f64>().unwrap();
+        let load = branch(if col[0] == "boot" { 0. } else { 0.1 }, LOGIC_A);
+        let rail = feed.solve(
+            load + cap * 1e-3 * feed.target.powi(2) / ms,
+            3.3 * 0.4 / 0.8,
+        );
+        let i = concurrent(4.8 * rail.pack, 5);
+        assert!(i < 2.5 && rail.pack < 1.25 && rail.vin > 4.25);
+        assert!(i < 0.9 * LIMIT);
+        writeln!(
+            log,
+            "{}\t{cap}\t{ms}\t{:.4}\t{i:.4}\t{:.3}\t{:.4}",
+            col[0],
+            rail.pack,
+            rail.vin,
+            LIMIT * 0.9 - i
+        )
+        .unwrap();
+    }
+    assert_eq!(log.lines().count(), 19);
+    fs::write("battery/ramp.tsv", log).unwrap();
+}
+
+#[cfg(test)]
+#[path = "firmware/src/clunk.rs"]
+mod clunk;
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn single_missing_ack_inhibits_all_rows() {
+        for fail in 0..56 {
+            let mut writes = Vec::new();
+            let armed = clunk::configure(|addr, data| {
+                writes.push((addr, data.to_vec()));
+                writes.len() != fail + 1
+            });
+            assert!(!armed);
+            assert_eq!(writes.last(), Some(&(0x70, vec![0])));
+        }
+    }
+    #[test]
+    fn five_isolated_ports_then_disconnect() {
+        let mut ports = vec![];
+        let mut n = 0;
+        assert!(clunk::configure(|addr, data| {
+            match addr {
+                0x70 => ports.push(data[0]),
+                0x5a => n += 1,
+                _ => panic!(),
+            }
+            true
+        }));
+        assert_eq!((ports, n), (vec![1, 2, 4, 8, 16, 0], 50));
+    }
+    #[test]
+    fn continuous_and_startup_current() {
+        assert!(LIMIT * 1.1 < 2.5);
+        assert!(concurrent(4.8 * 0.995, 5) < LIMIT * 0.9);
+        assert!(input(3.5, 4.8 * 0.995 / ETA + 2. * DIRECT_W) > LIMIT * 0.9);
+    }
+}

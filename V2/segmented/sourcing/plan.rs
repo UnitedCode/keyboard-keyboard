@@ -100,15 +100,15 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
     for (kind, part, spec) in [
         (
             "harness",
-            "5 V pack to J32",
-            "switched, fused to PH, 1 positive",
+            "power harness",
+            "XH to guard and boost, PH at J32 1 positive, independent actuator feed",
         ),
         ("harness", "J33 to J8", "PH to soldered pair, 1 positive"),
         ("harness", "J9 to speaker", "PH, 4 ohm floating load"),
         (
             "accessory",
             "protected battery",
-            "105 x 50 x 8 mm max, 5 V 2 A, >=90% RFQ HOLD",
+            "PKCELL AC307046 20230717 XHR-2P 2.5 A RFQ HOLD",
         ),
         ("accessory", "OLED", "SSD1306 128x64 3.3 V I2C 0x3C"),
         (
@@ -116,12 +116,17 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
             "rear speaker",
             "4 ohm wired, magnetic test pending",
         ),
+        ("accessory", "boost", "Pololu U3V40F5 #4012"),
+        (
+            "accessory",
+            "guard assembly",
+            "TPS25947 input, fuse, thermal and UV latch, switch, HOLD",
+        ),
         (
             "option",
-            "haptic driver",
-            "DRV2605L 3.3 V I2C 0x5A, edge IN",
+            "row selector",
+            "TCA9548A and 74HC238 with 5 driver sites, HOLD",
         ),
-        ("option", "LRA", "VG1036001D trial, match driver profile"),
         (
             "option",
             "headphone stage",
@@ -130,6 +135,11 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
     ] {
         items.insert((kind, part, spec), 1);
     }
+    items.insert(("option", "LRA", "VG0825001U wired, row mount HOLD"), 5);
+    items.insert(
+        ("option", "haptic driver", "DRV2605L, 0x5A on isolated port"),
+        5,
+    );
     let mut fit = String::from(
         "row\tdeck\tpath_mm\tmodel_radius_mm\tsample_mm\tresidual_at_3mm\tresidual_at_3.5mm\tresidual_at_4mm\tstatus\n",
     );
@@ -207,6 +217,7 @@ mod tests {
         assert!(qty.contains("MX-1U\t95\t285\t9500\t475\t9975\t10260"));
         assert!(qty.contains("1u\tCapacitor_SMD"));
         assert_eq!(qty.matches("row cable HOLD").count(), 5);
+        assert!(qty.contains("VG0825001U wired, row mount HOLD\t5\t15\t500\t25\t525\t540"));
         assert!(fit.contains("30\t+12.464\t+11.464\t+10.464"));
         assert!(fit.contains("50\t-0.304\t-1.304\t-2.304"));
     }

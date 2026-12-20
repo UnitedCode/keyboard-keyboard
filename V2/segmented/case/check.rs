@@ -1,11 +1,19 @@
 // Lower-shell clearance study. Run in V2/segmented. Coordinates in mm.
 // Keep third-party meshes local. Publish fitted part positions and section measurements.
 use std::{collections::BTreeMap, env, fmt::Write, fs};
+mod response;
 type P = [f64; 3];
 const MID: f64 = 121.231855;
 const CENTER: f64 = 188.30427;
 const SPK: P = [-174., 68., 5.];
-const BAY: P = [84., 34., 1.];
+const BAY: P = [89., 34., 1.];
+const MOTORS: [P; 5] = [
+    [0.5, 22., 6.],
+    [-28., 1., 2.],
+    [0.5, -24., -0.76],
+    [-9., -44., -1.5],
+    [0.5, -62., -1.25],
+];
 const DEPTH: f64 = 8.;
 const SCALE: f64 = 4.;
 const W: usize = 1940;
@@ -91,19 +99,23 @@ impl Gaps {
 #[derive(Clone, Copy)]
 struct Part(&'static str, P, P);
 fn parts() -> Vec<Part> {
-    vec![
-        Part("pack", BAY, [105., 50., DEPTH]),
-        Part("lead", [189., 57., 1.], [12., 12., 7.]),
+    let mut p = vec![
+        Part("pack", BAY, [63., 50.5, DEPTH]),
+        Part("lead", [148., 28.5, 1.], [30., 5., 6.]),
+        Part("boost", [166., 45., 1.], [26., 34., 9.]),
         Part("speaker", [SPK[0] - 14., SPK[1] - 14., 1.], [28., 28., 8.]),
-        Part("driver", [37., 52., 1.], [25., 22., 6.]),
-        Part("LRA", [17., 68., 17.], [11., 11., 4.]),
+        Part("driver", [12., 49., 1.], [55., 27., 6.]),
         Part("Seed3", [-126.1, 33.90, 2.70], [18.1, 52.5, 8.50]),
         Part("J31", [-91., 52., 2.70], [61., 12., 4.]),
         Part("J32", [-39., 69., 2.70], [11., 11., 14.]),
         Part("J33", [-6., 69., 2.70], [11., 11., 14.]),
         Part("carrier", [-141., 35.43, 1.50], [150., 50., 1.20]),
         Part("tab", [-128., 33.61, 1.50], [22.5, 1.82, 1.20]),
-    ]
+    ];
+    for (k, [x, y, z]) in ["R1", "R2", "R3", "R4", "R5"].into_iter().zip(MOTORS) {
+        p.push(Part(k, [x - 4.5, y - 4.5, z], [9., 9., 2.8]));
+    }
+    p
 }
 fn inspect(base: &Base, parts: &[Part], dy: f64, dz: f64) -> Gaps {
     let mut g = Gaps::default();
@@ -205,6 +217,7 @@ fn main() {
     let parts = parts();
     let g = inspect(&base, &parts, 0., 0.);
     qualify(&base, &parts, &g);
+    response::screen();
     draw(&base, &parts, &g);
     scene(&dir, &t, &parts);
     let mut s = String::from("item\tmin_vertical_mm\tat_x\tat_y\tunderside_z\n");
@@ -251,7 +264,7 @@ fn qualify(base: &Base, parts: &[Part], g: &Gaps) {
     for r in rows("hall.tsv") {
         hall.insert(r[0].clone(), n(&r[1]));
     }
-    let mut fields=String::from("sensor\tto_speaker_mm\tto_LRA_mm\tother_keys_wires_speaker_counts\tremaining_mT_for_LRA_and_other_errors\n");
+    let mut fields=String::from("sensor\tto_speaker_mm\tto_LRA_mm\tother_keys_wires_speaker_counts\tremaining_mT_for_LRA_and_other_errors\tmax_each_at_10mm_mT\tto_own_motor_mm\tto_old_motor_mm\n");
     for i in 1..=5 {
         let rr = rows(&format!("row-{i}/channels.tsv"));
         let mid = rr.iter().map(|r| -n(&r[5])).sum::<f64>() / rr.len() as f64;
@@ -264,14 +277,22 @@ fn qualify(base: &Base, parts: &[Part], g: &Gaps) {
                 272.135 - 273.135 * c + off * s,
             ]);
             let dist = |q: P| (p[0] - q[0]).hypot(p[1] - q[1]).hypot(p[2] - q[2]);
-            let (a, b) = (dist(SPK), dist([22.5, 73.5, 19.]));
+            let a = dist(SPK);
+            let ds = MOTORS.map(|[x, y, z]| dist([x, y, z + 1.4]));
+            let b = ds.into_iter().fold(f64::INFINITY, f64::min);
             let id = format!("HE{}", r[3]);
             let gain = 0.02225 * 4095. / 3.3;
             let counts = hall[&id] + gain * (0.01 + 0.5 * (30. / a).powi(3));
+            // Worst-aligned fields. A sensitivity budget only, near-field decay
+            // and orientation require a measured 3-axis map of the assembly.
+            let sum = ds.iter().map(|d| (10. / d).powi(3)).sum::<f64>();
+            let residual = (20. - counts) / gain;
             writeln!(
                 fields,
-                "{id}\t{a:.2}\t{b:.2}\t{counts:.2}\t{:.3}",
-                (20. - counts) / gain
+                "{id}\t{a:.2}\t{b:.2}\t{counts:.2}\t{residual:.3}\t{:.4}\t{:.2}\t{:.2}",
+                residual / sum,
+                ds[i - 1],
+                dist([22.5, 73.5, 19.])
             )
             .unwrap();
             assert!(counts < 20.);
@@ -451,8 +472,8 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps) {
     for &Part(k, [x, y, _], [w, h, _]) in parts.iter().rev() {
         let color = match k {
             "carrier" | "tab" => "#246886",
-            "pack" | "lead" => "#b8551e",
-            "speaker" | "driver" | "LRA" => "#594987",
+            "pack" | "lead" | "boost" => "#b8551e",
+            "speaker" | "driver" | "R1" | "R2" | "R3" | "R4" | "R5" => "#594987",
             _ => "#15374d",
         };
         writeln!(
@@ -466,8 +487,15 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps) {
         ("Carrier", -59., 45.),
         ("25 wires", -60., 58.),
         ("Speaker", -174., 68.),
-        ("Haptic", 49., 63.),
-        ("Pack   105 × 50 × 8", 136., 60.),
+        ("Row drivers", 39., 63.),
+        ("5 V", 179., 63.),
+        ("PKCELL", 120., 61.),
+        ("63 × 50.5 × 8", 120., 53.),
+        ("1", 0.5, 22.),
+        ("2", -28., 1.),
+        ("3", 0.5, -24.),
+        ("4", -9., -44.),
+        ("5", 0.5, -62.),
     ] {
         writeln!(s,r#"<text x="{x}" y="{}" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">{name}</text>"#,2.-y).unwrap();
     }
@@ -500,12 +528,12 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps) {
             .unwrap();
         }
     }
-    s.push_str(r##"</g><text x="76" y="742" font-size="19">Green dots   100 Hall positions            White rings   62 seats            Amber   ribbon lanes            Grey   ribs and legs</text>"##);
+    s.push_str(r##"</g><text x="76" y="742" font-size="19">Green dots   100 Hall positions            White rings   62 seats            Amber   ribbon lanes            Purple   row haptics</text>"##);
     for (i, (label, k)) in [
         ("Above Seed3", "above/Seed3"),
         ("Above pack", "above/pack"),
         ("Below ribbon 4", "FFC4"),
-        ("Below frame seats", "frame seats"),
+        ("Above row motor 5", "above/R5"),
     ]
     .iter()
     .enumerate()

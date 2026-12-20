@@ -1012,23 +1012,35 @@
 <rect x="-223.52" y="-31.13578356639782" width="447.04" height="19.108921144386628" fill="#048879" fill-opacity=".09" stroke="#357a75" stroke-width=".45"/>
 <rect x="-223.52" y="-51.69636090207188" width="447.04" height="19.19540163220362" fill="#048879" fill-opacity=".09" stroke="#357a75" stroke-width=".45"/>
 <rect x="-223.52" y="-81.93145942831521" width="447.04" height="28.857962473710856" fill="#048879" fill-opacity=".09" stroke="#357a75" stroke-width=".45"/>
+<rect x="-4" y="-66.5" width="9" height="9" rx="1" fill="#594987"/>
+<rect x="-13.5" y="-48.5" width="9" height="9" rx="1" fill="#594987"/>
+<rect x="-4" y="-28.5" width="9" height="9" rx="1" fill="#594987"/>
+<rect x="-32.5" y="-3.5" width="9" height="9" rx="1" fill="#594987"/>
+<rect x="-4" y="17.5" width="9" height="9" rx="1" fill="#594987"/>
 <rect x="-128" y="33.61" width="22.5" height="1.82" rx="1" fill="#246886"/>
 <rect x="-141" y="35.43" width="150" height="50" rx="1" fill="#246886"/>
 <rect x="-6" y="69" width="11" height="11" rx="1" fill="#15374d"/>
 <rect x="-39" y="69" width="11" height="11" rx="1" fill="#15374d"/>
 <rect x="-91" y="52" width="61" height="12" rx="1" fill="#15374d"/>
 <rect x="-126.1" y="33.9" width="18.1" height="52.5" rx="1" fill="#15374d"/>
-<rect x="17" y="68" width="11" height="11" rx="1" fill="#594987"/>
-<rect x="37" y="52" width="25" height="22" rx="1" fill="#594987"/>
+<rect x="12" y="49" width="55" height="27" rx="1" fill="#594987"/>
 <rect x="-188" y="54" width="28" height="28" rx="1" fill="#594987"/>
-<rect x="189" y="57" width="12" height="12" rx="1" fill="#b8551e"/>
-<rect x="84" y="34" width="105" height="50" rx="1" fill="#b8551e"/>
+<rect x="166" y="45" width="26" height="34" rx="1" fill="#b8551e"/>
+<rect x="148" y="28.5" width="30" height="5" rx="1" fill="#b8551e"/>
+<rect x="89" y="34" width="63" height="50.5" rx="1" fill="#b8551e"/>
 <text x="-117" y="-57" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Seed3</text>
 <text x="-59" y="-43" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Carrier</text>
 <text x="-60" y="-56" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">25 wires</text>
 <text x="-174" y="-66" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Speaker</text>
-<text x="49" y="-61" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Haptic</text>
-<text x="136" y="-58" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Pack   105 × 50 × 8</text>
+<text x="39" y="-61" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Row drivers</text>
+<text x="179" y="-61" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">5 V</text>
+<text x="120" y="-59" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">PKCELL</text>
+<text x="120" y="-51" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">63 × 50.5 × 8</text>
+<text x="0.5" y="-20" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">1</text>
+<text x="-28" y="1" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">2</text>
+<text x="0.5" y="26" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">3</text>
+<text x="-9" y="46" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">4</text>
+<text x="0.5" y="64" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">5</text>
 <circle cx="-219.30427" cy="70.10566558038616" r="1.8" fill="#fffdf8" stroke="#334b53" stroke-width=".55"/>
 <circle cx="-215.80427" cy="39.01245229626032" r="1.8" fill="#fffdf8" stroke="#334b53" stroke-width=".55"/>
 <circle cx="-151.90427" cy="70.10566558038616" r="1.8" fill="#fffdf8" stroke="#334b53" stroke-width=".55"/>
@@ -1196,8 +1208,8 @@
 <circle cx="170.67573000000002" cy="-62.65966834536397" r="2.15" fill="#07675d"/>
 <circle cx="189.72572999999997" cy="-62.65966834536397" r="2.15" fill="#07675d"/>
 <circle cx="208.77572999999998" cy="-62.65966834536397" r="2.15" fill="#07675d"/>
-</g><text x="76" y="742" font-size="19">Green dots   100 Hall positions            White rings   62 seats            Amber   ribbon lanes            Grey   ribs and legs</text><text x="76" y="798" font-size="21">Above Seed3</text><text x="76" y="843" font-size="34" font-weight="bold" fill="#106a5e">1.59 mm</text>
+</g><text x="76" y="742" font-size="19">Green dots   100 Hall positions            White rings   62 seats            Amber   ribbon lanes            Purple   row haptics</text><text x="76" y="798" font-size="21">Above Seed3</text><text x="76" y="843" font-size="34" font-weight="bold" fill="#106a5e">1.59 mm</text>
 <text x="405" y="798" font-size="21">Above pack</text><text x="405" y="843" font-size="34" font-weight="bold" fill="#106a5e">3.79 mm</text>
 <text x="734" y="798" font-size="21">Below ribbon 4</text><text x="734" y="843" font-size="34" font-weight="bold" fill="#106a5e">1.60 mm</text>
-<text x="1063" y="798" font-size="21">Below frame seats</text><text x="1063" y="843" font-size="34" font-weight="bold" fill="#106a5e">2.04 mm</text>
+<text x="1063" y="798" font-size="21">Above row motor 5</text><text x="1063" y="843" font-size="34" font-weight="bold" fill="#106a5e">0.78 mm</text>
 </g></svg>

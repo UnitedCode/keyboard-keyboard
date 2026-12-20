@@ -1,5 +1,6 @@
 //! Closed case thermal network. All power becomes heat. SI units and kelvin rises.
 //! Run from V2/segmented with rustc --edition 2021 closed.rs.
+mod battery;
 #[allow(dead_code)]
 mod power;
 use std::{fmt::Write, fs};
@@ -52,6 +53,9 @@ impl Model {
         self.outside[i] += w;
     }
     fn new(kit: Kit) -> Self {
+        Self::build(kit, false)
+    }
+    fn build(kit: Kit, discrete: bool) -> Self {
         let mut m = Self::default();
         let scale = if kit == Kit::Weak { 0.75 } else { 1. };
         let base = 0.447 * 0.17;
@@ -64,10 +68,15 @@ impl Model {
         let bottom = if kit == Kit::Blocked { 1. } else { 7. * scale };
         m.reject(TOP, top / (abs + 1. / (9. * scale)));
         let floor = 0.008 / (if kit == Kit::PoorShell { 0.14 } else { 0.18 });
-        let patch = 0.105 * 0.050;
+        let patch = if discrete {
+            0.063 * 0.0505
+        } else {
+            0.105 * 0.050
+        };
         m.reject(BASE, (base - patch) / (floor + 1. / bottom));
         m.reject(PATCH, patch / (floor + 1. / bottom));
-        m.link(PATCH, BASE, 0.025 / (0.18 * 0.008 * 0.31));
+        let perimeter = if discrete { 0.227 } else { 0.31 };
+        m.link(PATCH, BASE, 0.025 / (0.18 * 0.008 * perimeter));
         m.link(TOP, AIR, 1. / (3. * top));
         m.link(BASE, AIR, 1. / (2.5 * (base - patch)));
         for (i, a) in [(KEYS, 0.042), (DECK, 0.018)] {
@@ -78,9 +87,14 @@ impl Model {
         // Thin enclosed module on insulating cradle, no clamping force or external heat sink.
         // 0.005 m² face. Require the tested housing-to-floor path to meet this budget.
         m.link(CELL, SKIN, if kit == Kit::HotCore { 6. } else { 3. });
-        m.link(SKIN, AIR, 1. / (3. * 0.006));
-        m.link(SKIN, KEYS, 1. / (4. * 0.005));
-        m.link(SKIN, PATCH, if kit == Kit::Weak { 12. } else { 8. });
+        let ratio = if discrete { patch / 0.00525 } else { 1. };
+        m.link(SKIN, AIR, 1. / (3. * 0.006 * ratio));
+        m.link(SKIN, KEYS, 1. / (4. * 0.005 * ratio));
+        m.link(
+            SKIN,
+            PATCH,
+            (if kit == Kit::Weak { 12. } else { 8. }) / ratio,
+        );
         m.link(MCU, AIR, 45.);
         m.link(MCU, POWER, 32.);
         m.link(POWER, AIR, 24.);
@@ -88,7 +102,12 @@ impl Model {
         m.link(DIODE, AIR, 192.);
         m.link(BUCK, AIR, 100.);
         m.link(TRACO, DECK, if kit == Kit::WeakU4 { 55. } else { 40. });
-        m.link(LRA, DECK, 25.);
+        if discrete {
+            // Five independent contact paths to the row frame, parallel at equal power.
+            m.link(LRA, KEYS, 125. / 5.);
+        } else {
+            m.link(LRA, DECK, 25.);
+        }
         if kit == Kit::Stagnant {
             for j in 1..N {
                 let g = -0.5 * m.g[AIR][j];
@@ -376,6 +395,7 @@ fn replay() {
         ("design", 0.10),
     ] {
         assert!(level > 0. && level <= 0.10);
+        battery::run(name, level);
         for kit in [Kit::Stock, Kit::Weak] {
             let w = watts(low(), level, 0.15, 0.05);
             let t = Model::new(kit).steady(w).map(|x| x + 40.);

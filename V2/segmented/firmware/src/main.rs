@@ -95,7 +95,8 @@ mod app {
         enb_b: Daisy3<Output<PushPull>>, // ROW1 (ENB_B)
         enb_c: Daisy2<Output<PushPull>>, // ROW2 (ENB_C)
         trigger: Daisy10<Output<PushPull>>,
-        trigger_ticks: u8,
+        rows_ready: bool,
+        row_lockout: [u8; 5],
         corner: crate::corner::Encoder,
         rail_fault: bool,
         pot_last_cc: [u8; NUM_POTS],
@@ -338,16 +339,17 @@ mod app {
             &ccdr.clocks,
         );
         crate::midi::FAULT.store(rail_fault, core::sync::atomic::Ordering::Relaxed);
+        #[cfg(not(feature = "haptic"))]
+        let rows_ready = false;
         #[cfg(feature = "haptic")]
-        {
+        let rows_ready = {
             use stm32h7xx_hal::hal::blocking::i2c::Write;
-            for bytes in crate::clunk::PROFILE {
-                if i2c.write(0x5a, &bytes).is_err() {
-                    warn!("haptic driver unavailable");
-                    break;
-                }
+            let ok = crate::clunk::configure(|addr, data| i2c.write(addr, data).is_ok());
+            if !ok {
+                warn!("row haptics unavailable");
             }
-        }
+            ok
+        };
         let display = Some(
             Ssd1306::new(
                 I2CDisplayInterface::new_custom_address(i2c, 0x3C),
@@ -392,7 +394,8 @@ mod app {
                 enb_b,
                 enb_c,
                 trigger,
-                trigger_ticks: 0,
+                rows_ready,
+                row_lockout: [0; 5],
                 corner: crate::corner::Encoder::default(),
                 rail_fault,
                 pot_last_cc: [255u8; NUM_POTS],
@@ -510,7 +513,7 @@ mod app {
     // ── 1 kHz scan loop ───────────────────────────────────────────────────────
     #[task(
         binds = TIM2,
-        local  = [timer2, adc, adc_pins, enb_a, enb_b, enb_c, trigger,trigger_ticks, corner,rail_fault, pot_last_cc, s0, s1, s2, mux_raw, filters, velocity_filters, dynamic_baselines,
+        local  = [timer2, adc, adc_pins, enb_a, enb_b, enb_c, trigger,rows_ready, row_lockout, corner,rail_fault, pot_last_cc, s0, s1, s2, mux_raw, filters, velocity_filters, dynamic_baselines,
                   last_pitch_bend, last_vibrato_cc, led1, led2, led3, midi_rx,parser,
                   led1_off_at, led2_off_at,
                   recalibrate_show_until: u32 = 0,
@@ -732,17 +735,29 @@ mod app {
             }
         }
 
-        // Edge input to an external, independently powered one-shot driver.
-        // Merge coincident strikes and enforce at least one low scan before retrigger.
-        if *ctx.local.trigger_ticks > 0 {
-            ctx.local.trigger.set_low();
-            *ctx.local.trigger_ticks -= 1;
-        } else if pending.iter().any(|(i, e)| {
-            (*i < VOICE_KEY_A || (DRUM_SWITCH_START..NUM_SWITCHES).contains(i))
-                && matches!(e, SwitchEvent::NoteOn { .. })
-        }) {
-            ctx.local.trigger.set_high();
-            *ctx.local.trigger_ticks = 1;
+        // J11 enables a 3-to-8 decoder only between ADC scans. No I2C in this ISR.
+        if *ctx.local.rows_ready {
+            let mut rows = 0_u8;
+            for &(i, ref e) in pending.iter() {
+                if (i < VOICE_KEY_A || (DRUM_SWITCH_START..NUM_SWITCHES).contains(&i))
+                    && matches!(e, SwitchEvent::NoteOn { .. })
+                {
+                    rows |= 1 << (SWITCH_MAP[i].0 / 3);
+                }
+            }
+            // A chord can straddle scans. Coalesce per row without delaying MIDI.
+            for (r, remaining) in ctx.local.row_lockout.iter_mut().enumerate() {
+                *remaining = remaining.saturating_sub(1);
+                if *remaining == 0 && rows & (1 << r) != 0 {
+                    *remaining = 24;
+                    crate::hardware::set_row(r as u8, ctx.local.enb_a, ctx.local.enb_b, ctx.local.enb_c);
+                    cortex_m::asm::delay(480);
+                    ctx.local.trigger.set_high();
+                    cortex_m::asm::delay(480 * 4);
+                    ctx.local.trigger.set_low();
+                    cortex_m::asm::delay(480);
+                }
+            }
         }
         // ── LEDs ──────────────────────────────────────────────────────────────
         let tx_fired = ctx

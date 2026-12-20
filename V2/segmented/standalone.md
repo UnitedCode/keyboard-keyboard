@@ -2,7 +2,7 @@
 
 [Seed3 carrier](seed/README.md) · [Full wiring](README.md) · [Synth example](listen.wav) · [ARM output with silent AUX](standalone.wav) · [Pilot plan](bench.md)
 
-**Engineering build only.** The five row boards and the full-width deck retain their original outlines. See the [lower shell placement](case/README.md) for the revised harness and module heights. The rear speaker, battery, display, haptic module and headphone option mount to the case. Reserve their volumes in the actual shell before approving any order.
+**Engineering build only.** The five row boards and the full-width deck retain their original outlines. See the [lower shell placement](case/README.md) for the revised harness and module heights. The rear speaker, battery, display, haptic driver and headphone option mount to the case. The five motors mount to the row supports. Reserve their volumes in the actual shell before approving any order.
 
 ![Standalone signal and power paths](wiring.svg)
 
@@ -18,18 +18,19 @@ With the display, harness, all five strips and controller attached, start with h
 | J10 | Open for hardware speaker mute. Use a normally closed isolated jack switch here for automatic speaker mute on headphone insertion. Do not put the jack contacts in the speaker path. |
 | Headphones | Optional powered [TPA6132 board](https://pmdway.com/products/tpa6132-differential-balance-headphone-amplifier-board-with-socket) after J2, with a dual-gang audio volume control ahead of the module. Verify input reference and gain on the exact module. Bench it separately before budgeting its supply. J2 is line level. Never use J9 for headphones. |
 | J3 | Pin 1 deck 3.3 V, 2 ground, 3 SDA, 4 SCL. Fit a [128 × 64 SSD1306](https://learn.adafruit.com/monochrome-oled-breakouts/wiring-128x64-oleds) configured for 0x3C. Check module pin order and pull-ups at 400 kHz before connecting. The added lower area displays engine status and voice. |
-| J11 | Logic only. Pin 1 trigger through 1 kΩ, 2 ground. Fit the optional driver below. |
+| J11 | Logic only. Pin 1 trigger through 1 kΩ, 2 ground. Use the optional row decoder below. |
 
 The [Rust synth](firmware/src/engine.rs) handles 12 simultaneous voices, velocity, program, bend, sustain, channel volume and all-notes-off. Programs repeat triangle, pulse and saw every three numbers. Percussion uses a low oscillator and noise table. These are simple waveforms and can alias at high notes. The push encoder steps programs and requests all notes off. USB, DIN and the local keys have independent note ownership. Panel panic also sends CC123 externally. A sensor reference fault mutes the full internal mix until restart.
 
 ## Battery and power
 
-Use a single protected, enclosed, fixed 5 V module that meets the [size and heat requirements](heat/README.md). No pack is qualified. Charge separately with the pack removed and disconnected, following its manufacturer instructions. Use integral protection and a restrained, insulating tray. No raw cells, charging while playing, parallel sources or higher-voltage triggers.
+Use the [protected AC307046, independent shutdown and regulated boost](battery/README.md). Verify with bench power and a dummy pack first. Disconnect for external charging. The cell must never connect directly to J32.
 
 ```text
-fixed 5 V pack ─ fuse ─ master switch ─ J32 ─ U31 ┬─ Seed3 VIN
+AC307046 → fuse → switch → guard → boost → J32 → U31 ┬─ Seed3 VIN
                                                   └─ U32 ─ J33 ─ J8 ┬─ analog / MIDI / amp
                                                                      └─ U4 ─ deck / strips / J3
+Guard output before boost → 5 independent LRA drivers
 Seed3 I/O ─ J31 ─ 25-wire soldered loom ─ deck A1 holes
 ```
 
@@ -39,7 +40,7 @@ Use a short, keyed harness with a fuse near the source. Size the fuse for the wi
 
 ### Power and thermal screen
 
-Check the [stock shell thermal model](heat/README.md) and [qualification procedure](bench.md#closed-case-qualification) first. Keep the underside clear on a hard surface. The blocked and stagnant trials fail.
+Check the [stock shell thermal model](battery/README.md) and [qualification procedure](bench.md#closed-case-qualification) first. Keep the underside clear on a hard surface. The blocked and stagnant trials fail.
 
 The [regulated deck design](power.md) adds a buck-boost converter between the protected input and J33. U32 targets 5.155 V. Verify J8 at U4 under load. The [360 steady cases](power.tsv), [60 load steps](transient.tsv), [row estimates](row-power.tsv) and [instrument replay](monitor.txt) cover the electrical limits. The USB host contributes no power in these budgets.
 
@@ -47,9 +48,7 @@ Keep the rear monitor within 100 mW during qualification. The linear speaker mod
 
 ## Haptic option
 
-Use an [Adafruit DRV2605L breakout](https://learn.adafruit.com/adafruit-drv2605-haptic-controller-breakout/pinouts) and a [VG1036001D](https://www.vybronics.com/coin-vibration-motors/lra/v-g1036001d) 175 Hz, 2 Vrms Z-axis LRA as a trial pair. Split J3 to provide the four 3.3 V bus connections. J11 goes to IN/TRIG and ground. Only the driver outputs connect to the LRA. This replaces the earlier dual-resonance study for this trial.
-
-With the haptic feature, the firmware configures address 0x5A before the display. The [profile](firmware/src/clunk.rs) selects LRA feedback, [library 6, click 1 and external edge triggering](https://www.ti.com/lit/ds/symlink/drv2605l.pdf). Voltage and clamp bytes are provisional. Characterize and calibrate on the fixture under current limit before installation. Verify GO, diagnostic status, current, peak and RMS voltage against the actuator data. Mount on a removable bracket on the case, outside the key field. Measure all 100 baselines and repeat held chords with driver, speaker and both running. The driver may merge fast strikes. The virtual test checks register traffic and trigger timing. It cannot establish the tactile result.
+Use the [five-row fixture, driver wiring and calibration procedure](battery/README.md#row-feedback-fixture). The optional firmware now expects a bus switch at 0x70 and a logic decoder gated by J11. A single legacy breakout will fail the startup check. Keep this feature disabled on hardware until qualified.
 
 ## MIDI and virtual coverage
 

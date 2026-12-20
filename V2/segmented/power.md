@@ -1,5 +1,7 @@
 # V2 power delivery
 
+**Current input design** · [Protected cell, boost and five independent haptic drivers](battery/README.md). The following regulated deck tests retain the original 5 V supply and 150 mA deck haptic load as a comparison. The five drivers now draw from the switched, guarded battery branch upstream of the boost.
+
 [Carrier PCB](seed/seed.kicad_pcb) · [Schematic](seed/seed.kicad_sch) · [Wiring](wiring.svg) · [Reproduce](verify.md) · [Bench checks](bench.md)
 
 The speaker, sensor rows, display and haptics now have their own regulated supply from **U32 on the Seed3 carrier**. With the previous direct feed, losses in the protection path and harness left 52 mV above the [TSR 1-2433 minimum input of 4.75 V](https://www.tracopower.com/model/tsr-1-2433). The new design targets at least 250 mV at steady load and 150 mV through a fast load step. These are project targets.
@@ -55,12 +57,12 @@ The model steps deck current between 0.30 and 0.70 A in 2 µs. The upper step ex
 | Trial | Direct at 5 V | Regulated at 5 V | Low pack with accessory |
 |---|---:|---:|---:|
 | Standalone ARM capture | 4.8054 V | 5.1338 V | 5.0364 V |
-| Moving keys, AUX and DIN with fault | 4.8054 V | 5.1338 V | 5.0364 V |
+| Moving keys, AUX and DIN with fault | 4.8055 V | 5.1338 V | 5.0364 V |
 | USB software bus with DIN, AUX and all nine chord groups | — | — | 5.0363 V |
 
 Both ARM runs first sampled the ADC at 105.16 ms and triggered the first haptic pulse near 199 ms. The USB bench used sustained haptic and accessory loads and peaked at 25.80 mW speaker power over a 48-frame window.
 
-The orange (old sensors and direct feed) and green (XL40L and U32) curves use the same recorded performance and 5 V input. The blue curve adds 50 mA of accessory load and uses a 4.75 V source with the low feedback setpoint. The colored intervals represent nine 15 ms load pulses. The curves show the steady operating point for each audio window, assuming the supply has already settled. Use the separate ramp and step tests for faster behavior.
+The orange (old sensors and direct feed) and green (XL40L and U32) curves use the same recorded performance and 5 V input. The blue curve adds 50 mA of accessory load and uses a 4.75 V source with the low feedback setpoint. Overlapping 15 ms row windows are merged for the historical comparison. The protected branch replay counts each active row separately. The curves show the steady operating point for each audio window, assuming the supply has already settled. Use the separate ramp and step tests for faster behavior.
 
 [Row voltage estimates](row-power.tsv) use actual sensor counts and routed flex lengths with 20 mm added for terminations and slack. The calculation assumes 0.25 mm × 35 µm conductors, hot copper resistivity 0.022 Ω mm²/m, 50 mΩ per termination, two parallel supplies and four returns. It reserves 2% low U4 output, 25 mV ripple, 25 mV deck loss and 40 mΩ row loss. Row 5 reaches 3.1765 V minimum with a 2.67 mV return offset. Confirm flex gauge, reference shifts and noise at the farthest sensors with the converter switching.
 

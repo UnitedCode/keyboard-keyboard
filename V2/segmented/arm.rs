@@ -1,4 +1,5 @@
 #[path = "firmware/src/clunk.rs"]
+#[allow(dead_code)]
 mod clunk;
 #[path = "oled64.rs"]
 mod oled64;
@@ -14,6 +15,8 @@ struct Rack {
     net: Network,
     oled: Oled,
     config: usize,
+    selected: u8,
+    fired: Vec<usize>,
     start: u64,
     first_adc: Option<u64>,
     moving: bool,
@@ -42,6 +45,16 @@ impl Carrier for Rack {
             self.addr = a;
         }
         let high = g[1] & (1 << 5) != 0;
+        if self.trigger {
+            assert_eq!(
+                self.fired.last(),
+                Some(&a.0),
+                "address changed during click"
+            );
+        } else if high {
+            assert!(a.0 < 5 && t - self.changed >= 500);
+            self.fired.push(a.0);
+        }
         if self.trigger != high {
             self.edges.push((t, high));
             self.trigger = high;
@@ -49,8 +62,19 @@ impl Carrier for Rack {
         [(0, 0); 11]
     }
     fn i2c_write(&mut self, b: u8, a: u8, bytes: &[u8]) -> std::result::Result<(), Error> {
+        let n = clunk::PROFILE.len();
+        if (b, a) == (1, 0x70) {
+            assert_eq!(self.config % n, 0);
+            self.selected = if self.config == 5 * n {
+                0
+            } else {
+                1 << (self.config / n)
+            };
+            assert_eq!(bytes, [self.selected]);
+            return Ok(());
+        }
         if (b, a) == (1, 0x5a) {
-            if clunk::PROFILE.get(self.config).map(|x| x.as_slice()) != Some(bytes) {
+            if self.selected != 1 << (self.config / n) || clunk::PROFILE[self.config % n] != bytes {
                 return Err("unexpected haptic register write".into());
             }
             self.config += 1;
@@ -199,7 +223,39 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
         report,
         "Stereo mean output RMS {rms:.5} FS, AUX 440 Hz present = {moving}"
     )?;
-    assert_eq!(d.config, clunk::PROFILE.len());
+    assert_eq!(d.config, 5 * clunk::PROFILE.len());
+    assert_eq!(d.selected, 0);
+    assert!((0..5).all(|r| d.fired.contains(&r)));
+    // Derive expected rows from the physical channel tables and independent
+    // key stimulus. The two voices on a single row must produce one edge.
+    let mut chords = std::collections::BTreeMap::new();
+    for r in 0..5 {
+        let channels = fs::read_to_string(format!("segmented/row-{}/channels.tsv", r + 1))?;
+        for line in channels.lines().skip(1) {
+            let key: usize = line.split('\t').nth(3).unwrap().parse()?;
+            if !(71..=80).contains(&key) {
+                *chords.entry(strike(key) as u64).or_insert(0u8) |= 1 << r;
+            }
+        }
+    }
+    assert_eq!(chords.len(), 9);
+    let mut observed = vec![];
+    let mut start = 0;
+    for (&r, pair) in d.fired.iter().zip(d.edges.chunks_exact(2)) {
+        if pair[0].0 - start > 10_000_000 {
+            observed.push(0u8);
+            start = pair[0].0;
+        }
+        let mask = observed.last_mut().unwrap();
+        assert_eq!(*mask & (1 << r), 0, "double click on row {}", r + 1);
+        *mask |= 1 << r;
+    }
+    assert_eq!(observed, chords.into_values().collect::<Vec<_>>());
+    writeln!(
+        report,
+        "J11 physical rows (1-based) {:?}",
+        d.fired.iter().map(|r| r + 1).collect::<Vec<_>>()
+    )?;
     let peak = |frames: &[[f32; 2]]| {
         frames
             .iter()
@@ -295,7 +351,7 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
         d.edges.len() >= 18
             && d.edges
                 .chunks_exact(2)
-                .all(|e| e[0].1 && !e[1].1 && (900000..1100000).contains(&(e[1].0 - e[0].0)))
+                .all(|e| e[0].1 && !e[1].1 && (1000..50000).contains(&(e[1].0 - e[0].0)))
     );
     let mut expected = vec![];
     for &k in &SWITCH_TO_NOTE[..70] {
