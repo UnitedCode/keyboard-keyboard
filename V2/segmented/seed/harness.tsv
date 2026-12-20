@@ -34,8 +34,8 @@ J31	deck_A1_pad	seed_pin	net
 33	-	-	NC
 34	-	-	NC
 35	-	-	NC
-36	-	-	NC
-37	-	-	NC
+36	-	36	USB_DM via J34.2 only - no J31 wire
+37	-	37	USB_DP via J34.1 only - no J31 wire
 38	-	38	Seed 3V3 output - insulate, no wire
 39	-	39	VIN - omit wire, deck powered via J33 to J8
 40	40	40	GND

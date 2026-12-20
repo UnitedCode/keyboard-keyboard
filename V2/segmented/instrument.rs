@@ -1,5 +1,5 @@
 //! Five strips, control deck, Seed carrier and rear power board.
-use circuit_workbench::{electrical::rc_pair, netlist::Graph, Result};
+use circuit_workbench::{Result, electrical::rc_pair, netlist::Graph};
 use std::{env, fmt::Write, fs};
 #[path = "firmware/src/constants.rs"]
 #[allow(dead_code)]
@@ -196,12 +196,12 @@ impl Network {
 }
 fn main() -> Result<()> {
     let dir = env::args().nth(1).ok_or("missing export directory")?;
-    let boards = (1..=8)
+    let boards = (1..=9)
         .map(|i| Graph::xml(&fs::read_to_string(format!("{dir}/n{i}.xml"))?))
         .collect::<Result<Vec<_>>>()?;
     let cables = [0, 1, 2, 3, 4];
     let n = connect(&boards, cables, false)?;
-    let rear_report = rear::verify(&boards[7], &boards[5], &boards[6])?;
+    let rear_report = rear::verify(&boards[8], &boards[7], &boards[5], &boards[6])?;
     magnetic::check(&boards[5], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])?;
     magnetic::bus(&boards[5])?;
     assert!(magnetic::check(&boards[5], [1, 0, 2, 3, 4, 5, 6, 7, 8, 9]).is_err());
@@ -378,7 +378,10 @@ fn bench(mut n: Network, g: &Graph, mut report: String) -> Result<()> {
     ] {
         screen(remote.clone(), stroke, noise, false)?;
     }
-    writeln!(report,"Remote Seed, J31 verified, reversed harness rejected, +60 pF per return. Chords, gain endpoints with ±5% field variation and pickup each 100 paired, weak 0, no strays or stuck keys.")?;
+    writeln!(
+        report,
+        "Remote Seed, J31 verified, reversed harness rejected, +60 pF per return. Chords, gain endpoints with ±5% field variation and pickup each 100 paired, weak 0, no strays or stuck keys."
+    )?;
     n.harness_pf = 60.;
     fs::write("segmented/rotation.tsv", rotation::sweep(n.clone()))?;
     for (i, &(b, s, _)) in POT_MAP.iter().enumerate() {
@@ -513,8 +516,15 @@ fn bench(mut n: Network, g: &Graph, mut report: String) -> Result<()> {
     for (hi, lo) in [(0, 0), (2048, 2048), (4095, 4095), (3600, 0)] {
         assert!(!corner::rails_valid(hi, lo));
     }
-    writeln!(report,"EC11 remote, bounce and invalid jumps, steps {steps:?}, {presses} panic. Four invalid rail patterns rejected.")?;
-    let deck=format!("V2 trigger\nVin pin 0 PULSE(0 3.3 1u 10n 10n 10u 30u)\nR12 pin trig {}\nR13 trig 0 {}\nRin trig 0 1meg\nClead trig 0 200p\n.end",g.value("R12")?,g.value("R13")?);
+    writeln!(
+        report,
+        "EC11 remote, bounce and invalid jumps, steps {steps:?}, {presses} panic. Four invalid rail patterns rejected."
+    )?;
+    let deck = format!(
+        "V2 trigger\nVin pin 0 PULSE(0 3.3 1u 10n 10n 10u 30u)\nR12 pin trig {}\nR13 trig 0 {}\nRin trig 0 1meg\nClead trig 0 200p\n.end",
+        g.value("R12")?,
+        g.value("R13")?
+    );
     let tr = spice::solve(&deck, "tran 10n 20u", &["time", "v(trig)"])?;
     let v = |t: f64| tr.vectors["v(trig)"][tr.vectors["time"].partition_point(|x| *x < t)];
     assert!(v(3e-6) > 3. && v(14e-6) < 0.1);
@@ -601,6 +611,21 @@ fn harness(deck: &Graph, carrier: &Graph, reverse: bool) -> Result<String> {
             carrier.connected(&a, &b)?;
             assert_eq!(carrier.nets[carrier.net(&a)?].len(), 2);
             writeln!(map, "38\t-\t38\tSeed 3V3 output - insulate, no wire")?;
+            continue;
+        }
+        if matches!(i, 36 | 37) {
+            let (net, pad) = if i == 36 {
+                ("USB_DM", 2)
+            } else {
+                ("USB_DP", 1)
+            };
+            if !unused || !carrier.net(&b)?.starts_with("unconnected-") {
+                return Err("USB pair must bypass J31 and deck".into());
+            }
+            pin(carrier, &a, net)?;
+            carrier.connected(&a, &format!("J34.{pad}"))?;
+            assert_eq!(carrier.nets[net].len(), 2);
+            writeln!(map, "{i}\t-\t{i}\t{net} via J34.{pad} only - no J31 wire")?;
             continue;
         }
         if unused {

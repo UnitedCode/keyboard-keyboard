@@ -1,14 +1,53 @@
-case	CC1_V	CC2_V	BUS_V	already_on	NC_closed	gate
-unplug	0	0	0	true	true	off
-default	0.61	0	5	false	true	off
-1.5A	0	1.16	5	false	true	off
-downgrade	1.16	0	5	true	true	off
-3A	1.31	0	4.75	false	true	enable
-flip	0	1.31	5.5	false	true	enable
-droop	0	1.7	4.35	true	true	enable
-start_low	0	1.7	4.35	false	true	off
-collapse	1.7	0	4	true	true	off
-overvoltage	1.7	0	6	true	true	off
-wrong_9V	0	1.7	9	false	true	off
-wrong_12V	1.7	0	12	false	true	off
-trip_or_open	1.7	0	5	true	false	off
+case	CC1_V	CC2_V	BUS_V	already_on	NC_closed	R74_fitted	J69_closed	gate	amber_mA_Vf2
+unplug	0	0	0	true	true	true	false	off	0.000
+unplug	0	0	0	true	true	false	false	off	0.000
+unplug	0	0	0	true	true	false	true	off	0.000
+unplug	0	0	0	true	true	true	true	off	0.000
+default	0.61	0	5	false	true	true	false	off	1.364
+default	0.61	0	5	false	true	false	false	off	0.000
+default	0.61	0	5	false	true	false	true	off	1.364
+default	0.61	0	5	false	true	true	true	off	1.364
+1.5A	0	1.16	5	false	true	true	false	off	1.364
+1.5A	0	1.16	5	false	true	false	false	off	0.000
+1.5A	0	1.16	5	false	true	false	true	off	1.364
+1.5A	0	1.16	5	false	true	true	true	off	1.364
+downgrade	1.16	0	5	true	true	true	false	off	1.364
+downgrade	1.16	0	5	true	true	false	false	off	0.000
+downgrade	1.16	0	5	true	true	false	true	off	1.364
+downgrade	1.16	0	5	true	true	true	true	off	1.364
+3A	1.31	0	4.75	false	true	true	false	enable	0.000
+3A	1.31	0	4.75	false	true	false	false	off	0.000
+3A	1.31	0	4.75	false	true	false	true	enable	0.000
+3A	1.31	0	4.75	false	true	true	true	enable	0.000
+flip	0	1.31	5.5	false	true	true	false	enable	0.000
+flip	0	1.31	5.5	false	true	false	false	off	0.000
+flip	0	1.31	5.5	false	true	false	true	enable	0.000
+flip	0	1.31	5.5	false	true	true	true	enable	0.000
+droop	0	1.7	4.35	true	true	true	false	enable	0.000
+droop	0	1.7	4.35	true	true	false	false	off	0.000
+droop	0	1.7	4.35	true	true	false	true	enable	0.000
+droop	0	1.7	4.35	true	true	true	true	enable	0.000
+start_low	0	1.7	4.35	false	true	true	false	off	1.068
+start_low	0	1.7	4.35	false	true	false	false	off	0.000
+start_low	0	1.7	4.35	false	true	false	true	off	1.068
+start_low	0	1.7	4.35	false	true	true	true	off	1.068
+collapse	1.7	0	4	true	true	true	false	off	0.909
+collapse	1.7	0	4	true	true	false	false	off	0.000
+collapse	1.7	0	4	true	true	false	true	off	0.909
+collapse	1.7	0	4	true	true	true	true	off	0.909
+overvoltage	1.7	0	6	true	true	true	false	off	1.818
+overvoltage	1.7	0	6	true	true	false	false	off	0.000
+overvoltage	1.7	0	6	true	true	false	true	off	1.818
+overvoltage	1.7	0	6	true	true	true	true	off	1.818
+wrong_9V	0	1.7	9	false	true	true	false	off	3.182
+wrong_9V	0	1.7	9	false	true	false	false	off	0.000
+wrong_9V	0	1.7	9	false	true	false	true	off	3.182
+wrong_9V	0	1.7	9	false	true	true	true	off	3.182
+wrong_12V	1.7	0	12	false	true	true	false	off	4.545
+wrong_12V	1.7	0	12	false	true	false	false	off	0.000
+wrong_12V	1.7	0	12	false	true	false	true	off	4.545
+wrong_12V	1.7	0	12	false	true	true	true	off	4.545
+trip_or_open	1.7	0	5	true	false	true	false	off	1.364
+trip_or_open	1.7	0	5	true	false	false	false	off	0.000
+trip_or_open	1.7	0	5	true	false	false	true	off	1.364
+trip_or_open	1.7	0	5	true	false	true	true	off	1.364

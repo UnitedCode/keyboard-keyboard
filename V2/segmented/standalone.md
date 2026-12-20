@@ -27,16 +27,17 @@ The [Rust synth](firmware/src/engine.rs) handles 12 simultaneous voices, velocit
 
 ## USB-C power
 
-Use the [rear board](rear/README.md) and a regulated 5 V source advertising 3 A through a C-to-C cable.
+Plug into the [recessed inlet](inlet/README.md) with the [rear board](rear/README.md) and a regulated 5 V source advertising 3 A through a C-to-C cable.
 
 ```text
 J60 → F60 → U60 → J62 → S13V20F5 ┬─ J32 → U31 ┬─ Seed3 VIN
                                  │             └─ U32 → J33 → J8 → deck and rows
                                  └─ J40 → U40–49 → ten floating motor pairs
+J60 USB data → D65 → J70 → J34 → Seed3 USB1
 Seed3 I/O → J31 → 25-wire soldered loom → deck A1 holes
 ```
 
-[Seed3 documentation, pp. 10–11](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10) permits USB and VIN together on the module. USB alone can keep the processor running after the deck shuts down. For the assembled prototype turn on instrument power before attaching USB and unplug USB before removing instrument power. Until backfeed tests pass, use the isolated carrier for USB development. A firmware mute alone cannot stop current through unpowered I/O. Never apply the wider module VIN range to J32.
+Use J60 alone. The switch bypass R74 is installed by default. Keep the onboard Seed socket empty. Steady amber indicates that the protected rail is unavailable with input present. Check the source first. Confirm [Seed3 pin functions](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=6) and test for data-line backfeed with power inhibited. Never apply the wider module VIN range to J32.
 
 ### Power and thermal screen
 
@@ -58,6 +59,6 @@ Use the [routed deck and Hall interference checks](controller/README.md) and [ca
 
 ## MIDI and virtual coverage
 
-The panel drives DIN and, with the USB feature, the USB-C MIDI port. DIN input now parses channel messages and running status into local voices. No MIDI thru loop. USB implements the [USB MIDI 2.0 class](https://www.usb.org/sites/default/files/USB%20MIDI%20v2_0.pdf) with a legacy alternate setting and one bidirectional UMP group. The implementation covers note on/off, control, program and pitch bend. Internal controls retain 7-bit velocity and 14-bit pitch resolution. The [UMP stream handler](https://amei.or.jp/midistandardcommittee/MIDI2.0/MIDI2.0-DOCS/M2-104-UM_v1-1-1_UMP_and_MIDI_2-0_Protocol_Specification.pdf#page=32) answers endpoint, identity, name, product instance, configuration and function block queries. MIDI-CI, JR timestamps, per-note controllers and SysEx remain outside the implementation. The legacy DIN sockets carry MIDI 1.0 only. Budget up to 500 mA of host power for the Seed3 on USB even with the instrument powered. Verify actual current sharing and suspend draw. Use assigned USB and MIDI identifiers before distribution. The development pair is a placeholder.
+The panel drives DIN and, with the USB feature, the USB-C MIDI port. DIN input now parses channel messages and running status into local voices. No MIDI thru loop. USB implements the [USB MIDI 2.0 class](https://www.usb.org/sites/default/files/USB%20MIDI%20v2_0.pdf) with a legacy alternate setting and one bidirectional UMP group. The implementation covers note on/off, control, program and pitch bend. Internal controls retain 7-bit velocity and 14-bit pitch resolution. The [UMP stream handler](https://amei.or.jp/midistandardcommittee/MIDI2.0/MIDI2.0-DOCS/M2-104-UM_v1-1-1_UMP_and_MIDI_2-0_Protocol_Specification.pdf#page=32) answers endpoint, identity, name, product instance, configuration and function block queries. MIDI-CI, JR timestamps, per-note controllers and SysEx remain outside the implementation. The legacy DIN sockets carry MIDI 1.0 only. The USB 2.0 configuration reports bus power with a 500 mA descriptor field. The independent hardware detector requires a 3 A Type-C advertisement for the instrument. Validate attach, host current and suspend behavior. Use assigned USB and MIDI identifiers before distribution. The development pair is a placeholder.
 
-[Reproduce tests](verify.md). The ARM run uses a Rev4 proxy and the actual seven KiCad netlists. [Daisy documents pin compatibility](https://docs.daisy.audio/hardware/Seed3/) and [the same audio configuration](https://community.daisy.audio/t/seed3-is-here/9440?page=2). The virtual board lacks the Seed3 codec and USB peripheral model. A separate software USB bus exercises the compiled class logic. The [musical example](listen.wav) uses the production synth on the host with panel, DIN and UMP events. Only [this other capture](standalone.wav) comes from executing the ARM image. No physical prototype measurements are claimed.
+[Reproduce tests](verify.md). The ARM run uses a Rev4 proxy and the seven core and carrier netlists. The two new power-path netlists are checked separately. [Daisy documents pin compatibility](https://docs.daisy.audio/hardware/Seed3/) and [the same audio configuration](https://community.daisy.audio/t/seed3-is-here/9440?page=2). The virtual board lacks the Seed3 codec and USB peripheral model. A separate software USB bus exercises the compiled class logic. The [musical example](listen.wav) uses the production synth on the host with panel, DIN and UMP events. Only [this other capture](standalone.wav) comes from executing the ARM image. No physical prototype measurements are claimed.

@@ -141,14 +141,13 @@ mod app {
         let usb_link = ();
         #[cfg(feature = "usb")]
         let usb_link = {
-            let pins = system.internal_usb.take().unwrap();
-            crate::usb::init(stm32h7xx_hal::usb_hs::USB2::new(
-                device.OTG2_HS_GLOBAL,
-                device.OTG2_HS_DEVICE,
-                device.OTG2_HS_PWRCLK,
-                pins.dm.into_alternate(),
-                pins.dp.into_alternate(),
-                ccdr.peripheral.USB2OTG,
+            crate::usb::init(stm32h7xx_hal::usb_hs::USB1::new(
+                device.OTG1_HS_GLOBAL,
+                device.OTG1_HS_DEVICE,
+                device.OTG1_HS_PWRCLK,
+                system.gpio.daisy29.take().unwrap().into_alternate::<12>(),
+                system.gpio.daisy30.take().unwrap().into_alternate::<12>(),
+                ccdr.peripheral.USB1OTG,
                 &ccdr.clocks,
             ))
         };

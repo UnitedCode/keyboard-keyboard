@@ -244,45 +244,63 @@ pub fn block([x, y, z]: P) -> Solid {
             .to_vec(),
     )
 }
-/// Panel DIN keepout, in a frame with +Z pointing out of the enclosure.
-/// The rear cylinder includes the solder tabs. The flange and rim are
-/// separate solids in one placement. Verify the actual purchased socket.
+/// Photo-scale envelopes, +Z faces the cable. At -90 degrees about X,
+/// positive local Y points down. Contact marks do not define pin numbering.
 pub fn din() -> Vec<Solid> {
-    let mut barrel = loft(
-        [-22., -1.5]
+    let nickel = [0.69, 0.70, 0.68];
+    let black = [0.08, 0.08, 0.09];
+    let round = |x: f64, y: f64, rad: f64, z0: f64, z1: f64, tint: P| {
+        let mut part = loft(
+            [z0, z1]
+                .map(|z| {
+                    (0..40)
+                        .map(|i| {
+                            let (s, c) = (std::f64::consts::TAU * i as f64 / 40.).sin_cos();
+                            [x + rad * c, y + rad * s, z]
+                        })
+                        .collect()
+                })
+                .to_vec(),
+        );
+        part.tint = Some(tint);
+        part
+    };
+    // Convex envelope of the two screw ears and the central collar.
+    let mut flange = loft(
+        [-1.5, 0.]
             .map(|z| {
-                (0..48)
+                (0..64)
                     .map(|i| {
-                        let (s, c) = (i as f64 * std::f64::consts::TAU / 48.).sin_cos();
-                        [9. * c, 9. * s, z]
+                        let (s, c) = (std::f64::consts::TAU * i as f64 / 64.).sin_cos();
+                        let (x, r) = if 10.8 * c.abs() + 2.6 > 8.55 {
+                            (10.8 * c.signum(), 2.6)
+                        } else {
+                            (0., 8.55)
+                        };
+                        [x + r * c, r * s, z]
                     })
                     .collect()
             })
             .to_vec(),
     );
-    barrel.tint = Some([0.08, 0.09, 0.11]);
-    let mut flange = block([32., 20., 1.5]);
-    for p in &mut flange.points {
-        p[0] -= 16.;
-        p[1] -= 10.;
-        p[2] -= 1.5;
+    flange.tint = Some(nickel);
+    let mut out = vec![
+        round(0., 0., 7.7, -22., -1.5, black),
+        flange,
+        round(0., 0., 7.6, 0., 0.25, nickel),
+        round(0., 0., 6.95, 0.25, 0.5, black),
+        round(0., 0., 5.65, 0.5, 0.65, [0.17, 0.17, 0.18]),
+    ];
+    for x in [-10.8, 10.8] {
+        out.push(round(x, 0., 1.95, 0., 0.90, black));
     }
-    flange.tint = Some([0.14, 0.15, 0.17]);
-    let mut rim = loft(
-        [0., 0.65]
-            .map(|z| {
-                (0..48)
-                    .map(|i| {
-                        let (s, c) = (i as f64 * std::f64::consts::TAU / 48.).sin_cos();
-                        [8. * c, 8. * s, z]
-                    })
-                    .collect()
-            })
-            .to_vec(),
-    );
-    rim.tint = Some([0.32, 0.34, 0.36]);
-    vec![barrel, flange, rim]
+    for i in 0..5 {
+        let (s, c) = (i as f64 * std::f64::consts::FRAC_PI_4).sin_cos();
+        out.push(round(3.5 * c, 3.5 * s, 0.85, 0.65, 0.72, [0.015; 3]));
+    }
+    out
 }
+
 pub fn speaker() -> Solid {
     loft(
         [(25., 0.), (25., 2.), (14., 10.), (14., 16.)]

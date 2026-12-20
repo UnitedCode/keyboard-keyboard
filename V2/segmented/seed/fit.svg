@@ -149,6 +149,9 @@
 <rect transform="translate(194.48 51.6) rotate(-0)" x="0.24" y="-0.32" width="0.54" height="0.64" fill="#c78c47"/>
 <rect transform="translate(192.81 50.1) rotate(-0)" x="-0.78" y="-0.32" width="0.54" height="0.64" fill="#c78c47"/>
 <rect transform="translate(192.81 50.1) rotate(-0)" x="0.24" y="-0.32" width="0.54" height="0.64" fill="#c78c47"/>
+<rect transform="translate(101.5 56.388) rotate(-0)" x="-1.2" y="-0.7" width="2.4" height="1.4" fill="#c78c47"/>
+<rect transform="translate(101.5 56.388) rotate(-0)" x="-1.2" y="1.84" width="2.4" height="1.4" fill="#c78c47"/>
+<rect transform="translate(101.5 56.388) rotate(-0)" x="2" y="0.5700000000000001" width="2.4" height="1.4" fill="#c78c47"/>
 </g>
 <text x="54" y="66" text-anchor="middle">Seed3</text><text x="110" y="78" text-anchor="middle">J31   /   To control deck</text>
 <text x="20" y="102">51.816 mm overall depth with tab   •   3 mm corner radii   •   Keep clear of both 3.5 mm guides</text>

@@ -105,9 +105,11 @@ fn main() {
     let mut misses = 0;
     let mut drawing = template::start();
     frame::verify();
-    for i in [6, 1, 2, 3, 4, 5, 7, 8] {
+    for i in [6, 1, 2, 3, 4, 5, 7, 8, 9] {
         let root = "segmented";
-        let d = if i == 8 {
+        let d = if i == 9 {
+            "inlet".to_string()
+        } else if i == 8 {
             "rear".to_string()
         } else if i == 7 {
             "seed".to_string()

@@ -23,13 +23,13 @@ Measured from the [Mod Mmm KiCad board](https://github.com/dcpedit/mod-mmm/blob/
 | J31 pin 1 | (55.23, 26.27), front, 2×20 wired lands, pitch 2.54 mm |
 | J32 and J33 pin 1 | (106.23, 11.01) and (139.23, 11.01). Both positive. J33 moved 10 mm right from the direct feed. |
 
-The [scale print](fit.svg) uses all 16 perimeter elements and 86 holes. Check the 100 mm scale first. The reference uses a different microcontroller. Dry-fit the actual Seed, USB-C plug, reset access, solder tails and loom with strain relief. The H1/H2 footprint assumes narrow insulating guides up to 4.5 mm OD. The USB silk outline was trimmed where it crossed the board edge. The lower-case USB gauge clears in simulation. Verify the actual plug and lid.
+The [scale print](fit.svg) uses all 16 perimeter elements and 86 holes. Check the 100 mm scale first. The reference uses a different microcontroller. Dry-fit the actual Seed, USB-C plug, reset access, solder tails and loom with strain relief. The H1/H2 footprint assumes narrow insulating guides up to 4.5 mm OD. The USB silk outline was trimmed where it crossed the board edge. The lower-case service gauge cleared before the inlet was installed in simulation. The [plug-in inlet](../inlet/README.md) now occupies the recess. Wire J70 directly to J34, 1 D+, 2 D−, 3 GND. No raw VBUS. Keep the Seed socket empty.
 
 ## Harness and test
 
 Leave the tall IDC header out. Direct-solder **25 wires** to the same numbered deck holes. Use 2–20, 22–26 and 40. The deck pattern cannot accept an IDC plug. Insulate all other ends separately, including 38 (module 3.3 V) and 39 (protected VIN). Keep both ground returns. Check pin numbers with a fixture and clamp the harness. This differs from the original Mod Mmm FFC and the earlier 26-wire V2 cable.
 
-**J32 is the only instrument input.** Its switched, fused 5 V goes through U31 to the Seed3 and U32. U32 supplies J33 at 5.155 V nominal. Connect J33 only to the deck J8. Use pad 1 positive and pad 2 ground at both ends. J32 and J33 have identical housings. Label and restrain the harnesses before installation. Feeding J33 would bypass U31. Make no connection to raw cells.
+**J32 is the only carrier power input.** Its switched, fused 5 V goes through U31 to the Seed3 and U32. U32 supplies J33 at 5.155 V nominal. Connect J33 only to the deck J8. Use pad 1 positive and pad 2 ground at both ends. J32 and J33 have identical housings. Label and restrain the harnesses before installation. Feeding J33 would bypass U31. Make no connection to raw cells.
 
 The [network runner](../instrument.rs) verifies the five flex pin maps, J31 wiring, J32, U31, U32, C31–37, R31–32, J33 and the deck supply landing against KiCad exports. The remote model adds 60 pF to each analog return. Measure signal settling, common impedance, I²C rise time, audio noise and the separate J8 voltage drop on the assembled harness.
 

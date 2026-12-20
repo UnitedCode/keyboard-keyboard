@@ -1,6 +1,6 @@
 # V2 power delivery
 
-**Current input design** · [Protected cell, boost and ten independently triggered haptic drivers](battery/README.md). The following regulated deck tests retain the original 5 V supply and 150 mA deck haptic load as a comparison. The ten drivers now draw from the switched, guarded battery branch upstream of the boost.
+**Current input design** · [Recessed USB-C, protected power and ten haptic drivers](rear/qualification.md). J60 supplies all loads. The old cell and boost studies below are historical controls. J40 draws from the regulated S13 output.
 
 [Carrier PCB](seed/seed.kicad_pcb) · [Schematic](seed/seed.kicad_sch) · [Wiring](wiring.svg) · [Reproduce](verify.md) · [Bench checks](bench.md)
 

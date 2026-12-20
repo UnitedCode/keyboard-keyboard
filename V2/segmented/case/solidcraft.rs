@@ -34,6 +34,7 @@ fn boards(tmp: &Path, parts: &Path) {
         "controller",
         "seed",
         "rear",
+        "inlet",
     ] {
         if d == "seed" && reuse_seed {
             continue;
@@ -180,6 +181,12 @@ fn cable(path: &[P]) -> Solid {
     }
     loft(rings)
 }
+// Rear view reverses assembly X. Heights reference the outer seam at 15.18 mm.
+const MIDI_CENTERS: [(&str, P); 2] = [
+    ("MIDI OUT", [25.4, 111.2, 24.9]),
+    ("MIDI IN", [-25.4, 111.2, 24.9]),
+];
+
 fn parts_list(parts: &Path) -> Vec<Part> {
     let mut list = Vec::new();
     let mut add = |file: &str, label: &str, at: P, tilt: f64, upper: bool| {
@@ -212,10 +219,23 @@ fn parts_list(parts: &Path) -> Vec<Part> {
     }
     save(parts, "COM-09151", vec![speaker()]);
     add("COM-09151", "COM-09151 grille", [159., 60., 0.5], 0., false);
-    add("rear", "Rear power and audio", [84., 103., 8.], 0., false);
+    add(
+        "rear",
+        "Protected power and audio",
+        [84., 103., 8.],
+        0.,
+        false,
+    );
+    add(
+        "inlet",
+        "Recess USB-C power and MIDI",
+        [-126.6, 106.2, 7.05],
+        0.,
+        false,
+    );
     save(parts, "DIN-180", din());
-    for (x, name) in [(-20., "MIDI IN"), (30.8, "MIDI OUT")] {
-        add("DIN-180", name, [x, 104., 17.], -90., false);
+    for (name, center) in MIDI_CENTERS.into_iter().rev() {
+        add("DIN-180", name, center, -90., false);
     }
     let mut motor = block([9., 9., 2.8]);
     for p in &mut motor.points {
@@ -258,7 +278,7 @@ fn parts_list(parts: &Path) -> Vec<Part> {
         save(parts, &key, vec![cable(&path)]);
         add(&key, &key, path[0], 0., true);
     }
-    assert_eq!(list.len(), 33);
+    assert_eq!(list.len(), 34);
     list
 }
 fn assemble(case: &Path, dest: &Path, parts: &Path, tmp: &Path) {
@@ -460,6 +480,26 @@ fn fixtures(list: &[Part], parts: &Path, tmp: &Path) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn midi_mounts_follow_donor_photo_above_seam() {
+        let [(out, left), (input, right)] = MIDI_CENTERS;
+        assert_eq!((out, input), ("MIDI OUT", "MIDI IN"));
+        let scale = (1275.3 - 1057.0) / 50.8;
+        assert!((left[0] - right[0] - 50.8).abs() < 0.01);
+        for ([x, y, z], center, seam) in [(left, 964.4, 1005.5), (right, 969.4, 1011.5)] {
+            assert!((z - 15.18 - (seam - center) / scale).abs() < 0.25);
+            assert!(z - 8.55 > 15.38 && z + 8.55 < 34.68);
+            assert!((y - 1.5 - 109.7).abs() < 0.01);
+            for (source, depth) in [
+                (include_str!("../rear/panels.json"), "108"),
+                (include_str!("../rear/donor.json"), "105.9"),
+                (include_str!("../rear/check-fit.json"), "112.3"),
+            ] {
+                let compact: String = source.split_whitespace().collect();
+                assert!(compact.contains(&format!("[{x},{depth},{z}]")));
+            }
+        }
+    }
     #[test]
     fn references_leave_quoted_text_intact() {
         let mut out = String::new();

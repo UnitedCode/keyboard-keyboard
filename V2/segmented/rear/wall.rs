@@ -38,7 +38,8 @@ fn main() {
         .map(|s| {
             let mut nums = s.split_whitespace().map(|n| n.parse::<f64>().unwrap());
             let mut p: Point = std::array::from_fn(|_| nums.next().unwrap());
-            p[2] -= 1001.62;
+            // Remove the 1000 mm offset, 1.615 mm KiCad STL fixture height and 1.62 mm case datum.
+            p[2] -= 1003.235;
             p
         })
         .collect();
@@ -51,7 +52,6 @@ fn main() {
     let mut out=String::from("ref\tx_mm\tz_mm\tbore_mm\trequired_diameter_mm\tprobe_extra_mm\tangles\twall_hits\tmin_depth_mm\n");
     let mut ok = true;
     for (id, x, z, bore, plug) in [
-        ("J60", 96., 10.9, 13., 10.0_f64.hypot(5.4 + 1.)),
         ("J64", 162.3, 12.1, 10., 8.5),
         ("J65", 185.3, 12.1, 10., 8.5),
     ] {

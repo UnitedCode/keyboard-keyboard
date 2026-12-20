@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 736" width="1140" height="736" role="img" aria-labelledby="title desc">
 <title id="title">Keyboard Keyboard V2 standalone wiring</title>
-<desc id="desc">A protected USB-C supply feeds the Seed3 carrier and haptics. Its protected output feeds the deck. Five row ribbons connect to the deck, along with the display, ten onboard haptic drivers, MIDI and speaker.</desc>
+<desc id="desc">One recessed USB-C port carries MIDI data and feeds the Seed3 carrier and haptics. Its protected output feeds the deck. Five row ribbons connect to the deck, along with the display, ten onboard haptic drivers, MIDI and speaker.</desc>
 <style>
 text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 .head {font-size:28px;font-weight:bold}
@@ -29,15 +29,15 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <rect x="38" y="503" width="220" height="69" rx="8"/>
 <rect x="38" y="586" width="220" height="69" rx="8"/>
 </g>
-<text x="54" y="130" class="b">J60 USB-C</text><text x="54" y="158">5 V · 3 A source</text><text x="54" y="182" class="a">F60 → U60 → S13</text>
+<text x="54" y="130" class="b">J60 USB-C · MIDI</text><text x="54" y="158">5 V · 3 A source</text><text x="54" y="182" class="a">F60 → U60 → S13</text>
 <text x="332" y="136" text-anchor="middle" class="a">5 V star</text>
 <text x="332" y="175" text-anchor="middle" class="t">5 V to J32</text>
 <rect x="396" y="96" width="390" height="122" rx="8" fill="#163643"/>
 <text x="415" y="128" class="w b">Seed3 daughterboard</text>
 <text x="415" y="157" class="w">J32 → U31 → Seed3 VIN + U32 input</text>
 <text x="415" y="195" class="w">U32 → J33   ·   5.155 V</text><text x="622" y="195" class="w">J31   ·   signals</text>
-<text x="875" y="131" class="b">USB-C   ·   optional</text>
-<text x="875" y="158">MIDI 1.0 / 2.0</text><text x="875" y="182" class="t">Check partial power first</text>
+<text x="875" y="131" class="b">J60 data pair</text>
+<text x="875" y="158">MIDI 1.0 / 2.0</text><text x="875" y="182" class="t">J70 → J34  ·  D+  D−  GND</text>
 <path d="M786 149H860" stroke="#167867" stroke-width="3"/>
 <text x="467" y="260" class="a" text-anchor="end">PH → wire tails</text><text x="467" y="283" class="t" text-anchor="end">Pin 1 positive</text>
 <text x="696" y="260" class="k">25 conductors</text><text x="696" y="283" class="t">Insulate pins 38 and 39</text>

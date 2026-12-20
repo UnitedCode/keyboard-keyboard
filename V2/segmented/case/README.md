@@ -1,6 +1,6 @@
 # Lower case fit · V2
 
-**[Current eight-board SolidCraft assembly](solidcraft.md)** uses external USB-C power. The battery, its insulation and its lead no longer exist. The historical drawing and older bay study below are for comparison only.
+**[Current nine-board SolidCraft assembly](solidcraft.md)** uses external USB-C power. The battery, its insulation and its lead no longer exist. The historical drawing and older bay study below are for comparison only.
 
 [Export the movable SolidCraft STEP assembly and render it with KiCad](solidcraft.md)
 

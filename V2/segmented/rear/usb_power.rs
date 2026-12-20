@@ -129,7 +129,9 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
     }
 }
 fn guards() {
-    let mut text = String::from("case\tCC1_V\tCC2_V\tBUS_V\talready_on\tNC_closed\tgate\n");
+    let mut text = String::from(
+        "case\tCC1_V\tCC2_V\tBUS_V\talready_on\tNC_closed\tR74_fitted\tJ69_closed\tgate\tamber_mA_Vf2\n",
+    );
     for (name, a, b, v, run, closed, expected) in [
         ("unplug", 0., 0., 0., true, true, false),
         ("default", 0.61, 0., 5., false, true, false),
@@ -145,14 +147,20 @@ fn guards() {
         ("wrong_12V", 1.7, 0., 12., false, true, false),
         ("trip_or_open", 1.7, 0., 5., true, false, false),
     ] {
-        let on = allowed([a, b], v, run, closed);
-        assert_eq!(on, expected);
-        writeln!(
-            text,
-            "{name}\t{a}\t{b}\t{v}\t{run}\t{closed}\t{}",
-            if on { "enable" } else { "off" }
-        )
-        .unwrap();
+        // R74 parallels J69. Neither can bypass J68 or override CC detection.
+        for (bypass, contact) in [(true, false), (false, false), (false, true), (true, true)] {
+            let switch = bypass || contact;
+            let on = allowed([a, b], v, run, closed && switch);
+            assert_eq!(on, expected && switch);
+            let amber = amber_ma(v, switch, on, 2.);
+            assert_eq!(amber > 0., switch && v > 2. && !expected);
+            writeln!(
+                text,
+                "{name}\t{a}\t{b}\t{v}\t{run}\t{closed}\t{bypass}\t{contact}\t{}\t{amber:.3}",
+                if on { "enable" } else { "off" }
+            )
+            .unwrap();
+        }
     }
     fs::write("rear/guards.tsv", text).unwrap();
     let sense = 1.225 * 100. / 102.43;

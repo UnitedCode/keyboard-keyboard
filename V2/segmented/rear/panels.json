@@ -41,25 +41,35 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [96, 102.9, 10.4],
-        "diameter": 11.8, "height": 1.4, "axis": "Y",
-        "operation": "cut", "targets": ["LinePanel"]
+        "base": [
+          162.3,
+          102.9,
+          12.1
+        ],
+        "diameter": 9.6,
+        "height": 1.4,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "LinePanel"
+        ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [162.3, 102.9, 12.1],
-        "diameter": 9.6, "height": 1.4, "axis": "Y",
-        "operation": "cut", "targets": ["LinePanel"]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [185.3, 102.9, 12.1],
-        "diameter": 9.6, "height": 1.4, "axis": "Y",
-        "operation": "cut", "targets": ["LinePanel"]
+        "base": [
+          185.3,
+          102.9,
+          12.1
+        ],
+        "diameter": 9.6,
+        "height": 1.4,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "LinePanel"
+        ]
       }
     },
     {
@@ -69,7 +79,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "DIN mounting panel",
+        "name": "Upper rear wall reference",
         "grounded": false
       }
     },
@@ -77,62 +87,116 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          -39,
-          101.4,
-          6.1
+          -239,
+          108.3,
+          15.38
         ],
-        "length": 89,
-        "width": 1,
-        "height": 21.8,
+        "length": 478,
+        "width": 1.4,
+        "height": 19.3,
         "body_name": "MidiPanel"
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [-20, 101, 17],
-        "diameter": 19.4, "height": 2, "axis": "Y",
-        "operation": "cut", "targets": ["MidiPanel"]
+        "base": [
+          -25.4,
+          108,
+          24.9
+        ],
+        "diameter": 16.2,
+        "height": 2,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "MidiPanel"
+        ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [30.8, 101, 17],
-        "diameter": 19.4, "height": 2, "axis": "Y",
-        "operation": "cut", "targets": ["MidiPanel"]
+        "base": [
+          25.4,
+          108,
+          24.9
+        ],
+        "diameter": 16.2,
+        "height": 2,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "MidiPanel"
+        ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [-32.5, 101, 17],
-        "diameter": 3.2, "height": 2, "axis": "Y",
-        "operation": "cut", "targets": ["MidiPanel"]
+        "base": [
+          -36.2,
+          108,
+          24.9
+        ],
+        "diameter": 3.2,
+        "height": 2,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "MidiPanel"
+        ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [-7.5, 101, 17],
-        "diameter": 3.2, "height": 2, "axis": "Y",
-        "operation": "cut", "targets": ["MidiPanel"]
+        "base": [
+          -14.6,
+          108,
+          24.9
+        ],
+        "diameter": 3.2,
+        "height": 2,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "MidiPanel"
+        ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [18.3, 101, 17],
-        "diameter": 3.2, "height": 2, "axis": "Y",
-        "operation": "cut", "targets": ["MidiPanel"]
+        "base": [
+          14.6,
+          108,
+          24.9
+        ],
+        "diameter": 3.2,
+        "height": 2,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "MidiPanel"
+        ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [43.3, 101, 17],
-        "diameter": 3.2, "height": 2, "axis": "Y",
-        "operation": "cut", "targets": ["MidiPanel"]
+        "base": [
+          36.2,
+          108,
+          24.9
+        ],
+        "diameter": 3.2,
+        "height": 2,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "MidiPanel"
+        ]
       }
     },
     {
@@ -341,30 +405,134 @@
     },
     {
       "command": "component.create",
-      "params": { "name": "Rear AlN and interfaces", "grounded": false }
+      "params": {
+        "name": "Rear AlN and interfaces",
+        "grounded": false
+      }
     },
     {
       "command": "solid.box",
       "params": {
-        "corner": [99.5, 74.9, 5.4],
-        "length": 12, "width": 28, "height": 1,
+        "corner": [
+          99.5,
+          74.9,
+          5.4
+        ],
+        "length": 12,
+        "width": 28,
+        "height": 1,
         "body_name": "AlN"
       }
     },
     {
       "command": "solid.box",
       "params": {
-        "corner": [99.5, 75, 6.4],
-        "length": 12, "width": 10, "height": 0.4,
+        "corner": [
+          99.5,
+          75,
+          6.4
+        ],
+        "length": 12,
+        "width": 10,
+        "height": 0.4,
         "body_name": "InsulatingPad"
       }
     },
     {
       "command": "solid.box",
       "params": {
-        "corner": [99.5, 102.9, 6.1],
-        "length": 12, "width": 0.2, "height": 0.3,
+        "corner": [
+          99.5,
+          102.9,
+          6.1
+        ],
+        "length": 12,
+        "width": 0.2,
+        "height": 0.3,
         "body_name": "PanelBond"
+      }
+    },
+    {
+      "command": "component.activate.parent",
+      "params": {}
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "USB inlet support",
+        "grounded": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -126.6,
+          97,
+          13.25
+        ],
+        "length": 19.2,
+        "width": 9.5,
+        "height": 1.38,
+        "body_name": "InletShelf"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -124.6,
+          103.7,
+          8.25
+        ],
+        "diameter": 3.8,
+        "height": 5,
+        "body_name": "Post70"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -124.6,
+          103.7,
+          8.15
+        ],
+        "diameter": 1.65,
+        "height": 5.2,
+        "operation": "cut",
+        "targets": [
+          "Post70"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -109.4,
+          103.7,
+          8.25
+        ],
+        "diameter": 3.8,
+        "height": 5,
+        "body_name": "Post71"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -109.4,
+          103.7,
+          8.15
+        ],
+        "diameter": 1.65,
+        "height": 5.2,
+        "operation": "cut",
+        "targets": [
+          "Post71"
+        ]
       }
     },
     {

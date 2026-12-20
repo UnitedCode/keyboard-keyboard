@@ -1,6 +1,6 @@
 # Reproduce the segmented V2 checks
 
-**[USB-C power and thermal replay](rear/qualification.md)** uses the current eight boards. Save concurrent USB output to $T/usb.log and run the rear checks after ARM replay. Battery fixture comparisons below are historical.
+**[USB-C power and thermal replay](rear/qualification.md)** uses the current nine boards. Save concurrent USB output to $T/usb.log and run the rear checks after ARM replay. Battery fixture comparisons below are historical.
 
 Run from the repository's **V2** directory. Keep V1 at its existing path for the reused firmware modules and component libraries. Use KiCad 9.0.8, its standard libraries, stable Rust supporting Edition 2024, the thumbv7em-none-eabihf target and libngspice. See [circuit lab setup](../../circuits/virtual-devices.md) for workbench dependencies. The initial Cargo build needs access to pinned dependencies. Add `--offline` to Cargo commands when cached.
 
@@ -18,7 +18,7 @@ rustc --edition 2024 --test segmented/parts.rs -o "$T/frame-tests" && "$T/frame-
 rustc --edition 2024 segmented/fit.rs -o "$T/fit" && "$T/fit" "$T"
 ```
 
-On other platforms set KICAD_CLI and LIB to the equivalent local paths. Exports 1–5 are the key rows, 6 is the controller, 7 is the Seed3 carrier and 8 is the rear board. Review library warnings in e1–8.json and d1–8.json before relying on the pad audit. The programs expect KiCad 9 field names and formatting. The KiCad sources are authoritative.
+On other platforms set KICAD_CLI and LIB to the equivalent local paths. Exports 1–5 are the key rows, 6 is the controller, 7 is the Seed3 carrier, 8 is the rear board and 9 is the inlet. Review library warnings in e1–9.json and d1–9.json before relying on the pad audit. The programs expect KiCad 9 field names and formatting. The KiCad sources are authoritative.
 
 All five strips now come from this directory. The parts check also runs [frame.rs](frame.rs), verifies the M2 pattern and underside labels, and samples the interconnects. It emits the [underside map](mounts.svg), [cable metrics](ribbons.tsv) and [sampled paths](flex-paths.tsv). The fit check writes the [post locations](seats.tsv) from the six individual meshes and footprint centers. Inspect the full-size print against real hardware. This model omits posts below the seating face, thread engagement, cable spring forces and tool access.
 
@@ -63,7 +63,7 @@ cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir .
 (cd segmented/firmware && CARGO_TARGET_DIR="$PWD/../../../keyboard_keyboard/code/target" CARGO_INCREMENTAL=0 cargo build --locked --release --features usb,haptic)
 ```
 
-The host test places the real USB class on a simulated bus. It requests the configuration and Group Terminal Block, changes alternate settings, checks endpoint and function block discovery with split requests, checks a fixed packet and plays a USB note. It replays both UART captures in legacy and UMP format through OUT and IN, checks the decoded events and checks for final silence. The round trip ignores original timing. A separate host test schedules panel messages by timestamp at audio-block boundaries, adds USB and DIN notes with AUX during all nine chords, and runs the mixed waveform through the USB-C supply model with the ARM motor timing and a continuous accessory load. The physical product does not loop DIN to USB. Host tests do not validate a physical cable, real OS compatibility, HID, USB signal integrity or concurrent USB interrupt load. Disable the haptic feature until the driver is qualified for the installed actuator.
+The host test places the real USB class on a simulated bus. It checks bus-powered configuration and the 500 mA descriptor field, then requests the configuration and Group Terminal Block, changes alternate settings, checks endpoint and function block discovery with split requests, checks a fixed packet and plays a USB note. It replays both UART captures in legacy and UMP format through OUT and IN, checks the decoded events and checks for final silence. The round trip ignores original timing. A separate host test schedules panel messages by timestamp at audio-block boundaries, adds USB and DIN notes with AUX during all nine chords, and runs the mixed waveform through the USB-C supply model with the ARM motor timing and a continuous accessory load. The physical product does not loop DIN to USB. Host tests do not validate a physical cable, real OS compatibility, HID, USB signal integrity or concurrent USB interrupt load. Disable the haptic feature until the driver is qualified for the installed actuator.
 
 Regenerate the [production counts](sourcing/README.md) whenever the board audit changes. To see the Seed3 model set SEED3_MODELS as described in the [carrier notes](seed/README.md).
 

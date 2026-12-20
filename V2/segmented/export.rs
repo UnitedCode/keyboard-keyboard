@@ -17,9 +17,11 @@ fn main() {
     let mut report = String::from(
         "board\terc_errors\tdrc_errors\topen\tparity\tsymbol_warnings\tfootprint_warnings\n",
     );
-    for i in 1..=8 {
+    for i in 1..=9 {
         let root = "segmented";
-        let d = if i == 8 {
+        let d = if i == 9 {
+            "inlet".to_string()
+        } else if i == 8 {
             "rear".to_string()
         } else if i == 7 {
             "seed".to_string()

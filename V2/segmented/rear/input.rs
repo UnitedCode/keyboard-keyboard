@@ -2,12 +2,12 @@
 //! All resistances are hot loop allowances in ohms. Voltages in V, power in W.
 pub const ILIM_MIN: f64 = 1.800 / 1.001;
 pub const ILIM_MAX: f64 = 2.200 / 0.999;
-pub const INPUT_A: f64 = 0.005; // comparator, shunt, eFuse, dividers
+pub const INPUT_A: f64 = 0.008; // R73 up to 2.53 mA plus comparator, shunt, eFuse, dividers
 const RUN_A: f64 = 0.002; // LED
 pub const R_FUSE: f64 = 0.030;
-// 15 mOhm VBUS, 23 mOhm BUS+RUN, 22 mOhm for ground and contacts.
-pub const PRE: f64 = R_FUSE + 0.015;
-pub const POST: f64 = 0.060 + 0.023 + 0.022 + 0.040; // U60, copper, return, pair
+// Inlet VBUS, fuse tail, 260 mm paired feed including joints, rear BUS. F60 is ahead of the feed.
+pub const PRE: f64 = R_FUSE + 0.024 + 0.002 + 0.028 + 0.014;
+pub const POST: f64 = 0.060 + 0.012 + 0.022 + 0.040; // U60, copper, return, pair
 pub const CABLE: f64 = 0.150;
 pub const ETA_MIN: f64 = 0.85;
 pub const MIN_V: f64 = 4.75;
@@ -22,6 +22,30 @@ pub fn allowed(cc: [f64; 2], v: f64, running: bool, closed: bool) -> bool {
         && cc.into_iter().any(|x| x > detect)
         && v >= threshold(28000., if running { 1.09 } else { 1.20 }, 0.)
         && v < threshold(37400., 1.20, 0.)
+}
+/// Approximate steady indicator current. J69 feeds R73 before J68. RUN shunts
+/// the LED via Q61. Model only the fully on/off states, not the switching edge.
+pub fn amber_ma(bus: f64, switch: bool, run: bool, vf: f64) -> f64 {
+    if !switch || run {
+        return 0.;
+    }
+    ((bus - vf) / 2.2).max(0.)
+}
+
+#[test]
+fn warn_with_dead_processor_and_clear_on_recovery() {
+    for cc in [[0.61, 0.], [0., 1.16], [1.16, 0.], [0., 0.61]] {
+        let run = allowed(cc, 4.75, true, true);
+        assert!(amber_ma(4.75, true, run, 2.4) > 1.);
+    }
+    for cc in [[1.31, 0.], [0., 1.31]] {
+        assert_eq!(amber_ma(5., true, allowed(cc, 5., false, true), 2.), 0.);
+        assert!(amber_ma(4., true, allowed(cc, 4., true, true), 2.) > 0.);
+        assert!(amber_ma(5., true, allowed(cc, 5., true, false), 2.) > 0.);
+    }
+    assert_eq!(amber_ma(5., false, false, 2.), 0.);
+    assert_eq!(amber_ma(0., true, false, 2.), 0.);
+    assert!(0.005 + 5.5 / 2178. < INPUT_A);
 }
 pub struct Point {
     pub source: f64,
@@ -86,11 +110,17 @@ fn overload_and_disconnection() {
 
 #[test]
 fn protection_values_match_fitted_board() {
-    let parts = include_str!("parts.tsv");
+    let parts = concat!(
+        include_str!("parts.tsv"),
+        include_str!("../inlet/parts.tsv")
+    );
     for (part, expected) in [
         ("U60", "TPS259470LRPW"),
         ("U61", "TLV1702ID"),
         ("Q60", "2N7002"),
+        ("Q61", "2N7002"),
+        ("R73", "2k2"),
+        ("D65", "TPD2E2U06DCKR"),
         ("D62", "LM4040A12DBZ"),
         ("R60", "1k65_0.1%"),
         ("R61", "37k4_0.1%"),
@@ -116,9 +146,10 @@ fn protection_values_match_fitted_board() {
             continue;
         }
         let limit = match f[1] {
-            "F60-U60" => 12.,
-            "U60-J62" => 11.,
-            "J60-left-F60" | "J60-right-F60" => 15.,
+            "F60-J72" => 2.,
+            "J73-U60" => 14.,
+            "U60-J62" => 12.,
+            "J60-left-F60" | "J60-right-F60" => 24.,
             _ => panic!(),
         };
         assert!(f[3].parse::<f64>().unwrap() <= limit, "{}", f[1]);

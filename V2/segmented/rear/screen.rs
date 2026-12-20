@@ -63,6 +63,7 @@ fn place(b: &str, [x, y]: [f64; 2], back: bool) -> P {
     let dz = if back { -1.2 } else { 0. };
     match b {
         "rear" => [84. + x, 103. - y, 8. + dz],
+        "inlet" => [-126.6 + x, 106.2 - y, 7.05 + dz],
         "seed" => [x - 205.77, 132.42 - y, 1.5 + dz],
         _ => {
             let (s, c) = 21.850889f64.to_radians().sin_cos();
@@ -108,6 +109,11 @@ fn main() {
     let mut bare = [0.; 100];
     let mut routes = String::from("design\tpath\tcopper_um\tmohm\tvia_mohm\tmV_at_1.6A\n");
     paths(
+        &fs::read_to_string("inlet/inlet.kicad_pcb").unwrap(),
+        &mut routes,
+        "inlet",
+    );
+    paths(
         &fs::read_to_string("rear/rear.kicad_pcb").unwrap(),
         &mut routes,
         "usb",
@@ -115,9 +121,10 @@ fn main() {
     fs::write("rear/routes.tsv", routes).unwrap();
     let mut table=String::from("design\tboard\tnet\tlength_mm\tmin_mm\tmax_mm\tvias\tall_series_mohm\tstress_A\tall_series_mV\tall_series_mW\n");
     for (b, n, name, i) in [
-        ("rear", 2, "VBUS", 1.6),
-        ("rear", 12, "BUS", 1.6),
-        ("rear", 13, "RUN", 1.6),
+        ("inlet", 2, "VBUS", 1.6),
+        ("inlet", 9, "BUS", 1.6),
+        ("rear", 1, "BUS", 1.6),
+        ("rear", 6, "RUN", 1.6),
         ("seed", 53, "PACK_5V", 0.85),
         ("seed", 3, "VIN", 0.85),
         ("seed", 54, "DECK_REG", 0.45),
@@ -176,6 +183,9 @@ fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
     let old = fs::read_to_string("shield/combined.tsv").unwrap();
     // Coordinates of routing corridors, not measured harness paths. DC-DC magnetic moment is a test input.
     let cables = [
+        ([-124.6, 91.8, 8.], [-102., 90., 11.], 1.6),
+        ([-102., 90., 11.], [76., 90., 11.], 1.6),
+        ([76., 90., 11.], [90., 91.3, 9.], 1.6),
         ([97., 64., 9.], [102., 45., 6.], 1.6),
         ([102., 45., 6.], [-35., 74., 4.], 0.85),
         ([-2., 74., 4.], [25., 62., 17.], 0.45),
@@ -270,12 +280,18 @@ fn node(xy: [f64; 2], l: u8) -> Node {
 }
 fn paths(s: &str, out: &mut String, design: &str) {
     use std::collections::{BTreeMap, BTreeSet};
-    let mut paths = [
-        (2, "J60-left-F60", [9.6, 6.8], [11.4, 12.]),
-        (2, "J60-right-F60", [14.4, 6.8], [11.4, 12.]),
-        (12, "F60-U60", [8.6, 12.], [11.8, 22.9]),
-        (13, "U60-J62", [12.3, 25.1], [13., 39.]),
-    ];
+    let mut paths = if design == "inlet" {
+        vec![
+            (2, "J60-left-F60", [7.2, 6.8], [5.2, 11.7]),
+            (2, "J60-right-F60", [12., 6.8], [5.2, 11.7]),
+            (9, "F60-J72", [2.4, 11.7], [2., 14.4]),
+        ]
+    } else {
+        vec![
+            (1, "J73-U60", [6., 11.7], [11.8, 22.9]),
+            (6, "U60-J62", [12.3, 25.1], [13., 39.]),
+        ]
+    };
     for (id, name, a, b) in &mut paths {
         let mut points = BTreeSet::new();
         let mut traces = vec![];

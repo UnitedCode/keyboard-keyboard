@@ -101,8 +101,8 @@ fn enumerate_and_play() {
     let cfg = exchange(&mut link, true, &[128, 6, 0, 2, 0, 0, 255, 0]);
     assert_eq!(cfg.len(), u16::from_le_bytes([cfg[2], cfg[3]]) as usize);
     assert_eq!(cfg[4], 2);
-    assert_eq!(cfg[8], 250); // 500 mA budget for USB-powered Seed3
-    assert_ne!(cfg[7] & 64, 0);
+    assert_eq!(cfg[8], 250); // USB 2 descriptor ceiling. Hardware gates on Type-C CC.
+    assert_eq!(cfg[7] & 64, 0);
     let mut d = cfg.as_slice();
     let mut interfaces = vec![];
     let mut endpoints = vec![];

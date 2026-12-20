@@ -3,25 +3,37 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [162.3, 104, 12.1],
-        "diameter": 10, "height": 8, "axis": "Y",
-        "operation": "cut", "targets": ["Base"]
+        "base": [
+          162.3,
+          104,
+          12.1
+        ],
+        "diameter": 10,
+        "height": 8,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "Base",
+          "MidiPanel"
+        ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [185.3, 104, 12.1],
-        "diameter": 10, "height": 8, "axis": "Y",
-        "operation": "cut", "targets": ["Base"]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [96, 100, 10.9],
-        "diameter": 13, "height": 12, "axis": "Y",
-        "operation": "cut", "targets": ["Base"]
+        "base": [
+          185.3,
+          104,
+          12.1
+        ],
+        "diameter": 10,
+        "height": 8,
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "Base",
+          "MidiPanel"
+        ]
       }
     }
   ]

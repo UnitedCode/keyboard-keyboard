@@ -5,27 +5,13 @@
       "params": {
         "corner": [
           -123,
-          86.5,
-          5.98
+          107.15,
+          6.35
         ],
         "length": 12,
-        "width": 36,
+        "width": 28,
         "height": 7,
-        "body_name": "DataPlug"
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "corner": [
-          91,
-          104.1,
-          7.7
-        ],
-        "length": 10,
-        "width": 22,
-        "height": 5.4,
-        "body_name": "PowerPlug"
+        "body_name": "USB_MIDI_PowerPlug"
       }
     },
     {
@@ -60,9 +46,9 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          -20,
-          105,
-          17
+          -25.4,
+          112.3,
+          24.9
         ],
         "axis": "Y",
         "diameter": 21,
@@ -74,9 +60,9 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          30.8,
-          105,
-          17
+          25.4,
+          112.3,
+          24.9
         ],
         "axis": "Y",
         "diameter": 21,

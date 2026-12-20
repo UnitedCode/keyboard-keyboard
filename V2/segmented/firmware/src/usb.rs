@@ -4,13 +4,13 @@ use crate::{
     wire::{self, Decoder},
 };
 #[cfg(not(test))]
-use stm32h7xx_hal::usb_hs::{UsbBus, USB2};
+use stm32h7xx_hal::usb_hs::{UsbBus, USB1};
 use usb_device::{class_prelude::*, prelude::*};
 
 #[cfg(test)]
 type Bus = crate::Bus;
 #[cfg(not(test))]
-type Bus = UsbBus<USB2>;
+type Bus = UsbBus<USB1>;
 pub type Link = (UsbDevice<'static, Bus>, Port);
 pub struct Port {
     control: InterfaceNumber,
@@ -102,7 +102,7 @@ impl UsbClass<Bus> for Port {
     }
 }
 #[cfg(not(test))]
-pub fn init(usb: USB2) -> Link {
+pub fn init(usb: USB1) -> Link {
     let ram = cortex_m::singleton!(: [u32;1024]=[0;1024]).unwrap();
     let allocator = UsbBus::new(usb, ram);
     let bus = cortex_m::singleton!(:UsbBusAllocator<Bus>=allocator).unwrap();
@@ -119,14 +119,13 @@ pub fn connect(bus: &'static UsbBusAllocator<Bus>) -> Link {
         decoder: Decoder::default(),
     };
     // Development IDs only. Replace with assigned values before distribution.
-    let mut d = UsbDeviceBuilder::new(bus, UsbVidPid(0x16c0, 0x05e4))
+    let d = UsbDeviceBuilder::new(bus, UsbVidPid(0x16c0, 0x05e4))
         .strings(&[StringDescriptors::default().product("Keyboard Keyboard V2")])
         .unwrap()
-        .self_powered(true)
+        .self_powered(false)
         .max_power(500)
         .unwrap()
         .build();
-    d.set_self_powered(true);
     (d, port)
 }
 pub fn service((dev, port): &mut Link) {
