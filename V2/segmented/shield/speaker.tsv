@@ -46,7 +46,7 @@ sine	55	270	true	0	0	0	100	0.25
 sine	110	0	false	0	0	0	100	0.25
 sine	110	0	true	0	0	0	100	0.25
 sine	110	90	false	0	0	0	100	0.25
-sine	110	90	true	0	0	0	100	0.25
+sine	110	90	true	0	0	1	100	0.25
 sine	110	180	false	0	0	0	100	0.25
 sine	110	180	true	0	0	0	100	0.25
 sine	110	270	false	0	0	0	100	0.25
@@ -67,8 +67,8 @@ sine	440	180	false	0	0	0	100	0.25
 sine	440	180	true	0	0	0	100	0.25
 sine	440	270	false	0	0	0	100	0.25
 sine	440	270	true	0	0	0	100	0.25
-aligned_step	0	0	false	0	1	4	100	0.5
-aligned_step	0	0	true	0	2	15	100	0.5
+aligned_step	0	0	false	0	2	4	100	0.5
+aligned_step	0	0	true	0	2	14	100	0.5
 sine	55	0	false	0	0	1	100	0.5
 sine	55	0	true	0	0	1	100	0.5
 sine	55	90	false	0	0	1	100	0.5
@@ -79,7 +79,7 @@ sine	55	270	false	0	0	0	100	0.5
 sine	55	270	true	0	0	0	100	0.5
 sine	110	0	false	0	0	0	100	0.5
 sine	110	0	true	0	0	0	100	0.5
-sine	110	90	false	0	0	1	100	0.5
+sine	110	90	false	0	0	0	100	0.5
 sine	110	90	true	0	0	1	100	0.5
 sine	110	180	false	0	0	0	100	0.5
 sine	110	180	true	0	0	0	100	0.5

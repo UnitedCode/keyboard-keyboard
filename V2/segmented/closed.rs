@@ -29,6 +29,7 @@ const MASS: State = [
 enum Kit {
     Stock,
     Weak,
+    Suspended,
     Blocked,
     HotCore,
     WeakU4,
@@ -57,7 +58,11 @@ impl Model {
     }
     fn build(kit: Kit, discrete: bool) -> Self {
         let mut m = Self::default();
-        let scale = if kit == Kit::Weak { 0.75 } else { 1. };
+        let scale = if matches!(kit, Kit::Weak | Kit::Suspended) {
+            0.75
+        } else {
+            1.
+        };
         let base = 0.447 * 0.17;
         let top = base + 2. * (0.447 + 0.17) * 0.026;
         let abs = if kit == Kit::PoorShell {
@@ -90,11 +95,14 @@ impl Model {
         let ratio = if discrete { patch / 0.00525 } else { 1. };
         m.link(SKIN, AIR, 1. / (3. * 0.006 * ratio));
         m.link(SKIN, KEYS, 1. / (4. * 0.005 * ratio));
-        m.link(
-            SKIN,
-            PATCH,
-            (if kit == Kit::Weak { 12. } else { 8. }) / ratio,
-        );
+        // The tilted cradle can lose the entire assumed direct floor path.
+        if kit != Kit::Suspended {
+            m.link(
+                SKIN,
+                PATCH,
+                (if kit == Kit::Weak { 12. } else { 8. }) / ratio,
+            );
+        }
         m.link(MCU, AIR, 45.);
         m.link(MCU, POWER, 32.);
         m.link(POWER, AIR, 24.);

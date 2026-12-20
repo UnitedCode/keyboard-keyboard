@@ -522,6 +522,9 @@ fn bench(mut n: Network, g: &Graph) -> Result<()> {
         v(3e-6),
         v(14e-6)
     )?;
+    assert_eq!(g.components["J9"], "EXT 8R BTL");
+    assert_eq!(g.components["U3"], "PAM8302AADCR");
+    let ohms = speaker::OHMS;
     for (mode, right, gain) in [
         ("mono", 1., 15.),
         ("opposed", -1., 15.),
@@ -539,7 +542,7 @@ Rp p 0 10k
 Rn n 0 10k
 Ep pos 0 p n {}
 En neg 0 n p {}
-Rsp pos neg 4
+Rsp pos neg {ohms}
 .end",
             g.value("R9")?,
             g.value("R10")?,
@@ -557,15 +560,15 @@ Rsp pos neg 4
                     (dt[1] - dt[0]) * (tr.vectors["v(pos)"][i] - tr.vectors["v(neg)"][i]).powi(2);
             }
         }
-        let watts = energy / 0.025 / 4.;
+        let watts = energy / 0.025 / ohms;
         if mode == "mono" {
-            assert!((0.065..0.069).contains(&watts))
+            assert!((0.033..0.034).contains(&watts))
         } else {
             assert!(watts < 1e-8);
         }
         writeln!(
             report,
-            "J9 {mode}, 440 Hz, 1 Vrms per channel, 4 Ω differential load, {watts:.5} W"
+            "J9 {mode}, 440 Hz, 1 Vrms per channel, {ohms} Ω differential load, {watts:.5} W"
         )?;
     }
     fs::write("segmented/power.tsv", power::calculate())?;

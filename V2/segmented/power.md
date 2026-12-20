@@ -56,11 +56,11 @@ The model steps deck current between 0.30 and 0.70 A in 2 µs. The upper step ex
 
 | Trial | Direct at 5 V | Regulated at 5 V | Low pack with accessory |
 |---|---:|---:|---:|
-| Standalone ARM capture | 4.8054 V | 5.1338 V | 5.0364 V |
-| Moving keys, AUX and DIN with fault | 4.8055 V | 5.1338 V | 5.0364 V |
-| USB software bus with DIN, AUX and all nine chord groups | — | — | 5.0363 V |
+| Standalone ARM capture | 4.8061 V | 5.1339 V | 5.0365 V |
+| Moving keys, AUX and DIN with fault | 4.8061 V | 5.1339 V | 5.0365 V |
+| USB software bus with DIN, AUX and all nine chord groups | — | — | 5.0365 V |
 
-Both ARM runs first sampled the ADC at 105.16 ms and triggered the first haptic pulse near 199 ms. The USB bench replayed the timed zone loads and a continuous accessory and peaked at 25.80 mW speaker power over a 48-frame window.
+Both ARM runs first sampled the ADC at 105.16 ms and triggered the first haptic pulse near 199 ms. The USB bench replayed the timed zone loads and a continuous accessory and peaked at 12.90 mW speaker power over a 48-frame window.
 
 The orange (old sensors and direct feed) and green (XL40L and U32) curves use the same recorded performance and 5 V input. The blue curve adds 50 mA of accessory load and uses a 4.75 V source with the low feedback setpoint. Overlapping 15 ms row windows are merged for the historical comparison. The protected branch replay counts each active row separately. The curves show the steady operating point for each audio window, assuming the supply has already settled. Use the separate ramp and step tests for faster behavior.
 

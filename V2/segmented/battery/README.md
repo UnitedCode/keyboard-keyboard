@@ -12,7 +12,7 @@
 
 ### Recorded results
 
-Each ARM run produced 30 matching triggers for 90 musical notes. The first ten-note chord reached both sides of all five rows. The second chord used one motor. The [USB, DIN and AUX test](../usb-test/enumerate.rs) replayed these same strobes with a 25.8 mW audio peak and predicted 1.569 A at XH. The table below holds the speaker at the higher design load of 100 mW.
+Each ARM run produced 30 matching triggers for 90 musical notes. The first ten-note chord reached both sides of all five rows. The second chord used one motor. The [USB, DIN and AUX test](../usb-test/enumerate.rs) replayed these same strobes with a 12.90 mW audio peak and predicted 1.568 A at XH. The table below holds the speaker at the higher design load of 100 mW.
 
 | Repeated load, 40 °C ambient | Active on average | Peak current | Mean heat | Pack | Air |
 |---|---:|---:|---:|---:|---:|
@@ -28,6 +28,21 @@ The paired replay adds 0.17 W and 0.61 °C at the pack compared with one actuato
 Each note starts the closer actuator **on its own row**. Two simultaneous keys on the same side share one click. A chord can trigger both sides of a row or all ten motors. A 24 ms per-actuator lockout prevents a second edge when a chord crosses scan boundaries. It also merges fast repeated strikes in the same zone. MIDI timing remains independent of that lockout. Keys 71–80 retain their control functions without musical haptics.
 
 For the 90 musical keys, the mean distance along a row falls from 108.6 to 60.8 mm and the longest drops from 236.8 to 124.0 mm. Of these keys, 61 move closer to their motor. Some central keys are now farther away. The placement follows actual frame seats and flex paths. The [case solver](../case/check.rs) compares both X distances from each key center and regenerates a [lookup table](../firmware/src/zones.rs). Both motors on a row have equal Y and Z. A tie goes left. These distances describe geometry only.
+
+### Tilted cradle
+
+The [23° cradle](../case/README.md#battery-and-power) makes room for the 50 mm speaker at the stock grille. A pack hanging in air can exceed the 55 °C project ceiling. Target **≤15 K/W from pack skin to floor**, including both interfaces. The earlier table assumes roughly 13.2 K/W normally and 19.8 K/W with weak cooling. The wedge represents available volume only. Its actual thermal resistance is unknown.
+
+The new sweep holds the speaker continuously at either the [12.90 mW USB replay peak](cradle-usb_din_aux.tsv) or the [100 mW design load](cradle-design.tsv). Both use weak cooling at 40 °C ambient and the assumed 15 ms pulse window. The extreme trial repeats all ten zones every 24 ms.
+
+| Speaker load | Skin to floor | Repeated chords, pack °C | Extreme trial, pack °C |
+|---|---|---:|---:|
+| 12.90 mW | 15 K/W | 50.16 | 52.98 |
+| 12.90 mW | No direct path | 56.01 | 60.67 |
+| 100 mW | 15 K/W | 50.70 | 53.59 |
+| 100 mW | No direct path | 56.88 | 61.66 |
+
+Use an electrically insulating support with a smooth load-spreading face. For a first material screen, the maximum 22 mm thickness over 40 × 43 mm at an assumed 2 W/(m·K) gives about 6.4 K/W in a simple slab. Voids, lining, contact resistance, coverage and tolerances can dominate. Verify the complete path with an instrumented pack dummy, a known heat flow through the support and sensors on both faces. Require the temperature drop divided by through-path watts to meet the target without clamping. Repeat the closed-case soak and validate cutoff and clearances before live-cell testing. The black printed frame alone has no credited thermal performance.
 
 ### Timing and thermal assumptions
 

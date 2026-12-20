@@ -1,16 +1,16 @@
 arm
 Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 810b9f76acce5e2ca5b586c4c8d00ca5d24518941cb71ddd43fda4c9f80b907c
-Linear J9 reference 0.06692 W vs ngspice 0.06687 W
+Linear J9 reference 0.03346 W vs ngspice 0.03343 W
 34018 frames, 30 zone triggers. Historical 150 mA merged control vs 150 mW per active zone on protected supply, 15 ms windows.
-118 bins with actuator load and >0.1 mW audio. Peak window 22.77 mW into 4 ohms.
-AC307046 at 3.50 V loaded, 4.80 V converter, XH peak 1.5684 A with timed zones and accessory. Matched controls follow.
-5 V replay, prior J8 4.8054 V, regulated J8 5.1338 V, 383.8 mV margin, pack 765.5 mA peak.
-4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 5.0364 V, 286.4 mV margin, Seed3 4.5256 V, pack 863.2 mA peak.
+113 bins with actuator load and >0.1 mW audio. Peak window 11.38 mW into 8 ohms.
+AC307046 at 3.50 V loaded, 4.80 V converter, XH peak 1.5676 A with timed zones and accessory. Matched controls follow.
+5 V replay, prior J8 4.8061 V, regulated J8 5.1339 V, 383.9 mV margin, pack 762.4 mA peak.
+4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 5.0365 V, 286.5 mV margin, Seed3 4.5264 V, pack 860.0 mA peak.
 moving
 Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 810b9f76acce5e2ca5b586c4c8d00ca5d24518941cb71ddd43fda4c9f80b907c
-Linear J9 reference 0.06692 W vs ngspice 0.06687 W
+Linear J9 reference 0.03346 W vs ngspice 0.03343 W
 34018 frames, 30 zone triggers. Historical 150 mA merged control vs 150 mW per active zone on protected supply, 15 ms windows.
-147 bins with actuator load and >0.1 mW audio. Peak window 22.23 mW into 4 ohms.
-AC307046 at 3.50 V loaded, 4.80 V converter, XH peak 1.5690 A with timed zones and accessory. Matched controls follow.
-5 V replay, prior J8 4.8055 V, regulated J8 5.1338 V, 383.8 mV margin, pack 765.4 mA peak.
-4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 5.0364 V, 286.4 mV margin, Seed3 4.5256 V, pack 863.2 mA peak.
+145 bins with actuator load and >0.1 mW audio. Peak window 11.11 mW into 8 ohms.
+AC307046 at 3.50 V loaded, 4.80 V converter, XH peak 1.5679 A with timed zones and accessory. Matched controls follow.
+5 V replay, prior J8 4.8061 V, regulated J8 5.1339 V, 383.9 mV margin, pack 762.4 mA peak.
+4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 5.0365 V, 286.5 mV margin, Seed3 4.5264 V, pack 859.9 mA peak.

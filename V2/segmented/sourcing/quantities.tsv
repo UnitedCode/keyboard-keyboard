@@ -30,7 +30,7 @@ PCB component	74HC238PW	Package_SO:TSSOP-16_4.4x5mm_P0.65mm	2	6	200	10	210	216
 PCB component	93.1k	Resistor_SMD:R_0402_1005Metric	1	3	100	5	105	108
 PCB component	DRV2605LDGSR	Package_SO:VSSOP-10_3x3mm_P0.5mm	10	30	1000	50	1050	1080
 PCB component	EC11E18244AU	Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm	1	3	100	5	105	108
-PCB component	EXT 4R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	1	3	100	5	105	108
+PCB component	EXT 8R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	1	3	100	5	105	108
 PCB component	FH12-12S-0.5SH	Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	10	30	1000	50	1050	1080
 PCB component	LED	LED_THT:LED_D3.0mm	3	9	300	15	315	324
 PCB component	LM66100DCKR	Package_TO_SOT_SMD:SOT-363_SC-70-6	1	3	100	5	105	108
@@ -51,7 +51,7 @@ accessory	OLED	SSD1306 128x64 3.3 V I2C 0x3C	1	3	100	5	105	108
 accessory	boost	Pololu U3V40F5 #4012	1	3	100	5	105	108
 accessory	guard assembly	TPS25947 input, fuse, thermal and UV latch, switch, HOLD	1	3	100	5	105	108
 accessory	protected battery	PKCELL AC307046 20230717 XHR-2P 2.5 A RFQ HOLD	1	3	100	5	105	108
-accessory	rear speaker	4 ohm wired, magnetic test pending	1	3	100	5	105	108
+accessory	rear speaker	SparkFun COM-09151 8 ohm 0.5 W, magnetic test pending	1	3	100	5	105	108
 bare PCB	controller		1	3	100	5	105	108
 bare PCB	row-1		1	3	100	5	105	108
 bare PCB	row-2		1	3	100	5	105	108
@@ -63,7 +63,7 @@ hardware	M2 screw and frame seat	deck and rows only	62	186	6200	310	6510	6696
 harness	DIN wired tails	J4 and J5, low profile	2	6	200	10	210	216
 harness	J31 low profile wire loom	40 positions / 25 wired	1	3	100	5	105	108
 harness	J33 to J8	PH to soldered pair, 1 positive	1	3	100	5	105	108
-harness	J9 to speaker	PH, 4 ohm floating load	1	3	100	5	105	108
+harness	J9 to speaker	PH, 8 ohm floating load	1	3	100	5	105	108
 harness	power harness	XH to guard and boost, PH at J32 1 positive, independent actuator feed	1	3	100	5	105	108
 magnetic key site	1.5U	HE60:MX-1.5U	5	15	500	25	525	540
 magnetic key site	1U	HE60:MX-1U	95	285	9500	475	9975	10260

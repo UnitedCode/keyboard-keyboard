@@ -96,7 +96,9 @@ pub fn run(name: &str, audio: f64) {
     fs::write(format!("battery/{name}.tsv"), log).unwrap();
     if name == "design" {
         ramp();
-        pulse::run();
+    }
+    if matches!(name, "usb_din_aux" | "design") {
+        pulse::run(name, audio);
     }
 }
 fn ramp() {

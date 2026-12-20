@@ -9,8 +9,14 @@ mod shield;
 type P = [f64; 3];
 const MID: f64 = 121.231855;
 const CENTER: f64 = 188.30427;
-const SPK: P = [159., 60., 5.];
-const BAY: P = [79., 34., 1.];
+// Grille datum, with assumed magnetic center. Z is independent of rim height.
+const SPK: P = [159., 60., 13.];
+const BAY: P = [11., 40.5, 3.1]; // front lower corner
+const TILT: f64 = 23_f64.to_radians();
+// Vertical height from the reference floor to the tilted pack's lower face.
+fn support_top(y: f64) -> f64 {
+    BAY[2] + (y - BAY[1]) * TILT.tan()
+}
 const MOTORS: [P; 5] = [
     [0.5, 22., 6.],
     [-28., 1., 2.],
@@ -115,12 +121,54 @@ impl Gaps {
 }
 #[derive(Clone, Copy)]
 struct Part(&'static str, P, P);
+impl Part {
+    fn range(self, x: f64, y: f64) -> Option<(f64, f64)> {
+        let Part(label, [a, b, z], [w, d, h]) = self;
+        if !(a..=a + w).contains(&x) || !(b..=b + d).contains(&y) {
+            return None;
+        }
+        match label {
+            "pack" => {
+                // Intersect a vertical line with both pairs of sloping planes.
+                let (s, c) = TILT.sin_cos();
+                let t = y - BAY[1];
+                Some((
+                    z + (t * s / c).max(-t * c / s),
+                    z + ((DEPTH + t * s) / c).min((50.5 - t * c) / s),
+                ))
+            }
+            "cradle" => Some((z, support_top(y))),
+            "speaker" | "cylinder" => {
+                let r = (x - a - 25.).hypot(y - b - 25.);
+                // SparkFun gives OD, depth and base diameter only. Trial 2 mm
+                // rim and conical basket to depth 10. Also test full cylinder.
+                let height = if label == "cylinder" || r <= 14. {
+                    h
+                } else {
+                    2. + 8. * (25. - r) / 11.
+                };
+                (r <= 25.).then_some((z, z + height))
+            }
+            _ => Some((z, z + h)),
+        }
+    }
+}
 fn parts(pairs: [P; 10]) -> Vec<Part> {
+    let (s, c) = TILT.sin_cos();
     let mut p = vec![
-        Part("pack", BAY, [63., 50.5, DEPTH]),
-        Part("lead", [62., 28.5, 1.], [21., 5., 6.]),
-        Part("boost", [43., 45., 1.], [26., 34., 9.]),
-        Part("speaker", [SPK[0] - 8., SPK[1] - 8., 1.], [16., 16., 8.]),
+        Part("cradle", [32., 42., 0.], [40., 43., support_top(85.)]),
+        Part(
+            "pack",
+            [BAY[0], BAY[1] - DEPTH * s, BAY[2]],
+            [63., 50.5 * c + DEPTH * s, 50.5 * s + DEPTH * c],
+        ),
+        Part("lead", [70., 32., 2.], [24., 5., 6.]),
+        Part("boost", [91., 45., 1.], [26., 34., 9.]),
+        Part(
+            "speaker",
+            [SPK[0] - 25., SPK[1] - 25., 0.5],
+            [50., 50., 16.],
+        ),
         Part("Seed3", [-126.1, 33.90, 2.70], [18.1, 52.5, 8.50]),
         Part("J31", [-91., 52., 2.70], [61., 12., 4.]),
         Part("J32", [-39., 69., 2.70], [11., 11., 14.]),
@@ -136,11 +184,14 @@ fn parts(pairs: [P; 10]) -> Vec<Part> {
 fn inspect(base: &Base, parts: &[Part], dy: f64, dz: f64) -> Gaps {
     let mut g = Gaps::default();
     let mut lower = base.0.clone();
-    for &Part(k, [x, y, z], [w, d, h]) in parts {
+    for &part @ Part(k, [x, y, _], [w, d, _]) in parts {
         for i in 0..=(w * SCALE).ceil() as i32 {
             for j in 0..=(d * SCALE).ceil() as i32 {
                 let a = x + i as f64 / SCALE;
-                let b = y + j as f64 / SCALE;
+                let b = (y + j as f64 / SCALE).min(y + d);
+                let Some((z, top)) = part.range(a, b) else {
+                    continue;
+                };
                 // Only the actual locating ledges and their two pins may enter the carrier.
                 let seat = [-129., -105.]
                     .iter()
@@ -151,7 +202,7 @@ fn inspect(base: &Base, parts: &[Part], dy: f64, dz: f64) -> Gaps {
                 }
                 let q =
                     &mut lower[Base::index((a * SCALE).round() as i32, (b * SCALE).round() as i32)];
-                *q = q.max(z + h);
+                *q = q.max(top);
             }
         }
     }
@@ -160,9 +211,9 @@ fn inspect(base: &Base, parts: &[Part], dy: f64, dz: f64) -> Gaps {
         let y = y + dy;
         let z = z + dz;
         g.add(name, [x, y, z], lower.z(x, y));
-        for &Part(k, [a, b, c], [w, d, h]) in parts {
-            if (a..=a + w).contains(&x) && (b..=b + d).contains(&y) {
-                g.add(&format!("above/{k}"), [x, y, z], c + h);
+        for &part in parts {
+            if let Some((_, top)) = part.range(x, y) {
+                g.add(&format!("above/{}", part.0), [x, y, z], top);
             }
         }
     });
@@ -260,6 +311,13 @@ fn assemble(dir: String, t: Vec<P>, base: Base) {
     let pairs = placement::search(&base);
     module(&dir, &t);
     let parts = parts(pairs);
+    // Only the inside of the lower face may touch the proposed wedge.
+    let pack = parts.iter().find(|p| p.0 == "pack").unwrap();
+    for x in [32., 72.] {
+        for y in [42., 85.] {
+            assert!((pack.range(x, y).unwrap().0 - support_top(y)).abs() < 1e-9);
+        }
+    }
     grille::verify(&base, &parts);
     let g = inspect(&base, &parts, 0., 0.);
     qualify(&base, &parts, &g, pairs);
@@ -299,7 +357,7 @@ fn qualify(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
     }
     for (name, label, extra) in [
         ("10.5mm spacer envelope", "above/Seed3", 7.),
-        ("24mm pack thickness alone", "above/pack", 16.),
+        ("extra 16mm vertical pack height", "above/pack", 16.),
     ] {
         let d = g.0[label].0 - extra;
         assert!(d < 0.);
@@ -469,7 +527,54 @@ fn scene(dir: &str, tri: &[P], parts: &[Part]) {
         if matches!(label, "carrier" | "tab" | "Seed3") {
             continue;
         }
-        let v = |i: usize| std::array::from_fn(|j| p[j] + d[j] * ((i >> j) & 1) as f64);
+        if label == "speaker" {
+            let mut mesh = vec![];
+            let rings = [
+                (0., 0.),
+                (25., 0.),
+                (25., 2.),
+                (14., 10.),
+                (14., 16.),
+                (0., 16.),
+            ];
+            for pair in rings.windows(2) {
+                for j in 0..96 {
+                    let pt = |i: usize, k: usize| {
+                        let (s, c) = (std::f64::consts::TAU * k as f64 / 96.).sin_cos();
+                        let (r, h) = pair[i];
+                        [SPK[0] + r * c, SPK[1] + r * s, p[2] + h]
+                    };
+                    mesh.extend([
+                        pt(0, j),
+                        pt(0, j + 1),
+                        pt(1, j + 1),
+                        pt(1, j + 1),
+                        pt(1, j),
+                        pt(0, j),
+                    ]);
+                }
+            }
+            group("COM-09151_trial", "0.03 0.45 0.41", &mesh);
+            continue;
+        }
+        let v = |i: usize| {
+            let bit = |j: usize| ((i >> j) & 1) as f64;
+            if label == "cradle" {
+                let y = p[1] + d[1] * bit(1);
+                [p[0] + d[0] * bit(0), y, support_top(y) * bit(2)]
+            } else if label == "pack" {
+                let (s, c) = TILT.sin_cos();
+                let u = bit(1) * 50.5;
+                let h = bit(2) * DEPTH;
+                [
+                    BAY[0] + bit(0) * 63.,
+                    BAY[1] + u * c - h * s,
+                    BAY[2] + u * s + h * c,
+                ]
+            } else {
+                std::array::from_fn(|j| p[j] + d[j] * bit(j))
+            }
+        };
         let pts = [
             0, 2, 3, 0, 3, 1, 4, 5, 7, 4, 7, 6, 0, 1, 5, 0, 5, 4, 2, 6, 7, 2, 7, 3, 0, 4, 6, 0, 6,
             2, 1, 3, 7, 1, 7, 5,
@@ -549,8 +654,12 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
     for &Part(k, [x, y, _], [w, h, _]) in parts.iter().rev() {
         let color = match k {
             "carrier" | "tab" => "#246886",
+            "cradle" => continue,
             "pack" | "lead" | "boost" => "#b8551e",
-            "speaker" => "#00786d",
+            "speaker" => {
+                writeln!(s,r##"<circle cx="{}" cy="{}" r="25" fill="#00786d"/><circle cx="{}" cy="{}" r="14" fill="#045650"/>"##,SPK[0],SPK[1],SPK[0],SPK[1]).unwrap();
+                continue;
+            }
             _ if NAMES.contains(&k) => "#594987",
             _ => "#15374d",
         };
@@ -564,9 +673,11 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
         ("Seed3", -117., 59.),
         ("Carrier", -59., 45.),
         ("25 wires", -60., 58.),
-        ("5 V", 56., 63.),
-        ("PKCELL", 110., 61.),
-        ("63 × 50.5 × 8", 110., 53.),
+        ("5 V", 104., 63.),
+        ("PKCELL • 23°", 42., 64.),
+        ("63 × 50.5 × 8", 42., 55.),
+        ("J9", SPK[0], SPK[1]),
+        ("Ø50", SPK[0], SPK[1] + 18.),
     ]
     .into_iter()
     .chain(
@@ -581,10 +692,7 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
         let [x, y, _] = rotate([n(&r[4]), n(&r[6]), n(&r[7])]);
         writeln!(s,r##"<circle cx="{x}" cy="{y}" r="1.8" fill="#fffdf8" stroke="#334b53" stroke-width=".55"/>"##).unwrap();
     }
-    s.push_str(r##"<circle cx="159" cy="60" r="16" stroke="#594987" fill="none" stroke-width="1.1"/>
-<text x="158" y="-58" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="6">J9</text>
-<path d="M169 67 L178 77 H196" fill="none" stroke="#594987" stroke-width=".6"/>
-<text x="186" y="-80" transform="scale(1 -1)" text-anchor="middle" fill="#39285e" font-weight="bold" font-size="5.5">J9 speaker</text>"##);
+    s.push_str(r##"<text x="159" y="-41" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="4.3">COM-09151</text>"##);
     for r in rows("ribbons.tsv") {
         let x = n(&r[2]) - CENTER;
         let y = rotate([0., 153., -0.7])[1];

@@ -1,18 +1,20 @@
 # Keyboard Keyboard V2 · segmented instrument
 
+**[SparkFun COM-09151 fit](case/README.md#occupied-space)** · The deck drives one 8 Ω speaker directly at J9. The revised battery position clears the factory grille. Confirm basket and clip clearance, Hall pickup and the [tilted battery support’s heat path](battery/README.md#tilted-cradle) before fabrication.
+
 **[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). Prototype a single row before populating all ten haptic channels.
 
 **Five flat key rows, a control deck and a [Seed3 daughterboard](seed/README.md).** The firmware generates its own sound. No computer, audio return or external synthesizer is required. [System map](wiring.svg) · [Hear the engine](listen.wav) · [Standalone wiring and limits](standalone.md). V1 is unchanged.
 
 ![Seed3 carrier with rear USB-C and protected power](seed/seed.png)
 
-**[Ten onboard haptic drivers and Hall testing](controller/README.md)** · [PCB](controller/controller.kicad_pcb) · [Schematic](controller/controller.kicad_sch) · [Interference map](controller/hall-map.svg). [Shifting the ten actuator tabs](case/placement.md) reduced peak modeled pickup by 32% with the same key assignments. HE48 now has the highest predicted combined pickup. The actuator's actual field is unknown. Test light touches as well as full presses.
+**[Ten onboard haptic drivers and Hall testing](controller/README.md)** · [PCB](controller/controller.kicad_pcb) · [Schematic](controller/controller.kicad_sch) · [Interference map](controller/hall-map.svg). [Shifting the ten actuator tabs](case/placement.md) reduced peak modeled pickup by 32% with the same key assignments. HE48 limits the unshielded motor budget. The actuator's actual field is unknown. Test light touches as well as full presses.
 
 ![Rear edge of the control deck with two banks of five drivers](controller/drivers.png)
 
-**[Battery and paired row haptics](battery/README.md)** · [Placement](case/plan.svg) · [Trigger timing](battery/timing.svg) · [Pulsed load results](battery/pulses.tsv). Each musical key selects the closer motor on its row. With the recorded chords repeated, 15 ms drive windows and 40 °C ambient, predicted pack temperature is 49.4 °C normally and 51.0 °C with weak cooling. The protected PKCELL AC307046 and ten motor envelopes clear the sampled lower shell. The lid, mounts, driver operation, harness, actual thermal paths, protection, Hall pickup and feel still require physical verification. Hold fabrication.
+**[Battery and paired row haptics](battery/README.md)** · [Placement](case/plan.svg) · [Trigger timing](battery/timing.svg) · [Pulsed load results](battery/pulses.tsv). Each musical key selects the closer motor on its row. With repeated chords, 15 ms drive windows, 100 mW audio, 40 °C ambient and weak cooling, the model predicts 50.7 °C at the pack with a 15 K/W support path and 56.9 °C if that path is lost. The protected PKCELL AC307046 and ten motor envelopes clear the sampled lower shell. The lid, mounts, driver operation, harness, actual thermal paths, protection, Hall pickup and feel still require physical verification. Hold fabrication.
 
-The [separately regulated deck supply](power.md) raised the minimum modeled voltage from **4.805 V to 5.134 V** during the same standalone performance. The ten-zone model includes both logic banks on the deck and powers the motors separately from the guarded branch. [Playback plot](replay.svg) · [Power qualification before fabrication](bench.md#supply-checks)
+The [separately regulated deck supply](power.md) raised the minimum modeled voltage from **4.806 V to 5.134 V** during the same standalone performance. The ten-zone model includes both logic banks on the deck and powers the motors separately from the guarded branch. [Playback plot](replay.svg) · [Power qualification before fabrication](bench.md#supply-checks)
 
 [Screw and cable map](mounts.svg) · [Mount locations](seats.tsv) · [Board angles](assembly.svg) · [Rigid 3D fit](assembly.stl) · [Full-scale print](fit.svg) · [Assembly list](parts.tsv) · [First article plan](bench.md) · [Virtual test results](#virtual-instrument) · [Firmware](firmware/src/main.rs)
 
@@ -122,11 +124,11 @@ Use the [Seed3 power path, monitoring limits and battery instructions](standalon
 
 **Partial power remains a release blocker.** AM15 X3 samples deck 3.3 V and row 1 ADC0 X7 samples ground. Boot requires valid references through calibration. A live failure latches scanning off, drops J11, flushes the pending queue and requests CC123 on every channel. Power-cycle with keys released to rearm. This detects some failures while the Seed is alive. It cannot guarantee shutdown on power loss, detect every missing ribbon, prevent GPIO backfeed or protect against excessive voltage. The [separate supervisor experiment](../../circuits/experiments/power-fault-guard/README.md) used different hardware. Check sequencing, return currents, GPIO and ADC limits, rail ripple and MIDI behavior with notes held. The [earlier thermal study](../analysis/README.md) applies to the single-board prototype.
 
-J1 is a stereo line input. J2 carries the mix of synth and AUX. J9 is for a floating 4 Ω wired speaker only. Leave J10 open for mute, shunt to run. Read the [audio limits](standalone.md) before connection.
+J1 is a stereo line input. J2 carries the mix of synth and AUX. J9 drives one floating SparkFun COM-09151 via two wires. Leave J10 open for mute, shunt to run. Read the [audio limits](standalone.md) before connection.
 
 J11 strobes the row and side decoders after the ADC scan. Its logic model reached 3.264 V into 1 MΩ and 200 pF. See the [ten-zone trial](battery/README.md#row-feedback-fixture).
 
-The [installed field screen](case/field.tsv) places the wired speaker at the factory grille on the player’s right, nominally at least 42.1 mm from any sensor. Scaling assumed leakage from 0.5 mT at 30 mm by inverse distance cubed, the worst combined change from the speaker, wiring and 99 other keys is 6.98 counts. The [100 mm reference](hall.tsv) gives 3.42 counts. The 20-count allocation must also cover the actuator, power wiring, converters, magnet tolerances and drift. Measure these before freezing the frame.
+The [installed field screen](case/field.tsv) places the wired speaker at the factory grille on the player’s right, nominally at least 41.5 mm from any sensor. Scaling assumed leakage from 0.5 mT at 30 mm by inverse distance cubed, the worst combined change from the speaker, wiring and 99 other keys is 7.18 counts. The [100 mm reference](hall.tsv) gives 3.42 counts. The 20-count allocation must also cover the actuator, power wiring, converters, magnet tolerances and drift. Measure these before freezing the frame.
 
 ## Bench sequence
 

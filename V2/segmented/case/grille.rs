@@ -57,50 +57,68 @@ pub(super) fn center() -> Point {
     p.map(f64::round)
 }
 
-// Bound the entire center sweep by a box. Verify that a smaller speaker can
-// follow the physical grille datum even if our reading of the photo moves.
+// Test the photo center and the corners of the rounded pick bounds.
+// A negative horizontal gap means overlapping projections.
 pub(super) fn verify(base: &super::Base, parts: &[super::Part]) {
-    use super::{fs, inspect, Part, BAY};
+    use super::{fs, inspect, Part, SPK};
     use std::fmt::Write;
-    let mut report = String::from(
-        "width_mm\tX_min\tX_max\tY_min\tY_max\tpack_X_gap_mm\tfloor_gap_mm\tupper_gap_mm\n",
-    );
-    let s = parts.iter().position(|p| p.0 == "speaker").unwrap();
-    for span in [28., 16.] {
-        let mut trial = parts.to_vec();
-        let x = 151. - span / 2.;
-        let y = 55. - span / 2.;
-        let w = 15. + span;
-        let d = 11. + span;
-        let gap = x - BAY[0] - 63.;
-        trial[s] = Part("speaker", [x, y, 1.], [w, d, 8.]);
+    let speaker = parts.iter().find(|p| p.0 == "speaker").unwrap();
+    assert_eq!(speaker.1, [SPK[0] - 25., SPK[1] - 25., 0.5]);
+    assert_eq!(speaker.2, [50., 50., 16.]);
+    let mut report=String::from("shape\tX\tY\told_pack_xy_mm\tpack_xy_mm\tboost_xy_mm\tnearest_other\tother_xy_mm\tfloor_mm\tupper_mm\n");
+    for (kind, x, y) in [
+        ("speaker", SPK[0], SPK[1]),
+        ("cylinder", SPK[0], SPK[1]),
+        ("speaker", 151., 55.),
+        ("speaker", 151., 66.),
+        ("speaker", 166., 55.),
+        ("speaker", 166., 66.),
+    ] {
+        let gap = |Part(_, [a, b, _], [w, d, _]): Part| {
+            (x - x.clamp(a, a + w)).hypot(y - y.clamp(b, b + d)) - 25.
+        };
+        let old = gap(Part("old", [79., 34., 1.], [63., 50.5, 8.]));
+        let get = |name| gap(*parts.iter().find(|p| p.0 == name).unwrap());
+        let pack = get("pack");
+        let boost = get("boost");
+        let (other, near) = parts
+            .iter()
+            .filter(|p| !matches!(p.0, "pack" | "boost" | "speaker"))
+            .map(|&p| (p.0, gap(p)))
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .unwrap();
+        let trial = Part(kind, [x - 25., y - 25., speaker.1[2]], speaker.2);
         let mut above = f64::INFINITY;
         let mut floor = f64::INFINITY;
         for (dy, dz) in [(0., 0.), (-0.5, -0.5), (0.5, -0.5)] {
-            let g = inspect(base, &trial, dy, dz);
-            above = above.min(g.0["above/speaker"].0);
-            floor = floor.min(g.0["base/speaker"].0);
+            let g = inspect(base, &[trial], dy, dz);
+            above = above.min(g.0[&format!("above/{kind}")].0);
+            floor = floor.min(g.0[&format!("base/{kind}")].0);
         }
-        if span == 16. {
-            assert!(gap > 0. && above > 0. && floor > 0.);
-            for (i, &Part(label, [a, b, _], [u, v, _])) in parts.iter().enumerate() {
-                if s != i {
-                    assert!(
-                        x + w <= a || a + u <= x || y + d <= b || b + v <= y,
-                        "speaker sweep overlaps {label}"
-                    );
-                }
-            }
-        } else {
-            assert!(gap < 0.);
+        assert!(pack > 0. && boost > 0.);
+        if kind == "cylinder" {
+            assert!(above < 0.);
+        } else if [x, y] == [SPK[0], SPK[1]] {
+            assert!(old < 0. && near > 0. && above > 0. && floor > 0.);
         }
-        writeln!(
-            report,
-            "{span}\t{x}\t{}\t{y}\t{}\t{gap}\t{floor:.3}\t{above:.3}",
-            x + w,
-            y + d
-        )
-        .unwrap();
+        writeln!(report,"{kind}\t{x}\t{y}\t{old:.3}\t{pack:.3}\t{boost:.3}\t{other}\t{near:.3}\t{floor:.3}\t{above:.3}").unwrap();
     }
     fs::write("case/grille.tsv", report).unwrap();
+    // A stepped gauge for checking the unknown basket profile and tabs.
+    let mut band = [f64::INFINITY; 25];
+    super::surfaces(|_, [x, y, z]| {
+        for dy in [-0.5, 0., 0.5] {
+            let r = (x - SPK[0]).hypot(y + dy - SPK[1]);
+            if r <= 25. {
+                let idx = (r.ceil() as usize).saturating_sub(1);
+                band[idx] = band[idx].min(z - 0.5 - speaker.1[2]);
+            }
+        }
+    });
+    let mut profile = String::from("outer_radius_mm\tavailable_depth_from_rim_mm\n");
+    for (i, h) in band.iter().enumerate() {
+        assert!(h.is_finite());
+        writeln!(profile, "{}\t{h:.3}", i + 1).unwrap();
+    }
+    fs::write("case/basket.tsv", profile).unwrap();
 }

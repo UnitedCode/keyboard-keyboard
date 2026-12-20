@@ -18,11 +18,27 @@ All dimensions in mm. The supplied Part Studio 1.step has SHA-256 b7556c63565f23
 
 ## Occupied space
 
-**Center the floating J9 speaker on the actual molded underside grille, facing down.** Use the physical opening as the mounting datum. The [photo registration](grille.rs) estimates X +159, Y +60 mm on the player’s right. The underside photo is mirrored in X relative to this plan, with kickstands at the rear. The supplied replacement STEP has no matching grille. The illustration uses a nominal magnet center at Z 5. Check both retaining clips and the acoustic seal on the Lexmark shell. No case cutting or PCB extension is proposed.
+**Mount one [SparkFun COM-09151](https://www.sparkfun.com/speaker-0-5w-8-ohm.html) face down at the molded grille.** The owner confirmed that the speaker fits this location. The passive speaker connects by a floating twisted pair to [J9](../standalone.md). Keep both clips clear, seat the rim only and leave the cone free. No PCB extension, case cutting or additional amplifier.
 
-The [fit sweep](grille.tsv) maps ±10 pixel corner and ±4 pixel center perturbations into X 151–166, Y 55–66. These are sensitivity bounds, not metrology. The former 28 mm envelope would overlap the pack by up to 5 mm across this range. Reserve 16 × 16 × 8 mm for the speaker and local mounting at the physical grille. This leaves 1 mm to the pack in the sweep. That is a packaging target only. The final 4 Ω speaker, leakage field, sound, wiring, attachment to the factory clips and swelling clearance are unqualified. Check the clip nearest the pack before committing the battery position. Recheck the field with the installed magnet.
+The [underside photo](grille.rs) places the center near X +159, Y +60 on the player’s right. Kickstands are at the rear and X reverses when viewed from underneath. Use the physical grille as the datum. The replacement STEP lacks these grille and clip details.
 
-The [AC307046 assembly](../battery/README.md) occupies X 79–142 and Y 34–84.5 at Z 1–9. Its protection strip faces −X and the leads exit toward −Y. Reserve X 62–83, Y 28.5–33.5 for the bend, then turn toward the power assembly at X 43–69, Y 45–79. Check the proposed pack orientation and 70 ±5 lead against the supplier drawing. Confirm plug access, strain relief, wire bend and a dielectric guard in a fit fixture. The allowance below the pack is 1 mm and the nominal gap above is 3.79 mm. Require supplier swelling and assembly tolerances before making a removable restraint. Never apply preload. A 24 mm thick pack fails by 12.21 mm.
+| Fit check | Result in mm |
+|---|---|
+| SparkFun dimensions | Ø50 × 16 overall, Ø28 base |
+| Trial profile | Face at Z 0.5, 2 thick rim, basket tapers to Ø28 at 10 depth, magnetic center assumed at Z 13 |
+| Closest electronics in plan | Old battery overlapped by 8. Revised battery clears by 60, boost by 17 and motor 1R by 4.75 |
+| Overhead at photo center | 1.124 nominal, 0.438 minimum across ±0.5 deck Y/Z corners |
+| Full Ø50 × 16 cylinder control | 3.935 interference at the front edge in the worst pose |
+
+The [grille sweep](grille.tsv) perturbs photo corner picks by ±10 pixels and center by ±4 pixels. Across the resulting rounded X 151–166 and Y 55–66 bounds, the battery and boost retain at least 52 and 9 mm horizontally. All four corner trials fail either the floor or deck. The front left trial also crosses the 1R envelope in plan. These trials measure sensitivity to reading the photo. Keep the speaker fixed and verify the real center, gasket, terminals, 1R tab and clips against the actual assembly.
+
+The basket slope is assumed. Check the [available depth by radius](basket.tsv) measured upward from the rim plane, including solder and wires. Each row is the sampled minimum over a 1 mm radial band at the photo center with the deck lowered 0.5 mm. At radius 14 the available depth is 16.44, falling to 12.07 at radius 25. Allow additional margin for manufacturing and movement. Confirm the field with the installed magnet before enabling haptics.
+
+### Battery and power
+
+Place the [AC307046](../battery/README.md) at X 11–74 with the front lower corner at Y 40.5, Z 3.1. Tilt the **entire rigid envelope** 23° about X, rising toward the rear. Its 63 × 50.5 × 8 box projects to Y 37.37–86.99. The nominal minimum vertical gap to the shell features is 0.757 and to the deck is 1.749. A proposed insulated wedge spans X 32–72 and Y 42–85 from the floor up to the underside, about 3.74–21.99 thick. The 0.005 mm floor residual is mesh rounding at the intended contact. Qualify the [heat path](../battery/README.md#tilted-cradle) with a thermal dummy. Keep all fasteners and hard edges away from the pouch. Require approved swelling and assembly tolerances, smooth support, independent retention and no preload.
+
+Reserve X 70–94, Y 32–37, Z 2–8 for the lead bend toward the power assembly at X 91–117, Y 45–79, Z 1–10. Check the proposed exit at the front of the +X end, 70 ±5 lead, plug, guard, harness losses, access and strain relief in a fixture. Orient the supplier assembly without twisting the leads or bending the cell.
 
 See the [shielded variant](../shield/README.md) for the taller through openings. The ten [driver channels](../controller/README.md) are on the underside of the control deck within its existing depth allowance. The former 55 × 27 × 6 box was removed. Wire bends, solder joints and strain relief still need a fit check. The left and right purple boxes reserve 9 × 9 × 2.8 per mounted row actuator. These are horizontal envelopes, including adhesive. Verify tilt and casing tolerances. Use the [revised tab positions](placement.md). The minimum motor-to-sensor distance is 10.98 mm. The [key routing table](routes.tsv) uses key centers for left or right selection. [Compare coupling, magnetic budget and test method](../battery/README.md#row-feedback-fixture).
 

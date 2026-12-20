@@ -133,8 +133,9 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
     );
     writeln!(
         report,
-        "{active} bins with actuator load and >0.1 mW audio. Peak window {:.2} mW into 4 ohms.",
-        peak * 1000.
+        "{active} bins with actuator load and >0.1 mW audio. Peak window {:.2} mW into {} ohms.",
+        peak * 1000.,
+        super::speaker::OHMS
     )?;
     writeln!(report,"AC307046 at 3.50 V loaded, 4.80 V converter, XH peak {pack_peak:.4} A with timed zones and accessory. Matched controls follow.")?;
     writeln!(report,"5 V replay, prior J8 {original:.4} V, regulated J8 {minimum:.4} V, {:.1} mV margin, pack {:.1} mA peak.",(minimum-power::FLOOR)*1000.,maximum*1000.)?;

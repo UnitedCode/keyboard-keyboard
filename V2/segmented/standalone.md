@@ -14,7 +14,7 @@ With the display, harness, all five strips and controller attached, start with h
 |---|---|
 | J1 | Stereo line input, tip left, ring right, common sleeve. Limit the source to the [Seed3 input range](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=4). No mic bias. |
 | J2 | Stereo line output with local voices centered and independent AUX channels at 0.35 gain. Software clips the mix to ±0.40 full scale. RV1 sends CC7 on the melody channel. It does not mute the AUX return or drums. |
-| J9 | Rear passive 4 Ω speaker via two wires, pin 1 OUT−, pin 2 OUT+. Keep both terminals isolated from ground. Route the twisted pair away from magnets and analog inputs. Opposite stereo phases cancel in the mono sum. |
+| J9 | Rear passive SparkFun COM-09151 (8 Ω, 0.5 W) via two wires, pin 1 OUT−, pin 2 OUT+. Keep both terminals isolated from ground. Route the twisted pair away from magnets and analog inputs. Opposite stereo phases cancel in the mono sum. |
 | J10 | Open for hardware speaker mute. Use a normally closed isolated jack switch here for automatic speaker mute on headphone insertion. Do not put the jack contacts in the speaker path. |
 | Headphones | Optional powered [TPA6132 board](https://pmdway.com/products/tpa6132-differential-balance-headphone-amplifier-board-with-socket) after J2, with a dual-gang audio volume control ahead of the module. Verify input reference and gain on the exact module. Bench it separately before budgeting its supply. J2 is line level. Never use J9 for headphones. |
 | J3 | Pin 1 deck 3.3 V, 2 ground, 3 SDA, 4 SCL. Fit a [128 × 64 SSD1306](https://learn.adafruit.com/monochrome-oled-breakouts/wiring-128x64-oleds) configured for 0x3C. Check module pin order and pull-ups at 400 kHz before connecting. The added lower area displays engine status and voice. |
@@ -46,7 +46,13 @@ Check the [stock shell thermal model](battery/README.md) and [qualification proc
 
 The [regulated deck design](power.md) adds a buck-boost converter between the protected input and J33. U32 targets 5.155 V. Verify J8 at U4 under load. The [360 steady cases](power.tsv), [60 load steps](transient.tsv), [row estimates](row-power.tsv) and [instrument replay](monitor.txt) cover the electrical limits. The USB host contributes no power in these budgets.
 
-Keep the rear monitor within 100 mW during qualification. The linear speaker model predicts 0.067 W at 1 Vrms, or about 0.021 W for a sustained square wave at the software ceiling. Check J9 differentially for overshoot, startup transients and actual power. There is no independent hardware limiter. A 2 W load exceeds the design budget.
+### SparkFun speaker
+
+Use one [COM-09151](https://www.sparkfun.com/speaker-0-5w-8-ohm.html) on the [factory grille](case/README.md#occupied-space). U3 on the deck already amplifies the mono mix. Leave the [BOB-11044](https://www.sparkfun.com/sparkfun-mono-audio-amp-breakout-tpa2005d1.html) out. Never feed it from J9 or join amplifier outputs. The breakout can deliver 1.4 W into 8 Ω, above the speaker’s 0.5 W rating.
+
+Keep the rear monitor within 100 mW during qualification. The existing 560 kΩ inputs give [33.43 mW](virtual.txt) into an ideal 8 Ω load at 440 Hz with 1 Vrms per channel in phase, or about 11 mW for a sustained square wave at the software ceiling. The [recorded standalone and fault runs](monitor.txt) peak at 11.38 and 11.11 mW in 48-frame windows. USB, DIN and AUX together reach 12.90 mW. These electrical estimates cannot predict perceived volume or bass in the shell.
+
+Start with an 8 Ω dummy load. Check J9 with a differential probe for overshoot, startup transients and actual audio power after rejecting the class-D carrier. Neither speaker terminal may be grounded. There is no independent hardware limiter. Check calibration with the speaker installed, then play bass notes and hold each nearby key just below actuation. Log raw readings with the speaker muted, playing alone and playing with 1R.
 
 ## Haptic option
 

@@ -32,7 +32,10 @@ fn performance(file: &str) -> Vec<Edge> {
     assert!((223_000_000..227_000_000).contains(&events.last().unwrap().0));
     events
 }
-pub fn run() {
+pub fn run(stimulus: &str, audio: f64) {
+    let mut study = String::from(
+        "pattern\taudio_W\tskin_to_floor_K_per_W\tXH_peak_A\tmean_W\tair_C\tpack_C\tIC_C\tgate\n",
+    );
     let mut table=String::from("pattern\tkit\twidth_ms\tperiod_ms\tpeak_active\tmean_active\thottest_duty\tpeak_XH_A\tJ8_V\tmean_W\tair_C\tcell_C\thottest_LRA_C\tpeak_IC_C\tgate\n");
     let arm = performance("arm.txt");
     timing(&arm);
@@ -64,11 +67,11 @@ pub fn run() {
         let logic = LOGIC_A * channels as f64 / 10.;
         for width in [10, 15, 20, 30, 50, 80] {
             let pulses = cycle(&events, period * 1_000_000, width);
-            for kit in [Kit::Stock, Kit::Weak, Kit::Blocked] {
+            for kit in [Kit::Stock, Kit::Weak, Kit::Blocked, Kit::Suspended] {
                 let feed = supply(4.8);
-                let rail = feed.solve(branch(0.1, logic), 1.65);
+                let rail = feed.solve(branch(audio, logic), 1.65);
                 let p = rail.pack * 4.8;
-                let mut w = budget(feed, 0.1, logic, 0.05, power::BANK, 1.);
+                let mut w = budget(feed, audio, logic, 0.05, power::BANK, 1.);
                 let mut duties = [0.; 10];
                 let mut maximum = 0;
                 let mut ipeak = 0_f64;
@@ -107,19 +110,46 @@ pub fn run() {
                 w[AIR] += q * 65. / 165.;
                 w[BASE] += q * 100. / 165.;
                 assert!((w.iter().sum::<f64>() - mean).abs() < 1e-7);
-                let mut t = m.steady(w).map(|v| v + 40.);
-                let tb = (65. * t[AIR] + 100. * t[BASE] + q * 6500.) / 165.;
-                let ic = peak(t).max(tb);
                 let hottest = duties.into_iter().fold(0., f64::max);
                 let count = duties.iter().sum::<f64>();
-                // Equal frame temperature, separate winding rise for the busiest motor.
-                t[LRA] = t[KEYS] + hottest * 125. * 1.2 * 0.080;
-                let ok = passes(t)
-                    && ic < 85.
-                    && rail.vin >= 4.25
-                    && rail.j8 >= 5.
-                    && ipeak < LIMIT * 0.9;
-                if width == 15 && kit != Kit::Blocked && name != "lockout_limit" {
+                let assess = |model: &Model| {
+                    let mut t = model.steady(w).map(|v| v + 40.);
+                    let tb = (65. * t[AIR] + 100. * t[BASE] + q * 6500.) / 165.;
+                    let ic = peak(t).max(tb);
+                    // Equal frame temperature, separate winding rise for the busiest motor.
+                    t[LRA] = t[KEYS] + hottest * 125. * 1.2 * 0.080;
+                    let ok = passes(t)
+                        && ic < 85.
+                        && rail.vin >= 4.25
+                        && rail.j8 >= 5.
+                        && ipeak < LIMIT * 0.9;
+                    (t, ic, ok)
+                };
+                if kit == Kit::Suspended
+                    && width == 15
+                    && matches!(name, "arm_chords" | "lockout_limit")
+                {
+                    let mut previous = 0.;
+                    for resistance in [10., 15., 20., 25., 35., 50., 80., f64::INFINITY] {
+                        let mut cradle = Model {
+                            g: m.g,
+                            outside: m.outside,
+                        };
+                        cradle.link(SKIN, PATCH, resistance);
+                        let (t, ic, ok) = assess(&cradle);
+                        assert!(t[CELL] > previous);
+                        previous = t[CELL];
+                        if resistance == 15. {
+                            assert!(ok);
+                        }
+                        if resistance.is_infinite() {
+                            assert!(!ok && t[CELL] > 55.);
+                        }
+                        writeln!(study,"{name}\t{audio:.5}\t{resistance}\t{ipeak:.4}\t{mean:.3}\t{:.2}\t{:.2}\t{ic:.2}\t{}",t[AIR],t[CELL],if ok{"pass"}else{"hold"}).unwrap();
+                    }
+                }
+                let (t, ic, ok) = assess(&m);
+                if width == 15 && matches!(kit, Kit::Stock | Kit::Weak) && name != "lockout_limit" {
                     assert!(ok, "{name}");
                 }
                 if name == "lockout_limit" && width >= 24 && kit == Kit::Weak {
@@ -129,7 +159,10 @@ pub fn run() {
             }
         }
     }
-    fs::write("battery/pulses.tsv", table).unwrap();
+    fs::write(format!("battery/cradle-{stimulus}.tsv"), study).unwrap();
+    if stimulus == "design" {
+        fs::write("battery/pulses.tsv", table).unwrap();
+    }
 }
 
 #[cfg(test)]

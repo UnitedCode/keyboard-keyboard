@@ -104,7 +104,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
             "XH to guard and boost, PH at J32 1 positive, independent actuator feed",
         ),
         ("harness", "J33 to J8", "PH to soldered pair, 1 positive"),
-        ("harness", "J9 to speaker", "PH, 4 ohm floating load"),
+        ("harness", "J9 to speaker", "PH, 8 ohm floating load"),
         (
             "accessory",
             "protected battery",
@@ -114,7 +114,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         (
             "accessory",
             "rear speaker",
-            "4 ohm wired, magnetic test pending",
+            "SparkFun COM-09151 8 ohm 0.5 W, magnetic test pending",
         ),
         ("accessory", "boost", "Pololu U3V40F5 #4012"),
         (

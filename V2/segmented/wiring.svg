@@ -53,7 +53,7 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="54" y="364" class="b">Stereo line audio</text><text x="54" y="389" class="t">J1 input   /   J2 output</text>
 <text x="54" y="447" class="b">5-pin DIN MIDI</text><text x="54" y="472" class="t">J4 input   /   J5 output</text>
 <text x="54" y="530" class="b">128 × 64 OLED</text><text x="54" y="555" class="t">J3 display bus</text>
-<text x="54" y="613" class="b">Rear speaker</text><text x="54" y="638" class="t">4 Ω   /   floating pair</text>
+<text x="54" y="613" class="b">Rear speaker</text><text x="54" y="638" class="t">8 Ω   /   floating pair</text>
 <g text-anchor="middle">
 <rect x="263" y="350" width="82" height="30" fill="#f5f7f6"/><text x="304" y="371" class="k">J1 / J2</text>
 <rect x="263" y="433" width="82" height="30" fill="#f5f7f6"/><text x="304" y="454" class="k">J4 / J5</text>

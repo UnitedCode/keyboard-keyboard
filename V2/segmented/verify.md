@@ -97,6 +97,8 @@ rustc --edition 2021 -O --test closed.rs -o "$T/thermal-tests"
 
 ## Case geometry
 
+The normal geometry pass writes the [speaker placement trials](case/grille.tsv) and [radial depth limits](case/basket.tsv). The tapered basket must clear at the nominal grille, the former battery must overlap and the full-depth cylinder must fail. Keep the four photo corner failures visible. The thermal command also writes the [USB](battery/cradle-usb_din_aux.tsv) and [100 mW](battery/cradle-design.tsv) cradle sweeps. These check rising pack temperature with increasing resistance, a passing 15 K/W trial and a failing suspended control.
+
 When moving actuators or changing keys, run this step before rebuilding the ARM image. The case check regenerates case/routes.tsv and firmware/src/zones.rs. Rerun both ARM trials and the thermal tests afterward.
 
 Supply the local Part Studio 1.step, plus the [vendor Seed3 STEP](seed/README.md) under SEED3_MODELS. From V2, reuse the exports and temporary directory above. The final argument is an existing local folder for the review OBJ and MTL. Omit that argument to write only the derived results. Keep the input meshes and assembly local.

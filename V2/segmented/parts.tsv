@@ -40,7 +40,7 @@ controller	74HC238PW	Package_SO:TSSOP-16_4.4x5mm_P0.65mm	B.Cu	2	U52, U53
 controller	DIN WIRE	Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical	B.Cu	2	J4, J5
 controller	DRV2605LDGSR	Package_SO:VSSOP-10_3x3mm_P0.5mm	B.Cu	10	U40, U41, U42, U43, U44, U45, U46, U47, U48, U49
 controller	EC11E18244AU	Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm	F.Cu	1	SW1
-controller	EXT 4R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	F.Cu	1	J9
+controller	EXT 8R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	F.Cu	1	J9
 controller	Electrosmith_Daisy_Seed_Rev4	Module:Electrosmith_Daisy_Seed	B.Cu	1	A1
 controller	FH12-12S-0.5SH	Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	B.Cu	5	J21, J22, J23, J24, J25
 controller	HAPTIC LOGIC	KK2:Haptic_WirePair	F.Cu	1	J11

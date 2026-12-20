@@ -22,7 +22,7 @@ The [XL40L datasheet](https://www.xlsemi.com/datasheet/XL40-EN.pdf) gives 0.7 mA
 
 V2 firmware uses 90 and 150 counts for the two thresholds, 64 for release and 20 for baseline drift. Idle waits for interrupts. The [simulation](../arm.txt) checks continued audio, scanning and MIDI. It awards no power savings for sleep. The [full-load budget](../power.md) retains 400 mA equivalent Seed demand, 150 mA haptic load, display and peripheral reserve, accessory and 100 mW speaker power simultaneously.
 
-The old R9/R10 pair gave a 101.81 mW peak window during the moving-key replay. Two 560 kΩ resistors now feed the [PAM8302A summing stage](https://www.electrokit.com/upload/quick/61/a0/bc30_PAM8302AADCR.pdf#page=7). The resulting rear monitor is about 6 dB quieter. The line outputs are unaffected. The [replay](../monitor.txt) peaks at 23.74 mW on the same audio. The synthetic maximum polarity reversal also stays below 100 mW with ideal gain, 1 Vrms full scale and a resistive 4 Ω load. Measure actual sensitivity, impedance, differential power and transients.
+Two 560 kΩ resistors now feed the [PAM8302A summing stage](https://www.electrokit.com/upload/quick/61/a0/bc30_PAM8302AADCR.pdf#page=7). The line outputs are unaffected. The [replay](../monitor.txt) peaks at 11.11 mW during the moving-key test with COM-09151. The synthetic maximum polarity reversal also stays below 100 mW with ideal gain, 1 Vrms full scale and a resistive 8 Ω load. Measure actual sensitivity, impedance, differential power and transients.
 
 ## Model limits
 

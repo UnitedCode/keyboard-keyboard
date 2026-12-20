@@ -1,0 +1,17 @@
+pattern	audio_W	skin_to_floor_K_per_W	XH_peak_A	mean_W	air_C	pack_C	IC_C	gate
+arm_chords	0.10000	10	1.6189	4.564	48.42	50.37	78.96	pass
+arm_chords	0.10000	15	1.6189	4.564	48.43	50.70	78.97	pass
+arm_chords	0.10000	20	1.6189	4.564	48.44	51.00	78.98	pass
+arm_chords	0.10000	25	1.6189	4.564	48.44	51.27	78.98	pass
+arm_chords	0.10000	35	1.6189	4.564	48.46	51.75	79.00	pass
+arm_chords	0.10000	50	1.6189	4.564	48.48	52.33	79.01	pass
+arm_chords	0.10000	80	1.6189	4.564	48.50	53.17	79.04	pass
+arm_chords	0.10000	inf	1.6189	4.564	48.62	56.88	79.14	hold
+lockout_limit	0.10000	10	1.6189	5.335	49.61	53.15	80.12	pass
+lockout_limit	0.10000	15	1.6189	5.335	49.62	53.59	80.13	pass
+lockout_limit	0.10000	20	1.6189	5.335	49.64	53.98	80.14	pass
+lockout_limit	0.10000	25	1.6189	5.335	49.65	54.34	80.15	pass
+lockout_limit	0.10000	35	1.6189	5.335	49.67	54.96	80.17	pass
+lockout_limit	0.10000	50	1.6189	5.335	49.69	55.72	80.19	hold
+lockout_limit	0.10000	80	1.6189	5.335	49.73	56.82	80.22	hold
+lockout_limit	0.10000	inf	1.6189	5.335	49.88	61.66	80.35	hold
