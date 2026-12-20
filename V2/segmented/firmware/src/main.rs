@@ -424,7 +424,8 @@ mod app {
     #[idle]
     fn idle(_ctx: idle::Context) -> ! {
         loop {
-            cortex_m::asm::nop();
+            // Sleep between interrupts. TIM2, audio DMA and MIDI remain live.
+            cortex_m::asm::wfi();
         }
     }
 

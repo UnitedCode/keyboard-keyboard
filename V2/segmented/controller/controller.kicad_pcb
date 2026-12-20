@@ -3548,7 +3548,7 @@
 				)
 			)
 		)
-		(property "Value" "5V INPUT"
+		(property "Value" "5V WIRE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3903,17 +3903,6 @@
 			(uuid "8f28a3a2-8244-4ad5-983c-0000000003ac")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 		(layer "F.Cu")
@@ -4473,7 +4462,7 @@
 				)
 			)
 		)
-		(property "Value" "270k"
+		(property "Value" "560k"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6265,7 +6254,7 @@
 				)
 			)
 		)
-		(property "Value" "270k"
+		(property "Value" "560k"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15974,7 +15963,7 @@
 				)
 			)
 		)
-		(property "Value" "DIN-5"
+		(property "Value" "DIN WIRE"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -16464,17 +16453,6 @@
 			(uuid "8f28a3a2-8244-4ad5-983c-00000000034a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical"
 		(layer "B.Cu")
@@ -16494,7 +16472,7 @@
 				)
 			)
 		)
-		(property "Value" "DIN-5"
+		(property "Value" "DIN WIRE"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -16984,17 +16962,6 @@
 			(uuid "8f28a3a2-8244-4ad5-983c-000000000384")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal"
 		(layer "B.Cu")

@@ -126,7 +126,7 @@ impl Carrier for Rack {
                 return if k == 101 && ms >= 62. { 0.2 } else { 1.65 };
             }
             let age = ms - strike(k);
-            1.02 - 0.785714 * age.min(18. - age).clamp(0., 6.) / 6.
+            2.18 - 0.359676 * age.min(18. - age).clamp(0., 6.) / 6.
         });
         Ok((v * 1e6).round() as u32)
     }

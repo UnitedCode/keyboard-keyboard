@@ -2,6 +2,13 @@
 //! Converter efficiencies and cooling are test assumptions, not measured specifications.
 use std::fmt::Write;
 pub const TARGET: f64 = 5.155;
+// XL40L 1 mA max at 25 C plus 20% qualification allowance.
+pub const SENSOR_A: f64 = 0.0012;
+pub const PACK_ETA: f64 = 0.90;
+pub const BANK: f64 = 100. * SENSOR_A;
+pub fn previous(branch: f64) -> f64 {
+    branch + 3.3 * (0.36 - BANK) / 0.80
+}
 pub const FLOOR: f64 = 4.75;
 pub const MAXIMUM: f64 = 5.5;
 const SET_ERROR: f64 = 0.020; // allocation for load and line regulation beyond reference error
@@ -103,7 +110,7 @@ pub fn legacy(branch: f64, cpu: f64) -> f64 {
     j8
 }
 pub fn stress_branch(audio: f64, click: bool, accessory: bool) -> f64 {
-    let load = 0.36
+    let load = BANK
         + 0.135
         + 0.005
         + 3. * 3.3 / 4700.
@@ -112,7 +119,7 @@ pub fn stress_branch(audio: f64, click: bool, accessory: bool) -> f64 {
     3.3 * load / 0.8 + 0.04 + audio / 0.8 + 0.05
 }
 pub fn calculate() -> String {
-    let mut out=String::from("case\tload\tambient_C\tcase_K_W\tsource_V\tfuse_leads_ohm\tU31_ohm\tboard_ohm\tdeck_loop_ohm\tU4_A\tpack_A\tJ32_V\tseed_V\tJ33_V\tJ8_V\tmargin_mV\tU32_A\tU31_loss_W\tU32_loss_W\tpack_loss_W\ttotal_heat_W\tinternal_C\tU31_C\tU32_C\tseed_proxy_C\tU4_C\tamp_C\tHall_C\tpack_hours_est\tgate\n");
+    let mut out=String::from("case\tload\tambient_C\tcase_K_W\tsource_V\tfuse_leads_ohm\tU31_ohm\tboard_ohm\tdeck_loop_ohm\tU4_A\tpack_A\tJ32_V\tseed_V\tJ33_V\tJ8_V\tmargin_mV\tU32_A\tU31_loss_W\tU32_loss_W\tpack_loss_W\ttotal_heat_W\tinternal_C\tU31_C\tU32_C\tseed_proxy_C\tU4_C\tamp_C\tHall_C\thours_per_Wh\tgate\n");
     let low = Feed {
         target: setpoint(-1.),
         ..LOW
@@ -163,9 +170,9 @@ pub fn calculate() -> String {
     ] {
         let typical = name == "typ";
         let (sensor, seed, aux, eta, boost) = if typical {
-            (0.0027, 0.20, 0.085, 0.90, 0.90)
+            (0.0007, 0.20, 0.085, 0.90, 0.90)
         } else {
-            (0.0036, 0.40, 0.135, 0.80, 0.82)
+            (SENSOR_A, 0.40, 0.135, 0.80, PACK_ETA)
         };
         for (mode, audio, haptic, accessory) in [
             ("muted", 0., 0., 0.),
@@ -186,9 +193,9 @@ pub fn calculate() -> String {
             let drawn = source.supply * rail.pack;
             let loss = drawn * (1. / boost - 1.);
             let heat = drawn + loss;
-            let runtime = 47. * 0.85 / heat;
+            let runtime = 0.85 / heat;
             let margin = (rail.j8 - FLOOR) * 1000.;
-            let electrical = rail.passes() && deck <= 0.8;
+            let electrical = rail.passes() && deck <= 0.8 && audio <= 0.10;
             let required =
                 matches!(name, "typ" | "stress" | "low" | "floor" | "high") && mode != "overdrive";
             if required {
@@ -205,7 +212,7 @@ pub fn calculate() -> String {
                     let proc = air + (cpu - 3.3 * seed) * 40.;
                     let reg = air + (logic - 3.3 * deck) * 40.;
                     let speaker = air + (amp - audio) * 115.;
-                    let hall = air + sensor * 3.3 * 333.2;
+                    let hall = air + sensor * 3.3 * 200.;
                     let thermal = air < 50.
                         && diode.max(module).max(proc).max(reg).max(speaker).max(hall) <= 85.;
                     if required && ambient == 25. && case == 3. {
@@ -251,12 +258,12 @@ mod tests {
         assert_eq!(out.lines().count(), 361);
         assert!(out
             .lines()
-            .any(|s| s.starts_with("lossy\tall\t25\t3\t") && s.ends_with("thermal")));
+            .any(|s| s.starts_with("weak\tall\t25\t3\t") && s.ends_with("input")));
     }
     #[test]
     fn deck_headroom() {
         let p = stress_branch(0.1, true, true);
-        assert!(legacy(p, 1.65) < 4.8);
+        assert!(legacy(previous(p), 1.65) < 4.8);
         assert!((setpoint(0.) - TARGET).abs() < 1e-10);
         for v in 475..=525 {
             for k in [-1., 0., 1.] {

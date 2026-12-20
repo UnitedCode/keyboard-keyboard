@@ -29,7 +29,7 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <rect x="38" y="503" width="220" height="69" rx="8"/>
 <rect x="38" y="586" width="220" height="69" rx="8"/>
 </g>
-<text x="54" y="130" class="b">Internal pack</text><text x="54" y="158">Voltaic V50 candidate</text><text x="54" y="182" class="a">USB-A   ·   fixed 5 V</text>
+<text x="54" y="130" class="b">Internal pack</text><text x="54" y="158">Thin pack · RFQ</text><text x="54" y="182" class="a">Regulated 5 V</text>
 <text x="332" y="136" text-anchor="middle" class="a">Fuse + switch</text>
 <text x="332" y="175" text-anchor="middle" class="t">Positive lead</text>
 <rect x="396" y="96" width="390" height="122" rx="8" fill="#163643"/>
@@ -39,7 +39,7 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="875" y="131" class="b">USB-C   ·   optional</text>
 <text x="875" y="158">MIDI 1.0 / 2.0</text><text x="875" y="182" class="t">Check partial power first</text>
 <path d="M786 149H860" stroke="#167867" stroke-width="3"/>
-<text x="467" y="260" class="a" text-anchor="end">PH → Micro-Fit</text><text x="467" y="283" class="t" text-anchor="end">Pin 1 positive</text>
+<text x="467" y="260" class="a" text-anchor="end">PH → wire tails</text><text x="467" y="283" class="t" text-anchor="end">Pin 1 positive</text>
 <text x="696" y="260" class="k">25 conductors</text><text x="696" y="283" class="t">Insulate pins 38 and 39</text>
 <rect x="350" y="319" width="440" height="336" rx="9" fill="#00594f"/>
 <text x="439" y="349" class="w">J8   ·   deck</text><text x="586" y="349" class="w">A1   ·   harness only</text>

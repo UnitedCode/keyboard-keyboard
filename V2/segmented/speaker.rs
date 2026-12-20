@@ -1,9 +1,9 @@
 //! Linear mono summing network and floating speaker load. Iterator input is in volts.
 pub const RATE: f64 = 48014.0;
 pub fn speaker(samples: impl Iterator<Item = f64>) -> Vec<f64> {
-    // Two equal 270k resistors combine the sources. The 100 nF coupling capacitor
+    // Two equal 560k resistors combine the sources. The 100 nF coupling capacitor
     // sees their parallel resistance plus the amplifier's assumed 10k input.
-    let resistance = 270e3 / 2. + 10e3;
+    let resistance = 560e3 / 2. + 10e3;
     let decay = (-1. / (RATE * resistance * 100e-9)).exp();
     let mut cap = 0.;
     samples
@@ -14,4 +14,14 @@ pub fn speaker(samples: impl Iterator<Item = f64>) -> Vec<f64> {
             btl * btl / 4.
         })
         .collect()
+}
+
+#[test]
+fn settled_full_scale_reversal() {
+    // The coupling capacitor can approximately double the AC excursion.
+    let peak = 0.40 * std::f64::consts::SQRT_2;
+    let worst = speaker(std::iter::repeat_n(-peak, 24000).chain([peak]))
+        .into_iter()
+        .fold(0., f64::max);
+    assert!((0.085..0.1).contains(&worst));
 }

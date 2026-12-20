@@ -3,11 +3,11 @@ individual   100 paired, zero stray or stuck transitions
 chords   100 paired, zero stray or stuck transitions
 pickup   100 paired, zero stray or stuck transitions
 weak   0 paired, zero stray or stuck transitions
-Remote Seed, J31 verified, reversed harness rejected, +60 pF per return. Chords and pickup each 100 paired, weak 0, no strays or stuck keys.
+Remote Seed, J31 verified, reversed harness rejected, +60 pF per return. Chords, gain endpoints with ±5% field variation and pickup each 100 paired, weak 0, no strays or stuck keys.
 All 12 pot routes within 1 mV at high, low and center.
 J32 via U31 to Seed3 VIN and U32 input. U32 regulates J33 to 5.155 V nominal for J8, U4 to external 3.3 V loads. J31 pins 38/39 excluded.
 EC11 remote, bounce and invalid jumps, steps [1, 1, -1, -1], 1 panic. Four invalid rail patterns rejected.
 J11 pulse into 1 MΩ and 200 pF, 3.2640 V high, 0.0000 V low
-J9 mono, 440 Hz, 1 Vrms per channel, 4 Ω differential load, 0.26736 W
+J9 mono, 440 Hz, 1 Vrms per channel, 4 Ω differential load, 0.06687 W
 J9 opposed, 440 Hz, 1 Vrms per channel, 4 Ω differential load, 0.00000 W
 J9 shutdown, 440 Hz, 1 Vrms per channel, 4 Ω differential load, 0.00000 W

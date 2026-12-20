@@ -11,7 +11,7 @@ pub fn check(rows: &[Graph]) -> Result<()> {
         let keys = g
             .components
             .values()
-            .filter(|v| v.as_str() == "DRV5053RAQDBZR")
+            .filter(|v| v.as_str() == "XL40L")
             .count();
         let mux = g
             .components
@@ -24,7 +24,7 @@ pub fn check(rows: &[Graph]) -> Result<()> {
         assert_eq!(cols[0].parse::<usize>()?, i + 1);
         // Measured path plus 20 mm for both insertions, slack and sample length.
         let length = cols[5].parse::<f64>()? + 20.;
-        let current = keys as f64 * 0.0036 + 0.001;
+        let current = keys as f64 * super::power::SENSOR_A + 0.001;
         // Screen at a hot 0.022 ohm mm²/m, 0.25 x 0.035 mm copper, 50 mΩ/end.
         let conductor = 0.022 * length / 1000. / (0.25 * 0.035) + 0.10;
         let feed = conductor / 2.;

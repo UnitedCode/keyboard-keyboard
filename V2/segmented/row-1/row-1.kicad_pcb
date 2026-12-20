@@ -5765,7 +5765,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -5777,7 +5777,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -6250,7 +6250,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -6391,7 +6391,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -6403,7 +6403,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -6876,7 +6876,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -7017,7 +7017,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -7029,7 +7029,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -7502,7 +7502,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -7643,7 +7643,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -7655,7 +7655,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -8128,7 +8128,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -8269,7 +8269,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -8281,7 +8281,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -8754,7 +8754,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -8895,7 +8895,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -8907,7 +8907,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -9380,7 +9380,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -9521,7 +9521,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -9533,7 +9533,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -10006,7 +10006,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -10712,7 +10712,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -10724,7 +10724,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -11197,7 +11197,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -11338,7 +11338,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -11350,7 +11350,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -11823,7 +11823,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -11964,7 +11964,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -11976,7 +11976,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -12449,7 +12449,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -12590,7 +12590,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -12602,7 +12602,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -13075,7 +13075,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -13216,7 +13216,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -13228,7 +13228,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -13701,7 +13701,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -13842,7 +13842,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -13854,7 +13854,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -14327,7 +14327,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -14468,7 +14468,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -14480,7 +14480,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -14953,7 +14953,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -15659,7 +15659,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -15671,7 +15671,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -16152,7 +16152,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -16293,7 +16293,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -16305,7 +16305,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -16786,7 +16786,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -16927,7 +16927,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -16939,7 +16939,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -17420,7 +17420,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -17561,7 +17561,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -17573,7 +17573,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -18054,7 +18054,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -18195,7 +18195,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -18207,7 +18207,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -18688,7 +18688,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -18829,7 +18829,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -18841,7 +18841,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -19322,7 +19322,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -19463,7 +19463,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5053RAQDBZR"
+		(property "Value" "XL40L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -19475,7 +19475,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5053.pdf"
+		(property "Datasheet" "https://www.xlsemi.com/datasheet/XL40-EN.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -19956,7 +19956,7 @@
 				)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "51p"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)

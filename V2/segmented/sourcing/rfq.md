@@ -8,8 +8,9 @@ For each line please include manufacturer, exact part and revision, packing, MOQ
 
 | Manufacturer and part | Pilot | Production incl. spares | Additional offer requested |
 |---|---:|---:|---|
-| TI DRV5053RAQDBZR | 300 | 10,500 | Price four full 3,000-piece reels as an alternative covering both lots |
-| TI DRV5053RAQDBZRQ1 | sample lot | 10,500 | Alternate only, pending qualification |
+| XLSEMI XL40L | 300 | 10,500 | Price four full 3,000-piece reels as an alternative covering both lots |
+| 51 pF C0G 0402 ±5% | 300 | 10,500 | Matched Hall output filters |
+| 560 kΩ 0805 ±1% | 6 | 210 | R9 and R10 |
 | TI SN74LV4051APWR | 60 | 2,100 | Reel vs cut tape |
 | Hirose FH12-12S-0.5SH(55) | 30 | 1,050 | Also quote ten fixture sockets separately |
 | Traco TSR 1-2433 | 3 | 105 | Exact version |
@@ -25,7 +26,7 @@ For each line please include manufacturer, exact part and revision, packing, MOQ
 | KGM32LR51E476MU | 3 | 105 | C37, 47 µF 25 V 1210 |
 | JST B2B-PH-SM4-TB | 6 | 210 | Carrier J32 and J33, include mating harnesses |
 | 128 × 64 SSD1306 display | 3 | 105 | 3.3 V I²C, 0x3C |
-| Enclosed protected V50 pack | 3 | 105 | Confirm fixed 5 V output under load, revision, dimensions, safety and transport documents |
+| Enclosed protected battery | 3 | 105 | 105 × 50 × 8 mm maximum, fixed 5 V 2 A, integral lead, ≥90% net efficiency at 4.2 W through discharge, target 92%. Confirm operation in a 50 °C cavity, thermal protection and transport documents |
 | DRV2605L module and VG1036001D trial LRA | 3 | 105 | Optional, external edge input, 3.3 V logic |
 
 For MLCCs include bias curves and worst-case effective capacitance after tolerance, temperature and aging. Require at least 10 µF total at 5.25 V across C33 and C35, at least 40 µF total at 5.4 V across C34, C36 and C37, and at least 20 µF total at 5.4 V across deck C303 and C314.
@@ -48,16 +49,12 @@ Please supply a dimensioned drawing showing seated depth, length outside each mo
 
 ## Separate controller harness
 
-Quote 3 and 105 keyed 40-position 2.54 mm IDC socket breakouts for a 2 × 20 header with 25 individually identified, solderable tails to the control PCB. Map positions 2–20, 22–26 and 40 straight through by number. Individually insulate unused conductors including pins 38 and 39. Quote strain relief and 100% continuity and isolation test. Cable length, conductor size and termination drawing remain subject to fit and voltage-drop approval.
+Quote 3 and 105 low-profile, clamped looms. Solder 25 wires directly from J31 to deck A1, positions 2–20, 22–26 and 40 by number. Leave all other positions open. Quote two wired DIN tails per instrument for J4 and J5. Include loss, capacitance and strain relief drawings.
 
 ## Power and speaker harnesses
 
 Quote 3 and 105 of each assembly. Include conductor size, contact resistance, strain relief and keyed plug drawings. Test polarity, continuity, and isolation on each unit. Final lengths depend on the shell trial.
 
-- From the fixed 5 V USB-A output to J32, include a fuse near the source and a DC master switch in the positive line. Target at most 65 mΩ round trip including fuse, switch and contacts. Confirm cold and warm resistance before selecting the fuse.
-- From J33 to J8, use JST PH to Micro-Fit 3.0. Target at most 40 mΩ round trip. J33 moved 10 mm right. Keep complete loop inductance below 300 nH. Label the two PH plugs separately for input and output. Pin 1 is positive on J32, J33 and J8.
+- From the fixed 5 V pack output to J32, include a fuse near the source and a DC master switch in the positive line. Target at most 65 mΩ round trip including fuse, switch and contacts. Confirm cold and warm resistance before selecting the fuse.
+- From J33 to J8, use JST PH to solder tails. Target at most 40 mΩ round trip. J33 moved 10 mm right. Keep complete loop inductance below 300 nH. Label the two PH plugs separately for input and output. Pin 1 is positive on J32, J33 and J8.
 - From J9 to the rear speaker, use a separate floating twisted pair with JST PH at the board. Pin 1 is OUT− and pin 2 is OUT+. Keep this plug physically segregated from all power leads.
-
-## Passive cooling samples
-
-Quote [the mechanical kit](../cooling/README.md) separately with the cooling HOLD lines from [quantities.tsv](quantities.tsv). Include six samples of each spreader and extrusion type for the three pilot units as counted in the table, then 210 of each for 105 instruments. Include three pilot sets and 105 production sets of the interface, mounting and forming parts. Provide materials, thermal conductivity, minimum dielectric strength, pressure versus deflection, flatness, coating, working temperature and adhesive aging data. Confirm 20 µm finished via wall copper target and solder mask coverage. The [profiles](../cooling/sections.dxf) are for costing. Final tooling depends on measured case dimensions, actual gaps, mechanical isolation, thermal checks and pilot approval.

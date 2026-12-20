@@ -46,11 +46,9 @@ Length residual = cut length − curved path between mouths − both seated dept
 
 ## Supply risks and decisions
 
-**Hall sensors first.** [TI DRV5053RAQDBZR](https://www.ti.com/product/DRV5053/part-details/DRV5053RAQDBZR) is active. [Mouser](https://www.mouser.com/en/ProductDetail/Texas-Instruments/DRV5053RAQDBZR?qs=U0ECReq1GB9ANEPyZDHIBg%3D%3D) showed 3,082 and [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/DRV5053RAQDBZR/5022224) showed 1,653 with a 20-week lead time. Even if both counts held, 4,735 covers only 47 instruments. The gaps are 5,265 for 100, 5,765 with spares and 6,065 including pilots. Quote 10,500 or four 3,000-piece reels through TI and authorized distributors now. At DigiKey's $0.40108 reel tier, four reels would cost $4,812.96 and cover both lots with 1,200 left. Do not count tape variants or regional listings twice. Avoid the [obsolete DBZT](https://www.digikey.com/en/products/detail/texas-instruments/DRV5053RAQDBZT/6571768).
+**Hall circuit.** Request a dated allocation from [XLSEMI](https://www.xlsemi.com/datasheet/XL40-EN.pdf) for XL40L, 300 pilot and 10,500 production including spares. Four 3,000-piece reels cover both. No verified distributor allocation or qualified second source. Specify 51 pF C0G on each sensor output. The previous TI part needs different filters, thresholds and current budgets.
 
-Also quote [DRV5053RAQDBZRQ1](https://www.ti.com/product/DRV5053-Q1/part-details/DRV5053RAQDBZRQ1) for qualification. The [industrial](https://www.ti.com/lit/ds/symlink/drv5053.pdf#page=6) and [automotive](https://www.ti.com/lit/ds/symlink/drv5053-q1.pdf#page=6) RA versions share nominal −45 mV/mT sensitivity and DBZ package. Compare drawing, orientation, supply current, gain spread, offset, settling and thermal drift. Test full key travel and velocity on every row, adjacent keys, speaker and haptics under load. Keep pilot lots identifiable. No substitutions by distributor description.
-
-**Battery fit and price.** The [Voltaic V50 listing](https://voltaicsystems.com/V50/) gives 118 × 82 × 24 mm, 368 g and $65.12 each at 100 ($6,512). Add cable exit, retention, ventilation and a charging-port opening to the fit study. This pack alone costs more than the Seed3. Verify capacity and revision, request availability and qualify the tray before ordering.
+**Pack.** Request a protected, enclosed module with an integral lead per the [mechanical limits](../case/README.md) and [thermal test](../heat/README.md). Neither a smaller nameplate capacity nor an efficiency headline qualifies a module.
 
 **Seed3 carrier.** Quote the [65 MB Seed3](https://daisy.audio/products/seed3), listed at $33.99 at 100 ($3,399). The December snapshot showed a possible late-January replenishment. Confirm allocation and revision directly. The deck A1 is a harness landing only. Verify the [module](https://docs.daisy.audio/hardware/Seed3/) height, codec and USB-C clearance before release.
 
@@ -92,4 +90,4 @@ Confirm that the effective capacitors meet the bias, temperature and aging floor
 
 ## Closed case
 
-The [cooling kit](../cooling/README.md) is included as seven separate HOLD lines in the quantity table. A pair of 190 × 95 spreaders and two external fin blocks are required for the full 40 °C prototype. Obtain pilot quotes before committing to custom extrusion tooling. Confirm case fit, material ratings, adhesive contact and thermal performance first. No supplier allocation or cost is assumed.
+Use a rigid pack dummy, strain relief, 3.5 mm Seed header fixture and nonmagnetic frame samples first. Confirm a complete closed build including the mating lid and harnesses before releasing any lot.

@@ -1,0 +1,570 @@
+// Lower-shell clearance study. Run in V2/segmented. Coordinates in mm.
+// Keep third-party meshes local. Publish fitted part positions and section measurements.
+use std::{collections::BTreeMap, env, fmt::Write, fs};
+type P = [f64; 3];
+const MID: f64 = 121.231855;
+const CENTER: f64 = 188.30427;
+const SPK: P = [-174., 68., 5.];
+const BAY: P = [84., 34., 1.];
+const DEPTH: f64 = 8.;
+const SCALE: f64 = 4.;
+const W: usize = 1940;
+fn ascii(file: &str) -> Vec<P> {
+    fs::read_to_string(file)
+        .unwrap()
+        .lines()
+        .filter_map(|l| l.trim().strip_prefix("vertex "))
+        .map(|l| {
+            let mut a = l.split_whitespace().map(|v| v.parse().unwrap());
+            std::array::from_fn(|_| a.next().unwrap())
+        })
+        .collect()
+}
+fn rows(file: &str) -> Vec<Vec<String>> {
+    fs::read_to_string(file)
+        .unwrap()
+        .lines()
+        .skip(1)
+        .map(|l| l.split('\t').map(String::from).collect())
+        .collect()
+}
+fn n(s: &str) -> f64 {
+    s.parse().unwrap()
+}
+fn rotate([x, y, z]: P) -> P {
+    let (s, c) = 10.0_f64.to_radians().sin_cos();
+    [
+        x - CENTER,
+        -0.8 + (y - MID) * c - z * s,
+        8.85 + (y - MID) * s + z * c,
+    ]
+}
+struct Base(Vec<f64>);
+impl Base {
+    fn new(tri: &[P]) -> Self {
+        let mut m = Self(vec![-100.; W * 860]);
+        // Vertical rays at quarter millimetre intervals. Above all upward and downward
+        // surfaces represents the conservative free space outside overhangs.
+        for t in tri.chunks_exact(3) {
+            let [a, b, c]: [P; 3] = t.try_into().unwrap();
+            let range = |i: usize| {
+                ((a[i].min(b[i]).min(c[i]) * SCALE).ceil() as i32)
+                    ..=((a[i].max(b[i]).max(c[i]) * SCALE).floor() as i32)
+            };
+            let cross = |u: P, v: P| (u[0] - a[0]) * (v[1] - a[1]) - (u[1] - a[1]) * (v[0] - a[0]);
+            let d = cross(b, c);
+            if d.abs() < 1e-8 {
+                continue;
+            }
+            for i in range(0) {
+                for j in range(1) {
+                    let p = [i as f64 / SCALE, j as f64 / SCALE, 0.];
+                    let u = cross(p, c) / d;
+                    let v = cross(b, p) / d;
+                    if u >= -1e-7 && v >= -1e-7 && u + v <= 1.0000001 {
+                        let z = a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]);
+                        let q = &mut m.0[Self::index(i, j)];
+                        *q = q.max(z);
+                    }
+                }
+            }
+        }
+        m
+    }
+    fn index(i: i32, j: i32) -> usize {
+        (j + 404) as usize * W + (i + 970) as usize
+    }
+    fn z(&self, x: f64, y: f64) -> f64 {
+        self.0[Self::index((x * SCALE).round() as i32, (y * SCALE).round() as i32)]
+    }
+}
+#[derive(Default)]
+struct Gaps(BTreeMap<String, (f64, P)>);
+impl Gaps {
+    fn add(&mut self, k: &str, p: P, h: f64) {
+        let g = p[2] - h;
+        if self.0.get(k).is_none_or(|q| q.0 > g) {
+            self.0.insert(k.to_owned(), (g, p));
+        }
+    }
+}
+#[derive(Clone, Copy)]
+struct Part(&'static str, P, P);
+fn parts() -> Vec<Part> {
+    vec![
+        Part("pack", BAY, [105., 50., DEPTH]),
+        Part("lead", [189., 57., 1.], [12., 12., 7.]),
+        Part("speaker", [SPK[0] - 14., SPK[1] - 14., 1.], [28., 28., 8.]),
+        Part("driver", [37., 52., 1.], [25., 22., 6.]),
+        Part("LRA", [17., 68., 17.], [11., 11., 4.]),
+        Part("Seed3", [-126.1, 33.90, 2.70], [18.1, 52.5, 8.50]),
+        Part("J31", [-91., 52., 2.70], [61., 12., 4.]),
+        Part("J32", [-39., 69., 2.70], [11., 11., 14.]),
+        Part("J33", [-6., 69., 2.70], [11., 11., 14.]),
+        Part("carrier", [-141., 35.43, 1.50], [150., 50., 1.20]),
+        Part("tab", [-128., 33.61, 1.50], [22.5, 1.82, 1.20]),
+    ]
+}
+fn inspect(base: &Base, parts: &[Part], dy: f64, dz: f64) -> Gaps {
+    let mut g = Gaps::default();
+    let mut lower = base.0.clone();
+    for &Part(k, [x, y, z], [w, d, h]) in parts {
+        for i in 0..=(w * SCALE).ceil() as i32 {
+            for j in 0..=(d * SCALE).ceil() as i32 {
+                let a = x + i as f64 / SCALE;
+                let b = y + j as f64 / SCALE;
+                // Only the actual locating ledges and their two pins may enter the carrier.
+                let seat = [-129., -105.]
+                    .iter()
+                    .any(|u| (a - u).abs() <= 1.6 && (b - 80.33).abs() <= 6.1);
+                let clip = (-47.0..=-41.0).contains(&a) && (35.33..=39.33).contains(&b);
+                if k != "carrier" || !(seat || clip) {
+                    g.add(&format!("base/{k}"), [a, b, z], base.z(a, b));
+                }
+                let q =
+                    &mut lower[Base::index((a * SCALE).round() as i32, (b * SCALE).round() as i32)];
+                *q = q.max(z + h);
+            }
+        }
+    }
+    let lower = Base(lower);
+    let mut check = |name: &str, [x, y, z]: P| {
+        let y = y + dy;
+        let z = z + dz;
+        g.add(name, [x, y, z], lower.z(x, y));
+        for &Part(k, [a, b, c], [w, d, h]) in parts {
+            if (a..=a + w).contains(&x) && (b..=b + d).contains(&y) {
+                g.add(&format!("above/{k}"), [x, y, z], c + h);
+            }
+        }
+    };
+    for r in rows("fit.tsv") {
+        let mid = MID + n(&r[5]).to_radians() * 272.135;
+        let (s, c) = n(&r[5]).to_radians().sin_cos();
+        for j in 0..=((n(&r[4]) - n(&r[3])) * SCALE).ceil() as usize {
+            let u = n(&r[3]) + j as f64 / SCALE - mid;
+            // Full-width underside allowance, separate flex and seats checked below.
+            for i in -895..=895 {
+                let x = i as f64 / SCALE;
+                // The outside rear corners are bare above the legs. Route deck A1 wires on top.
+                let z = if r[0] != "controller" {
+                    -2.5
+                } else if x.abs() > 207. && u > 12. {
+                    -0.5
+                } else {
+                    -3.5
+                };
+                let y = MID + (272.135 - z) * s + u * c;
+                let v = 272.135 - (272.135 - z) * c + u * s;
+                check(&r[0], rotate([CENTER + x, y, v]));
+            }
+        }
+    }
+    let seats = rows("seats.tsv");
+    assert_eq!(seats.len(), 62);
+    for r in seats {
+        let (s, c) = n(&r[8]).to_radians().sin_cos();
+        for i in -8..=8 {
+            for j in -8..=8 {
+                if i * i + j * j <= 64 {
+                    check(
+                        "frame seats",
+                        rotate([
+                            n(&r[4]) + i as f64 / SCALE,
+                            n(&r[6]) + s * 4. + c * j as f64 / SCALE,
+                            n(&r[7]) - c * 4. + s * j as f64 / SCALE,
+                        ]),
+                    );
+                }
+            }
+        }
+    }
+    for r in rows("flex-paths.tsv") {
+        let k = format!("FFC{}", r[0]);
+        for i in -14..=14 {
+            check(
+                &k,
+                rotate([n(&r[1]) + i as f64 / SCALE, n(&r[2]), n(&r[3]) - 0.16]),
+            );
+        }
+    }
+    g
+}
+fn main() {
+    let dir = env::args().nth(1).unwrap();
+    let mut t = ascii(&format!("{dir}/ref.stl"));
+    t.retain(|p| p[2] > 500.);
+    for p in &mut t {
+        p[2] -= 1001.62;
+    }
+    let base = Base::new(&t);
+    for x in [-129., -105.] {
+        assert!((base.z(x, 80.33) - 10.).abs() < 0.06);
+    }
+    module(&dir, &t);
+    let parts = parts();
+    let g = inspect(&base, &parts, 0., 0.);
+    qualify(&base, &parts, &g);
+    draw(&base, &parts, &g);
+    scene(&dir, &t, &parts);
+    let mut s = String::from("item\tmin_vertical_mm\tat_x\tat_y\tunderside_z\n");
+    for (k, (d, [x, y, z])) in g.0 {
+        writeln!(s, "{k}\t{d:.3}\t{x:.2}\t{y:.2}\t{z:.2}").unwrap();
+    }
+    println!("{s}");
+    fs::write("case/gaps.tsv", s).unwrap();
+}
+
+fn qualify(base: &Base, parts: &[Part], g: &Gaps) {
+    let mut log = String::from("trial\tlimiter\tgap_mm\n");
+    for (name, y, z) in [
+        ("front_trial", -4.7, 0.),
+        ("nominal", 0., 0.),
+        ("front_low", -0.5, -0.5),
+        ("rear_low", 0.5, -0.5),
+        ("front_high", -0.5, 0.5),
+        ("rear_high", 0.5, 0.5),
+    ] {
+        let m = inspect(base, parts, y, z);
+        let (label, (d, _)) =
+            m.0.iter()
+                .filter(|(k, _)| !k.starts_with("base/"))
+                .min_by(|a, b| a.1 .0.total_cmp(&b.1 .0))
+                .unwrap();
+        writeln!(log, "{name}\t{label}\t{d:.3}").unwrap();
+        if name == "front_trial" {
+            assert!(*d < 0.)
+        } else {
+            assert!(*d > 0.)
+        }
+    }
+    for (name, label, extra) in [
+        ("10.5mm spacer envelope", "above/Seed3", 7.),
+        ("24mm pack thickness alone", "above/pack", 16.),
+    ] {
+        let d = g.0[label].0 - extra;
+        assert!(d < 0.);
+        writeln!(log, "{name}\t{label}\t{d:.3}").unwrap();
+    }
+    assert!(g.0.values().all(|v| v.0 >= 0.));
+    let mut hall = BTreeMap::new();
+    for r in rows("hall.tsv") {
+        hall.insert(r[0].clone(), n(&r[1]));
+    }
+    let mut fields=String::from("sensor\tto_speaker_mm\tto_LRA_mm\tother_keys_wires_speaker_counts\tremaining_mT_for_LRA_and_other_errors\n");
+    for i in 1..=5 {
+        let rr = rows(&format!("row-{i}/channels.tsv"));
+        let mid = rr.iter().map(|r| -n(&r[5])).sum::<f64>() / rr.len() as f64;
+        let (s, c) = ((mid - MID) / 272.135).sin_cos();
+        for r in rr {
+            let off = -n(&r[7]) - mid;
+            let p = rotate([
+                n(&r[6]),
+                MID + 273.135 * s + off * c,
+                272.135 - 273.135 * c + off * s,
+            ]);
+            let dist = |q: P| (p[0] - q[0]).hypot(p[1] - q[1]).hypot(p[2] - q[2]);
+            let (a, b) = (dist(SPK), dist([22.5, 73.5, 19.]));
+            let id = format!("HE{}", r[3]);
+            let gain = 0.02225 * 4095. / 3.3;
+            let counts = hall[&id] + gain * (0.01 + 0.5 * (30. / a).powi(3));
+            writeln!(
+                fields,
+                "{id}\t{a:.2}\t{b:.2}\t{counts:.2}\t{:.3}",
+                (20. - counts) / gain
+            )
+            .unwrap();
+            assert!(counts < 20.);
+        }
+    }
+    assert_eq!(fields.lines().count(), 101);
+    fs::write("case/field.tsv", fields).unwrap();
+    fs::write("case/trials.tsv", log).unwrap();
+}
+// Local review mesh. Keep imported STEP geometry out of the source repository.
+fn scene(dir: &str, tri: &[P], parts: &[Part]) {
+    let Some(out) = env::args().nth(2) else {
+        return;
+    };
+    let mut mesh = String::from("# millimetres, rear +Y, lid +Z\nmtllib model-m.mtl\n");
+    let mut mtl = String::new();
+    let mut i = 1;
+    let mut group = |label: &str, color: &str, pts: &[P]| {
+        writeln!(mtl, "newmtl {label}\nKd {color}\n").unwrap();
+        writeln!(mesh, "o {label}\nusemtl {label}").unwrap();
+        for t in pts.chunks_exact(3) {
+            if t[0] == t[1] || t[0] == t[2] || t[1] == t[2] {
+                continue;
+            }
+            for [x, y, z] in t {
+                writeln!(mesh, "v {x:.5} {y:.5} {z:.5}").unwrap();
+            }
+            writeln!(mesh, "f {i} {} {}", i + 1, i + 2).unwrap();
+            i += 3;
+        }
+    };
+    group("lower_shell_and_legs", "0.78 0.74 0.64", tri);
+    let file = fs::read("assembly.stl").unwrap();
+    let mut panels = vec![];
+    for t in file[84..].chunks_exact(50) {
+        for p in t[12..48].chunks_exact(12) {
+            panels.push(rotate(std::array::from_fn(|j| {
+                f32::from_le_bytes(p[j * 4..j * 4 + 4].try_into().unwrap()) as f64
+            })));
+        }
+    }
+    group("deck_and_rows", "0.03 0.42 0.37", &panels);
+    let mut card = ascii(&format!("{dir}/7.stl"));
+    for p in &mut card {
+        *p = [
+            p[0] - 64.77 - 141.,
+            p[1] + 46.99 + 85.43,
+            1.50 + p[2] * 1.20 / 1.11,
+        ];
+    }
+    group("carrier", "0.05 0.24 0.48", &card);
+    let mut seed = vec![];
+    for t in ascii(&format!("{dir}/a.stl")).chunks_exact(3) {
+        // Exclude the carrier solid included by KiCad. Trim only the pin ends.
+        if t.iter().any(|p| p[2] < -0.01 || p[2] > 1.21) {
+            for [x, y, z] in t {
+                seed.push([x - 205.77, y + 132.42, 1.50 + z.max(-0.75)]);
+            }
+        }
+    }
+    group("Seed3", "0.36 0.33 0.1", &seed);
+    let mut flex = vec![];
+    let mut prev: Option<(String, [P; 2])> = None;
+    for row in rows("flex-paths.tsv") {
+        let edge = [-3.5, 3.5].map(|dx| rotate([n(&row[1]) + dx, n(&row[2]), n(&row[3])]));
+        if let Some((ref key, [a, b])) = prev {
+            if key == &row[0] {
+                flex.extend([a, b, edge[1], a, edge[1], edge[0]]);
+            }
+        }
+        prev = Some((row[0].clone(), edge));
+    }
+    group("five_FFCs", "0.95 0.57 0.14", &flex);
+    let mut posts = vec![];
+    for r in rows("seats.tsv") {
+        let (s, c) = n(&r[8]).to_radians().sin_cos();
+        let point = |j: usize, z: f64| {
+            let (u, v) = (j as f64 * std::f64::consts::TAU / 16.).sin_cos();
+            rotate([
+                n(&r[4]) + 2. * v,
+                n(&r[6]) + 2. * u * c - z * s,
+                n(&r[7]) + 2. * u * s + z * c,
+            ])
+        };
+        for j in 0..16 {
+            let (a, b, c, d) = (
+                point(j, -4.),
+                point(j + 1, -4.),
+                point(j + 1, 0.),
+                point(j, 0.),
+            );
+            posts.extend([a, b, c, a, c, d]);
+        }
+    }
+    group("seat_envelopes", "0.49 0.54 0.56", &posts);
+    for &Part(label, p, d) in parts {
+        if matches!(label, "carrier" | "tab" | "Seed3") {
+            continue;
+        }
+        let v = |i: usize| std::array::from_fn(|j| p[j] + d[j] * ((i >> j) & 1) as f64);
+        let pts = [
+            0, 2, 3, 0, 3, 1, 4, 5, 7, 4, 7, 6, 0, 1, 5, 0, 5, 4, 2, 6, 7, 2, 7, 3, 0, 4, 6, 0, 6,
+            2, 1, 3, 7, 1, 7, 5,
+        ]
+        .map(v);
+        group(
+            label,
+            if label == "pack" {
+                "0.87 0.43 0.12"
+            } else {
+                "0.26 0.32 0.46"
+            },
+            &pts,
+        );
+    }
+    fs::write(format!("{out}/model-m.obj"), mesh).unwrap();
+    fs::write(format!("{out}/model-m.mtl"), mtl).unwrap();
+}
+fn draw(base: &Base, parts: &[Part], g: &Gaps) {
+    let mut s = String::from(
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="890" viewBox="0 0 1440 890">
+<rect width="1440" height="890" fill="#f7f6f0"/><g font-family="Arial,sans-serif" fill="#142f36">
+<text x="62" y="60" font-size="33" font-weight="bold">Keyboard Keyboard  /  V2</text>
+<text x="62" y="95" font-size="21">Lower case fit study   ·   Rear edge at top   ·   Millimetres</text>
+<text x="1370" y="61" text-anchor="end" fill="#89461b" font-size="22">Lid clearance unverified</text>
+<g transform="translate(720 432) scale(2.67 -2.67)">
+<rect x="-241" y="-98.3" width="482" height="208" fill="#e6e4db"/>
+"##,
+    );
+    // Height bands from imported STEP, with horizontal run compression.
+    for y in -98..110 {
+        let mut x = -241;
+        let band = |x: i32| {
+            let v = base.z(x as f64, y as f64);
+            if v > 14. {
+                0
+            } else if v > 5. {
+                1
+            } else if v > 0.8 {
+                2
+            } else {
+                3
+            }
+        };
+        while x < 241 {
+            let a = x;
+            let k = band(x);
+            x += 1;
+            while x < 241 && band(x) == k {
+                x += 1;
+            }
+            if k < 3 {
+                writeln!(
+                    s,
+                    r#"<rect x="{a}" y="{y}" width="{}" height="1.05" fill="{}"/>"#,
+                    x - a,
+                    ["#718286", "#a3b1af", "#c3cdca"][k]
+                )
+                .unwrap();
+            }
+        }
+    }
+    for r in rows("fit.tsv") {
+        let mid = MID + n(&r[5]).to_radians() * 272.135;
+        let (sn, cs) = n(&r[5]).to_radians().sin_cos();
+        let y = |u: f64| {
+            rotate([
+                0.,
+                MID + 272.135 * sn + (u - mid) * cs,
+                272.135 - 272.135 * cs + (u - mid) * sn,
+            ])[1]
+        };
+        let a = y(n(&r[3]));
+        let b = y(n(&r[4]));
+        writeln!(s,r##"<rect x="-223.52" y="{a}" width="447.04" height="{}" fill="#048879" fill-opacity=".09" stroke="#357a75" stroke-width=".45"/>"##,b-a).unwrap();
+    }
+    for &Part(k, [x, y, _], [w, h, _]) in parts.iter().rev() {
+        let color = match k {
+            "carrier" | "tab" => "#246886",
+            "pack" | "lead" => "#b8551e",
+            "speaker" | "driver" | "LRA" => "#594987",
+            _ => "#15374d",
+        };
+        writeln!(
+            s,
+            r#"<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1" fill="{color}"/>"#
+        )
+        .unwrap();
+    }
+    for (name, x, y) in [
+        ("Seed3", -117., 59.),
+        ("Carrier", -59., 45.),
+        ("25 wires", -60., 58.),
+        ("Speaker", -174., 68.),
+        ("Haptic", 49., 63.),
+        ("Pack   105 × 50 × 8", 136., 60.),
+    ] {
+        writeln!(s,r#"<text x="{x}" y="{}" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">{name}</text>"#,2.-y).unwrap();
+    }
+    for r in rows("seats.tsv") {
+        let [x, y, _] = rotate([n(&r[4]), n(&r[6]), n(&r[7])]);
+        writeln!(s,r##"<circle cx="{x}" cy="{y}" r="1.8" fill="#fffdf8" stroke="#334b53" stroke-width=".55"/>"##).unwrap();
+    }
+    for r in rows("ribbons.tsv") {
+        let x = n(&r[2]) - CENTER;
+        let y = rotate([0., 153., -0.7])[1];
+        let z = rotate([0., 153. - n(&r[5]), -0.7])[1];
+        writeln!(
+            s,
+            r##"<rect x="{}" y="{z}" width="6.5" height="{}" fill="#db941c"/>"##,
+            x - 3.25,
+            y - z
+        )
+        .unwrap();
+    }
+    for i in 1..=5 {
+        let rr = rows(&format!("row-{i}/channels.tsv"));
+        let mid = rr.iter().map(|r| -n(&r[5])).sum::<f64>() / rr.len() as f64;
+        let (sn, c) = ((mid - MID) / 272.135).sin_cos();
+        for r in rr {
+            let [x, y, _] = rotate([n(&r[6]), MID + 272.135 * sn, 272.135 - 272.135 * c]);
+            writeln!(
+                s,
+                r##"<circle cx="{x}" cy="{y}" r="2.15" fill="#07675d"/>"##
+            )
+            .unwrap();
+        }
+    }
+    s.push_str(r##"</g><text x="76" y="742" font-size="19">Green dots   100 Hall positions            White rings   62 seats            Amber   ribbon lanes            Grey   ribs and legs</text>"##);
+    for (i, (label, k)) in [
+        ("Above Seed3", "above/Seed3"),
+        ("Above pack", "above/pack"),
+        ("Below ribbon 4", "FFC4"),
+        ("Below frame seats", "frame seats"),
+    ]
+    .iter()
+    .enumerate()
+    {
+        let x = 76 + 329 * i;
+        writeln!(s,r##"<text x="{x}" y="798" font-size="21">{label}</text><text x="{x}" y="843" font-size="34" font-weight="bold" fill="#106a5e">{:.2} mm</text>"##,g.0[*k].0).unwrap();
+    }
+    fs::write("case/plan.svg", s + "</g></svg>\n").unwrap();
+}
+
+// Cross-check the actual vendor STEP export on the carrier, including pin tails.
+// Sweep a 12 by 7 mm plug gauge from behind the rear wall to the receptacle.
+fn module(dir: &str, case: &[P]) {
+    let module = ascii(&format!("{dir}/a.stl"));
+    let lo = module.iter().map(|p| p[2]).fold(f64::INFINITY, f64::min);
+    let hi = module
+        .iter()
+        .map(|p| p[2])
+        .fold(f64::NEG_INFINITY, f64::max);
+    assert!((lo + 2.86).abs() < 0.02 && (hi - 9.556).abs() < 0.02);
+    let mut usb = [f64::INFINITY, f64::NEG_INFINITY];
+    for [x, y, z] in module {
+        if y > -46.99 && z > 1.2 {
+            assert!((x - 88.77).abs() < 6.);
+            usb[0] = usb[0].min(z + 1.5);
+            usb[1] = usb[1].max(z + 1.5);
+        }
+    }
+    let axis = (usb[0] + usb[1]) / 2.;
+    assert!((axis - 9.475).abs() < 0.05);
+    let mut clear = f64::INFINITY;
+    // Clip shell triangles to the rectangular footprint of the gauge in XY.
+    for t in case.chunks_exact(3) {
+        let mut pts = t.to_vec();
+        for (k, edge, sign) in [(0, -123., 1.), (0, -111., -1.), (1, 86.4, 1.)] {
+            let mut clipped = vec![];
+            for i in 0..pts.len() {
+                let a = pts[i];
+                let b = pts[(i + 1) % pts.len()];
+                let inside = |p: P| (p[k] - edge) * sign >= 0.;
+                if inside(a) {
+                    clipped.push(a);
+                }
+                if inside(a) != inside(b) {
+                    let u = (edge - a[k]) / (b[k] - a[k]);
+                    clipped.push(std::array::from_fn(|j| a[j] + u * (b[j] - a[j])));
+                }
+            }
+            pts = clipped;
+        }
+        if !pts.is_empty() {
+            let z0 = pts.iter().map(|p| p[2]).fold(f64::INFINITY, f64::min);
+            let z1 = pts.iter().map(|p| p[2]).fold(f64::NEG_INFINITY, f64::max);
+            clear = clear.min((z0 - axis - 3.5).max(axis - 3.5 - z1));
+        }
+    }
+    assert!(
+        clear.is_finite() && clear > 0.,
+        "USB gauge interference {clear}"
+    );
+    fs::write("case/module.tsv",format!("vendor_tail_mm\tmodule_top_mm\tUSB_axis_z_mm\tUSB_gauge_vertical_gap_mm\n{lo:.3}\t{:.3}\t{axis:.3}\t{clear:.3}\n",hi+1.5)).unwrap();
+}

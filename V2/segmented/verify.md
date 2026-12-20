@@ -74,7 +74,7 @@ The circuit runner verifies all eight pins of U32, both ends of the feedback div
 
 ## Closed case model
 
-Run from V2 after regenerating both ARM captures, the power replay and the row supply table. Use the same HOST and temporary directory. Test output is saved to preserve the measured software-bus peak. The following commands regenerate the [thermal tables, plot and fit fixture](cooling/README.md).
+Run from V2 after regenerating both ARM captures, the power replay and the row supply table. Use the same HOST and temporary directory. Test output is saved to preserve the measured software-bus peak. The following commands regenerate the [thermal tables](heat/README.md).
 
 ```sh
 (
@@ -86,12 +86,25 @@ rustc --edition 2021 -O closed.rs -o "$T/closed"
 "$T/closed" "$T/usbtest"
 rustc --edition 2021 -O --test closed.rs -o "$T/thermal-tests"
 "$T/thermal-tests"
-rustc --edition 2021 cooling/layout.rs -o "$T/layout"
-"$T/layout"
-rustc --edition 2021 cooling/plot.rs -o "$T/plot"
-"$T/plot"
-"$KICAD_CLI" pcb render --side bottom --width 1400 --height 560 --quality high --background opaque --zoom 1.85 -o cooling/carrier.png seed/seed.kicad_pcb
 )
 ```
 
-The geometry guard checks the current KiCad text representation. Recheck seats, drills, nodes and datums if the PCB is reserialized. The copper edit changes the carrier layout only. Compare all seven exported netlists against the ones used in the ARM trials when reusing those captures. The thermal model uses the largest recorded 48-frame speaker power as a sustained load and retains the full haptic and accessory reserves.
+## Case geometry
+
+Supply the local Part Studio 1.step, plus the [vendor Seed3 STEP](seed/README.md) under SEED3_MODELS. From V2, reuse the exports and temporary directory above. The final argument is an existing local folder for the review OBJ and MTL. Omit that argument to write only the derived results. Keep the input meshes and assembly local.
+
+```sh
+(
+set -e
+cd segmented
+export SEED3_MODELS
+rustc --edition 2021 case/import.rs -o "$T/import"
+"$T/import" "$HOME/Downloads/Part Studio 1.step" "$T"
+"$KICAD_CLI" pcb export stl -f -o "$T/ref.stl" "$T/reference.kicad_pcb"
+"$KICAD_CLI" pcb export stl -f --component-filter A1 -o "$T/a.stl" seed/seed.kicad_pcb
+rustc --edition 2021 -O case/check.rs -o "$T/check"
+"$T/check" "$T" "$T"
+)
+```
+
+The importer uses a temporary fixture 1000 mm below the case so that KiCad can triangulate the STEP assembly. The solver discards the fixture. Review the [registration, assumptions and exclusions](case/README.md) before using the results. Recheck model coordinates, mesh offsets and hole sizes if either STEP or the KiCad version changes.

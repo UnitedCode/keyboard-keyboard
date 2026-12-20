@@ -2,7 +2,7 @@
 
 [Seed3 carrier](seed/README.md) · [Full wiring](README.md) · [Synth example](listen.wav) · [ARM output with silent AUX](standalone.wav) · [Pilot plan](bench.md)
 
-**Engineering build only.** The five row boards and the full-width deck retain their original outlines. Only the carrier changes electrically in this revision. The rear speaker, battery, display, haptic module and headphone option mount to the case. Reserve their volumes in the actual shell before approving any order.
+**Engineering build only.** The five row boards and the full-width deck retain their original outlines. See the [lower shell placement](case/README.md) for the revised harness and module heights. The rear speaker, battery, display, haptic module and headphone option mount to the case. Reserve their volumes in the actual shell before approving any order.
 
 ![Standalone signal and power paths](wiring.svg)
 
@@ -24,26 +24,26 @@ The [Rust synth](firmware/src/engine.rs) handles 12 simultaneous voices, velocit
 
 ## Battery and power
 
-Use **one** enclosed, protected pack with a fixed 5 V output. The internal [Voltaic V50](https://voltaicsystems.com/V50/) is the evaluation candidate. Use one fixed 5 V USB-A output in always-on mode. Keep the pack’s USB-C PD port disconnected during use. The listing names 47 Wh in its title and 48 Wh in the specifications. The budget uses the smaller number. Charge through its own charging port with the instrument switched off and disconnected, following the pack instructions. No bare cells, custom charger, higher-voltage PD triggers or parallel sources. Fit a restrained, removable, ventilated nonconductive tray away from U3, U4, speaker and screw tips. Allow connector and removal space. Confirm actual SKU, dimensions, approvals, thermal limits and capacity with the supplier. The pack is still unqualified.
+Use a single protected, enclosed, fixed 5 V module that meets the [size and heat requirements](heat/README.md). No pack is qualified. Charge separately with the pack removed and disconnected, following its manufacturer instructions. Use integral protection and a restrained, insulating tray. No raw cells, charging while playing, parallel sources or higher-voltage triggers.
 
 ```text
 fixed 5 V pack ─ fuse ─ master switch ─ J32 ─ U31 ┬─ Seed3 VIN
                                                   └─ U32 ─ J33 ─ J8 ┬─ analog / MIDI / amp
                                                                      └─ U4 ─ deck / strips / J3
-Seed3 I/O ─ J31 ─ 25-wire keyed breakout ─ deck A1 holes
+Seed3 I/O ─ J31 ─ 25-wire soldered loom ─ deck A1 holes
 ```
 
-Use a short, keyed harness with a fuse near the source. Size the fuse for the wiring, measured inrush and pack fault current. The 1.25 A steady design limit is separate from the fuse rating. Use only a regulated 5 V bench source in place of the pack during first article testing. [U31](https://www.ti.com/lit/ds/symlink/lm66100.pdf) is an LM66100 ideal diode with CE sensing VOUT, status grounded and local ceramic bypass on both sides. It provides reverse protection with finite response and reverse-current thresholds. It does not regulate, limit shorts, charge cells or sequence the logic rails. J32 and J33 are JST PH, pin 1 positive. Use a PH to Micro-Fit harness to J8. Insulate J31 pins 38 and 39 individually.
+Use a short, keyed harness with a fuse near the source. Size the fuse for the wiring, measured inrush and pack fault current. The 1.25 A steady design limit is separate from the fuse rating. Use only a regulated 5 V bench source in place of the pack during first article testing. [U31](https://www.ti.com/lit/ds/symlink/lm66100.pdf) is an LM66100 ideal diode with CE sensing VOUT, status grounded and local ceramic bypass on both sides. It provides reverse protection with finite response and reverse-current thresholds. It does not regulate, limit shorts, charge cells or sequence the logic rails. J32 and J33 are JST PH, pin 1 positive. Use a PH to soldered pair to J8. Insulate J31 pins 38 and 39 individually.
 
 [Seed3 documentation, pp. 10–11](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10) permits USB and VIN together on the module. USB alone can keep the processor running after the deck shuts down. For the assembled prototype turn on instrument power before attaching USB and unplug USB before removing instrument power. Until backfeed tests pass, use the isolated carrier for USB development. A firmware mute alone cannot stop current through unpowered I/O. Never apply the wider module VIN range to J32.
 
 ### Power and thermal screen
 
-Use the [closed case assembly and test limits](cooling/README.md). Keep the underside clear on a hard surface. Do not operate in a bag, on a blanket or while charging. The thermal model assumes both fin blocks are installed with at least 10 mm of free space beneath their tips. Verify prototype temperatures before battery operation.
+Check the [stock shell thermal model](heat/README.md) and [qualification procedure](bench.md#closed-case-qualification) first. Keep the underside clear on a hard surface. The blocked and stagnant trials fail.
 
-The [regulated deck design](power.md) adds a buck-boost converter between the protected input and J33. U32 targets 5.155 V. Verify J8 at U4 under load. The [360 steady cases](power.tsv), [60 load steps](transient.tsv), [row estimates](row-power.tsv) and [instrument replay](monitor.txt) cover the electrical limits. At 25 °C and 3 K/W, the model estimates 14.5 hours of typical playing or 6.0 hours under continuous full load. Charging is excluded.
+The [regulated deck design](power.md) adds a buck-boost converter between the protected input and J33. U32 targets 5.155 V. Verify J8 at U4 under load. The [360 steady cases](power.tsv), [60 load steps](transient.tsv), [row estimates](row-power.tsv) and [instrument replay](monitor.txt) cover the electrical limits. The USB host contributes no power in these budgets.
 
-Keep the rear monitor within 100 mW during qualification. The linear speaker model predicts 0.267 W at 1 Vrms, or about 0.086 W for a sustained square wave at the software ceiling. Check J9 differentially for overshoot, startup transients and actual power. There is no independent hardware limiter. A 2 W load exceeds the design budget.
+Keep the rear monitor within 100 mW during qualification. The linear speaker model predicts 0.067 W at 1 Vrms, or about 0.021 W for a sustained square wave at the software ceiling. Check J9 differentially for overshoot, startup transients and actual power. There is no independent hardware limiter. A 2 W load exceeds the design budget.
 
 ## Haptic option
 

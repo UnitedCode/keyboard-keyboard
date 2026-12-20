@@ -94,11 +94,11 @@ fn connect(boards: &[Graph], cables: [usize; 5], reverse: bool) -> Result<Networ
                 if SWITCH_MAP[k - 1] != ((socket * 3 + b) as u8, ch as u8) {
                     return Err(format!("HE{k} is on the wrong ribbon/bank/slot").into());
                 }
-                assert_eq!(g.components[name], "DRV5053RAQDBZR");
+                assert_eq!(g.components[name], "XL40L");
                 for (p, v) in [(1, "+3V3"), (2, name), (3, "GND")] {
                     pin(g, format!("{name}.{p}"), v)?;
                 }
-                for (i, v, val) in [(2 * k - 1, "+3V3", "100n"), (2 * k, name, "4n7")] {
+                for (i, v, val) in [(2 * k - 1, "+3V3", "100n"), (2 * k, name, "51p")] {
                     pin(g, format!("C{i}.1"), v)?;
                     pin(g, format!("C{i}.2"), "GND")?;
                     assert_eq!(g.components[&format!("C{i}")], val);
@@ -170,7 +170,7 @@ impl Network {
                     s,
                     1000.,
                     200.,
-                    4.7e-9,
+                    51e-12,
                     (70. + self.harness_pf + 10. * row as f64) * 1e-12,
                     dt,
                 )
@@ -280,7 +280,7 @@ fn screen(mut n: Network, stroke: f64, noise: f64, isolated: bool) -> Result<Str
                 for b in 0..3 {
                     let v = n.sample(r, s, b, f64::from(SETTLE_US) * 1e-6, |k| {
                         let age = t - start(k - 1);
-                        1.02 + pickup - stroke * f64::from(age.min(18 - age).clamp(0, 6)) / 6.
+                        2.18 + pickup - stroke * f64::from(age.min(18 - age).clamp(0, 6)) / 6.
                     });
                     let k = n.keys[3 * r + b][s];
                     if k != 0 {
@@ -344,9 +344,9 @@ fn bench(mut n: Network, g: &Graph) -> Result<()> {
     let mut report =
         String::from("6 core netlists, 5 ribbons, swapped sockets and reversed wiring rejected.\n");
     for (label, stroke, noise, single) in [
-        ("individual", 0.785714, 0., true),
-        ("chords", 0.785714, 0., false),
-        ("pickup", 0.785714, 0.016, false),
+        ("individual", 0.359676, 0., true),
+        ("chords", 0.359676, 0., false),
+        ("pickup", 0.359676, 0.016, false),
         ("weak", 0.09, 0., false),
     ] {
         let table = screen(n.clone(), stroke, noise, single)?;
@@ -361,10 +361,16 @@ fn bench(mut n: Network, g: &Graph) -> Result<()> {
     }
     let mut remote = n.clone();
     remote.harness_pf = 60.;
-    for (stroke, noise) in [(0.785714, 0.), (0.785714, 0.016), (0.09, 0.)] {
+    for (stroke, noise) in [
+        (0.01895 * 17.46 * 0.95, 0.016),
+        (0.02225 * 17.46 * 1.05, 0.016),
+        (0.359676, 0.),
+        (0.359676, 0.016),
+        (0.09, 0.),
+    ] {
         screen(remote.clone(), stroke, noise, false)?;
     }
-    writeln!(report,"Remote Seed, J31 verified, reversed harness rejected, +60 pF per return. Chords and pickup each 100 paired, weak 0, no strays or stuck keys.")?;
+    writeln!(report,"Remote Seed, J31 verified, reversed harness rejected, +60 pF per return. Chords, gain endpoints with ±5% field variation and pickup each 100 paired, weak 0, no strays or stuck keys.")?;
     n.harness_pf = 60.;
     fs::write("segmented/rotation.tsv", rotation::sweep(n.clone()))?;
     for (i, &(b, s, _)) in POT_MAP.iter().enumerate() {
@@ -547,7 +553,7 @@ Rsp pos neg 4
         }
         let watts = energy / 0.025 / 4.;
         if mode == "mono" {
-            assert!((0.25..0.29).contains(&watts))
+            assert!((0.065..0.069).contains(&watts))
         } else {
             assert!(watts < 1e-8);
         }

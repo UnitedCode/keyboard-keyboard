@@ -271,7 +271,7 @@ fn pickup(pts: &Points, mids: &BTreeMap<String, f64>) {
             total += 20. * (dipole(3.5) - dipole(7.)).abs()
                 / (2. / 3.5_f64.powi(3) - 2. / 7_f64.powi(3));
         }
-        let counts = 0.070 * 4095. / 3.3;
+        let counts = 0.02225 * 4095. / 3.3;
         let sum = counts * (total + 0.01 + 0.5 * 0.3_f64.powi(3));
         max = max.max(sum);
         writeln!(report, "HE{i}\t{:.2}\t{:.2}", total * counts, sum).unwrap();

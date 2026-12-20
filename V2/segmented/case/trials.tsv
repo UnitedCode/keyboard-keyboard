@@ -1,0 +1,9 @@
+trial	limiter	gap_mm
+front_trial	row-5	-3.692
+nominal	above/Seed3	1.586
+front_low	FFC4	1.193
+rear_low	above/Seed3	0.900
+front_high	FFC4	2.193
+rear_high	above/Seed3	1.900
+10.5mm spacer envelope	above/Seed3	-5.414
+24mm pack thickness alone	above/pack	-12.214

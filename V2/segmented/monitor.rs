@@ -19,8 +19,8 @@ pub fn replay(g: &Graph) -> Result<()> {
 }
 fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
     for (part, value) in [
-        ("R9", 270e3),
-        ("R10", 270e3),
+        ("R9", 560e3),
+        ("R10", 560e3),
         ("C304", 100e-9),
         ("C305", 100e-9),
     ] {
@@ -86,7 +86,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         }
         let cpu = 3.3 * 0.40 / 0.80;
         let branch = power::stress_branch(audio, click, false);
-        let base = power::legacy(branch, cpu);
+        let base = power::legacy(power::previous(branch), cpu);
         let revised = power::STRESS.solve(branch, cpu);
         let low = power::Feed {
             target: power::setpoint(-1.),
@@ -107,7 +107,10 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
     if trace_name == "moving" {
         plot(&history, &rising)?;
     }
-    assert!(active > 0 && peak > 0.001 && peak < 0.10);
+    assert!(
+        active > 0 && peak > 0.001 && peak < 0.10,
+        "{trace_name} {peak} W, {active} active bins"
+    );
     assert!(
         minimum - original > 0.25
             && worst >= power::FLOOR + 0.25

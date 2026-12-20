@@ -3,6 +3,13 @@
 #[path = "../../../../keyboard_keyboard/code/src/constants.rs"]
 mod common;
 pub use common::*;
+// XL40L, 17.46 mT travel model. Validate against measured key endpoints.
+pub const FIRST_DELTA: u16 = 90;
+pub const SECOND_DELTA: u16 = 150;
+pub const RELEASE_DELTA: u16 = 64;
+pub const BASELINE_DRIFT_MAX: u16 = 20;
+pub const PITCH_BEND_MAX_DELTA: u16 = 320;
+pub const VIBRATO_MAX_DELTA: u16 = 260;
 pub const NUM_MUXES: usize = 15;
 pub const SETTLE_US: u32 = 10;
 pub const SWITCH_MAP: [(u8, u8); 100] = [

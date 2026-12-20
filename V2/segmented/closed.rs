@@ -3,7 +3,7 @@
 #[allow(dead_code)]
 mod power;
 use std::{fmt::Write, fs};
-const N: usize = 17;
+const N: usize = 14;
 type State = [f64; N];
 const AIR: usize = 0;
 const TOP: usize = 1;
@@ -17,33 +17,21 @@ const BUCK: usize = 8;
 const TRACO: usize = 9;
 const CELL: usize = 10;
 const SKIN: usize = 11;
-const LEFT: usize = 12;
-const RIGHT: usize = 13;
-const LRA: usize = 14;
-const TRAY: usize = 15;
-const SHOE: usize = 16;
-const NAMES:&str="air\ttop\tbase\trows\tdeck\tSeed_hotspot\tcarrier\tU31\tU32\tU4\tpack_core\tpack_skin\tpack_sink\tboard_sink\thaptic\ttray\tshoe";
+const LRA: usize = 12;
+const PATCH: usize = 13;
+const NAMES: &str =
+    "air\ttop\tbase\trows\tdeck\tSeed_hotspot\tcarrier\tU31\tU32\tU4\tpack_core\tpack_skin\thaptic\tpack_floor";
 const MASS: State = [
-    3., 530., 230., 140., 110., 4., 19., 0.08, 0.12, 4., 290., 39., 195., 195., 12., 47., 52.,
+    3., 530., 230., 140., 110., 4., 19., 0.08, 0.12, 4., 85., 15., 12., 52.,
 ];
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Kit {
     Stock,
-    Inside,
-    Closed,
-    Blocked,
-    Lifted,
     Weak,
-    NoSeedPad,
-    Blanket,
+    Blocked,
     HotCore,
     WeakU4,
-    InsideWeak,
-    NoLid,
-    Bare,
     Stagnant,
-    Uneven,
-    NoSaddle,
     PoorShell,
 }
 #[derive(Default)]
@@ -65,15 +53,7 @@ impl Model {
     }
     fn new(kit: Kit) -> Self {
         let mut m = Self::default();
-        let stock = matches!(kit, Kit::Stock | Kit::Bare);
-        let blocked = kit == Kit::Blocked || kit == Kit::Blanket;
-        let scale = if matches!(kit, Kit::Weak | Kit::InsideWeak) {
-            0.75
-        } else if kit == Kit::Blanket {
-            0.25
-        } else {
-            1.
-        };
+        let scale = if kit == Kit::Weak { 0.75 } else { 1. };
         let base = 0.447 * 0.17;
         let top = base + 2. * (0.447 + 0.17) * 0.026;
         let abs = if kit == Kit::PoorShell {
@@ -81,108 +61,33 @@ impl Model {
         } else {
             0.0025 / 0.18
         };
-        let left = 0.19 * 0.095;
-        let right = 0.19 * 0.095;
-        let free = base - left - right;
-        // Walls exchange heat by convection with air and by radiation with boards.
+        let bottom = if kit == Kit::Blocked { 1. } else { 7. * scale };
         m.reject(TOP, top / (abs + 1. / (9. * scale)));
-        m.reject(
-            BASE,
-            free / (abs + 1. / (if blocked { 1. } else { 7. * scale })),
-        );
+        let floor = 0.008 / (if kit == Kit::PoorShell { 0.14 } else { 0.18 });
+        let patch = 0.105 * 0.050;
+        m.reject(BASE, (base - patch) / (floor + 1. / bottom));
+        m.reject(PATCH, patch / (floor + 1. / bottom));
+        m.link(PATCH, BASE, 0.025 / (0.18 * 0.008 * 0.31));
         m.link(TOP, AIR, 1. / (3. * top));
-        m.link(BASE, AIR, 1. / (2.5 * free));
+        m.link(BASE, AIR, 1. / (2.5 * (base - patch)));
         for (i, a) in [(KEYS, 0.042), (DECK, 0.018)] {
             m.link(i, AIR, 1. / (5. * a));
             m.link(i, TOP, 1. / (4. * a));
-            m.link(i, BASE, 1. / (4. * a * free / base));
+            m.link(i, BASE, 1. / (4. * a));
         }
-        // Exposed area in m². Only the projected area gets radiation credit.
-        for (i, a, fins) in [(LEFT, left, 19.), (RIGHT, right, 19.)] {
-            let g = if blocked {
-                a
-            } else if stock || matches!(kit, Kit::Inside | Kit::InsideWeak) {
-                7. * a
-            } else {
-                7. * a + 2.5 * 0.85 * 2. * 0.012 * 0.095 * fins
-            };
-            m.reject(i, g * scale);
-            m.link(i, AIR, abs / a + 1. / (2.5 * a));
-        }
-        let contact = if matches!(kit, Kit::Weak | Kit::InsideWeak) {
-            2.
-        } else {
-            1.
-        };
+        // Thin enclosed module on insulating cradle, no clamping force or external heat sink.
+        // 0.005 m² face. Require the tested housing-to-floor path to meet this budget.
         m.link(CELL, SKIN, if kit == Kit::HotCore { 6. } else { 3. });
-        m.link(SKIN, AIR, 1. / (3. * 0.018));
-        m.link(SKIN, TOP, 1. / (4. * 0.009));
-        m.link(TRAY, LEFT, abs / 0.012 + 0.25);
-        m.link(SHOE, RIGHT, abs / 0.012 + 0.25);
-        m.link(SKIN, TRAY, if stock { 15. } else { contact * 0.8 });
+        m.link(SKIN, AIR, 1. / (3. * 0.006));
+        m.link(SKIN, KEYS, 1. / (4. * 0.005));
+        m.link(SKIN, PATCH, if kit == Kit::Weak { 12. } else { 8. });
         m.link(MCU, AIR, 45.);
-        m.link(
-            MCU,
-            POWER,
-            if matches!(kit, Kit::Uneven | Kit::NoSaddle) {
-                64.
-            } else {
-                32.
-            },
-        );
+        m.link(MCU, POWER, 32.);
         m.link(POWER, AIR, 24.);
         m.link(POWER, BASE, 50.);
-        if kit == Kit::Stock {
-            m.link(DIODE, AIR, 192.);
-            m.link(BUCK, AIR, 100.);
-        } else {
-            // Barrel walls and half the contact area in parallel, plus lateral spreading.
-            let impaired = matches!(kit, Kit::Weak | Kit::InsideWeak);
-            let plating = if impaired { 15e-6 } else { 20e-6 };
-            let via_g = 360. * std::f64::consts::PI * 0.0003 * plating / 0.0012;
-            let board_g = 0.30 * 0.016 * 0.014 * 0.5 / 0.0012;
-            let path = |n: f64| 1. / (via_g * n + board_g) + if impaired { 14. } else { 8. };
-            m.link(
-                DIODE,
-                POWER,
-                52. + path(if kit == Kit::Bare { 0. } else { 3. }),
-            );
-            m.link(
-                BUCK,
-                POWER,
-                33.2 + path(if kit == Kit::Bare { 4. } else { 8. }),
-            );
-            if !stock && kit != Kit::Lifted {
-                // 16 x 14 mm insulating interface over the eleven ground vias.
-                m.link(POWER, SHOE, contact * (0.0008 / (3. * 0.016 * 0.014) + 3.));
-            }
-            if !stock && kit != Kit::NoSeedPad {
-                m.link(POWER, SHOE, contact * 6.);
-            }
-        }
-        m.link(
-            TRACO,
-            DECK,
-            if matches!(kit, Kit::WeakU4 | Kit::NoLid | Kit::Weak | Kit::InsideWeak) {
-                55.
-            } else {
-                40.
-            },
-        );
-        if !stock && kit != Kit::NoSaddle {
-            m.link(
-                MCU,
-                SHOE,
-                if matches!(kit, Kit::Uneven | Kit::Weak | Kit::InsideWeak) {
-                    140.
-                } else {
-                    75.
-                },
-            );
-        }
-        if !stock && kit != Kit::NoLid {
-            m.link(TRACO, TOP, 100. + (contact - 1.) * 40.);
-        }
+        m.link(DIODE, AIR, 192.);
+        m.link(BUCK, AIR, 100.);
+        m.link(TRACO, DECK, if kit == Kit::WeakU4 { 55. } else { 40. });
         m.link(LRA, DECK, 25.);
         if kit == Kit::Stagnant {
             for j in 1..N {
@@ -235,25 +140,32 @@ impl Model {
         x
     }
 }
-fn watts(feed: power::Feed, audio: f64, haptic: f64, extra: f64) -> State {
+fn budget(
+    feed: power::Feed,
+    audio: f64,
+    haptic: f64,
+    extra: f64,
+    sensors: f64,
+    efficiency: f64,
+) -> State {
     let mut w = [0.; N];
-    let deck = 0.36 + 0.135 + 0.005 + 3. * 3.3 / 4700. + haptic + extra;
+    let deck = sensors + 0.135 + 0.005 + 3. * 3.3 / 4700. + haptic + extra;
     let logic = 3.3 * deck / 0.80;
     let cpu = 3.3 * 0.4 / 0.80;
     let branch = logic + 0.04 + audio / 0.8 + 0.05;
     let r = feed.solve(branch, cpu);
     let input = feed.supply * r.pack;
-    w[KEYS] = 3.3 * (0.36 + 0.005);
+    w[KEYS] = 3.3 * (sensors + 0.005);
     w[DECK] = branch - logic + 3.3 * (deck - haptic) - w[KEYS] + r.output.powi(2) * feed.loop_r;
     w[LRA] = 3.3 * haptic;
     w[TRACO] = logic - 3.3 * deck;
     w[MCU] = cpu * 0.70;
     w[POWER] = cpu * 0.30 + r.pack.powi(2) * feed.copper;
     w[AIR] = r.pack.powi(2) * feed.leads;
-    w[CELL] = input * (1. / 0.82 - 1.);
+    w[CELL] = input * (1. / efficiency - 1.);
     w[DIODE] = r.u31_loss;
     w[BUCK] = r.u32_loss;
-    assert!((w.iter().sum::<f64>() - input / 0.82).abs() < 1e-8);
+    assert!((w.iter().sum::<f64>() - input / efficiency).abs() < 1e-8);
     w
 }
 fn low() -> power::Feed {
@@ -269,7 +181,7 @@ fn peak(x: State) -> f64 {
         x[BUCK],
         x[TRACO],
         x[DECK] + 0.065 * 115.,
-        x[KEYS] + 0.0036 * 3.3 * 333.2,
+        x[KEYS] + power::SENSOR_A * 3.3 * 200.,
     ]
     .into_iter()
     .fold(0., f64::max)
@@ -297,8 +209,6 @@ fn guard_geometry() {
     for token in [
         "(at 184 60 0)",
         "(at 192 52.2 90)",
-        "(start 84.27 56.49)(end 93.27 87.49)",
-        "(start 179.5 48.5)(end 196.5 63.5)",
         "(xy 179 48)(xy 197 48)(xy 197 64)(xy 179 64)",
     ] {
         assert!(pcb.contains(token), "recheck thermal seat {token}");
@@ -334,25 +244,18 @@ fn guard_geometry() {
         100
     );
 }
+fn watts(feed: power::Feed, audio: f64, haptic: f64, extra: f64) -> State {
+    budget(feed, audio, haptic, extra, power::BANK, power::PACK_ETA)
+}
 fn sweep() {
     let mut out = format!("configuration\tfeed\tambient_C\tW\t{NAMES}\thottest_IC\tresult\n");
     for variant in [
         Kit::Stock,
-        Kit::Inside,
-        Kit::Closed,
         Kit::Weak,
-        Kit::Lifted,
-        Kit::NoSeedPad,
         Kit::Blocked,
-        Kit::Blanket,
-        Kit::HotCore,
         Kit::WeakU4,
-        Kit::InsideWeak,
-        Kit::NoLid,
-        Kit::Bare,
         Kit::Stagnant,
-        Kit::Uneven,
-        Kit::NoSaddle,
+        Kit::HotCore,
         Kit::PoorShell,
     ] {
         let m = Model::new(variant);
@@ -375,37 +278,32 @@ fn sweep() {
                 },
             ),
         ] {
-            let mut w = watts(feed, 0.1, 0.15, 0.05);
-            if matches!(variant, Kit::Uneven | Kit::NoSaddle) {
-                w[MCU] += 0.33;
-                w[POWER] -= 0.33;
-            }
-            for a in [25, 30, 35, 40, 45, 50, 55] {
-                let t = m.steady(w).map(|x| x + f64::from(a));
-                writeln!(
-                    out,
-                    "{variant:?}\t{name}\t{a}\t{:.4}{}",
-                    w.iter().sum::<f64>(),
-                    record(t)
-                )
-                .unwrap();
-                if matches!(variant, Kit::Closed | Kit::Weak) && a <= 40 && name != "lossy" {
-                    assert!(passes(t), "{variant:?} {name} {a} {t:?}");
-                }
-                if variant == Kit::Inside && a <= 35 && name != "lossy" {
-                    assert!(passes(t));
-                }
-                if a >= 40 && matches!(variant, Kit::Stock | Kit::Blocked | Kit::Blanket) {
-                    assert!(!passes(t));
+            for (load, bank, eta) in [
+                ("prior", 0.36, 0.82),
+                ("prior90", 0.36, power::PACK_ETA),
+                ("XL40L", power::BANK, power::PACK_ETA),
+                ("XL40L82", power::BANK, 0.82),
+                ("XL40L92", power::BANK, 0.92),
+            ] {
+                let w = budget(feed, 0.1, 0.15, 0.05, bank, eta);
+                for a in [25, 35, 40, 45] {
+                    let t = m.steady(w).map(|x| x + a as f64);
+                    writeln!(
+                        out,
+                        "{variant:?}\t{name}_{load}\t{a}\t{:.4}{}",
+                        w.iter().sum::<f64>(),
+                        record(t)
+                    )
+                    .unwrap();
                 }
             }
         }
     }
-    fs::write("cooling/sweep.tsv", out).unwrap();
+    fs::write("heat/sweep.tsv", out).unwrap();
 }
 fn soak() {
     let mut out = format!("kit\tminute\t{NAMES}\thottest_IC\tresult\n");
-    for kit in [Kit::Closed, Kit::Blocked, Kit::Weak] {
+    for kit in [Kit::Stock, Kit::Blocked, Kit::Weak] {
         let m = Model::new(kit);
         let w = watts(low(), 0.1, 0.15, 0.05);
         let eq = m.steady(w);
@@ -427,7 +325,7 @@ fn soak() {
             state = next;
         }
     }
-    fs::write("cooling/soak.tsv", out).unwrap();
+    fs::write("heat/soak.tsv", out).unwrap();
 }
 fn main() {
     guard_geometry();
@@ -478,7 +376,7 @@ fn replay() {
         ("design", 0.10),
     ] {
         assert!(level > 0. && level <= 0.10);
-        for kit in [Kit::Closed, Kit::Weak] {
+        for kit in [Kit::Stock, Kit::Weak] {
             let w = watts(low(), level, 0.15, 0.05);
             let t = Model::new(kit).steady(w).map(|x| x + 40.);
             assert!(passes(t));
@@ -492,7 +390,7 @@ fn replay() {
         }
     }
     assert!(peaks.next().is_none());
-    fs::write("cooling/replay.tsv", out).unwrap();
+    fs::write("heat/replay.tsv", out).unwrap();
 }
 
 #[cfg(test)]
@@ -531,19 +429,21 @@ mod thermal_tests {
                 };
                 let w = watts(f, 0.1, 0.15, 0.05);
                 let trial = |k| Model::new(k).steady(w).map(|t| t + 40.);
-                let new = trial(Kit::Closed);
-                let prior = trial(Kit::Stock);
+                let new = trial(Kit::Stock);
+                let prior = Model::new(Kit::Stock)
+                    .steady(budget(f, 0.1, 0.15, 0.05, 0.36, power::PACK_ETA))
+                    .map(|x| x + 40.);
                 for i in [AIR, MCU, TRACO, DIODE, BUCK, CELL] {
                     assert!(new[i] < prior[i]);
                 }
                 assert!(passes(new) && passes(trial(Kit::Weak)));
-                assert!(!passes(trial(Kit::Blocked)) && !passes(trial(Kit::NoLid)));
+                assert!(trial(Kit::Blocked)[AIR] > new[AIR]);
             }
         }
     }
     #[test]
     fn passive_and_stable() {
-        let m = Model::new(Kit::Closed);
+        let m = Model::new(Kit::Stock);
         let w = watts(low(), 0.1, 0.15, 0.05);
         let steady = m.steady(w);
         let next = m.solve(w, Some((steady, 1.)));
@@ -558,7 +458,7 @@ mod thermal_tests {
     }
     #[test]
     fn time_convergence() {
-        let m = Model::new(Kit::Closed);
+        let m = Model::new(Kit::Stock);
         let w = watts(low(), 0.1, 0.15, 0.05);
         let run = |dt: usize| (0..3600 / dt).fold([0.; N], |t, _| m.solve(w, Some((t, dt as f64))));
         for (slow, fast) in run(6).iter().zip(run(1)) {

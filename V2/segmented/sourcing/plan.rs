@@ -9,7 +9,7 @@ const BUILD: usize = 100;
 const PILOT: usize = 3;
 const SPARE: usize = 5;
 const FFC: &str = "FH12-12S-0.5SH";
-const HALL: &str = "DRV5053RAQDBZR";
+const HALL: &str = "XL40L";
 const SEED: &str = "Seed3";
 
 fn tables(parts: &str, routes: &str) -> (String, String) {
@@ -37,6 +37,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         if footprint.starts_with("MountingHole:")
             || footprint.starts_with("KK2:Guide_")
             || footprint == "KK2:Haptic_WirePair"
+            || matches!(value, "5V WIRE" | "DIN WIRE" | "25 WIRE")
             || (value == "Electrosmith_Daisy_Seed_Rev4" && board == "controller")
         {
             continue;
@@ -86,7 +87,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
     items.insert(
         (
             "harness",
-            "J31 keyed IDC breakout",
+            "J31 low profile wire loom",
             "40 positions / 25 wired",
         ),
         1,
@@ -95,45 +96,19 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         ("hardware", "M2 screw and frame seat", "deck and rows only"),
         mounts,
     );
-    for (part, spec, n) in [
-        ("Interior spreader", "190 x 95 x 1 mm Al, isolated", 2),
-        (
-            "Exterior fin block",
-            "190 x 95 x 14 mm black Al, 19 fins",
-            2,
-        ),
-        (
-            "Carrier bosses",
-            "Al 2.2 mm thick, pair 16 x 14 and 8 x 30",
-            1,
-        ),
-        ("Seed saddle", "1.5 mm Al, 8 mm strip, formed to sample", 1),
-        ("U4 lid strip", "60 x 14 x 0.5 mm Al", 1),
-        (
-            "Dielectric interface kit",
-            "TGP 3000 candidate, five pieces, thickness pending",
-            1,
-        ),
-        (
-            "Mounting set",
-            "insulators, stops, bonding film, tray, feet and guards",
-            1,
-        ),
-    ] {
-        items.insert(("cooling HOLD", part, spec), n);
-    }
+    items.insert(("harness", "DIN wired tails", "J4 and J5, low profile"), 2);
     for (kind, part, spec) in [
         (
             "harness",
             "5 V pack to J32",
             "switched, fused to PH, 1 positive",
         ),
-        ("harness", "J33 to J8", "PH to Micro-Fit 3.0, 1 positive"),
+        ("harness", "J33 to J8", "PH to soldered pair, 1 positive"),
         ("harness", "J9 to speaker", "PH, 4 ohm floating load"),
         (
             "accessory",
             "protected battery",
-            "V50 fixed 5 V USB-A, qualification pending",
+            "105 x 50 x 8 mm max, 5 V 2 A, >=90% RFQ HOLD",
         ),
         ("accessory", "OLED", "SSD1306 128x64 3.3 V I2C 0x3C"),
         (
@@ -232,8 +207,6 @@ mod tests {
         assert!(qty.contains("MX-1U\t95\t285\t9500\t475\t9975\t10260"));
         assert!(qty.contains("1u\tCapacitor_SMD"));
         assert_eq!(qty.matches("row cable HOLD").count(), 5);
-        assert_eq!(qty.matches("cooling HOLD").count(), 7);
-        assert!(qty.contains("19 fins\t2\t6\t200\t10\t210\t216"));
         assert!(fit.contains("30\t+12.464\t+11.464\t+10.464"));
         assert!(fit.contains("50\t-0.304\t-1.304\t-2.304"));
     }
