@@ -1,5 +1,7 @@
 # Lower case fit · V2
 
+[Export the movable SolidCraft STEP assembly and render it with KiCad](solidcraft.md)
+
 **Hold fabrication.** The proposed assembly clears the sampled base of the supplied replacement shell. The export has three solids called Base, LeftLeg and RightLeg. It lacks the matching lid. Use the [Mod Mmm stack](https://github.com/dcpedit/mod-mmm#the-build-stack) as a starting point for key positions. This is a fit study for this particular model. Other Model M shells can have different controller brackets.
 
 ![Projected lower case with the carrier, battery, ribbons and support locations](plan.svg)
