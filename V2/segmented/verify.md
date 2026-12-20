@@ -1,5 +1,7 @@
 # Reproduce the segmented V2 checks
 
+**[USB-C power and thermal replay](rear/qualification.md)** uses the current eight boards. Save concurrent USB output to $T/usb.log and run the rear checks after ARM replay. Battery fixture comparisons below are historical.
+
 Run from the repository's **V2** directory. Keep V1 at its existing path for the reused firmware modules and component libraries. Use KiCad 9.0.8, its standard libraries, stable Rust supporting Edition 2024, the thumbv7em-none-eabihf target and libngspice. See [circuit lab setup](../../circuits/virtual-devices.md) for workbench dependencies. The initial Cargo build needs access to pinned dependencies. Add `--offline` to Cargo commands when cached.
 
 ## Board and fit checks
@@ -40,7 +42,7 @@ rustc --edition 2024 segmented/capture.rs -o "$T/capture" && "$T/capture"
 rustc --edition 2024 --test segmented/capture.rs -o "$T/check-midi" && "$T/check-midi"
 ```
 
-The [speaker replay](monitor.rs) reads both ARM stereo PCM files and their trigger timestamps. It confirms R9, R10, C304 and C305 from the deck export, compares a 440 Hz reference with the ngspice linear model and estimates output power in 48-frame windows. The matched control merges overlapping 15 ms windows into one 150 mA deck load. The battery replay uses 150 mW per active motor plus 3 mW per idle driver at the protected branch instead. The replay compares the original and regulated power paths at 5 V. A second pass uses 4.75 V, the low divider limit and a 50 mA accessory load. The resulting [power replay](monitor.txt) excludes switching transients, pack sag, actual actuator waveforms and loudspeaker impedance variation.
+The [speaker replay](monitor.rs) reads both ARM stereo PCM files and their trigger timestamps. It confirms R9, R10, C304 and C305 from the deck export, compares a 440 Hz reference with the ngspice linear model and estimates output power in 48-frame windows. The matched control merges overlapping 15 ms windows into one 150 mA deck load. The USB-C replay uses 150 mW per active motor plus 3 mW per idle driver at the protected branch instead. The replay compares the original and regulated power paths at 5 V. A second pass uses 4.75 V, the low divider limit and a 50 mA accessory load. The resulting [power replay](monitor.txt) excludes switching transients, dynamic cable sag, actual actuator waveforms and loudspeaker impedance variation.
 
 The capture tool checks note pairing by channel and pitch, then exports both UART streams as format 0 MIDI with 0.5 ms ticks. The paired note table preserves nanosecond simulator timestamps. Each trial must produce 30 independently checked left and right pulses across nine ten-note groups with 70 melody and 20 percussion notes in total. The last command reads the files back and compares each event and its rounded time with the original trace.
 
@@ -57,11 +59,11 @@ Run the ARM simulator with the haptic feature as above. It checks ten isolated s
 ```sh
 rustc --edition 2021 --test segmented/listen.rs -o "$T/listen-tests" && "$T/listen-tests"
 rustc --edition 2021 segmented/listen.rs -o "$T/listen" && (cd segmented && "$T/listen")
-cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir ../tools/circuit-lab/target --target "$HOST" --release -- --nocapture
+cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir ../tools/circuit-lab/target --target "$HOST" --release -- --nocapture --test-threads=1
 (cd segmented/firmware && CARGO_TARGET_DIR="$PWD/../../../keyboard_keyboard/code/target" CARGO_INCREMENTAL=0 cargo build --locked --release --features usb,haptic)
 ```
 
-The host test places the real USB class on a simulated bus. It requests the configuration and Group Terminal Block, changes alternate settings, checks endpoint and function block discovery with split requests, checks a fixed packet and plays a USB note. It replays both UART captures in legacy and UMP format through OUT and IN, checks the decoded events and checks for final silence. The round trip ignores original timing. A separate host test schedules panel messages by timestamp at audio-block boundaries, adds USB and DIN notes with AUX during all nine chords, and runs the mixed waveform through the low-pack supply model with the ARM motor timing and a continuous accessory load. The physical product does not loop DIN to USB. Host tests do not validate a physical cable, real OS compatibility, HID, USB signal integrity or concurrent USB interrupt load. Disable the haptic feature until the driver is qualified for the installed actuator.
+The host test places the real USB class on a simulated bus. It requests the configuration and Group Terminal Block, changes alternate settings, checks endpoint and function block discovery with split requests, checks a fixed packet and plays a USB note. It replays both UART captures in legacy and UMP format through OUT and IN, checks the decoded events and checks for final silence. The round trip ignores original timing. A separate host test schedules panel messages by timestamp at audio-block boundaries, adds USB and DIN notes with AUX during all nine chords, and runs the mixed waveform through the USB-C supply model with the ARM motor timing and a continuous accessory load. The physical product does not loop DIN to USB. Host tests do not validate a physical cable, real OS compatibility, HID, USB signal integrity or concurrent USB interrupt load. Disable the haptic feature until the driver is qualified for the installed actuator.
 
 Regenerate the [production counts](sourcing/README.md) whenever the board audit changes. To see the Seed3 model set SEED3_MODELS as described in the [carrier notes](seed/README.md).
 

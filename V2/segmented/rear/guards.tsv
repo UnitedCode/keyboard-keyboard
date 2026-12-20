@@ -1,0 +1,14 @@
+case	CC1_V	CC2_V	BUS_V	already_on	NC_closed	gate
+unplug	0	0	0	true	true	off
+default	0.61	0	5	false	true	off
+1.5A	0	1.16	5	false	true	off
+downgrade	1.16	0	5	true	true	off
+3A	1.31	0	4.75	false	true	enable
+flip	0	1.31	5.5	false	true	enable
+droop	0	1.7	4.35	true	true	enable
+start_low	0	1.7	4.35	false	true	off
+collapse	1.7	0	4	true	true	off
+overvoltage	1.7	0	6	true	true	off
+wrong_9V	0	1.7	9	false	true	off
+wrong_12V	1.7	0	12	false	true	off
+trip_or_open	1.7	0	5	true	false	off

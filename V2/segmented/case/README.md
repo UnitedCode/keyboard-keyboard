@@ -1,6 +1,6 @@
 # Lower case fit · V2
 
-**[Eight-board SolidCraft revision](solidcraft.md)** adds the rear PCB, two MIDI sockets, supports and panel openings. Use that assembly for the current converter, harness envelope and rear-wall geometry. The earlier sampled model below remains a reference for the row and deck seats, speaker and flat pack.
+**[Current eight-board SolidCraft assembly](solidcraft.md)** uses external USB-C power. The battery, its insulation and its lead no longer exist. The historical drawing and older bay study below are for comparison only.
 
 [Export the movable SolidCraft STEP assembly and render it with KiCad](solidcraft.md)
 
@@ -38,9 +38,9 @@ The [grille sweep](grille.tsv) perturbs photo corner picks by ±10 pixels and ce
 
 The basket slope is assumed. Check the [available depth by radius](basket.tsv) measured upward from the rim plane, including solder and wires. Each row is the sampled minimum over a 1 mm radial band at the photo center with the deck lowered 0.5 mm. At radius 14 the available depth is 16.44, falling to 12.07 at radius 25. Allow additional margin for manufacturing and movement. Confirm the field with the installed magnet before enabling haptics.
 
-### Battery and power
+### Archived battery and power trial
 
-Place the protected [Enepower 22E](../battery/README.md) flat at X 14–67.5, Y 49–83.4 and Z 1.5–12.5. The [fit comparison](flat.tsv) leaves 6.334 mm nominal overhead and 5.648 at the worst sampled deck offset. Expanding each side and the top by 1 mm still leaves 3.199 mm. This extra envelope is a test assumption. Confirm supplier tolerances and life-cycle dimensions. The old AC307046 laid flat at X 11, Y 36.5 overlaps the molded catch by 4.995 mm.
+The retired trial placed the protected [Enepower 22E](../battery/README.md) flat at X 14–67.5, Y 49–83.4 and Z 1.5–12.5. The [fit comparison](flat.tsv) leaves 6.334 mm nominal overhead and 5.648 at the worst sampled deck offset. Expanding each side and the top by 1 mm still leaves 3.199 mm. This extra envelope is a test assumption. Confirm supplier tolerances and life-cycle dimensions. The old AC307046 laid flat at X 11, Y 36.5 overlaps the molded catch by 4.995 mm.
 
 The dashed outline is a local insulated heat spreader, X 11–73, Y 47.5–85.5 and Z 0–1.5. The proposed stack uses a 0.5 mm aluminum core with dielectric layers and insulated edges within the remaining millimetre. Keep the black printed backplate. The 0.005 mm floor residual is mesh rounding at intended contact. Qualify the [heat path](../battery/README.md#flat-thermal-interface) with a heated dummy, smooth support, independent retention and no preload. Verify retention, insulation and Hall behavior with the assembled pack.
 

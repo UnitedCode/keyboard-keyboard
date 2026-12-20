@@ -56,22 +56,27 @@ pub fn verify(rear: &Graph, deck: &Graph, carrier: &Graph) -> Result<String> {
             checked += 1;
         }
     }
+    assert!(!rear.components.contains_key("J61"));
     for (net, points) in [
-        ("VBUS", "J60.A4 J60.B9 U64.3 U64.5 U60.13"),
-        ("BAT", "F60.2 U60.2 U60.3 U64.6"),
-        ("SYS", "U64.2 U64.7 U63.3 U63.4 SW60.3"),
-        ("CHGOUT", "U60.10 U60.11 C62.1"),
-        ("RUN", "U63.5 J62.1 J63.1"),
-        ("NTC", "J61.2 U62.3 U62.6 U62.10 U62.13"),
-        ("CHARGE_OK", "U64.8 U62.1 U62.7 Q60.1"),
-        ("EN", "U62.8 U62.14 U63.2 R82.2 R83.1"),
-        ("GND", "J61.3 J62.2 J63.2 U63.9 U60.17 U64.1"),
+        ("VBUS", "J60.A4 J60.B4 J60.A9 J60.B9 F60.1"),
+        ("BUS", "F60.2 U60.5 D60.1 J69.2 U61.8"),
+        ("CC1", "J60.A5 R68.1 U61.2"),
+        ("CC2", "J60.B5 R69.1 U61.6"),
+        ("INHIBIT", "U61.1 U61.7 Q60.1"),
+        ("EN", "Q60.3 R63.2 R64.1 U60.1"),
+        ("OV", "R61.2 R62.1 U60.2"),
+        ("ILM", "R60.1 U60.9"),
+        ("SLEW", "C61.1 U60.7"),
+        ("SWITCH", "J69.1 J68.1"),
+        ("SAFE", "J68.2 R63.1"),
+        ("RUN", "U60.6 J62.1 C62.1 C63.1"),
+        ("GND", "J60.S1 J62.2 U60.8 U61.4 Q60.2 R68.2 R69.2"),
     ] {
         for p in points.split_whitespace() {
             pin(rear, p, net)?;
         }
     }
-    pin(deck, "J40.1", "HAP_BAT")?;
+    pin(deck, "J40.1", "HAP_5V")?;
     pin(deck, "J40.2", "GND")?;
     for i in 40..50 {
         deck.connected("J40.1", &format!("U{i}.10"))?;
@@ -79,7 +84,7 @@ pub fn verify(rear: &Graph, deck: &Graph, carrier: &Graph) -> Result<String> {
     pin(carrier, "J32.1", "PACK_5V")?;
     pin(carrier, "J32.2", "GND")?;
     for p in [
-        "U60.10", "J60.A4", "J61.1", "J61.2", "J62.2", "U64.6", "U64.7",
+        "U60.5", "J60.A4", "J68.1", "U60.1", "J62.2", "J60.A5", "J60.B5",
     ] {
         assert!(rear.connected("J62.1", p).is_err());
     }

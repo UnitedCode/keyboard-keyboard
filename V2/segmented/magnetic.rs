@@ -102,7 +102,7 @@ pub fn check(g: &Graph, motor: [usize; 10]) -> Result<()> {
         Ok(())
     };
     let v = "+3V3";
-    let b = "HAP_BAT";
+    let b = "HAP_5V";
     let ground = "GND";
     for (p, n) in [
         ("J40.1", b),

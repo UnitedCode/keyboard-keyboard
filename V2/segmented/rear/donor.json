@@ -1,0 +1,37 @@
+{
+  "commands": [
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [-20, 104, 17],
+        "diameter": 23.4, "height": 8, "axis": "Y",
+        "operation": "cut", "targets": ["Base"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [30.8, 104, 17],
+        "diameter": 23.4, "height": 8, "axis": "Y",
+        "operation": "cut", "targets": ["Base"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -47.3,
+          35.4,
+          2.2
+        ],
+        "length": 6.6,
+        "width": 4.2,
+        "height": 0.85,
+        "operation": "cut",
+        "targets": [
+          "Base"
+        ]
+      }
+    }
+  ]
+}

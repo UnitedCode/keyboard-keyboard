@@ -1,6 +1,6 @@
 # Flat Enepower 22E pack and ten selectively triggered actuators
 
-**Earlier battery-only trials.** For the eight-board revision use the [rear power path and charger](../rear/README.md), [current thermal results](../rear/play.tsv) and [SolidCraft placement](../case/solidcraft.md). They supersede the converter, external charging and J40 wiring assumptions below.
+**Historical battery trials only.** The [current USB-C supply](../rear/README.md) removes the pack, charger, battery pad and battery harness. Retain these results only for comparison and haptic timing.
 
 **Engineering candidate. Hold fabrication and live-cell testing.** The supplied lower STEP clears the modeled parts. The guard, mounts and thermal contacts still require engineering. The [ten drivers](../controller/README.md) are routed on the control deck. All seven board outlines are unchanged.
 

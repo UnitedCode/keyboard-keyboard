@@ -6,6 +6,8 @@ use std::{
     fs,
 };
 
+#[path = "rear/input.rs"]
+mod input;
 use super::pack;
 use super::speaker::{speaker, RATE};
 pub fn replay(g: &Graph) -> Result<()> {
@@ -47,7 +49,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         pack::active_mask(&events, rising[0], rising[0] + 2_000_000, 15),
         0x3ff
     );
-    let mut pack_peak = 0_f64;
+    let mut usb_peak = 0_f64;
     let wav = fs::read(format!("segmented/{wav_name}.wav"))?;
     assert_eq!(&wav[20..24], &[1, 0, 2, 0]);
     assert_eq!(&wav[24..28], &48014_u32.to_le_bytes());
@@ -83,7 +85,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         let audio = window.iter().sum::<f64>() / window.len() as f64;
         let motors = pack::active_mask(&events, t, t + 1_000_000, 15);
         let current = power::Feed {
-            supply: 4.8,
+            supply: 4.85,
             target: power::setpoint(-1.),
             ..power::STRESS
         }
@@ -91,10 +93,19 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
             power::stress_branch(audio, false, true) + pack::LOGIC_A * 3.3 / 0.8,
             1.65,
         );
-        pack_peak = pack_peak.max(pack::concurrent(
-            4.8 * current.pack,
-            motors.count_ones() as usize,
-        ));
+        let n = motors.count_ones() as f64;
+        let h = n * pack::ACTIVE_W + (10. - n) * pack::IDLE_W;
+        let point = input::solve(
+            input::MIN_V,
+            input::CABLE,
+            4.85,
+            4.85 * current.pack,
+            h,
+            input::ETA_MIN,
+        )
+        .unwrap();
+        assert!(point.passes());
+        usb_peak = usb_peak.max(point.source);
         if click && audio > 1e-4 {
             active += 1;
         }
@@ -137,9 +148,9 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         peak * 1000.,
         super::speaker::OHMS
     )?;
-    writeln!(report,"LIPB-103450-1S1P-22E at {:.2} V loaded, 4.80 V converter, PH peak {pack_peak:.4} A with timed zones and accessory. Matched controls follow.",pack::FLOOR_V)?;
-    writeln!(report,"5 V replay, prior J8 {original:.4} V, regulated J8 {minimum:.4} V, {:.1} mV margin, pack {:.1} mA peak.",(minimum-power::FLOOR)*1000.,maximum*1000.)?;
-    writeln!(report,"4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 {worst:.4} V, {:.1} mV margin, Seed3 {seed:.4} V, pack {:.1} mA peak.",(worst-power::FLOOR)*1000.,max_input*1000.)?;
+    writeln!(report,"USB-C 4.75 V source, 150 mΩ cable loop, 4.85 V converter, peak {usb_peak:.4} A with timed zones and accessory. Matched controls follow.")?;
+    writeln!(report,"5 V replay, prior J8 {original:.4} V, regulated J8 {minimum:.4} V, {:.1} mV margin, J32 {:.1} mA peak.",(minimum-power::FLOOR)*1000.,maximum*1000.)?;
+    writeln!(report,"4.75 V J32 source, low regulation corner, extra 50 mA on 3.3 V. J8 {worst:.4} V, {:.1} mV margin, Seed3 {seed:.4} V, J32 {:.1} mA peak.",(worst-power::FLOOR)*1000.,max_input*1000.)?;
     Ok(report)
 }
 

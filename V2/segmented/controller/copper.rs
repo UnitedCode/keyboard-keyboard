@@ -26,7 +26,7 @@ pub fn audit(board: &str) {
                 | "SDA"
                 | "HAPTIC_TRIG"
                 | "H_SIDE_N"
-                | "HAP_BAT"
+                | "HAP_5V"
         ) && !(name.starts_with('H') && name.as_bytes().get(1).is_some_and(u8::is_ascii_digit))
         {
             continue;
@@ -41,7 +41,7 @@ pub fn audit(board: &str) {
         let length = (a[0] - b[0]).hypot(a[1] - b[1]);
         let w = nums(sub(f, "width "))[0];
         assert!(w >= 0.2);
-        if name == "HAP_BAT" && w >= 0.9 {
+        if name == "HAP_5V" && w >= 0.9 {
             trunk += length;
         }
         path.0 += length;

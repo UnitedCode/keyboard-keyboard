@@ -60,6 +60,9 @@ impl Model {
         Self::build(kit, false)
     }
     fn build(kit: Kit, discrete: bool) -> Self {
+        Self::assembly(kit, discrete, true)
+    }
+    fn assembly(kit: Kit, discrete: bool, cell: bool) -> Self {
         let mut m = Self::default();
         let weak = matches!(kit, Kit::Weak | Kit::Suspended | Kit::PadOnly);
         let scale = if weak { 0.75 } else { 1. };
@@ -73,7 +76,9 @@ impl Model {
         let bottom = if kit == Kit::Blocked { 1. } else { 7. * scale };
         m.reject(TOP, top / (abs + 1. / (9. * scale)));
         let floor = 0.008 / (if kit == Kit::PoorShell { 0.14 } else { 0.18 });
-        let [w, d, _] = if !discrete {
+        let [w, d, _] = if !cell {
+            [0., 0., 0.]
+        } else if !discrete {
             [105., 50., 0.]
         } else if kit == Kit::PadOnly {
             envelope::PACK
@@ -83,8 +88,15 @@ impl Model {
         let patch = w * d * 1e-6;
         m.reject(BASE, (base - patch) / (floor + 1. / bottom));
         m.reject(PATCH, patch / (floor + 1. / bottom));
-        let perimeter = 2. * (w + d) * 1e-3;
-        m.link(PATCH, BASE, 0.025 / (0.18 * 0.008 * perimeter));
+        if cell {
+            let perimeter = 2. * (w + d) * 1e-3;
+            m.link(PATCH, BASE, 0.025 / (0.18 * 0.008 * perimeter));
+        } else {
+            // Inactive nodes, with no thermal paths into the current assembly.
+            for k in [PATCH, CELL, SKIN] {
+                m.g[k][k] = 1.;
+            }
+        }
         m.link(TOP, AIR, 1. / (3. * top));
         m.link(BASE, AIR, 1. / (2.5 * (base - patch)));
         for (i, a) in [(KEYS, 0.042), (DECK, 0.018)] {
@@ -92,34 +104,36 @@ impl Model {
             m.link(i, TOP, 1. / (4. * a));
             m.link(i, BASE, 1. / (4. * a));
         }
-        // Thin enclosed module on insulating cradle, no clamping force or external heat sink.
-        // 0.005 m² face. Require the tested housing-to-floor path to meet this budget.
-        m.link(CELL, SKIN, if kit == Kit::HotCore { 6. } else { 3. });
-        // Only the footprint on the floor grows with the spreader.
-        let ratio = if discrete {
-            envelope::PACK[0] * envelope::PACK[1] / 5250.
-        } else {
-            1.
-        };
-        m.link(SKIN, AIR, 1. / (3. * 0.006 * ratio));
-        m.link(SKIN, KEYS, 1. / (4. * 0.005 * ratio));
-        // Screen failed contact separately from the flat pack on a dielectric pad.
-        if kit != Kit::Suspended {
-            m.link(
-                SKIN,
-                PATCH,
-                if discrete {
-                    if weak {
-                        10.
+        if cell {
+            // Thin enclosed module on insulating cradle, no clamping force or external heat sink.
+            // 0.005 m² face. Require the tested housing-to-floor path to meet this budget.
+            m.link(CELL, SKIN, if kit == Kit::HotCore { 6. } else { 3. });
+            // Only the footprint on the floor grows with the spreader.
+            let ratio = if discrete {
+                envelope::PACK[0] * envelope::PACK[1] / 5250.
+            } else {
+                1.
+            };
+            m.link(SKIN, AIR, 1. / (3. * 0.006 * ratio));
+            m.link(SKIN, KEYS, 1. / (4. * 0.005 * ratio));
+            // Screen failed contact separately from the flat pack on a dielectric pad.
+            if kit != Kit::Suspended {
+                m.link(
+                    SKIN,
+                    PATCH,
+                    if discrete {
+                        if weak {
+                            10.
+                        } else {
+                            5.
+                        }
+                    } else if kit == Kit::Weak {
+                        12.
                     } else {
-                        5.
-                    }
-                } else if kit == Kit::Weak {
-                    12.
-                } else {
-                    8.
-                },
-            );
+                        8.
+                    },
+                );
+            }
         }
         m.link(MCU, AIR, 45.);
         m.link(MCU, POWER, 32.);

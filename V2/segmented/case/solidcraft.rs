@@ -2,8 +2,6 @@
 mod solids;
 use solids::*;
 use std::{env, fs, path::Path, process::Command};
-#[path = "../battery/envelope.rs"]
-mod battery;
 #[path = "../../analysis/stack.rs"]
 mod stack;
 fn boards(tmp: &Path, parts: &Path) {
@@ -204,10 +202,6 @@ fn parts_list(parts: &Path) -> Vec<Part> {
         false,
     );
     for (name, pos, size) in [
-        ("22E-pack", [14., 49., 1.5], battery::PACK),
-        ("Insulated-pad", [11., 47.5, 0.], battery::PAD),
-        // The PH tail now turns in front of the PCB before rising to J61.
-        ("Pack-lead-space", [67.5, 43., 2.], [22.5, 9., 9.]),
         ("S13V20F5-envelope", [96., 40., 2.], [12.1, 8.9, 5.6]),
         ("J31-harness-space", [-91., 52., 2.7], [61., 12., 4.]),
         ("J32-plug-space", [-39., 69., 2.7], [11., 11., 14.]),
@@ -220,7 +214,7 @@ fn parts_list(parts: &Path) -> Vec<Part> {
     add("COM-09151", "COM-09151 grille", [159., 60., 0.5], 0., false);
     add("rear", "Rear power and audio", [84., 103., 8.], 0., false);
     save(parts, "DIN-180", din());
-    for (x, name) in [(-56., "MIDI IN"), (-20., "MIDI OUT")] {
+    for (x, name) in [(-20., "MIDI IN"), (30.8, "MIDI OUT")] {
         add("DIN-180", name, [x, 104., 17.], -90., false);
     }
     let mut motor = block([9., 9., 2.8]);
@@ -264,7 +258,7 @@ fn parts_list(parts: &Path) -> Vec<Part> {
         save(parts, &key, vec![cable(&path)]);
         add(&key, &key, path[0], 0., true);
     }
-    assert_eq!(list.len(), 36);
+    assert_eq!(list.len(), 33);
     list
 }
 fn assemble(case: &Path, dest: &Path, parts: &Path, tmp: &Path) {

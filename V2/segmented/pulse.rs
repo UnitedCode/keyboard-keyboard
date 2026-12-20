@@ -1,7 +1,7 @@
 // Repeat the performance through thermal equilibrium. Integrate exactly over
 // strobe boundaries, including pulses wrapping into the next period.
 use super::*;
-#[path = "rear/charge.rs"]
+#[path = "rear/usb_power.rs"]
 pub mod rear;
 type Edge = (u64, usize);
 fn cycle(edges: &[Edge], period: u64, width: u64) -> Vec<(u16, f64)> {

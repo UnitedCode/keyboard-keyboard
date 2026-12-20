@@ -267,7 +267,7 @@
 (net 299 "unconnected-(U40-NC-Pad6)")
 (net 300 "H1L_P")
 (net 301 "H1L_M")
-(net 302 "HAP_BAT")
+(net 302 "HAP_5V")
 (net 303 "H1R_REG")
 (net 304 "H1R_SC")
 (net 305 "H1R_SD")
@@ -607,7 +607,7 @@
 		(size 1.45 0.3)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
@@ -746,7 +746,7 @@
 		(size 0.9 0.95)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 0.775 0)
 		(size 0.9 0.95)
@@ -1153,7 +1153,7 @@
 		(size 1.45 0.3)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
@@ -1292,7 +1292,7 @@
 		(size 0.9 0.95)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 0.775 0)
 		(size 0.9 0.95)
@@ -1699,7 +1699,7 @@
 		(size 1.45 0.3)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
@@ -1838,7 +1838,7 @@
 		(size 0.9 0.95)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 0.775 0)
 		(size 0.9 0.95)
@@ -2245,7 +2245,7 @@
 		(size 1.45 0.3)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
@@ -2384,7 +2384,7 @@
 		(size 0.9 0.95)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 0.775 0)
 		(size 0.9 0.95)
@@ -2791,7 +2791,7 @@
 		(size 1.45 0.3)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
@@ -2930,7 +2930,7 @@
 		(size 0.9 0.95)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 0.775 0)
 		(size 0.9 0.95)
@@ -3337,7 +3337,7 @@
 		(size 1.45 0.3)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
@@ -3476,7 +3476,7 @@
 		(size 0.9 0.95)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 0.775 0)
 		(size 0.9 0.95)
@@ -3883,7 +3883,7 @@
 		(size 1.45 0.3)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
@@ -4022,7 +4022,7 @@
 		(size 0.9 0.95)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 0.775 0)
 		(size 0.9 0.95)
@@ -4429,7 +4429,7 @@
 		(size 1.45 0.3)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
@@ -4568,7 +4568,7 @@
 		(size 0.9 0.95)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 0.775 0)
 		(size 0.9 0.95)
@@ -4975,7 +4975,7 @@
 		(size 1.45 0.3)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
@@ -5114,7 +5114,7 @@
 		(size 0.9 0.95)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 0.775 0)
 		(size 0.9 0.95)
@@ -5521,7 +5521,7 @@
 		(size 1.45 0.3)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
@@ -5660,7 +5660,7 @@
 		(size 0.9 0.95)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.25)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 0.775 0)
 		(size 0.9 0.95)
@@ -7730,15 +7730,15 @@
 )
 (footprint "KK2:Haptic_WirePair"(layer "B.Cu")(uuid "deca1010-6edb-4bee-9860-0000000002eb")(at 132.0000 -200.6000)
 (property "Reference" "J40"(at 0 0)(layer "B.Fab")(effects(font(size 0.8 0.8)(thickness 0.12))(justify mirror)))
-(property "Value" "1S+"(at 0 2)(layer "B.Fab")(hide yes)(effects(font(size 0.8 0.8)(thickness 0.12))(justify mirror)))
+(property "Value" "5V+"(at 0 2)(layer "B.Fab")(hide yes)(effects(font(size 0.8 0.8)(thickness 0.12))(justify mirror)))
 (path "/deca1010-6edb-4bee-9860-0000000002e6")(sheetname "")(sheetfile "controller.kicad_sch")
 (attr smd exclude_from_pos_files exclude_from_bom)
 (fp_rect (start -3.55 1.1) (end 1.01 -1.1) (stroke (width 0.05) (type default)) (fill none) (layer "B.CrtYd"))
 (fp_line (start 0.94 0.7) (end 0.94 -0.7) (stroke (width 0.15) (type default)) (layer "B.SilkS"))
-(pad "1" smd roundrect (at 0 0) (size 1.45 1.65) (layers "B.Cu" "B.Mask") (roundrect_rratio 0.17) (net 302 "HAP_BAT"))
+(pad "1" smd roundrect (at 0 0) (size 1.45 1.65) (layers "B.Cu" "B.Mask") (roundrect_rratio 0.17) (net 302 "HAP_5V"))
 (pad "2" smd roundrect (at -2.54 0) (size 1.45 1.65) (layers "B.Cu" "B.Mask") (roundrect_rratio 0.17) (net 1 "GND"))
 )
-(gr_text "1S+"(at 130.730 -198.650)(layer "B.SilkS")(effects(font(size 0.85 0.85)(thickness 0.14))(justify mirror)))
+(gr_text "5V+"(at 130.730 -198.650)(layer "B.SilkS")(effects(font(size 0.85 0.85)(thickness 0.14))(justify mirror)))
 (footprint "Capacitor_SMD:C_1206_3216Metric"(layer "B.Cu")(uuid "deca1010-6edb-4bee-9860-0000000002f1")(at 133.5000 -197.2000)
 (property "Reference" "C425"(at 0 0)(layer "B.Fab")(effects(font(size 0.8 0.8)(thickness 0.12))(justify mirror)))
 (property "Value" "10u"(at 0 2)(layer "B.Fab")(hide yes)(effects(font(size 0.8 0.8)(thickness 0.12))(justify mirror)))
@@ -7787,7 +7787,7 @@
 		(size 1.15 1.8)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.217391)
-	 (net 302 "HAP_BAT"))
+	 (net 302 "HAP_5V"))
 (pad "2" smd roundrect
 		(at 1.475 0)
 		(size 1.15 1.8)

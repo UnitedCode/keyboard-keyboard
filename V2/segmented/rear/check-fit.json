@@ -18,13 +18,13 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          90,
+          91,
           104.1,
-          6.9
+          7.7
         ],
-        "length": 12,
+        "length": 10,
         "width": 22,
-        "height": 7,
+        "height": 5.4,
         "body_name": "PowerPlug"
       }
     },
@@ -37,7 +37,7 @@
           12.1
         ],
         "axis": "Y",
-        "diameter": 11,
+        "diameter": 8.5,
         "height": 32,
         "body_name": "Plug0"
       }
@@ -51,23 +51,9 @@
           12.1
         ],
         "axis": "Y",
-        "diameter": 11,
+        "diameter": 8.5,
         "height": 32,
         "body_name": "Plug1"
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          -56,
-          105,
-          17
-        ],
-        "axis": "Y",
-        "diameter": 21,
-        "height": 32,
-        "body_name": "Plug2"
       }
     },
     {
@@ -81,21 +67,21 @@
         "axis": "Y",
         "diameter": 21,
         "height": 32,
-        "body_name": "Plug3"
+        "body_name": "Plug2"
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "corner": [
-          111,
-          106.6,
-          7.25
+        "base": [
+          30.8,
+          105,
+          17
         ],
-        "length": 14,
-        "width": 16,
-        "height": 9,
-        "body_name": "SwitchAccess"
+        "axis": "Y",
+        "diameter": 21,
+        "height": 32,
+        "body_name": "Plug3"
       }
     },
     {

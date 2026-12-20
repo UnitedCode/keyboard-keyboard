@@ -1,319 +1,182 @@
 (kicad_symbol_lib(version 20241209)(generator "kicad_symbol_editor")(symbol "J60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "USB-C_5V_3A"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -41.91)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J60_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "A1"(effects(font(size 1 1))))(number "A1"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "A1"(effects(font(size 1 1))))(number "A1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "A4"(effects(font(size 1 1))))(number "A4"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -5.08 0)(length 3.81)(name "A5"(effects(font(size 1 1))))(number "A5"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -7.62 0)(length 3.81)(name "A6"(effects(font(size 1 1))))(number "A6"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -10.16 0)(length 3.81)(name "A7"(effects(font(size 1 1))))(number "A7"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -12.7 0)(length 3.81)(name "A8"(effects(font(size 1 1))))(number "A8"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -12.70 0)(length 3.81)(name "A8"(effects(font(size 1 1))))(number "A8"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -15.24 0)(length 3.81)(name "A9"(effects(font(size 1 1))))(number "A9"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -17.78 0)(length 3.81)(name "A12"(effects(font(size 1 1))))(number "A12"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -20.32 0)(length 3.81)(name "B1"(effects(font(size 1 1))))(number "B1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -22.86 0)(length 3.81)(name "B4"(effects(font(size 1 1))))(number "B4"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -25.4 0)(length 3.81)(name "B5"(effects(font(size 1 1))))(number "B5"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -25.40 0)(length 3.81)(name "B5"(effects(font(size 1 1))))(number "B5"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -27.94 0)(length 3.81)(name "B6"(effects(font(size 1 1))))(number "B6"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -30.48 0)(length 3.81)(name "B7"(effects(font(size 1 1))))(number "B7"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -33.02 0)(length 3.81)(name "B8"(effects(font(size 1 1))))(number "B8"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -35.56 0)(length 3.81)(name "B9"(effects(font(size 1 1))))(number "B9"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -38.1 0)(length 3.81)(name "B12"(effects(font(size 1 1))))(number "B12"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -38.10 0)(length 3.81)(name "B12"(effects(font(size 1 1))))(number "B12"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -40.64 0)(length 3.81)(name "S1"(effects(font(size 1 1))))(number "S1"(effects(font(size 1 1)))))
 ))
-(symbol "SW60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "S"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "OS102011MA1Q"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Button_Switch_THT:SW_Slide_SPDT_Angled_CK_OS102011MA1Q"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "SW60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -6.35)(stroke(width 0.254)(type default))(fill(type background))))(symbol "SW60_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "3"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
-))
-(symbol "J61"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "22E_PH_tail"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J61_0_1"(rectangle(start -8.89 1.27)(end 8.89 -6.35)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J61_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "3"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
-))
-(symbol "J62"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "Boost_VIN"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J62_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J62_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "J69"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "Remote_enable"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J69_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J69_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "J63"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "Deck_J40"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J63_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J63_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "J62"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "S13_VIN"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J62_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J62_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
 (symbol "J64"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "Stereo_IN"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Panel:Jack_3.5mm_PJ320E_Horizontal"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J64_0_1"(rectangle(start -8.89 1.27)(end 8.89 -8.89)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J64_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "T"(effects(font(size 1 1))))(number "T"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "T"(effects(font(size 1 1))))(number "T"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "R1"(effects(font(size 1 1))))(number "R1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -5.08 0)(length 3.81)(name "R2"(effects(font(size 1 1))))(number "R2"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -7.62 0)(length 3.81)(name "S"(effects(font(size 1 1))))(number "S"(effects(font(size 1 1)))))
 ))
 (symbol "J65"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "Stereo_OUT"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Panel:Jack_3.5mm_PJ320E_Horizontal"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J65_0_1"(rectangle(start -8.89 1.27)(end 8.89 -8.89)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J65_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "T"(effects(font(size 1 1))))(number "T"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "T"(effects(font(size 1 1))))(number "T"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "R1"(effects(font(size 1 1))))(number "R1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -5.08 0)(length 3.81)(name "R2"(effects(font(size 1 1))))(number "R2"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -7.62 0)(length 3.81)(name "S"(effects(font(size 1 1))))(number "S"(effects(font(size 1 1)))))
 ))
 (symbol "J66"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "Deck_J1"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J66_0_1"(rectangle(start -8.89 1.27)(end 8.89 -6.35)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J66_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -5.08 0)(length 3.81)(name "3"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
 ))
 (symbol "J67"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "Deck_J2"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J67_0_1"(rectangle(start -8.89 1.27)(end 8.89 -6.35)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J67_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -5.08 0)(length 3.81)(name "3"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
 ))
 (symbol "J68"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "Boost_thermal_NC"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J68_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J68_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "F60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "F"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "2A_fast"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Fuse:Fuse_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "F60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "F60_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "U60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "U"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "BQ24074RGTR"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "U60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -41.91)(stroke(width 0.254)(type default))(fill(type background))))(symbol "U60_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "TS"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "BAT"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "BAT"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -7.62 0)(length 3.81)(name "/CE"(effects(font(size 1 1))))(number "4"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -10.16 0)(length 3.81)(name "EN2"(effects(font(size 1 1))))(number "5"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -12.7 0)(length 3.81)(name "EN1"(effects(font(size 1 1))))(number "6"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -15.24 0)(length 3.81)(name "/PG"(effects(font(size 1 1))))(number "7"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -17.78 0)(length 3.81)(name "GND"(effects(font(size 1 1))))(number "8"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -20.32 0)(length 3.81)(name "/CHG"(effects(font(size 1 1))))(number "9"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -22.86 0)(length 3.81)(name "OUT"(effects(font(size 1 1))))(number "10"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -25.4 0)(length 3.81)(name "OUT"(effects(font(size 1 1))))(number "11"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -27.94 0)(length 3.81)(name "ILIM"(effects(font(size 1 1))))(number "12"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -30.48 0)(length 3.81)(name "IN"(effects(font(size 1 1))))(number "13"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -33.02 0)(length 3.81)(name "TMR"(effects(font(size 1 1))))(number "14"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -35.56 0)(length 3.81)(name "ITERM"(effects(font(size 1 1))))(number "15"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -38.1 0)(length 3.81)(name "ISET"(effects(font(size 1 1))))(number "16"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -40.64 0)(length 3.81)(name "EP"(effects(font(size 1 1))))(number "17"(effects(font(size 1 1)))))
-))
-(symbol "C60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "4u7"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C60_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "C61"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "22u"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C61_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C61_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "C62"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "22u"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C62_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C62_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "R60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "3k01"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R60_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "R61"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "3k16"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R61_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R61_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "R62"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "71k5"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R62_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R62_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "TH60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "T"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10k_B3435"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "TH60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "TH60_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "R63"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R63_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R63_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "Q60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "Q"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "2N7002"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "Q60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -6.35)(stroke(width 0.254)(type default))(fill(type background))))(symbol "Q60_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "G"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "S"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "D"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
-))
-(symbol "R64"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "47k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R64_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R64_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "R65"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R65_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R65_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "D60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "D"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "PG_green"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "LED_SMD:LED_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "D60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "D60_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "D61"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "D"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "Charging_amber"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "LED_SMD:LED_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "D61_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "D61_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "R66"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "2k2"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R66_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R66_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "R67"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "2k2"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R67_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R67_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
 (symbol "R68"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "5k10"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R68_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R68_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
 (symbol "R69"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "5k10"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R69_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R69_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "U61"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "U"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "TLV7044PW"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "U61_0_1"(rectangle(start -8.89 1.27)(end 8.89 -34.29)(stroke(width 0.254)(type default))(fill(type background))))(symbol "U61_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "OUTA"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "-A"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "+A"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -7.62 0)(length 3.81)(name "VDD"(effects(font(size 1 1))))(number "4"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -10.16 0)(length 3.81)(name "+B"(effects(font(size 1 1))))(number "5"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -12.7 0)(length 3.81)(name "-B"(effects(font(size 1 1))))(number "6"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -15.24 0)(length 3.81)(name "OUTB"(effects(font(size 1 1))))(number "7"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -17.78 0)(length 3.81)(name "OUTC"(effects(font(size 1 1))))(number "8"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -20.32 0)(length 3.81)(name "-C"(effects(font(size 1 1))))(number "9"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -22.86 0)(length 3.81)(name "+C"(effects(font(size 1 1))))(number "10"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -25.4 0)(length 3.81)(name "GND"(effects(font(size 1 1))))(number "11"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -27.94 0)(length 3.81)(name "+D"(effects(font(size 1 1))))(number "12"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -30.48 0)(length 3.81)(name "-D"(effects(font(size 1 1))))(number "13"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -33.02 0)(length 3.81)(name "OUTD"(effects(font(size 1 1))))(number "14"(effects(font(size 1 1)))))
-))
-(symbol "C63"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "100n"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C63_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C63_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
 (symbol "D62"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "D"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "LM4040A12DBZ"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "D62_0_1"(rectangle(start -8.89 1.27)(end 8.89 -6.35)(stroke(width 0.254)(type default))(fill(type background))))(symbol "D62_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "K"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "A"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -5.08 0)(length 3.81)(name "NC"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
 ))
-(symbol "R70"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "18k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R70_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R70_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "F60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "F"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "3A_fast_32V"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Fuse:Fuse_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "F60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "F60_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R71"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "28k0"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R71_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R71_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "D60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "D"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "SMAJ12A"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Diode_SMD:D_SMA"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "D60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "D60_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R72"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R72_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R72_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "D61"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "D"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "PESD5V0S1BA"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Diode_SMD:D_SOD-323"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "D61_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "D61_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R73"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "31k6"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R73_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R73_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "D63"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "D"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "PESD5V0S1BA"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Diode_SMD:D_SOD-323"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "D63_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "D63_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R74"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R74_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R74_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "C60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "2u2_35V"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C60_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "U62"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "U"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "TLV7044PW"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "U62_0_1"(rectangle(start -8.89 1.27)(end 8.89 -34.29)(stroke(width 0.254)(type default))(fill(type background))))(symbol "U62_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "OUTA"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "-A"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "+A"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -7.62 0)(length 3.81)(name "VDD"(effects(font(size 1 1))))(number "4"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -10.16 0)(length 3.81)(name "+B"(effects(font(size 1 1))))(number "5"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -12.7 0)(length 3.81)(name "-B"(effects(font(size 1 1))))(number "6"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -15.24 0)(length 3.81)(name "OUTB"(effects(font(size 1 1))))(number "7"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -17.78 0)(length 3.81)(name "OUTC"(effects(font(size 1 1))))(number "8"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -20.32 0)(length 3.81)(name "-C"(effects(font(size 1 1))))(number "9"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -22.86 0)(length 3.81)(name "+C"(effects(font(size 1 1))))(number "10"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -25.4 0)(length 3.81)(name "GND"(effects(font(size 1 1))))(number "11"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -27.94 0)(length 3.81)(name "+D"(effects(font(size 1 1))))(number "12"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -30.48 0)(length 3.81)(name "-D"(effects(font(size 1 1))))(number "13"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -33.02 0)(length 3.81)(name "OUTD"(effects(font(size 1 1))))(number "14"(effects(font(size 1 1)))))
+(symbol "U60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "U"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "TPS259470LRPW"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Panel:Texas_RPW0010A"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "U60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -24.13)(stroke(width 0.254)(type default))(fill(type background))))(symbol "U60_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "3"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -7.62 0)(length 3.81)(name "4"(effects(font(size 1 1))))(number "4"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -10.16 0)(length 3.81)(name "5"(effects(font(size 1 1))))(number "5"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -12.70 0)(length 3.81)(name "6"(effects(font(size 1 1))))(number "6"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -15.24 0)(length 3.81)(name "7"(effects(font(size 1 1))))(number "7"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -17.78 0)(length 3.81)(name "8"(effects(font(size 1 1))))(number "8"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -20.32 0)(length 3.81)(name "9"(effects(font(size 1 1))))(number "9"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -22.86 0)(length 3.81)(name "10"(effects(font(size 1 1))))(number "10"(effects(font(size 1 1)))))
 ))
-(symbol "R75"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R75_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R75_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "R60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "1k65_0.1%"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R60_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "C64"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "100n"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C64_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C64_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "C61"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "4n7_50V"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C61_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C61_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R76"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "15k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R76_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R76_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "C62"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "22u_16V"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C62_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C62_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R77"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "19k1"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R77_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R77_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "C63"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "22u_16V"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C63_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C63_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R78"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "25k5"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R78_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R78_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "R61"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "37k4_0.1%"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R61_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R61_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R79"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "12k4"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R79_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R79_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "R62"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10k_0.1%"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R62_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R62_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R80"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "28k0"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R80_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R80_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "R63"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "28k0_0.1%"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R63_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R63_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "U63"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "U"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "TPS259530DSG"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "U63_0_1"(rectangle(start -8.89 1.27)(end 8.89 -21.59)(stroke(width 0.254)(type default))(fill(type background))))(symbol "U63_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "dVdt"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "UVLO"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "IN"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -7.62 0)(length 3.81)(name "IN"(effects(font(size 1 1))))(number "4"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -10.16 0)(length 3.81)(name "OUT"(effects(font(size 1 1))))(number "5"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -12.7 0)(length 3.81)(name "/FLT"(effects(font(size 1 1))))(number "6"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -15.24 0)(length 3.81)(name "ILM"(effects(font(size 1 1))))(number "7"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -17.78 0)(length 3.81)(name "GND"(effects(font(size 1 1))))(number "8"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -20.32 0)(length 3.81)(name "EP"(effects(font(size 1 1))))(number "9"(effects(font(size 1 1)))))
-))
-(symbol "C65"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "1u"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C65_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C65_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "R64"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10k_0.1%"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R64_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R64_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "C66"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10n"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C66_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C66_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "C64"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "1u_16V"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C64_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C64_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "C67"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10u"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C67_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C67_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "Q60"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "Q"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "2N7002"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "Q60_0_1"(rectangle(start -8.89 1.27)(end 8.89 -6.35)(stroke(width 0.254)(type default))(fill(type background))))(symbol "Q60_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "3"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
+))
+(symbol "R65"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R65_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R65_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R81"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "1k15"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R81_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R81_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "R66"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "20k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R66_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R66_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R82"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "19k6"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R82_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R82_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "U61"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "U"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "TLV1702ID"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "U61_0_1"(rectangle(start -8.89 1.27)(end 8.89 -19.05)(stroke(width 0.254)(type default))(fill(type background))))(symbol "U61_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "3"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -7.62 0)(length 3.81)(name "4"(effects(font(size 1 1))))(number "4"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -10.16 0)(length 3.81)(name "5"(effects(font(size 1 1))))(number "5"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -12.70 0)(length 3.81)(name "6"(effects(font(size 1 1))))(number "6"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -15.24 0)(length 3.81)(name "7"(effects(font(size 1 1))))(number "7"(effects(font(size 1 1)))))
+(pin passive line(at -12.7 -17.78 0)(length 3.81)(name "8"(effects(font(size 1 1))))(number "8"(effects(font(size 1 1)))))
+))
+(symbol "C65"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "100n_50V"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C65_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C65_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "R83"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R83_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R83_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "R67"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "12k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R67_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R67_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "U64"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "U"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "TPS2116DRLR"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Package_TO_SOT_SMD:SOT-583-8"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "U64_0_1"(rectangle(start -8.89 1.27)(end 8.89 -19.05)(stroke(width 0.254)(type default))(fill(type background))))(symbol "U64_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "GND"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "OUT"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "IN1"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -7.62 0)(length 3.81)(name "PR1"(effects(font(size 1 1))))(number "4"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -10.16 0)(length 3.81)(name "MODE"(effects(font(size 1 1))))(number "5"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -12.7 0)(length 3.81)(name "IN2"(effects(font(size 1 1))))(number "6"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -15.24 0)(length 3.81)(name "OUT"(effects(font(size 1 1))))(number "7"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -17.78 0)(length 3.81)(name "ST"(effects(font(size 1 1))))(number "8"(effects(font(size 1 1)))))
-))
-(symbol "C68"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "1u"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C68_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C68_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "R70"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "2k43_0.1%"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R70_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R70_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "C69"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "100u"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C69_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C69_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "R71"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "100k_0.1%"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R71_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R71_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "C70"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "10u"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C70_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C70_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "R72"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "2k2"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R72_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R72_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
-(symbol "C71"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "C"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "100u"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "C71_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "C71_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "Q61"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "Q"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "2N7002"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "Q61_0_1"(rectangle(start -8.89 1.27)(end 8.89 -6.35)(stroke(width 0.254)(type default))(fill(type background))))(symbol "Q61_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "G"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "S"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -5.08 0)(length 3.81)(name "D"(effects(font(size 1 1))))(number "3"(effects(font(size 1 1)))))
-))
-(symbol "R84"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "22k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R84_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R84_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
-(pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
-))
-(symbol "R85"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "R"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "33k"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "R85_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "R85_1_1"
-(pin passive line(at -12.7 -0 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
+(symbol "D64"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "D"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "GREEN"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "LED_SMD:LED_0603_1608Metric"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "D64_0_1"(rectangle(start -8.89 1.27)(end 8.89 -3.81)(stroke(width 0.254)(type default))(fill(type background))))(symbol "D64_1_1"
+(pin passive line(at -12.7 -0.00 0)(length 3.81)(name "1"(effects(font(size 1 1))))(number "1"(effects(font(size 1 1)))))
 (pin passive line(at -12.7 -2.54 0)(length 3.81)(name "2"(effects(font(size 1 1))))(number "2"(effects(font(size 1 1)))))
 ))
 )

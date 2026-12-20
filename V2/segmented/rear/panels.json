@@ -30,80 +30,36 @@
         "corner": [
           82,
           103.1,
-          6.1
+          4.2
         ],
         "length": 124,
         "width": 0.8,
-        "height": 14.4,
+        "height": 16.3,
         "body_name": "LinePanel"
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "corner": [
-          90,
-          102.9,
-          7.4
-        ],
-        "length": 12,
-        "width": 1.4,
-        "height": 6.4,
-        "operation": "cut",
-        "targets": [
-          "LinePanel"
-        ]
+        "base": [96, 102.9, 10.4],
+        "diameter": 11.8, "height": 1.4, "axis": "Y",
+        "operation": "cut", "targets": ["LinePanel"]
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "corner": [
-          114,
-          102.9,
-          9.5
-        ],
-        "length": 8,
-        "width": 1.4,
-        "height": 4.6,
-        "operation": "cut",
-        "targets": [
-          "LinePanel"
-        ]
+        "base": [162.3, 102.9, 12.1],
+        "diameter": 9.6, "height": 1.4, "axis": "Y",
+        "operation": "cut", "targets": ["LinePanel"]
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "corner": [
-          158.7,
-          102.9,
-          8.5
-        ],
-        "length": 7.2,
-        "width": 1.4,
-        "height": 7.2,
-        "operation": "cut",
-        "targets": [
-          "LinePanel"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "corner": [
-          181.7,
-          102.9,
-          8.5
-        ],
-        "length": 7.2,
-        "width": 1.4,
-        "height": 7.2,
-        "operation": "cut",
-        "targets": [
-          "LinePanel"
-        ]
+        "base": [185.3, 102.9, 12.1],
+        "diameter": 9.6, "height": 1.4, "axis": "Y",
+        "operation": "cut", "targets": ["LinePanel"]
       }
     },
     {
@@ -121,11 +77,11 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          -75,
+          -39,
           101.4,
           6.1
         ],
-        "length": 74,
+        "length": 89,
         "width": 1,
         "height": 21.8,
         "body_name": "MidiPanel"
@@ -134,103 +90,49 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [
-          -56,
-          101,
-          17
-        ],
-        "axis": "Y",
-        "diameter": 19.4,
-        "height": 2,
-        "operation": "cut",
-        "targets": [
-          "MidiPanel"
-        ]
+        "base": [-20, 101, 17],
+        "diameter": 19.4, "height": 2, "axis": "Y",
+        "operation": "cut", "targets": ["MidiPanel"]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [
-          -20,
-          101,
-          17
-        ],
-        "axis": "Y",
-        "diameter": 19.4,
-        "height": 2,
-        "operation": "cut",
-        "targets": [
-          "MidiPanel"
-        ]
+        "base": [30.8, 101, 17],
+        "diameter": 19.4, "height": 2, "axis": "Y",
+        "operation": "cut", "targets": ["MidiPanel"]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [
-          -68.5,
-          101,
-          17
-        ],
-        "axis": "Y",
-        "diameter": 3.2,
-        "height": 2,
-        "operation": "cut",
-        "targets": [
-          "MidiPanel"
-        ]
+        "base": [-32.5, 101, 17],
+        "diameter": 3.2, "height": 2, "axis": "Y",
+        "operation": "cut", "targets": ["MidiPanel"]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [
-          -43.5,
-          101,
-          17
-        ],
-        "axis": "Y",
-        "diameter": 3.2,
-        "height": 2,
-        "operation": "cut",
-        "targets": [
-          "MidiPanel"
-        ]
+        "base": [-7.5, 101, 17],
+        "diameter": 3.2, "height": 2, "axis": "Y",
+        "operation": "cut", "targets": ["MidiPanel"]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [
-          -32.5,
-          101,
-          17
-        ],
-        "axis": "Y",
-        "diameter": 3.2,
-        "height": 2,
-        "operation": "cut",
-        "targets": [
-          "MidiPanel"
-        ]
+        "base": [18.3, 101, 17],
+        "diameter": 3.2, "height": 2, "axis": "Y",
+        "operation": "cut", "targets": ["MidiPanel"]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "base": [
-          -7.5,
-          101,
-          17
-        ],
-        "axis": "Y",
-        "diameter": 3.2,
-        "height": 2,
-        "operation": "cut",
-        "targets": [
-          "MidiPanel"
-        ]
+        "base": [43.3, 101, 17],
+        "diameter": 3.2, "height": 2, "axis": "Y",
+        "operation": "cut", "targets": ["MidiPanel"]
       }
     },
     {
@@ -431,6 +333,38 @@
         "targets": [
           "Post64"
         ]
+      }
+    },
+    {
+      "command": "component.activate.parent",
+      "params": {}
+    },
+    {
+      "command": "component.create",
+      "params": { "name": "Rear AlN and interfaces", "grounded": false }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [99.5, 74.9, 5.4],
+        "length": 12, "width": 28, "height": 1,
+        "body_name": "AlN"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [99.5, 75, 6.4],
+        "length": 12, "width": 10, "height": 0.4,
+        "body_name": "InsulatingPad"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [99.5, 102.9, 6.1],
+        "length": 12, "width": 0.2, "height": 0.3,
+        "body_name": "PanelBond"
       }
     },
     {

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 736" width="1140" height="736" role="img" aria-labelledby="title desc">
 <title id="title">Keyboard Keyboard V2 standalone wiring</title>
-<desc id="desc">A switched and fused battery feeds the Seed3 carrier. Its protected output feeds the deck. Five row ribbons connect to the deck, along with the display, ten onboard haptic drivers, MIDI and speaker.</desc>
+<desc id="desc">A protected USB-C supply feeds the Seed3 carrier and haptics. Its protected output feeds the deck. Five row ribbons connect to the deck, along with the display, ten onboard haptic drivers, MIDI and speaker.</desc>
 <style>
 text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 .head {font-size:28px;font-weight:bold}
@@ -29,8 +29,8 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <rect x="38" y="503" width="220" height="69" rx="8"/>
 <rect x="38" y="586" width="220" height="69" rx="8"/>
 </g>
-<text x="54" y="130" class="b">Internal pack</text><text x="54" y="158">22E · PH-3 + NTC</text><text x="54" y="182" class="a">Switched + fused</text>
-<text x="332" y="136" text-anchor="middle" class="a">Guard + boost</text>
+<text x="54" y="130" class="b">J60 USB-C</text><text x="54" y="158">5 V · 3 A source</text><text x="54" y="182" class="a">F60 → U60 → S13</text>
+<text x="332" y="136" text-anchor="middle" class="a">5 V star</text>
 <text x="332" y="175" text-anchor="middle" class="t">5 V to J32</text>
 <rect x="396" y="96" width="390" height="122" rx="8" fill="#163643"/>
 <text x="415" y="128" class="w b">Seed3 daughterboard</text>
@@ -42,7 +42,7 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="467" y="260" class="a" text-anchor="end">PH → wire tails</text><text x="467" y="283" class="t" text-anchor="end">Pin 1 positive</text>
 <text x="696" y="260" class="k">25 conductors</text><text x="696" y="283" class="t">Insulate pins 38 and 39</text>
 <rect x="350" y="319" width="440" height="336" rx="9" fill="#00594f"/>
-<text x="274" y="260" text-anchor="end" class="a">Guarded 1S</text><text x="274" y="283" text-anchor="end" class="t">to J40</text>
+<text x="274" y="260" text-anchor="end" class="a">Regulated 5 V</text><text x="274" y="283" text-anchor="end" class="t">to J40</text>
 <text x="439" y="349" class="w">J8   ·   deck</text><text x="586" y="349" class="w">A1   ·   harness only</text>
 <text x="570" y="422" class="w head" text-anchor="middle">Control deck</text>
 <text x="570" y="462" class="w" text-anchor="middle">12 pots   /   push encoder</text>
@@ -69,6 +69,6 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="882" y="499" class="k">J23 → Row 3   ·   18 keys</text>
 <text x="882" y="560" class="k">J24 → Row 4   ·   20 keys</text>
 <text x="882" y="621" class="k">J25 → Row 5   ·   19 keys</text>
-<text x="38" y="704" class="t">Guarded 1S feeds J40 before boost. J41–50 are floating motor pairs. J11 carries logic only.</text>
+<text x="38" y="704" class="t">Regulated 5 V feeds J40 before boost. J41–50 are floating motor pairs. J11 carries logic only.</text>
 <text x="1102" y="704" text-anchor="end" class="t">Row J1 pin n → deck pin 13 − n</text>
 </svg>

@@ -1,4 +1,4 @@
-8-board assembly, 198 rear pins checked. Crossed line tails and reversed DIN pairs rejected.
+8-board assembly, 109 rear pins checked. Crossed line tails and reversed DIN pairs rejected.
 6 core netlists, 5 ribbons, swapped sockets and reversed wiring rejected.
 individual   100 paired, zero stray or stuck transitions
 chords   100 paired, zero stray or stuck transitions

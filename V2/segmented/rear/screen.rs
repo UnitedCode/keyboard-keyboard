@@ -1,6 +1,5 @@
-//! Run from V2/segmented. Optional first argument holds earlier rear.pcb,
-//! seed.pcb and controller.pcb. No geometry is guessed for plane returns.
-use std::{env, f64::consts::PI, fmt::Write, fs};
+// Run from V2/segmented. Trace the current USB-C revision and model paired returns.
+use std::{f64::consts::PI, fmt::Write, fs};
 type P = [f64; 3];
 fn sub(a: P, b: P) -> P {
     std::array::from_fn(|i| a[i] - b[i])
@@ -107,88 +106,66 @@ fn main() {
     let keys = keys();
     let mut pickup = [0.; 100];
     let mut bare = [0.; 100];
-    let old = env::args().nth(1);
     let mut routes = String::from("design\tpath\tcopper_um\tmohm\tvia_mohm\tmV_at_1.6A\n");
-    if let Some(dir) = &old {
-        paths(
-            &fs::read_to_string(format!("{dir}/rear.pcb")).unwrap(),
-            &mut routes,
-            "original",
-        );
-    }
     paths(
         &fs::read_to_string("rear/rear.kicad_pcb").unwrap(),
         &mut routes,
-        "wide",
+        "usb",
     );
     fs::write("rear/routes.tsv", routes).unwrap();
     let mut table=String::from("design\tboard\tnet\tlength_mm\tmin_mm\tmax_mm\tvias\tall_series_mohm\tstress_A\tall_series_mV\tall_series_mW\n");
     for (b, n, name, i) in [
         ("rear", 2, "VBUS", 1.6),
-        ("rear", 14, "PACK", 1.6),
-        ("rear", 22, "BAT", 1.6),
-        ("rear", 13, "SYS", 1.6),
-        ("rear", 16, "RUN", 1.6),
+        ("rear", 12, "BUS", 1.6),
+        ("rear", 13, "RUN", 1.6),
         ("seed", 53, "PACK_5V", 0.85),
         ("seed", 3, "VIN", 0.85),
         ("seed", 54, "DECK_REG", 0.45),
-        ("controller", 302, "HAP_BAT", 0.46),
+        ("controller", 302, "HAP_5V", 0.46),
     ] {
-        let mut prior = f64::INFINITY;
-        for before in [true, false] {
-            let file = if before {
-                if let Some(dir) = &old {
-                    format!("{dir}/{b}.pcb")
-                } else {
-                    continue;
-                }
-            } else {
-                format!("{b}/{b}.kicad_pcb")
-            };
-            let s = fs::read_to_string(file).unwrap();
-            assert!(s.contains(&format!("(net {n} \"{name}\")")));
-            let selected = |seg: &&str| field(seg, "(net ") == n.to_string();
-            let mut len = 0.;
-            let (mut min, mut max) = (10f64, 0f64);
-            let mut r = 0.;
-            for seg in records(&s, "(segment").filter(selected) {
-                let w: f64 = field(seg, "(width ").parse().unwrap();
-                let back = field(seg, "(layer ") == "\"B.Cu\"";
-                let [a, c] = ["(start ", "(end "].map(|key| place(b, xy(seg, key), back));
-                let l = norm(sub(a, c));
-                len += l;
-                min = min.min(w);
-                max = max.max(w);
-                r += 0.022 * l / (w * 0.035);
-                if !before {
-                    for (k, &p) in keys.iter().enumerate() {
-                        pickup[k] += paired(p, a, c, i, 2, if back { 1.2 } else { -1.2 });
-                        bare[k] += norm(wire(p, a, c, i));
-                    }
-                }
-            }
-            let mut vias = 0;
-            for via in records(&s, "(via(")
-                .chain(records(&s, "(via\n"))
-                .filter(selected)
+        let file = format!("{b}/{b}.kicad_pcb");
+        let s = fs::read_to_string(file).unwrap();
+        assert!(s.contains(&format!("(net {n} \"{name}\")")));
+        let selected = |seg: &&str| field(seg, "(net ") == n.to_string();
+        let mut len = 0.;
+        let (mut min, mut max) = (10f64, 0f64);
+        let mut r = 0.;
+        for seg in records(&s, "(segment").filter(selected) {
+            let w: f64 = field(seg, "(width ").parse().unwrap();
+            let back = field(seg, "(layer ") == "\"B.Cu\"";
+            let [a, c] = ["(start ", "(end "].map(|key| place(b, xy(seg, key), back));
+            let l = norm(sub(a, c));
+            len += l;
+            min = min.min(w);
+            max = max.max(w);
+            r += 0.022 * l / (w * 0.035);
             {
-                let d: f64 = field(via, "(drill ").parse().unwrap();
-                vias += 1;
-                r += 0.022 * 1.2 / (PI * d * 0.020);
-                if !before {
-                    let pt = xy(via, "(at ");
-                    for (k, &p) in keys.iter().enumerate() {
-                        let f = norm(wire(p, place(b, pt, true), place(b, pt, false), i));
-                        pickup[k] += f;
-                        bare[k] += f;
-                    }
+                for (k, &p) in keys.iter().enumerate() {
+                    pickup[k] += paired(p, a, c, i, 2, if back { 1.2 } else { -1.2 });
+                    bare[k] += norm(wire(p, a, c, i));
                 }
             }
-            assert!(r > 0. && r < prior);
-            prior = r;
-            let design = if before { "original" } else { "wide" };
-            writeln!(table,"{design}\t{b}\t{name}\t{len:.2}\t{min:.2}\t{max:.2}\t{vias}\t{r:.2}\t{i:.2}\t{:.2}\t{:.2}",i*r,i*i*r).unwrap();
         }
+        let mut vias = 0;
+        for via in records(&s, "(via(")
+            .chain(records(&s, "(via\n"))
+            .filter(selected)
+        {
+            let d: f64 = field(via, "(drill ").parse().unwrap();
+            vias += 1;
+            r += 0.022 * 1.2 / (PI * d * 0.020);
+            {
+                let pt = xy(via, "(at ");
+                for (k, &p) in keys.iter().enumerate() {
+                    let f = norm(wire(p, place(b, pt, true), place(b, pt, false), i));
+                    pickup[k] += f;
+                    bare[k] += f;
+                }
+            }
+        }
+        assert!(r > 0.);
+        let design = "usb";
+        writeln!(table,"{design}\t{b}\t{name}\t{len:.2}\t{min:.2}\t{max:.2}\t{vias}\t{r:.2}\t{i:.2}\t{:.2}\t{:.2}",i*r,i*i*r).unwrap();
     }
     fs::write("rear/traces.tsv", table).unwrap();
     fields(&keys, &pickup, &bare);
@@ -199,11 +176,10 @@ fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
     let old = fs::read_to_string("shield/combined.tsv").unwrap();
     // Coordinates of routing corridors, not measured harness paths. DC-DC magnetic moment is a test input.
     let cables = [
-        ([67., 51., 5.], [88., 62., 9.], 1.6),
-        ([110., 57., 9.], [102., 45., 6.], 1.2),
+        ([97., 64., 9.], [102., 45., 6.], 1.6),
         ([102., 45., 6.], [-35., 74., 4.], 0.85),
         ([-2., 74., 4.], [25., 62., 17.], 0.45),
-        ([120., 57., 9.], [-56., 75., 30.], 0.46),
+        ([102., 45., 6.], [-56., 75., 30.], 0.46),
     ];
     let inductors = [[102., 45., 6.], [-14., 79., 3.]];
     for ((k, &p), line) in keys.iter().enumerate().zip(old.lines().skip(1)) {
@@ -295,12 +271,10 @@ fn node(xy: [f64; 2], l: u8) -> Node {
 fn paths(s: &str, out: &mut String, design: &str) {
     use std::collections::{BTreeMap, BTreeSet};
     let mut paths = [
-        (2, "J60-U64", [14.4, 6.8], [29.3, 19.3]),
-        (14, "J61-F60", [4., 41.], [2.6, 35.]),
-        (22, "F60-U64", [5.4, 35.], [30.7, 19.3]),
-        (13, "U64-U63", [30.7, 18.8], [32.1, 33.3]),
-        (16, "U63-J62", [34., 33.8], [26., 46.]),
-        (16, "U63-J63", [34., 33.8], [36., 46.]),
+        (2, "J60-left-F60", [9.6, 6.8], [11.4, 12.]),
+        (2, "J60-right-F60", [14.4, 6.8], [11.4, 12.]),
+        (12, "F60-U60", [8.6, 12.], [11.8, 22.9]),
+        (13, "U60-J62", [12.3, 25.1], [13., 39.]),
     ];
     for (id, name, a, b) in &mut paths {
         let mut points = BTreeSet::new();
