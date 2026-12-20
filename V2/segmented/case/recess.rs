@@ -3,7 +3,9 @@ use super::*;
 use std::f64::consts::{FRAC_PI_2, TAU};
 
 mod offsets;
-use offsets::{INLET_Y, SHIFT, WALL};
+#[cfg(test)]
+use offsets::WALL;
+use offsets::{INLET_Y, SHIFT};
 const JACK_PITCH: f64 = 18.35;
 const AUDIO_OD: f64 = 2.4;
 const BEND: f64 = 7.;
@@ -90,7 +92,7 @@ fn route(side: f64) -> Vec<P> {
     let z = 18.6;
     // Stop at the breakout near J1/J2. Individual stripped conductors
     // and solder joints are checked during the physical mock-up.
-    let mut p = vec![[start, 78., 15.45], [start, y, z]];
+    let mut p = vec![[start, 70., 15.6], [start, y, z]];
     if side < 0. {
         p.extend([[202., y, z], [202., 45.5, z]]);
     } else {
@@ -99,52 +101,18 @@ fn route(side: f64) -> Vec<P> {
     p
 }
 
-// Keep the project jack body. Revolve its 5.8 mm nose envelope about the
-// mating axis, including an illustrative 3.5 mm opening up to the body.
-fn jack() -> Vec<Solid> {
-    let mut pieces = vrml("../jack-envelope.wrl");
-    let nose = &mut pieces[1];
-    let n = 40;
-    nose.points.clear();
-    nose.faces.clear();
-    for (radius, y) in [(2.9, 9.3), (2.9, 12.1), (1.75, 12.1), (1.75, 9.3)] {
-        for i in 0..n {
-            let (s, c) = (TAU * i as f64 / n as f64).sin_cos();
-            nose.points.push([2.3 + radius * c, y, 2.9 - radius * s]);
-        }
-    }
-    for row in 0..4 {
-        let a = row * n;
-        let b = (row + 1) % 4 * n;
-        for i in 0..n {
-            let j = (i + 1) % n;
-            nose.faces.push(vec![a + i, a + j, b + j, b + i]);
-        }
-    }
-    // Roll both jacks 180 degrees about their mating axes. The solder
-    // tabs and internal brackets must sit above the carrier.
-    for body in &mut pieces {
-        for [x, _, z] in &mut body.points {
-            *x = 4.6 - *x;
-            *z = 5.8 - *z;
-        }
-    }
-    pieces
-}
-
-// A compact shielded link from J70 to J34. Leave the fan-outs at
-// the solder pads out of the jacket. The last bend clears the Seed.
+// J70 to J34. Leave the solder fan-outs out of the jacket.
 fn usb_link() -> (Solid, P, f64, f64) {
-    let start = [-116.6, 72.5, 10.2];
-    let middle = [-78.5, 74.5, 16.2];
-    let end = [-65.77, 75.56, 7.7];
+    let start = [-117.6, 72.5, 10.2];
+    let middle = [-104., 62., 10.6];
+    let end = [-91.78, 61.17, 7.7];
     let mut rings = Vec::new();
     let mut length = 0.;
     let mut min_radius = f64::INFINITY;
     let mut last = start;
     for [a, b, c, d] in [
-        [start, [-108., 68., 10.5], [-83.5, 74., 16.5], middle],
-        [middle, [-73.5, 75., 15.9], [-66.5, 75., 13.], end],
+        [start, [-114., 67., 10.2], [-109., 63., 10.6], middle],
+        [middle, [-99., 61., 10.6], [-95., 61., 10.4], end],
     ] {
         for i in 0..=36 {
             if i == 0 && !rings.is_empty() {
@@ -184,15 +152,21 @@ fn usb_link() -> (Solid, P, f64, f64) {
 pub fn layout(list: &mut Vec<Part>, parts: &Path) {
     for p in list.iter_mut() {
         match p.file.as_str() {
-            "seed" | "J31-harness-space" | "J32-plug-space" | "J33-plug-space" => {
-                p.at = step(p.at, SHIFT, 1.)
+            "seed" => {
+                p.file = "sidecar".into();
+                p.at = step(p.at, SHIFT, 1.);
             }
-            "inlet" => p.at[1] += INLET_Y,
+            "J31-harness-space" => p.at = [-94., 67., 5.25],
+            "J32-plug-space" | "J33-plug-space" => p.at = step(p.at, SHIFT, 1.),
+            "inlet" => {
+                p.file = "ports".into();
+                p.label = "USB-C and stereo I/O".into();
+                p.at = [-107.4, 106.2 + INLET_Y, 13.945];
+            }
             "rear" => p.label = "Power board - omit J64 and J65".into(),
             _ => (),
         }
     }
-    save(parts, "Line-jack", jack());
     let (wire, at, l, r) = usb_link();
     println!("USB link jacket {l:.1} mm, minimum sampled bend {r:.1} mm");
     save(parts, "USB-data", vec![wire]);
@@ -205,13 +179,6 @@ pub fn layout(list: &mut Vec<Part>, parts: &Path) {
     });
     for (side, id) in [(-1., "OUT"), (1., "IN")] {
         let path = route(side);
-        list.push(Part {
-            file: "Line-jack".into(),
-            label: format!("LINE {id}"),
-            at: [path[0][0] - 2.3, WALL - 12.1, 6.95],
-            tilt: 0.,
-            upper: false,
-        });
         let (cable, length) = lead(&path, AUDIO_OD, BEND);
         let name = format!("Audio-{id}");
         println!("{name} jacket centerline {length:.1} mm");
@@ -238,10 +205,12 @@ mod tests {
         let fit = compact(include_str!("recess/fit.json"));
         let [x, y, z] = step([-141., 85.43, 1.5], SHIFT, 1.);
         assert!(x >= -102.5 && (z - 4.05).abs() < 1e-6);
-        for (dx, dy) in [(12., 5.), (36., 5.), (5., 25.), (145., 33.)] {
+        for (dx, dy) in [(12., 5.), (36., 5.), (145., 33.)] {
             let p = format!("[{:.1},{:.2},-1.42]", x + dx, y - dy);
             assert!(fit.contains(&p), "{p}");
         }
+        assert!(fit.contains("[-98.17,68.72,-1.42]"));
+        assert!(include_str!("../sidecar/sidecar.kicad_pcb").contains("(at 69.1 64.50)"));
         assert!(!fit.contains("targets\":[\"LinePanel\"]"));
     }
 
@@ -254,17 +223,15 @@ mod tests {
             "[-127.2,{:.4},1.98],\"length\":20.4,\"width\":0.4",
             WALL - 0.4
         )));
-        assert!(check.contains(&format!("[-123,{:.4},6.35]", WALL + 0.05)));
-        let nose = jack().pop().unwrap();
-        let reach = nose.points.iter().map(|p| p[1]).reduce(f64::max).unwrap();
-        assert!((reach - 12.1).abs() < 1e-6);
+        assert!(check.contains(&format!("[-123,{:.4},7.52]", WALL + 0.05)));
+        assert!(check.contains("[-145.43,42.49,8.526],\"length\":42,\"width\":12,\"height\":7"));
         for side in [-1., 1.] {
             let path = route(side);
             let x = path[0][0];
             assert!(fit.contains(&format!("[{x},87.2,9.85],\"axis\":\"Y\",\"diameter\":6.6,\"height\":2.9,\"operation\":\"cut\",\"targets\":[\"Base\"]")));
             assert!(check.contains(&format!("[{x},{:.4},9.85]", WALL + 0.05)));
             let (wire, l) = lead(&path, AUDIO_OD, BEND);
-            assert!((320.0..366.0).contains(&l));
+            assert!((310.0..360.0).contains(&l));
             assert!(wire
                 .points
                 .iter()
@@ -274,6 +241,25 @@ mod tests {
         }
     }
     #[test]
+    fn test_lead_clears_side_of_carrier() {
+        let check = compact(include_str!("recess/check-fit.json"));
+        assert!(
+            check.contains("[-177.43,48.49,12.026],\"axis\":\"X\",\"diameter\":4,\"height\":32")
+        );
+        let board = include_str!("../sidecar/sidecar.kicad_pcb");
+        for placement in [
+            "(at 66.60 92.4 90)",
+            "(at 79.30 61 90)",
+            "(at 74.22 72.05 90)",
+        ] {
+            assert!(board.contains(placement), "{placement}");
+        }
+        let end = -145.43 + 32. + 10.;
+        let face = -103.3788;
+        assert!((0.04..0.06).contains(&(face - end)));
+    }
+
+    #[test]
     fn usb_jacket_ends_above_data_pads() {
         let (wire, start, length, r) = usb_link();
         let mut end = start;
@@ -281,7 +267,7 @@ mod tests {
             end = step(end, v, 1. / 12.);
         }
         let j34 = step(
-            [101.5 - 205.77, 132.42 - 56.388 - 1.27, 1.50 + 1.2],
+            [74.22 + 1.27 - 205.77, 132.42 - 72.05, 1.50 + 1.2],
             SHIFT,
             1.,
         );

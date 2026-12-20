@@ -30,6 +30,10 @@ fn omit_models(pcb: &mut String, model: &str, count: usize) {
 }
 fn boards(tmp: &Path, parts: &Path, shared: bool) {
     let reuse_seed = env::args().any(|arg| arg == "--reuse-seed");
+    assert!(
+        !shared || !reuse_seed,
+        "The side-facing Seed requires a new export"
+    );
     if reuse_seed {
         assert!(parts.join("seed.step").is_file());
     } else {
@@ -43,8 +47,12 @@ fn boards(tmp: &Path, parts: &Path, shared: bool) {
         ("../../", "pot-envelope", "../pot-envelope.wrl"),
         ("../../", "jack-envelope", "../jack-envelope.wrl"),
         ("../../segmented/", "encoder", "encoder.wrl"),
-        ("", "PH2", "seed/PH2.wrl"),
-        ("", "SIU0008A", "seed/SIU0008A.wrl"),
+        (if shared { "../seed/" } else { "" }, "PH2", "seed/PH2.wrl"),
+        (
+            if shared { "../seed/" } else { "" },
+            "SIU0008A",
+            "seed/SIU0008A.wrl",
+        ),
     ];
     for (_, name, f) in local {
         save(parts, name, vrml(f));
@@ -56,14 +64,23 @@ fn boards(tmp: &Path, parts: &Path, shared: bool) {
         "row-4",
         "row-5",
         "controller",
-        "seed",
+        if shared { "sidecar" } else { "seed" },
         "rear",
-        "inlet",
+        if shared { "ports" } else { "inlet" },
     ] {
         if d == "seed" && reuse_seed {
             continue;
         }
         let mut pcb = fs::read_to_string(format!("{d}/{d}.kicad_pcb")).unwrap();
+        if d == "ports" {
+            pcb = pcb.replace(
+                "${KIPRJMOD}/PJ320E.step",
+                fs::canonicalize("ports/PJ320E.step")
+                    .unwrap()
+                    .to_str()
+                    .unwrap(),
+            );
+        }
         if shared && d == "rear" {
             // Off-board assembly option. Only suppress the original jack bodies
             // in this disposable STEP export. Retain the pads on the power board.
@@ -130,7 +147,7 @@ fn main() {
     let shared = args.iter().any(|a| a == "--recess");
     let marker = parts.join("rear-population.txt");
     let population = if shared {
-        "off-board jacks"
+        "combined ports and sidecar"
     } else {
         "board jacks"
     };
@@ -397,13 +414,18 @@ fn write_assembly(list: &[Part], dest: &Path, parts: &Path) {
     let mut body = String::new();
     let mut offset = 1000;
     let mut doc = Doc::new("Keyboard Keyboard V2");
-    let mut manifest = String::from("occurrence\tpart\tx_mm\ty_mm\tz_mm\trotate_x_deg\n");
+    let mut manifest =
+        String::from("occurrence\tpart\tx_mm\ty_mm\tz_mm\trotate_x_deg\trotate_y_deg\n");
     for (id, i) in list.iter().enumerate() {
         let [x, y, z] = i.at;
+        let inverted = i.file == "ports";
         writeln!(
             manifest,
-            "{}\t{}.step\t{x:.6}\t{y:.6}\t{z:.6}\t{:.6}",
-            i.label, i.file, i.tilt
+            "{}\t{}.step\t{x:.6}\t{y:.6}\t{z:.6}\t{:.6}\t{}",
+            i.label,
+            i.file,
+            i.tilt,
+            if inverted { 180 } else { 0 }
         )
         .unwrap();
         if !defs.contains_key(&i.file) {
@@ -436,8 +458,21 @@ fn write_assembly(list: &[Part], dest: &Path, parts: &Path) {
         let base = defs[&i.file];
         let (s, c) = i.tilt.to_radians().sin_cos();
         let origin = doc.push(format!("CARTESIAN_POINT('',({x:.10},{y:.10},{z:.10}))"));
-        let normal = doc.push(format!("DIRECTION('',(0.,{:.12},{c:.12}))", -s));
-        let ax = doc.item(format!("AXIS2_PLACEMENT_3D('',#{origin},#{normal},#14)"));
+        let (normal, ref_x) = if inverted {
+            assert_eq!(i.tilt, 0.);
+            (
+                doc.push("DIRECTION('',(0.,0.,-1.))".into()),
+                doc.push("DIRECTION('',(-1.,0.,0.))".into()),
+            )
+        } else {
+            (
+                doc.push(format!("DIRECTION('',(0.,{:.12},{c:.12}))", -s)),
+                14,
+            )
+        };
+        let ax = doc.item(format!(
+            "AXIS2_PLACEMENT_3D('',#{origin},#{normal},#{ref_x})"
+        ));
         let usage = doc.push(format!(
             "NEXT_ASSEMBLY_USAGE_OCCURRENCE('{id}','{}','',#5,#{},$)",
             i.label,
@@ -496,7 +531,7 @@ fn fixtures(list: &[Part], parts: &Path, tmp: &Path) {
                 .unwrap();
                 break;
             }
-            writeln!(models,r#"(model "{}" (offset (xyz {x} {y} {z}))(scale (xyz 1 1 1))(rotate (xyz {} 0 0)))"#,path.display(),-i.tilt).unwrap();
+            writeln!(models,r#"(model "{}" (offset (xyz {x} {y} {z}))(scale (xyz 1 1 1))(rotate (xyz {} {} 0)))"#,path.display(),-i.tilt,if i.file=="ports"{180}else{0}).unwrap();
         }
         let txt = format!(
             r#"(kicad_pcb (version 20241229)(generator "pcbnew")(general(thickness 1))

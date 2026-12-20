@@ -1,0 +1,43 @@
+{
+  "commands": [
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Service cable clearance gauge",
+        "grounded": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -135.43,
+          42.49,
+          8.526
+        ],
+        "length": 32,
+        "width": 12,
+        "height": 7,
+        "body_name": "Seed_service_plug"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -177.43,
+          48.49,
+          12.026
+        ],
+        "axis": "X",
+        "diameter": 4,
+        "height": 42,
+        "body_name": "Test_lead"
+      }
+    },
+    {
+      "command": "component.activate.parent",
+      "params": {}
+    }
+  ]
+}

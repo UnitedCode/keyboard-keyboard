@@ -2,10 +2,19 @@
 use super::{pin, Graph, Result};
 
 fn audio(rear: &Graph, deck: &Graph, conductors: [&str; 3]) -> Result<()> {
-    for (socket, tail, header, signals) in [
-        (64, 66, 1, ["LIN", "RIN", "GND"]),
-        (65, 67, 2, ["LOUT", "ROUT", "GND"]),
-    ] {
+    let combined = rear.components.contains_key("J80");
+    let sockets = if combined {
+        [
+            (80, 82, 1, ["LIN", "RIN", "IN_RET"]),
+            (81, 83, 2, ["LOUT", "ROUT", "OUT_RET"]),
+        ]
+    } else {
+        [
+            (64, 66, 1, ["LIN", "RIN", "GND"]),
+            (65, 67, 2, ["LOUT", "ROUT", "GND"]),
+        ]
+    };
+    for (socket, tail, header, signals) in sockets {
         for (i, contact) in ["T", "R1", "S"].iter().enumerate() {
             let end = format!("J{tail}.{}", i + 1);
             pin(rear, &end, signals[i])?;
@@ -18,7 +27,7 @@ fn audio(rear: &Graph, deck: &Graph, conductors: [&str; 3]) -> Result<()> {
             };
             deck.connected(&target, &deck_signal)?;
         }
-        pin(rear, format!("J{socket}.R2"), "GND")?;
+        pin(rear, format!("J{socket}.R2"), signals[2])?;
     }
     Ok(())
 }
@@ -89,8 +98,14 @@ fn audit(rear: &Graph, table: &str) -> Result<usize> {
 }
 
 pub fn verify(inlet: &Graph, rear: &Graph, deck: &Graph, carrier: &Graph) -> Result<String> {
-    let checked =
-        audit(rear, include_str!("parts.tsv"))? + audit(inlet, include_str!("../inlet/parts.tsv"))?;
+    let combined = inlet.components.contains_key("J80");
+    let jacks = if combined { inlet } else { rear };
+    let inlet_parts = if combined {
+        include_str!("../ports/parts.tsv")
+    } else {
+        include_str!("../inlet/parts.tsv")
+    };
+    let checked = audit(rear, include_str!("parts.tsv"))? + audit(inlet, inlet_parts)?;
     assert!(!rear.components.contains_key("J61") && !rear.components.contains_key("J60"));
     let leads = ["J73.1", "J73.2", "J75.1", "J75.2"];
     feed(inlet, rear, leads)?;
@@ -153,9 +168,9 @@ pub fn verify(inlet: &Graph, rear: &Graph, deck: &Graph, carrier: &Graph) -> Res
     for crossed in [[2, 1, 3], [3, 2, 1], [1, 3, 2]] {
         assert!(usb(inlet, carrier, crossed).is_err());
     }
-    audio(rear, deck, ["T", "R1", "S"])?;
-    assert!(audio(rear, deck, ["R1", "T", "S"]).is_err());
-    assert!(audio(rear, deck, ["S", "R1", "T"]).is_err());
+    audio(jacks, deck, ["T", "R1", "S"])?;
+    assert!(audio(jacks, deck, ["R1", "T", "S"]).is_err());
+    assert!(audio(jacks, deck, ["S", "R1", "T"]).is_err());
     for jack in [4, 5] {
         midi(deck, jack, 2, 4)?;
         assert!(midi(deck, jack, 4, 2).is_err());

@@ -1,6 +1,6 @@
 # Keyboard Keyboard V2 · segmented instrument
 
-**[Current mechanical trial · flush rear ports](case/recess/README.md)**. USB-C sits inside the original opening. LINE IN and LINE OUT use two round holes in the recessed wall. Keep the existing DIN positions. Verify the donor and actual plugs before drilling.
+**[Current V2 layout and test record](case/recess/README.md)** · [Single I/O daughterboard](ports/ports.kicad_pro) · [Side-access Seed3 carrier](sidecar/sidecar.kicad_pro). USB-C sits inside the original opening. LINE IN and LINE OUT use two round holes in the recessed wall. Keep the existing DIN positions. Verify the donor and actual plugs before drilling.
 
 **[Rev C electronics](rear/README.md)** · [KiCad](rear/rear.kicad_pro) · [SolidCraft](case/solidcraft.md) · [Thermal and electrical limits](rear/qualification.md). [One USB-C cable](inlet/README.md) powers the instrument and carries USB MIDI in the factory recess. Use a 5 V source advertising 3 A. Steady amber means the protected supply is down. The [two additional round openings](rear/wall.tsv) apply only to the previous board-mounted jack layout.
 
@@ -8,7 +8,7 @@
 
 **[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). Prototype a single row before populating all ten haptic channels.
 
-**Five flat key rows, a control deck, a [Seed3 daughterboard](seed/README.md) a [recessed inlet](inlet/inlet.kicad_pro) and a [rear power and audio board](rear/README.md).** The firmware generates its own sound. No computer, audio return or external synthesizer is required. [System map](wiring.svg) · [Hear the engine](listen.wav) · [Standalone wiring and limits](standalone.md). V1 is unchanged.
+**Five flat key rows, a control deck, a [Seed3 carrier](sidecar/sidecar.kicad_pro), a [recessed USB-C and stereo board](ports/ports.kicad_pro) and a [rear power board](rear/README.md).** The firmware generates its own sound. No computer, audio return or external synthesizer is required. [System map](wiring.svg) · [Hear the engine](listen.wav) · [Standalone wiring and limits](standalone.md). V1 is unchanged.
 
 ![Seed3 carrier with internal service USB-C and protected power before J34 pad update](seed/seed.png)
 

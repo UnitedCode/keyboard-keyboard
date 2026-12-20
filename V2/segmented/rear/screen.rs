@@ -112,18 +112,30 @@ fn main() {
         if pocket {
             match board {
                 "seed" => p = shifted(p),
-                "inlet" => p[1] += offsets::INLET_Y,
+                "inlet" => {
+                    p[0] = -107.4 - pos[0];
+                    p[1] += offsets::INLET_Y;
+                    p[2] = 12.75 + if back { 1.2 } else { 0. };
+                }
                 _ => {}
             }
         }
         p
+    };
+    let board_file = |b: &str| {
+        let d = match (pocket, b) {
+            (true, "inlet") => "ports",
+            (true, "seed") => "sidecar",
+            _ => b,
+        };
+        format!("{d}/{d}.kicad_pcb")
     };
     let keys = keys();
     let mut pickup = [0.; 100];
     let mut bare = [0.; 100];
     let mut routes = String::from("design\tpath\tcopper_um\tmohm\tvia_mohm\tmV_at_1.6A\n");
     paths(
-        &fs::read_to_string("inlet/inlet.kicad_pcb").unwrap(),
+        &fs::read_to_string(board_file("inlet")).unwrap(),
         &mut routes,
         "inlet",
     );
@@ -132,7 +144,13 @@ fn main() {
         &mut routes,
         "usb",
     );
-    if !pocket {
+    if pocket {
+        fs::write(
+            "case/recess/routes.tsv",
+            routes.replace("inlet\t", "ports\t"),
+        )
+        .unwrap();
+    } else {
         fs::write("rear/routes.tsv", routes).unwrap();
     }
     let mut table=String::from("design\tboard\tnet\tlength_mm\tmin_mm\tmax_mm\tvias\tall_series_mohm\tstress_A\tall_series_mV\tall_series_mW\n");
@@ -146,7 +164,7 @@ fn main() {
         ("seed", 54, "DECK_REG", 0.45),
         ("controller", 302, "HAP_5V", 0.46),
     ] {
-        let file = format!("{b}/{b}.kicad_pcb");
+        let file = board_file(b);
         let s = fs::read_to_string(file).unwrap();
         assert!(s.contains(&format!("(net {n} \"{name}\")")));
         let selected = |seg: &&str| field(seg, "(net ") == n.to_string();
@@ -190,7 +208,15 @@ fn main() {
         let design = "usb";
         writeln!(table,"{design}\t{b}\t{name}\t{len:.2}\t{min:.2}\t{max:.2}\t{vias}\t{r:.2}\t{i:.2}\t{:.2}\t{:.2}",i*r,i*i*r).unwrap();
     }
-    if !pocket {
+    if pocket {
+        fs::write(
+            "case/recess/traces.tsv",
+            table
+                .replace("\tinlet\t", "\tports\t")
+                .replace("\tseed\t", "\tsidecar\t"),
+        )
+        .unwrap();
+    } else {
         fs::write("rear/traces.tsv", table).unwrap();
     }
     fields(&keys, &pickup, &bare, pocket);
@@ -214,7 +240,7 @@ fn fields(keys: &[P], pickup: &[f64], bare: &[f64], pocket: bool) {
     ];
     let mut inductors = [[102., 45., 6.], [-14., 79., 3.]];
     if pocket {
-        cables[0].0[1] += offsets::INLET_Y;
+        cables[0].0 = [-109.4, 74.8168, 12.75];
         cables[4].1 = shifted(cables[4].1);
         cables[5].0 = shifted(cables[5].0);
         inductors[1] = shifted(inductors[1]);

@@ -45,6 +45,18 @@ fn mesh(path: impl AsRef<std::path::Path>) -> Vec<Point> {
         .collect()
 }
 
+fn face_center<'a>(points: impl Iterator<Item = &'a Point>) -> Point {
+    let mut lo = [f64::INFINITY; 3];
+    let mut hi = [f64::NEG_INFINITY; 3];
+    for p in points {
+        for i in 0..3 {
+            lo[i] = lo[i].min(p[i]);
+            hi[i] = hi[i].max(p[i]);
+        }
+    }
+    std::array::from_fn(|i| (lo[i] + hi[i]) * 0.5)
+}
+
 // Measure actual connector extents in the exported parts against the
 // unmodified donor wall. The original slot has no wall across its center.
 fn flush(pts: &[Point], scratch: &str, placement: &str) {
@@ -59,33 +71,39 @@ fn flush(pts: &[Point], scratch: &str, placement: &str) {
         .copied()
         .collect();
     let data = fs::read_to_string(placement).unwrap();
-    let mut report = String::from("part\tx_mm\tmouth_y_mm\tshell_y_mm\tprotrusion_mm\n");
-    let mut datum = 0.;
-    for (name, file) in [
-        ("LINE IN", "Line-jack"),
-        ("LINE OUT", "Line-jack"),
-        ("Recess USB-C power and MIDI", "inlet"),
-    ] {
+    let placed = |file: &str, flip: bool| {
         let row: Vec<_> = data
             .lines()
-            .find(|l| l.split('\t').next() == Some(name))
-            .unwrap()
-            .split('\t')
-            .collect();
-        assert_eq!(row[1], format!("{file}.step"));
+            .map(|l| l.split('\t').collect::<Vec<_>>())
+            .find(|r| r[1] == format!("{file}.step"))
+            .unwrap();
         let read = |i: usize| row[i].parse::<f64>().unwrap();
         assert_eq!(read(5), 0.);
-        let vertices = mesh(format!("{scratch}/{file}.stl"));
-        let front = vertices
-            .iter()
-            .filter(|p| p[2] > -100.)
-            .map(|p| p[1])
-            .reduce(f64::max)
-            .unwrap();
-        let mouth = read(3) + front;
-        let x = read(2) + if file == "inlet" { 9.6 } else { 2.3 };
-        if file == "Line-jack" {
-            let z = read(4) + 2.9;
+        assert_eq!(read(6), if flip { 180. } else { 0. });
+        let s = if flip { -1. } else { 1. };
+        mesh(format!("{scratch}/{file}.stl"))
+            .into_iter()
+            .filter(|p| p[2].abs() < 100.)
+            .map(|[x, y, z]| [read(2) + s * x, read(3) + y, read(4) + s * z])
+            .collect::<Vec<_>>()
+    };
+    let ports = placed("ports", true);
+    let sidecar = placed("sidecar", false);
+    let mut report = String::from("part\tx_mm\ty_mm\tz_mm\taxis\tdatum_mm\tprotrusion_mm\n");
+    let mut datum = 0.;
+    for (name, expected_x, expected_z) in [
+        ("LINE IN", -98.65, 9.85),
+        ("LINE OUT", -135.35, 9.85),
+        ("USB-C power and MIDI", -117., 11.02),
+    ] {
+        let points = ports.iter().filter(|p| (p[0] - expected_x).abs() < 5.);
+        let mouth = points.clone().map(|p| p[1]).reduce(f64::max).unwrap();
+        let [x, _, z] = face_center(points.filter(|p| p[1] > mouth - 0.01));
+        assert!(
+            (x - expected_x).abs() < 0.01 && (z - expected_z).abs() < 0.01,
+            "{name} {x} {z}"
+        );
+        if name.starts_with("LINE") {
             // Sample every degree on each bore and on a 1 mm surrounding land.
             for r in [3.3, 4.3] {
                 for i in 0..360 {
@@ -101,8 +119,22 @@ fn flush(pts: &[Point], scratch: &str, placement: &str) {
         }
         let delta = mouth - datum;
         assert!(delta.abs() < 0.01, "{name} offset {delta} mm");
-        writeln!(report, "{name}\t{x:.2}\t{mouth:.4}\t{datum:.4}\t{delta:.4}").unwrap();
+        writeln!(
+            report,
+            "{name}\t{x:.2}\t{mouth:.4}\t{z:.3}\t+Y\t{datum:.4}\t{delta:.4}"
+        )
+        .unwrap();
     }
+    let tip = sidecar.iter().map(|p| p[0]).reduce(f64::min).unwrap();
+    let [x, y, z] = face_center(sidecar.iter().filter(|p| p[0] < tip + 0.01));
+    let edge = -102.50;
+    assert!((x + 103.38).abs() < 0.01 && (y - 48.49).abs() < 0.01 && (z - 12.026).abs() < 0.01);
+    writeln!(
+        report,
+        "Seed service USB-C\t{x:.4}\t{y:.4}\t{z:.3}\t-X\t{edge:.4}\t{:.4}",
+        edge - x
+    )
+    .unwrap();
     print!("{report}");
     fs::write("case/recess/depth.tsv", report).unwrap();
 }

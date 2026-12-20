@@ -1,5 +1,7 @@
 # One USB-C inlet · V2
 
+**[Current combined board](../case/recess/README.md)** uses the [ports project](../ports/ports.kicad_pro) in place of this standalone inlet. J60, J70, J72 and J74 keep the same connections.
+
 **Plug in to play.** J60 occupies the existing Model M cable recess. Rear legend target **USB MIDI · 5 V ⎓ 3 A**. Leave the Seed3's own socket inside, inaccessible in use. It is for servicing an isolated module only.
 
 | Connection at J60 | Expected behavior |

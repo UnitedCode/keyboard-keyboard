@@ -1,5 +1,7 @@
 # Seed3 instrument daughterboard
 
+**[Current side-access build](../case/recess/README.md)** uses [sidecar](../sidecar/sidecar.kicad_pro). Use its placement and H3 coordinates. The rear-facing board and fit print below are the earlier revision.
+
 [KiCad project](seed.kicad_pro) · [PCB](seed.kicad_pcb) · [Schematic](seed.kicad_sch) · [1:1 fit print](fit.svg) · [Harness](harness.tsv) · [Full instrument](../README.md)
 
 ![Seed3 with USB-C toward the rear, J31 and U31 with J32 and J33 pads](seed.png)

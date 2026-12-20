@@ -1,6 +1,6 @@
 # Keyboard Keyboard V2 in SolidCraft
 
-Open **Keyboard-Keyboard-V2-Flush.sc** for the [relocated carrier and flush rear ports](recess/README.md). Its separate export uses the same nine routed boards and different jack population. The original Rev C procedure follows.
+Open **Keyboard-Keyboard-V2-Service.sc** for the [relocated carrier and flush rear ports](recess/README.md). The current nine-board export substitutes sidecar and ports for seed and inlet. The carrier has a side-facing service socket. The combined I/O board mounts component side down. The original Rev C procedure follows.
 
 Use **Keyboard-Keyboard-V2-RevC.sc** for the nine-board revision. **Keyboard-Keyboard-V2-Interior.sc** hides the key rows, deck and flex cables to expose the power components. The STEP below is the starting geometry before the two panels, five rear supports, inlet support and cuts. The user's original shell export remains intact.
 
@@ -13,7 +13,7 @@ Open **Keyboard-Keyboard-V2.step** as one assembly. The STEP file embeds all its
 The 34 top-level STEP occurrences comprise the base and two legs, nine board assemblies, two DIN sockets, five ribbons, ten haptic envelopes, the speaker and four power, connector or harness volumes. Switches and sensors are children of their respective boards. The three shell solids share one source file. The ten actuator occurrences share a part definition.
 
 - **Parts/** contains individual STEP files for imports and replacements. The main assembly already contains these parts. The six standalone control, switch and package models are also embedded within the boards.
-- **Placement.tsv** lists case coordinates in mm. For an independent import, rotate about the source X axis through the file origin, then translate in world coordinates. PCB files retain their KiCad origins. Positive Y points to the rear. Import Shell.step once for all three shell parts.
+- **Placement.tsv** lists case coordinates in mm. For an independent import, apply the listed X and Y rotations through the file origin, then translate in world coordinates. PCB files retain their KiCad origins. Positive Y points to the rear. Import Shell.step once for all three shell parts.
 - **Seat-reference.step** is an optional overlay for designing the printed support. Insert at the assembly origin. It contains 62 cylindrical clearance envelopes, each 4 mm deep. Seat-centers.tsv gives the centers of their upper faces and the board angles. A finished printable backplate still needs to be designed.
 - **KiCad** views show the STEP reimport (Import), the upper stack lifted 180 mm relative to the lower shell (Separated), the lower housing (Lower), and the underside with all five cables (Deck). The original board views show the KiCad projects individually. The cable volumes are rigid. Moving a board will require updating the route.
 

@@ -14,17 +14,18 @@ fn cli(args: &[&str]) {
 }
 fn main() {
     let tmp = env::args().nth(1).expect("fresh KiCad output directory");
+    let recessed = env::args().any(|a| a == "--recess");
     let mut report = String::from(
         "board\terc_errors\tdrc_errors\topen\tparity\tsymbol_warnings\tfootprint_warnings\n",
     );
     for i in 1..=9 {
         let root = "segmented";
         let d = if i == 9 {
-            "inlet".to_string()
+            (if recessed { "ports" } else { "inlet" }).to_string()
         } else if i == 8 {
             "rear".to_string()
         } else if i == 7 {
-            "seed".to_string()
+            (if recessed { "sidecar" } else { "seed" }).to_string()
         } else if i == 6 {
             "controller".to_string()
         } else {
@@ -89,5 +90,13 @@ fn main() {
         assert!(fs::metadata(mesh).unwrap().len() > 1000);
     }
     println!("{report}");
-    fs::write("segmented/kicad.tsv", report).unwrap();
+    fs::write(
+        if recessed {
+            "segmented/case/recess/kicad.tsv"
+        } else {
+            "segmented/kicad.tsv"
+        },
+        report,
+    )
+    .unwrap();
 }

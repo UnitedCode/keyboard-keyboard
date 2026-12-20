@@ -1,0 +1,9 @@
+design	board	net	length_mm	min_mm	max_mm	vias	all_series_mohm	stress_A	all_series_mV	all_series_mW
+usb	ports	VBUS	12.70	0.18	1.00	0	23.06	1.60	36.90	59.04
+usb	ports	BUS	2.87	1.00	1.00	0	1.80	1.60	2.88	4.61
+usb	rear	BUS	72.97	0.18	1.00	4	70.44	1.60	112.71	180.34
+usb	rear	RUN	31.68	0.18	1.00	0	34.90	1.60	55.84	89.35
+usb	sidecar	PACK_5V	12.67	0.45	1.35	0	7.90	0.85	6.72	5.71
+usb	sidecar	VIN	15.35	0.45	1.35	2	15.79	0.85	13.42	11.41
+usb	sidecar	DECK_REG	22.16	0.45	1.35	0	13.52	0.45	6.09	2.74
+usb	controller	HAP_5V	361.19	0.20	1.25	14	399.79	0.46	183.90	84.60
