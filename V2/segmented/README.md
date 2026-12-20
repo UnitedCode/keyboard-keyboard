@@ -4,7 +4,7 @@
 
 ![Seed3 carrier with rear USB-C and protected power](seed/seed.png)
 
-**[Ten onboard haptic drivers and Hall testing](controller/README.md)** · [PCB](controller/controller.kicad_pcb) · [Schematic](controller/controller.kicad_sch) · [Interference map](controller/hall-map.svg). HE49 has the highest predicted combined pickup. The actuator's actual field is unknown. Test light touches as well as full presses.
+**[Ten onboard haptic drivers and Hall testing](controller/README.md)** · [PCB](controller/controller.kicad_pcb) · [Schematic](controller/controller.kicad_sch) · [Interference map](controller/hall-map.svg). [Shifting the ten actuator tabs](case/placement.md) reduced peak modeled pickup by 32% with the same key assignments. HE48 now has the highest predicted combined pickup. The actuator's actual field is unknown. Test light touches as well as full presses.
 
 ![Rear edge of the control deck with two banks of five drivers](controller/drivers.png)
 

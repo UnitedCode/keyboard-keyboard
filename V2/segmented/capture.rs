@@ -133,6 +133,38 @@ fn compare_field(a: &str, b: &str, path: &str) {
     }
     assert!(other.is_empty());
     fs::write(path, out).unwrap();
+
+    // The control strip also uses Hall sensors. Preserve the order and
+    // identity of non-note messages, then compare their full resolution.
+    let controls = |trace: &str| {
+        trace
+            .lines()
+            .filter_map(uart)
+            .filter(|(_, m)| m[0] & 0xf0 >= 0xb0)
+            .map(|(t, m)| {
+                let (id, v) = match m[0] & 0xf0 {
+                    0xb0 => (format!("CC{}", m[1]), i32::from(m[2])),
+                    0xc0 => ("program".into(), i32::from(m[1])),
+                    0xe0 => ("bend".into(), i32::from(m[1]) + 128 * i32::from(m[2])),
+                    _ => panic!("unexpected control status"),
+                };
+                ((m[0] & 15) + 1, id, t, v)
+            })
+            .collect::<Vec<_>>()
+    };
+    let reference = controls(a);
+    let injected = controls(b);
+    assert_eq!(reference.len(), injected.len());
+    let mut changes = String::from(
+        "channel\tcontrol\tcontrol_ns\tfield_ns\tvalue_control\tvalue_field\tdifference\n",
+    );
+    for ((ch, id, t, v), (ch2, id2, t2, v2)) in reference.into_iter().zip(injected) {
+        assert_eq!((ch, &id), (ch2, &id2));
+        if v != v2 {
+            writeln!(changes, "{ch}\t{id}\t{t}\t{t2}\t{v}\t{v2}\t{}", v2 - v).unwrap();
+        }
+    }
+    fs::write(path.replace("-deltas.tsv", "-controls.tsv"), changes).unwrap();
 }
 
 fn main() {

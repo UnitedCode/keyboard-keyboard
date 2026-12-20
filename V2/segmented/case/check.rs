@@ -1,6 +1,7 @@
 // Lower-shell clearance study. Run in V2/segmented. Coordinates in mm.
 // Keep third-party meshes local. Publish fitted part positions and section measurements.
 use std::{collections::BTreeMap, env, fmt::Write, fs};
+mod placement;
 mod response;
 type P = [f64; 3];
 const MID: f64 = 121.231855;
@@ -16,7 +17,7 @@ const MOTORS: [P; 5] = [
 ];
 const DEPTH: f64 = 8.;
 const NAMES: [&str; 10] = ["1L", "1R", "2L", "2R", "3L", "3R", "4L", "4R", "5L", "5R"];
-const PAIRS: [P; 10] = [
+const ORIGINAL: [P; 10] = [
     [-114., 22., 6.],
     [142., 22., 6.],
     [-123., 1., 2.],
@@ -111,7 +112,7 @@ impl Gaps {
 }
 #[derive(Clone, Copy)]
 struct Part(&'static str, P, P);
-fn parts() -> Vec<Part> {
+fn parts(pairs: [P; 10]) -> Vec<Part> {
     let mut p = vec![
         Part("pack", BAY, [63., 50.5, DEPTH]),
         Part("lead", [148., 28.5, 1.], [30., 5., 6.]),
@@ -124,7 +125,7 @@ fn parts() -> Vec<Part> {
         Part("carrier", [-141., 35.43, 1.50], [150., 50., 1.20]),
         Part("tab", [-128., 33.61, 1.50], [22.5, 1.82, 1.20]),
     ];
-    for (k, [x, y, z]) in NAMES.into_iter().zip(PAIRS) {
+    for (k, [x, y, z]) in NAMES.into_iter().zip(pairs) {
         p.push(Part(k, [x - 4.5, y - 4.5, z], [9., 9., 2.8]));
     }
     p
@@ -152,7 +153,7 @@ fn inspect(base: &Base, parts: &[Part], dy: f64, dz: f64) -> Gaps {
         }
     }
     let lower = Base(lower);
-    let mut check = |name: &str, [x, y, z]: P| {
+    surfaces(|name: &str, [x, y, z]: P| {
         let y = y + dy;
         let z = z + dz;
         g.add(name, [x, y, z], lower.z(x, y));
@@ -161,7 +162,10 @@ fn inspect(base: &Base, parts: &[Part], dy: f64, dz: f64) -> Gaps {
                 g.add(&format!("above/{k}"), [x, y, z], c + h);
             }
         }
-    };
+    });
+    g
+}
+fn surfaces(mut check: impl FnMut(&str, P)) {
     for r in rows("fit.tsv") {
         let mid = MID + n(&r[5]).to_radians() * 272.135;
         let (s, c) = n(&r[5]).to_radians().sin_cos();
@@ -212,7 +216,6 @@ fn inspect(base: &Base, parts: &[Part], dy: f64, dz: f64) -> Gaps {
             );
         }
     }
-    g
 }
 fn main() {
     let dir = env::args().nth(1).unwrap();
@@ -225,12 +228,13 @@ fn main() {
     for x in [-129., -105.] {
         assert!((base.z(x, 80.33) - 10.).abs() < 0.06);
     }
+    let pairs = placement::search(&base);
     module(&dir, &t);
-    let parts = parts();
+    let parts = parts(pairs);
     let g = inspect(&base, &parts, 0., 0.);
-    qualify(&base, &parts, &g);
-    response::screen();
-    draw(&base, &parts, &g);
+    qualify(&base, &parts, &g, pairs);
+    response::screen(pairs);
+    draw(&base, &parts, &g, pairs);
     scene(&dir, &t, &parts);
     let mut s = String::from("item\tmin_vertical_mm\tat_x\tat_y\tunderside_z\n");
     for (k, (d, [x, y, z])) in g.0 {
@@ -240,7 +244,7 @@ fn main() {
     fs::write("case/gaps.tsv", s).unwrap();
 }
 
-fn qualify(base: &Base, parts: &[Part], g: &Gaps) {
+fn qualify(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
     let mut log = String::from("trial\tlimiter\tgap_mm\n");
     for (name, y, z) in [
         ("front_trial", -4.7, 0.),
@@ -260,7 +264,7 @@ fn qualify(base: &Base, parts: &[Part], g: &Gaps) {
         if name == "front_trial" {
             assert!(*d < 0.)
         } else {
-            assert!(*d > 0.)
+            assert!(*d > 0., "{log} {:?}", m.0[label])
         }
     }
     for (name, label, extra) in [
@@ -282,32 +286,32 @@ fn qualify(base: &Base, parts: &[Part], g: &Gaps) {
     );
     let mut coupling = format!("sensor\t{}\n", NAMES.join("\t"));
     let mut zones = [255_u8; 100];
+    let locations = placement::sensors();
     for i in 1..=5 {
         let rr = rows(&format!("row-{i}/channels.tsv"));
-        let mid = rr.iter().map(|r| -n(&r[5])).sum::<f64>() / rr.len() as f64;
-        let (s, c) = ((mid - MID) / 272.135).sin_cos();
         for r in rr {
-            let off = -n(&r[7]) - mid;
-            let p = rotate([
-                n(&r[6]),
-                MID + 273.135 * s + off * c,
-                272.135 - 273.135 * c + off * s,
-            ]);
+            let key = r[3].parse::<usize>().unwrap();
+            let p = locations[key - 1];
             let dist = |q: P| (p[0] - q[0]).hypot(p[1] - q[1]).hypot(p[2] - q[2]);
             let a = dist(SPK);
-            let ds = PAIRS.map(|[x, y, z]| dist([x, y, z + 1.4]));
+            let ds = pairs.map(|[x, y, z]| dist([x, y, z + 1.4]));
             let left = 2 * (i - 1);
             let x = n(&r[4]) - CENTER;
-            let (a0, a1) = (PAIRS[left][0], PAIRS[left + 1][0]);
+            let (a0, a1) = (pairs[left][0], pairs[left + 1][0]);
             let zone = left + usize::from((x - a1).abs() < (x - a0).abs());
-            let key = r[3].parse::<usize>().unwrap();
+            let old_side = (x - ORIGINAL[left + 1][0]).abs() < (x - ORIGINAL[left][0]).abs();
+            assert_eq!(
+                zone,
+                left + usize::from(old_side),
+                "key {key} switched motors"
+            );
             assert_eq!(zones[key - 1], 255);
             zones[key - 1] = zone as u8;
             writeln!(
                 routes,
                 "{key}\t{i}\t{x:.4}\t{a0}\t{a1}\t{}\t{:.3}\t{:.3}",
                 NAMES[zone],
-                (x - PAIRS[zone][0]).abs(),
+                (x - pairs[zone][0]).abs(),
                 (x - MOTORS[i - 1][0]).abs()
             )
             .unwrap();
@@ -452,7 +456,7 @@ fn scene(dir: &str, tri: &[P], parts: &[Part]) {
     fs::write(format!("{out}/model-m.obj"), mesh).unwrap();
     fs::write(format!("{out}/model-m.mtl"), mtl).unwrap();
 }
-fn draw(base: &Base, parts: &[Part], g: &Gaps) {
+fn draw(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
     let mut s = String::from(
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="890" viewBox="0 0 1440 890">
 <rect width="1440" height="890" fill="#f7f6f0"/><g font-family="Arial,sans-serif" fill="#142f36">
@@ -537,7 +541,7 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps) {
     .chain(
         NAMES
             .into_iter()
-            .zip(PAIRS)
+            .zip(pairs)
             .map(|(name, [x, y, _])| (name, x, y)),
     ) {
         writeln!(s,r#"<text x="{x}" y="{}" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">{name}</text>"#,2.-y).unwrap();

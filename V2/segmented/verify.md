@@ -115,3 +115,5 @@ rustc --edition 2021 -O case/check.rs -o "$T/check"
 ```
 
 The importer uses a temporary fixture 1000 mm below the case so that KiCad can triangulate the STEP assembly. The solver discards the fixture. Review the [registration, assumptions and exclusions](case/README.md) before using the results. Recheck model coordinates, mesh offsets and hole sizes if either STEP or the KiCad version changes.
+
+The case run searches [mount options](case/search.tsv), recalculates the previous and selected matrices, writes [rigid offset gains](case/corners.tsv), and compares [local response](case/localization.tsv). Keep the same geometry through every ARM run. The no-ELF circuit run checks the original 12-position boundary control and the selected nominal result, then generates [offset](controller/corners.tsv) and [distance](controller/mount-sensitivity.tsv) stress reports. The capture tool also compares non-note message identities and saves changes to [pitch bend and CC values](controller/note-controls.tsv). See the [placement trial](case/placement.md) for interpretation.

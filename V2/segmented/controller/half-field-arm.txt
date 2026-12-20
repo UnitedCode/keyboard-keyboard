@@ -241,16 +241,16 @@ Peak 0.40000, last 400 peak 0.000000, DRV2605L writes 100, SSD1306 64 rows true 
 521931751 ns   B0 7B 00
 522891751 ns   C0 03
 530972088 ns   B0 01 00
-535970065 ns   E0 19 00
+535970061 ns   E0 00 00
 543971297 ns   B0 7B 00
 544931297 ns   C0 02
-546003651 ns   E0 00 1D
+546003651 ns   E0 67 1C
 551002001 ns   E0 00 40
 560972486 ns   B0 01 7F
 570972903 ns   B0 01 07
 580971984 ns   E0 66 7E
 581931984 ns   B0 01 00
-591002374 ns   E0 4C 6D
+591002374 ns   E0 66 6D
 596001255 ns   E0 00 40
 611998447 ns   B0 7B 00
 612958447 ns   B1 7B 00
@@ -296,4 +296,4 @@ Peak 0.40000, last 400 peak 0.000000, DRV2605L writes 100, SSD1306 64 rows true 
 651038447 ns   C9 00
 EC11 installed = true, CC123 channels at push = 16, channels released after rail fault = 0
 First ADC read 105157869 ns after reset
-Closed loop, assumed 0.1 mT at 10 mm, peak injected 2.7432 mV, 90 paired notes
+Closed loop, assumed 0.1 mT at 10 mm, peak injected 1.8810 mV, 90 paired notes

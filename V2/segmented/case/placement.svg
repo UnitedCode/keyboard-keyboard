@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="570" viewBox="0 0 1120 570">
+<rect width="1120" height="570" fill="#f7f6f0"/>
+<g font-family="Arial" fill="#142f36">
+<text x="40" y="52" font-size="30" font-weight="bold">Moving the ten row actuators</text>
+<text x="40" y="84" font-size="17">Predicted Hall pickup in ADC counts   /   Ten aligned fields at 0.20 mT each at 10 mm</text>
+<g font-size="16">
+<text x="40" y="134" font-weight="bold">Ten highest original readings</text>
+<circle cx="370" cy="129" r="6" fill="#be5727"/><text x="385" y="134">Original</text>
+<circle cx="485" cy="129" r="6" fill="#006e65"/><text x="500" y="134">Moved</text><path d="M112 157 V485" stroke="#d7ded9"/><text x="112" y="508" text-anchor="middle">0</text>
+<path d="M177 157 V485" stroke="#d7ded9"/><text x="177" y="508" text-anchor="middle">1</text>
+<path d="M242 157 V485" stroke="#d7ded9"/><text x="242" y="508" text-anchor="middle">2</text>
+<path d="M307 157 V485" stroke="#d7ded9"/><text x="307" y="508" text-anchor="middle">3</text>
+<path d="M372 157 V485" stroke="#d7ded9"/><text x="372" y="508" text-anchor="middle">4</text>
+<path d="M437 157 V485" stroke="#d7ded9"/><text x="437" y="508" text-anchor="middle">5</text>
+<path d="M502 157 V485" stroke="#d7ded9"/><text x="502" y="508" text-anchor="middle">6</text>
+<path d="M567 157 V485" stroke="#d7ded9"/><text x="567" y="508" text-anchor="middle">7</text>
+<text x="40" y="179">HE49</text><path d="M558.1 174 H413.9" stroke="#a4b3b2" stroke-width="3"/><circle cx="558.1" cy="174" r="6" fill="#be5727"/><circle cx="413.9" cy="174" r="6" fill="#006e65"/>
+<text x="40" y="212">HE77</text><path d="M535.2 207 H392.4" stroke="#a4b3b2" stroke-width="3"/><circle cx="535.2" cy="207" r="6" fill="#be5727"/><circle cx="392.4" cy="207" r="6" fill="#006e65"/>
+<text x="40" y="245">HE62</text><path d="M514.8 240 H412.4" stroke="#a4b3b2" stroke-width="3"/><circle cx="514.8" cy="240" r="6" fill="#be5727"/><circle cx="412.4" cy="240" r="6" fill="#006e65"/>
+<text x="40" y="278">HE79</text><path d="M497.5 273 H408.3" stroke="#a4b3b2" stroke-width="3"/><circle cx="497.5" cy="273" r="6" fill="#be5727"/><circle cx="408.3" cy="273" r="6" fill="#006e65"/>
+<text x="40" y="311">HE20</text><path d="M493.3 306 H323.0" stroke="#a4b3b2" stroke-width="3"/><circle cx="493.3" cy="306" r="6" fill="#be5727"/><circle cx="323.0" cy="306" r="6" fill="#006e65"/>
+<text x="40" y="344">HE34</text><path d="M483.4 339 H401.7" stroke="#a4b3b2" stroke-width="3"/><circle cx="483.4" cy="339" r="6" fill="#be5727"/><circle cx="401.7" cy="339" r="6" fill="#006e65"/>
+<text x="40" y="377">HE80</text><path d="M464.4 372 H409.9" stroke="#a4b3b2" stroke-width="3"/><circle cx="464.4" cy="372" r="6" fill="#be5727"/><circle cx="409.9" cy="372" r="6" fill="#006e65"/>
+<text x="40" y="410">HE63</text><path d="M446.9 405 H409.8" stroke="#a4b3b2" stroke-width="3"/><circle cx="446.9" cy="405" r="6" fill="#be5727"/><circle cx="409.8" cy="405" r="6" fill="#006e65"/>
+<text x="40" y="443">HE48</text><path d="M444.1 438 H415.6" stroke="#a4b3b2" stroke-width="3"/><circle cx="444.1" cy="438" r="6" fill="#be5727"/><circle cx="415.6" cy="438" r="6" fill="#006e65"/>
+<text x="40" y="476">HE5</text><path d="M444.0 471 H329.7" stroke="#a4b3b2" stroke-width="3"/><circle cx="444.0" cy="471" r="6" fill="#be5727"/><circle cx="329.7" cy="471" r="6" fill="#006e65"/>
+<rect x="620" y="116" width="457" height="393" rx="12" fill="#14383e"/><g fill="#f7f6f0">
+<text x="650" y="156" font-size="18">Peak across all 100 sensors</text>
+<text x="650" y="208" font-size="40" fill="#a0ebd5" font-weight="bold">6.86 to 4.67 counts</text>
+<text x="650" y="245" font-size="18">31.9% lower peak at the same drive</text>
+<path d="M650 277 H1040" stroke="#538080"/>
+<text x="650" y="317" font-size="18" font-weight="bold">Tab shifts along the case</text>
+<text x="650" y="352">Row 1</text><text x="770" y="352">6.50 mm toward the rear</text>
+<text x="650" y="382">Row 2</text><text x="770" y="382">7.25 mm toward the rear</text>
+<text x="650" y="412">Row 3</text><text x="770" y="412">7.25 mm toward the rear</text>
+<text x="650" y="442">Row 4</text><text x="770" y="442">3.50 mm toward the front</text>
+<text x="650" y="472">Row 5</text><text x="770" y="472">4.25 mm toward the rear</text>
+</g><text x="40" y="548" fill="#526569">Inverse-cube field model. The actuator leakage field still needs to be measured.</text></g></g></svg>

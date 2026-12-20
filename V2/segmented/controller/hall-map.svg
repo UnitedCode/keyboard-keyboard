@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1270" height="646" viewBox="0 0 1270 646" role="img" aria-labelledby="title desc">
 <title id="title">Ten actuators and 100 Hall sensors</title>
-<desc id="desc">Maximum added ADC counts at each switch, assuming a simultaneous aligned field of 0.2 millitesla per motor at ten millimetres. The largest exposure is at sensor 49.</desc>
+<desc id="desc">Maximum added ADC counts at each switch, assuming a simultaneous aligned field of 0.2 millitesla per motor at ten millimetres.</desc>
 <rect width="1270" height="646" fill="#101f30"/>
 <g font-family="Arial, sans-serif" fill="#ffffff">
 <text x="42" y="53" font-size="30" font-weight="bold">Hall pickup across the five rows</text>
@@ -12,22 +12,22 @@
 <g transform="translate(1016.4 118)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">1R</text></g>
 <g transform="translate(147.2 157)"><title>HE1 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">1</text></g>
 <g transform="translate(207.0 157)"><title>HE2 · 0.07 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">2</text></g>
-<g transform="translate(254.8 157)"><title>HE3 · 0.16 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">3</text></g>
-<g transform="translate(302.6 157)"><title>HE4 · 0.55 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">4</text></g>
-<g transform="translate(350.4 157)"><title>HE5 · 5.11 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ff8c67"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">5</text></g>
-<g transform="translate(398.3 157)"><title>HE6 · 4.31 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">6</text></g>
-<g transform="translate(446.1 157)"><title>HE7 · 0.35 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">7</text></g>
-<g transform="translate(493.9 157)"><title>HE8 · 0.11 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">8</text></g>
+<g transform="translate(254.8 157)"><title>HE3 · 0.17 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">3</text></g>
+<g transform="translate(302.6 157)"><title>HE4 · 0.64 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">4</text></g>
+<g transform="translate(350.4 157)"><title>HE5 · 3.35 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">5</text></g>
+<g transform="translate(398.3 157)"><title>HE6 · 2.06 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#167570"/><text text-anchor="middle" font-size="16" y="6" fill="white">6</text></g>
+<g transform="translate(446.1 157)"><title>HE7 · 0.34 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">7</text></g>
+<g transform="translate(493.9 157)"><title>HE8 · 0.12 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">8</text></g>
 <g transform="translate(541.7 157)"><title>HE9 · 0.06 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">9</text></g>
-<g transform="translate(589.5 157)"><title>HE10 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">10</text></g>
+<g transform="translate(589.5 157)"><title>HE10 · 0.04 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">10</text></g>
 <g transform="translate(637.3 157)"><title>HE11 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">11</text></g>
 <g transform="translate(685.2 157)"><title>HE12 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">12</text></g>
 <g transform="translate(733.0 157)"><title>HE13 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">13</text></g>
 <g transform="translate(792.8 157)"><title>HE14 · 0.05 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">14</text></g>
-<g transform="translate(874.8 157)"><title>HE71 · 0.13 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">71</text></g>
-<g transform="translate(922.7 157)"><title>HE72 · 0.27 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">72</text></g>
-<g transform="translate(970.4 157)"><title>HE73 · 1.15 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#167570"/><text text-anchor="middle" font-size="16" y="6" fill="white">73</text></g>
-<g transform="translate(1040.6 157)"><title>HE81 · 4.59 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">81</text></g>
+<g transform="translate(874.8 157)"><title>HE71 · 0.15 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">71</text></g>
+<g transform="translate(922.7 157)"><title>HE72 · 0.31 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">72</text></g>
+<g transform="translate(970.4 157)"><title>HE73 · 1.06 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#167570"/><text text-anchor="middle" font-size="16" y="6" fill="white">73</text></g>
+<g transform="translate(1040.6 157)"><title>HE81 · 2.57 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#167570"/><text text-anchor="middle" font-size="16" y="6" fill="white">81</text></g>
 <g transform="translate(1088.4 157)"><title>HE82 · 0.38 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">82</text></g>
 <g transform="translate(1136.2 157)"><title>HE83 · 0.11 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">83</text></g>
 <g transform="translate(1184.1 157)"><title>HE84 · 0.05 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">84</text></g>
@@ -36,11 +36,11 @@
 <g transform="translate(1016.4 201)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">2R</text></g>
 <g transform="translate(135.2 240)"><title>HE15 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">15</text></g>
 <g transform="translate(183.1 240)"><title>HE16 · 0.06 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">16</text></g>
-<g transform="translate(230.9 240)"><title>HE17 · 0.13 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">17</text></g>
-<g transform="translate(278.7 240)"><title>HE18 · 0.40 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">18</text></g>
-<g transform="translate(326.5 240)"><title>HE19 · 4.64 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">19</text></g>
-<g transform="translate(374.3 240)"><title>HE20 · 5.87 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ff8c67"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">20</text></g>
-<g transform="translate(422.1 240)"><title>HE21 · 0.69 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">21</text></g>
+<g transform="translate(230.9 240)"><title>HE17 · 0.12 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">17</text></g>
+<g transform="translate(278.7 240)"><title>HE18 · 0.36 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">18</text></g>
+<g transform="translate(326.5 240)"><title>HE19 · 2.21 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#167570"/><text text-anchor="middle" font-size="16" y="6" fill="white">19</text></g>
+<g transform="translate(374.3 240)"><title>HE20 · 3.25 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">20</text></g>
+<g transform="translate(422.1 240)"><title>HE21 · 0.72 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">21</text></g>
 <g transform="translate(470.0 240)"><title>HE22 · 0.21 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">22</text></g>
 <g transform="translate(517.8 240)"><title>HE23 · 0.09 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">23</text></g>
 <g transform="translate(565.6 240)"><title>HE24 · 0.05 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">24</text></g>
@@ -49,75 +49,75 @@
 <g transform="translate(709.0 240)"><title>HE27 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">27</text></g>
 <g transform="translate(756.8 240)"><title>HE28 · 0.05 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">28</text></g>
 <g transform="translate(804.7 240)"><title>HE29 · 0.08 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">29</text></g>
-<g transform="translate(874.8 240)"><title>HE74 · 0.28 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">74</text></g>
-<g transform="translate(922.7 240)"><title>HE75 · 0.65 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">75</text></g>
-<g transform="translate(970.5 240)"><title>HE76 · 1.34 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#167570"/><text text-anchor="middle" font-size="16" y="6" fill="white">76</text></g>
-<g transform="translate(1040.6 240)"><title>HE85 · 4.85 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">85</text></g>
-<g transform="translate(1088.4 240)"><title>HE86 · 0.38 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">86</text></g>
-<g transform="translate(1136.2 240)"><title>HE87 · 0.11 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">87</text></g>
+<g transform="translate(874.8 240)"><title>HE74 · 0.38 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">74</text></g>
+<g transform="translate(922.7 240)"><title>HE75 · 1.31 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#167570"/><text text-anchor="middle" font-size="16" y="6" fill="white">75</text></g>
+<g transform="translate(970.5 240)"><title>HE76 · 1.18 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#167570"/><text text-anchor="middle" font-size="16" y="6" fill="white">76</text></g>
+<g transform="translate(1040.6 240)"><title>HE85 · 2.01 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#167570"/><text text-anchor="middle" font-size="16" y="6" fill="white">85</text></g>
+<g transform="translate(1088.4 240)"><title>HE86 · 0.31 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">86</text></g>
+<g transform="translate(1136.2 240)"><title>HE87 · 0.10 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">87</text></g>
 <g transform="translate(1184.0 240)"><title>HE88 · 0.05 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">88</text></g>
 <rect x="89" y="297" width="1140" height="52" rx="8" fill="#1b3347"/><text x="42" y="329" font-size="18" fill="#aed2df">R3</text>
-<g transform="translate(373.9 284)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">3L</text></g>
+<g transform="translate(374.5 284)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">3L</text></g>
 <g transform="translate(928.6 284)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">3R</text></g>
 <g transform="translate(147.2 323)"><title>HE30 · 0.04 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">30</text></g>
-<g transform="translate(207.0 323)"><title>HE31 · 0.09 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">31</text></g>
-<g transform="translate(254.9 323)"><title>HE32 · 0.22 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">32</text></g>
-<g transform="translate(302.7 323)"><title>HE33 · 0.73 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">33</text></g>
-<g transform="translate(350.5 323)"><title>HE34 · 5.71 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ff8c67"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">34</text></g>
-<g transform="translate(398.3 323)"><title>HE35 · 4.76 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">35</text></g>
-<g transform="translate(446.1 323)"><title>HE36 · 0.44 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">36</text></g>
+<g transform="translate(207.0 323)"><title>HE31 · 0.08 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">31</text></g>
+<g transform="translate(254.9 323)"><title>HE32 · 0.20 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">32</text></g>
+<g transform="translate(302.7 323)"><title>HE33 · 0.59 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">33</text></g>
+<g transform="translate(350.5 323)"><title>HE34 · 4.46 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">34</text></g>
+<g transform="translate(398.3 323)"><title>HE35 · 4.30 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">35</text></g>
+<g transform="translate(446.1 323)"><title>HE36 · 0.41 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">36</text></g>
 <g transform="translate(493.9 323)"><title>HE37 · 0.14 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">37</text></g>
 <g transform="translate(541.7 323)"><title>HE38 · 0.07 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">38</text></g>
 <g transform="translate(589.6 323)"><title>HE39 · 0.04 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">39</text></g>
 <g transform="translate(637.4 323)"><title>HE40 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">40</text></g>
 <g transform="translate(685.2 323)"><title>HE41 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">41</text></g>
 <g transform="translate(733.0 323)"><title>HE42 · 0.04 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">42</text></g>
-<g transform="translate(792.6 323)"><title>HE43 · 0.09 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">43</text></g>
-<g transform="translate(1040.6 323)"><title>HE89 · 0.60 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">89</text></g>
-<g transform="translate(1088.4 323)"><title>HE90 · 0.22 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">90</text></g>
-<g transform="translate(1136.2 323)"><title>HE91 · 0.09 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">91</text></g>
+<g transform="translate(792.6 323)"><title>HE43 · 0.08 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">43</text></g>
+<g transform="translate(1040.6 323)"><title>HE89 · 0.38 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">89</text></g>
+<g transform="translate(1088.4 323)"><title>HE90 · 0.17 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">90</text></g>
+<g transform="translate(1136.2 323)"><title>HE91 · 0.08 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">91</text></g>
 <g transform="translate(1184.0 323)"><title>HE92 · 0.04 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">92</text></g>
 <rect x="89" y="380" width="1140" height="52" rx="8" fill="#1b3347"/><text x="42" y="412" font-size="18" fill="#aed2df">R4</text>
-<g transform="translate(351.3 367)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">4L</text></g>
-<g transform="translate(946.1 367)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">4R</text></g>
+<g transform="translate(348.5 367)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">4L</text></g>
+<g transform="translate(948.0 367)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">4R</text></g>
 <g transform="translate(135.3 406)"><title>HE44 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">44</text></g>
 <g transform="translate(183.2 406)"><title>HE45 · 0.06 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">45</text></g>
 <g transform="translate(231.0 406)"><title>HE46 · 0.13 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">46</text></g>
-<g transform="translate(278.8 406)"><title>HE47 · 0.42 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">47</text></g>
-<g transform="translate(326.6 406)"><title>HE48 · 5.11 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ff8c67"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">48</text></g>
-<g transform="translate(374.4 406)"><title>HE49 · 6.86 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ff8c67"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">49</text></g>
-<g transform="translate(422.2 406)"><title>HE50 · 0.84 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">50</text></g>
-<g transform="translate(470.1 406)"><title>HE51 · 0.23 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">51</text></g>
+<g transform="translate(278.8 406)"><title>HE47 · 0.41 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">47</text></g>
+<g transform="translate(326.6 406)"><title>HE48 · 4.67 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">48</text></g>
+<g transform="translate(374.4 406)"><title>HE49 · 4.64 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">49</text></g>
+<g transform="translate(422.2 406)"><title>HE50 · 0.79 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">50</text></g>
+<g transform="translate(470.1 406)"><title>HE51 · 0.22 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">51</text></g>
 <g transform="translate(517.9 406)"><title>HE52 · 0.09 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">52</text></g>
 <g transform="translate(565.7 406)"><title>HE53 · 0.05 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">53</text></g>
 <g transform="translate(613.6 406)"><title>HE54 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">54</text></g>
 <g transform="translate(661.3 406)"><title>HE55 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">55</text></g>
 <g transform="translate(709.2 406)"><title>HE56 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">56</text></g>
 <g transform="translate(757.0 406)"><title>HE57 · 0.05 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">57</text></g>
-<g transform="translate(804.8 406)"><title>HE58 · 0.11 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">58</text></g>
-<g transform="translate(922.8 406)"><title>HE77 · 6.51 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ff8c67"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">77</text></g>
-<g transform="translate(1040.6 406)"><title>HE93 · 0.31 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">93</text></g>
-<g transform="translate(1088.4 406)"><title>HE94 · 0.13 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">94</text></g>
-<g transform="translate(1136.2 406)"><title>HE95 · 0.07 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">95</text></g>
-<g transform="translate(1184.1 406)"><title>HE96 · 0.04 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">96</text></g>
+<g transform="translate(804.8 406)"><title>HE58 · 0.10 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">58</text></g>
+<g transform="translate(922.8 406)"><title>HE77 · 4.31 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">77</text></g>
+<g transform="translate(1040.6 406)"><title>HE93 · 0.28 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">93</text></g>
+<g transform="translate(1088.4 406)"><title>HE94 · 0.12 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">94</text></g>
+<g transform="translate(1136.2 406)"><title>HE95 · 0.06 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">95</text></g>
+<g transform="translate(1184.1 406)"><title>HE96 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">96</text></g>
 <rect x="89" y="463" width="1140" height="52" rx="8" fill="#1b3347"/><text x="42" y="495" font-size="18" fill="#aed2df">R5</text>
-<g transform="translate(373.9 450)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">5L</text></g>
-<g transform="translate(946.1 450)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">5R</text></g>
+<g transform="translate(376.0 450)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">5L</text></g>
+<g transform="translate(946.5 450)"><circle r="6" fill="#f2eddb"/><text x="13" y="5" font-size="14">5R</text></g>
 <g transform="translate(147.3 489)"><title>HE59 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">59</text></g>
 <g transform="translate(254.8 489)"><title>HE60 · 0.17 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">60</text></g>
-<g transform="translate(302.7 489)"><title>HE61 · 0.58 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">61</text></g>
-<g transform="translate(350.5 489)"><title>HE62 · 6.20 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ff8c67"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">62</text></g>
-<g transform="translate(398.2 489)"><title>HE63 · 5.15 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ff8c67"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">63</text></g>
-<g transform="translate(446.1 489)"><title>HE64 · 0.37 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">64</text></g>
-<g transform="translate(494.0 489)"><title>HE65 · 0.12 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">65</text></g>
-<g transform="translate(541.7 489)"><title>HE66 · 0.06 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">66</text></g>
-<g transform="translate(589.6 489)"><title>HE67 · 0.04 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">67</text></g>
+<g transform="translate(302.7 489)"><title>HE61 · 0.65 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">61</text></g>
+<g transform="translate(350.5 489)"><title>HE62 · 4.62 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">62</text></g>
+<g transform="translate(398.2 489)"><title>HE63 · 4.58 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">63</text></g>
+<g transform="translate(446.1 489)"><title>HE64 · 0.36 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">64</text></g>
+<g transform="translate(494.0 489)"><title>HE65 · 0.11 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">65</text></g>
+<g transform="translate(541.7 489)"><title>HE66 · 0.05 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">66</text></g>
+<g transform="translate(589.6 489)"><title>HE67 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">67</text></g>
 <g transform="translate(637.4 489)"><title>HE68 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">68</text></g>
 <g transform="translate(685.3 489)"><title>HE69 · 0.03 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">69</text></g>
-<g transform="translate(792.8 489)"><title>HE70 · 0.08 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">70</text></g>
-<g transform="translate(874.8 489)"><title>HE78 · 0.45 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">78</text></g>
-<g transform="translate(922.7 489)"><title>HE79 · 5.93 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ff8c67"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">79</text></g>
-<g transform="translate(970.5 489)"><title>HE80 · 5.42 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ff8c67"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">80</text></g>
+<g transform="translate(792.8 489)"><title>HE70 · 0.07 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">70</text></g>
+<g transform="translate(874.8 489)"><title>HE78 · 0.43 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">78</text></g>
+<g transform="translate(922.7 489)"><title>HE79 · 4.56 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">79</text></g>
+<g transform="translate(970.5 489)"><title>HE80 · 4.58 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#ffc96e"/><text text-anchor="middle" font-size="16" y="6" fill="#102639">80</text></g>
 <g transform="translate(1040.6 489)"><title>HE97 · 0.23 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">97</text></g>
 <g transform="translate(1088.4 489)"><title>HE98 · 0.09 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">98</text></g>
 <g transform="translate(1136.2 489)"><title>HE99 · 0.05 counts</title><rect x="-21" y="-20" width="42" height="40" rx="6" fill="#35546e"/><text text-anchor="middle" font-size="16" y="6" fill="white">99</text></g>
@@ -127,4 +127,4 @@
 <circle cx="576" cy="558" r="8" fill="#ffc96e"/><text x="594" y="564" font-size="17">3 to &lt;5</text>
 <circle cx="743" cy="558" r="8" fill="#ff8c67"/><text x="761" y="564" font-size="17">5 or more</text>
 <circle cx="910" cy="558" r="8" fill="#f2eddb"/><text x="928" y="564" font-size="17">motor center along row</text>
-<text x="42" y="611" font-size="18" fill="#b7cfde">HE49 has the largest combined pickup. Compare the map with motor-off readings on the assembled frame.</text></g></svg>
+<text x="42" y="611" font-size="18" fill="#b7cfde">HE48 has the largest combined pickup (4.67 counts). Compare with motor-off readings on the assembled frame.</text></g></svg>

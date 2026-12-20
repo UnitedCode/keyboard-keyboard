@@ -6,8 +6,11 @@ pub const TRIAL: f64 = 0.2;
 const GAIN: f64 = 0.02225;
 
 pub fn matrix() -> Result<Matrix> {
+    load_distances("segmented/case/coupling-mm.tsv")
+}
+fn load_distances(file: &str) -> Result<Matrix> {
     let mut m = [[0.; 10]; 100];
-    let data = fs::read_to_string("segmented/case/coupling-mm.tsv")?;
+    let data = fs::read_to_string(file)?;
     let mut rows = data.lines();
     assert_eq!(
         rows.next(),
@@ -244,7 +247,8 @@ pub fn screen(n: Network) -> Result<()> {
     margin(&m, &other)?;
     draw(&m)?;
     let mut negative = false;
-    let mut touch_failure = false;
+    let original = load_distances("segmented/case/original-mm.tsv")?;
+    sensitivity(&n, &original, &m)?;
     for (name, stroke, grouped, polarity, phase) in [
         ("play_0", 0.359676, true, 0., 0.),
         ("play_90", 0.359676, true, 0., 0.25),
@@ -313,13 +317,107 @@ pub fn screen(n: Network) -> Result<()> {
             if mt <= 0.1 || (mt <= TRIAL && !name.starts_with("near")) {
                 assert_eq!(over + bad + missed + unpaired, 0, "{name} {mt}");
             }
-            touch_failure |= name == "near_threshold" && mt == TRIAL && bad > 0;
+            if name == "near_threshold" && mt == TRIAL {
+                let old = replay(n.clone(), &original, &waves, mt, stroke, grouped);
+                assert_eq!(
+                    old.iter().map(|x| x.starts).sum::<usize>(),
+                    12,
+                    "old layout boundary control"
+                );
+                assert_eq!(bad, 0, "new nominal layout, 145 counts");
+            }
             negative |= name == "idle_step" && bad > 0;
         }
     }
     assert!(negative, "stress case failed to elicit a spurious switch");
-    assert!(touch_failure, "five-count boundary control failed");
     fs::write("segmented/controller/pickup.tsv", report)?;
+    Ok(())
+}
+
+// Shorten every path together as a conservative bound on relative position
+// error. This is intentionally harsher than rigid translation of a mount.
+fn sensitivity(n: &Network, old: &Matrix, new: &Matrix) -> Result<()> {
+    let waves: Vec<_> = (0..90)
+        .map(|t| {
+            if (30..45).contains(&t) {
+                [-1.; 10]
+            } else {
+                [0.; 10]
+            }
+        })
+        .collect();
+    let mut out=String::from("layout\tcloser_mm\tmT_at_10mm\tpeak_counts\tstarts_144\tstarts_145\tstarts_146\tstarts_147\tstarts_148\n");
+    for offset in [0., 0.05, 0.1, 0.25, 0.5, 1.] {
+        for mt in [0.1, TRIAL] {
+            let mut previous = f64::INFINITY;
+            for (name, m) in [("original", old), ("selected", new)] {
+                let stressed =
+                    m.map(|row| row.map(|gain| (10. / (10. / gain.cbrt() - offset)).powi(3)));
+                let peak = stressed
+                    .iter()
+                    .map(|row| volts(row, &[-1.; 10], mt).abs() * 4095. / 3.3)
+                    .fold(0., f64::max);
+                assert!(peak < previous);
+                previous = peak;
+                write!(out, "{name}\t{offset}\t{mt}\t{peak:.5}")?;
+                for counts in 144..=148 {
+                    let data = replay(
+                        n.clone(),
+                        &stressed,
+                        &waves,
+                        mt,
+                        f64::from(counts) * 3.3 / 4095.,
+                        false,
+                    );
+                    write!(out, "\t{}", data.iter().filter(|r| r.starts > 0).count())?;
+                }
+                out.push('\n');
+            }
+        }
+    }
+    fs::write("segmented/controller/mount-sensitivity.tsv", out)?;
+    let corners = fs::read_to_string("segmented/case/corners.tsv")?;
+    let lines: Vec<_> = corners.lines().skip(1).collect();
+    assert_eq!(lines.len(), 1000);
+    let mut out = String::from(
+        "layout\tdy_mm\tdz_mm\tmT_at_10mm\tpeak_counts\tlimiter\tstarts_145\tstarts_146\n",
+    );
+    for group in lines.chunks_exact(100) {
+        let mut gains = [[0.; 10]; 100];
+        let scenario = group[0]
+            .split_whitespace()
+            .take(3)
+            .collect::<Vec<_>>()
+            .join("\t");
+        for (i, line) in group.iter().enumerate() {
+            let (sensor, g) = line
+                .strip_prefix(&scenario)
+                .unwrap()
+                .trim()
+                .split_once('\t')
+                .unwrap();
+            assert_eq!(sensor, format!("HE{}", i + 1));
+            // Equal step on every output, so only the sum enters the ADC.
+            gains[i][0] = g.parse()?;
+        }
+        for mt in [0.1, TRIAL] {
+            let mut result = vec![];
+            for counts in [145., 146.] {
+                let data = replay(n.clone(), &gains, &waves, mt, counts * 3.3 / 4095., false);
+                let (i, r) = data
+                    .iter()
+                    .enumerate()
+                    .max_by(|a, b| a.1.peak.total_cmp(&b.1.peak))
+                    .unwrap();
+                if result.is_empty() {
+                    write!(out, "{scenario}\t{mt}\t{:.5}\tHE{}", r.peak, i + 1)?;
+                }
+                result.push(data.iter().filter(|r| r.starts > 0).count());
+            }
+            writeln!(out, "\t{}\t{}", result[0], result[1])?;
+        }
+    }
+    fs::write("segmented/controller/corners.tsv", out)?;
     Ok(())
 }
 
@@ -366,7 +464,7 @@ fn draw(m: &Matrix) -> Result<()> {
     let mut svg = String::from(
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="646" viewBox="0 0 1270 646" role="img" aria-labelledby="title desc">
 <title id="title">Ten actuators and 100 Hall sensors</title>
-<desc id="desc">Maximum added ADC counts at each switch, assuming a simultaneous aligned field of 0.2 millitesla per motor at ten millimetres. The largest exposure is at sensor 49.</desc>
+<desc id="desc">Maximum added ADC counts at each switch, assuming a simultaneous aligned field of 0.2 millitesla per motor at ten millimetres.</desc>
 <rect width="1270" height="646" fill="#101f30"/>
 <g font-family="Arial, sans-serif" fill="#ffffff">
 <text x="42" y="53" font-size="30" font-weight="bold">Hall pickup across the five rows</text>
@@ -437,7 +535,16 @@ fn draw(m: &Matrix) -> Result<()> {
             260 + i * 167
         )?;
     }
-    svg.push_str(r##"<text x="42" y="611" font-size="18" fill="#b7cfde">HE49 has the largest combined pickup. Compare the map with motor-off readings on the assembled frame.</text></g></svg>"##);
+    let (limiter, peak) = m
+        .iter()
+        .enumerate()
+        .map(|(i, row)| (i + 1, volts(row, &[1.; 10], TRIAL) * 4095. / 3.3))
+        .max_by(|a, b| a.1.total_cmp(&b.1))
+        .unwrap();
+    writeln!(
+        svg,
+        r##"<text x="42" y="611" font-size="18" fill="#b7cfde">HE{limiter} has the largest combined pickup ({peak:.2} counts). Compare with motor-off readings on the assembled frame.</text></g></svg>"##
+    )?;
     fs::write("segmented/controller/hall-map.svg", svg)?;
     Ok(())
 }
