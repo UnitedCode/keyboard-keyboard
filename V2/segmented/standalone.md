@@ -39,6 +39,8 @@ Use a short, keyed harness with a fuse near the source. Size the fuse for the wi
 
 ### Power and thermal screen
 
+Use the [closed case assembly and test limits](cooling/README.md). Keep the underside clear on a hard surface. Do not operate in a bag, on a blanket or while charging. The thermal model assumes both fin blocks are installed with at least 10 mm of free space beneath their tips. Verify prototype temperatures before battery operation.
+
 The [regulated deck design](power.md) adds a buck-boost converter between the protected input and J33. U32 targets 5.155 V. Verify J8 at U4 under load. The [360 steady cases](power.tsv), [60 load steps](transient.tsv), [row estimates](row-power.tsv) and [instrument replay](monitor.txt) cover the electrical limits. At 25 °C and 3 K/W, the model estimates 14.5 hours of typical playing or 6.0 hours under continuous full load. Charging is excluded.
 
 Keep the rear monitor within 100 mW during qualification. The linear speaker model predicts 0.267 W at 1 Vrms, or about 0.086 W for a sustained square wave at the software ceiling. Check J9 differentially for overshoot, startup transients and actual power. There is no independent hardware limiter. A 2 W load exceeds the design budget.

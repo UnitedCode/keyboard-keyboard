@@ -13,6 +13,8 @@ The speaker, sensor rows, display and haptics now have their own regulated suppl
 
 ## Where the extra headroom comes from
 
+For the current build use the [closed-case thermal network](cooling/README.md). The 3, 5 and 10 K/W cases below preserve the earlier single-temperature enclosure comparison and electrical budget. They omit the new heat paths to the shell.
+
 The [DC solver](power.rs) solves both constant-power branches including cable loss, U31 resistance, carrier copper and U32 conversion loss. It checks source watts against delivered watts plus losses. [The sweep](power.tsv) covers eight source and loss conditions, five loads, three ambients and three enclosure thermal resistances. Off-design rows deliberately expose failures. The model does not promise a regulated output after overload.
 
 | Load at 25 °C, 3 K/W | Pack | Current | Seed3 VIN | Deck J8 | J8 margin | Case air | Estimated runtime |
@@ -27,7 +29,7 @@ The low corner assumes up to 85 mΩ for leads, fuse and switch, 135 mΩ for U31,
 
 The full-load case budgets 360 mA for [100 Hall sensors](https://www.ti.com/lit/ds/symlink/drv5053.pdf#page=5), 135 mA for the display and other peripherals, 5 mA for multiplexers, about 2.1 mA for pull-ups, 150 mA continuous haptic draw and 50 mA of optional 3.3 V load. That totals 702 mA on U4. It also includes a 400 mA equivalent Seed3 load at 3.3 V, 100 mW into the rear monitor, amplifier losses and 50 mW for other deck loads. The USB host contributes zero watts. The extra 50 mA is a reserve, pending measurements of any headphone stage. No charging or 2 W speaker drive is included. The speaker limit depends on the firmware and actual amplifier gain.
 
-**Cost in heat and runtime.** U32 dissipates about 0.35 W in the low full-load case at 90% efficiency. Using 100 K/W from the TI standard test board gives a junction estimate of 79.9 °C. The estimate for U31 is 79.5 °C. The model uses 94% typical and 90% stress efficiency for U32, 90% and 80% for the logic converters, 80% for the speaker amplifier, and 90% and 82% pack conversion. Runtime assumes 85% of 47 Wh before pack conversion. The prior playing estimate was 15.2 hours. The additional regulation reduces it to 14.5 hours.
+**Original thermal estimate and runtime.** U32 dissipates about 0.35 W in the low full-load case at 90% efficiency. Using 100 K/W from the TI standard test board gives a junction estimate of 79.9 °C. The estimate for U31 is 79.5 °C. The model uses 94% typical and 90% stress efficiency for U32, 90% and 80% for the logic converters, 80% for the speaker amplifier, and 90% and 82% pack conversion. Runtime assumes 85% of 47 Wh before pack conversion. The prior playing estimate was 15.2 hours. The additional regulation reduces it to 14.5 hours.
 
 At 85% U32 efficiency, full load fails the 85 °C project screen. At 5 K/W enclosure resistance, low-pack full load reaches 58.4 °C internal air. At 40 °C ambient the 3 K/W enclosure also fails. Keep the pack well away from the converters. Target 3 K/W or better in a room-temperature shell and verify the hottest spot of the pack under sustained load. No continuous hot-environment rating is claimed.
 

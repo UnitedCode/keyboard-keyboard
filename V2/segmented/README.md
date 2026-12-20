@@ -4,6 +4,8 @@
 
 ![Seed3 carrier with rear USB-C and protected power](seed/seed.png)
 
+**[Closed case cooling](cooling/README.md)** uses insulated contacts, two local spreaders and a removable finned base. At 40 °C ambient and full load, the model predicts 47.0 °C air, 51.0 °C pack core and 70.8 °C at U32. These estimates require clear space beneath the fins. [Thermal plot](cooling/results.svg) · [Case fit fixture](cooling/kit.obj) · [Pilot checks](bench.md#closed-case-qualification)
+
 The [separately regulated deck supply](power.md) raised the minimum modeled voltage from **4.8021 V to 5.1213 V** during the same standalone performance. Under continuous full load at the lowest specified pack output it held 5.0233 V. [Playback plot](replay.svg) · [Power qualification before fabrication](bench.md#supply-checks)
 
 [Screw and cable map](mounts.svg) · [Mount locations](seats.tsv) · [Board angles](assembly.svg) · [Rigid 3D fit](assembly.stl) · [Full-scale print](fit.svg) · [Assembly list](parts.tsv) · [First article plan](bench.md) · [Virtual test results](#virtual-instrument) · [Firmware](firmware/src/main.rs)

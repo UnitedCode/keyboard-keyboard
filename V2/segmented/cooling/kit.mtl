@@ -1,0 +1,12 @@
+newmtl dark
+Kd 0.11 0.14 0.17
+newmtl silver
+Kd 0.68 0.75 0.81
+newmtl sink
+Kd 0.19 0.25 0.31
+newmtl abs
+Kd 0.87 0.82 0.72
+newmtl pcb
+Kd 0.10 0.43 0.35
+newmtl pad
+Kd 0.99 0.57 0.17

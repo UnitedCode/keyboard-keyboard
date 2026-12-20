@@ -35,4 +35,8 @@ The [network runner](../instrument.rs) verifies the five flex pin maps, J31 wiri
 
 ## Copper verification
 
+![Carrier underside with two thermal interfaces](../cooling/carrier.png)
+
+The [cooling assembly](../cooling/README.md) uses the two back-side outlines. Eleven ground vias couple the power area to a masked 18 × 16 mm ground zone. Seven are new. The VIN via inside this area stays on its own net with clearance. The 16 × 14 mm pad spans that via and the 8 × 30 mm pad crosses signal traces. Use intact electrically insulating thermal pads at both seats. Keep the conductive pedestals off the board and header tails at all tolerances.
+
 The saved planes include manually generated clearances around the new power vias. KiCad 9 CLI checked the saved fills. Before plotting, refill all zones in the PCB editor, save, inspect the return paths and thermal connections at U31 and U32, and repeat [DRC and the other board checks](../verify.md#board-and-fit-checks).

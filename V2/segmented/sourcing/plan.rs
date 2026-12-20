@@ -95,6 +95,33 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         ("hardware", "M2 screw and frame seat", "deck and rows only"),
         mounts,
     );
+    for (part, spec, n) in [
+        ("Interior spreader", "190 x 95 x 1 mm Al, isolated", 2),
+        (
+            "Exterior fin block",
+            "190 x 95 x 14 mm black Al, 19 fins",
+            2,
+        ),
+        (
+            "Carrier bosses",
+            "Al 2.2 mm thick, pair 16 x 14 and 8 x 30",
+            1,
+        ),
+        ("Seed saddle", "1.5 mm Al, 8 mm strip, formed to sample", 1),
+        ("U4 lid strip", "60 x 14 x 0.5 mm Al", 1),
+        (
+            "Dielectric interface kit",
+            "TGP 3000 candidate, five pieces, thickness pending",
+            1,
+        ),
+        (
+            "Mounting set",
+            "insulators, stops, bonding film, tray, feet and guards",
+            1,
+        ),
+    ] {
+        items.insert(("cooling HOLD", part, spec), n);
+    }
     for (kind, part, spec) in [
         (
             "harness",
@@ -205,6 +232,8 @@ mod tests {
         assert!(qty.contains("MX-1U\t95\t285\t9500\t475\t9975\t10260"));
         assert!(qty.contains("1u\tCapacitor_SMD"));
         assert_eq!(qty.matches("row cable HOLD").count(), 5);
+        assert_eq!(qty.matches("cooling HOLD").count(), 7);
+        assert!(qty.contains("19 fins\t2\t6\t200\t10\t210\t216"));
         assert!(fit.contains("30\t+12.464\t+11.464\t+10.464"));
         assert!(fit.contains("50\t-0.304\t-1.304\t-2.304"));
     }

@@ -89,3 +89,7 @@ The [power design](../power.md) uses the following parts. The [DigiKey listing f
 | C37 | [KYOCERA AVX KGM32LR51E476MU](https://www.digikey.com/en/products/detail/kyocera-avx/KGM32LR51E476MU/11231511) | 3 | 105 |
 
 Confirm that the effective capacitors meet the bias, temperature and aging floor in the RFQ. The 47 µF 1210 count in quantities.tsv includes deck C303 in addition to C37. Review the pairs separately. Do not combine the 0402 divider parts with the pot or generic resistor orders. Verify the divider ratio over temperature. Allow for the 10 mm J33 move in each harness quotation.
+
+## Closed case
+
+The [cooling kit](../cooling/README.md) is included as seven separate HOLD lines in the quantity table. A pair of 190 × 95 spreaders and two external fin blocks are required for the full 40 °C prototype. Obtain pilot quotes before committing to custom extrusion tooling. Confirm case fit, material ratings, adhesive contact and thermal performance first. No supplier allocation or cost is assumed.

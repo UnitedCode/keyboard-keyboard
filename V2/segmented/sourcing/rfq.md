@@ -57,3 +57,7 @@ Quote 3 and 105 of each assembly. Include conductor size, contact resistance, st
 - From the fixed 5 V USB-A output to J32, include a fuse near the source and a DC master switch in the positive line. Target at most 65 mΩ round trip including fuse, switch and contacts. Confirm cold and warm resistance before selecting the fuse.
 - From J33 to J8, use JST PH to Micro-Fit 3.0. Target at most 40 mΩ round trip. J33 moved 10 mm right. Keep complete loop inductance below 300 nH. Label the two PH plugs separately for input and output. Pin 1 is positive on J32, J33 and J8.
 - From J9 to the rear speaker, use a separate floating twisted pair with JST PH at the board. Pin 1 is OUT− and pin 2 is OUT+. Keep this plug physically segregated from all power leads.
+
+## Passive cooling samples
+
+Quote [the mechanical kit](../cooling/README.md) separately with the cooling HOLD lines from [quantities.tsv](quantities.tsv). Include six samples of each spreader and extrusion type for the three pilot units as counted in the table, then 210 of each for 105 instruments. Include three pilot sets and 105 production sets of the interface, mounting and forming parts. Provide materials, thermal conductivity, minimum dielectric strength, pressure versus deflection, flatness, coating, working temperature and adhesive aging data. Confirm 20 µm finished via wall copper target and solder mask coverage. The [profiles](../cooling/sections.dxf) are for costing. Final tooling depends on measured case dimensions, actual gaps, mechanical isolation, thermal checks and pilot approval.

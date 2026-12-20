@@ -71,3 +71,27 @@ rustc --edition 2021 --test segmented/power.rs -o "$T/power-checks"
 ```
 
 The circuit runner verifies all eight pins of U32, both ends of the feedback divider, the input and output capacitors, J33 and isolation from the separate Seed3 VIN net. It asserts the required electrical and thermal corners and requires the intentionally weak source to fail. The ngspice load-step circuit uses a delayed current source and two capacitive banks. The selected 12 steps must pass. The reduced-capacitance controls must include a brownout. The ARM image also logs the first ADC read and checks it against the 10.18 ms sum of the module enable and ramp maxima. Simulated reset time and real VIN application can differ. Confirm actual startup sequencing with a scope.
+
+## Closed case model
+
+Run from V2 after regenerating both ARM captures, the power replay and the row supply table. Use the same HOST and temporary directory. Test output is saved to preserve the measured software-bus peak. The following commands regenerate the [thermal tables, plot and fit fixture](cooling/README.md).
+
+```sh
+(
+set -e
+export CARGO_INCREMENTAL=0
+cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir ../tools/circuit-lab/target --target "$HOST" --release -- --nocapture --test-threads=1 >"$T/usbtest" 2>&1
+cd segmented
+rustc --edition 2021 -O closed.rs -o "$T/closed"
+"$T/closed" "$T/usbtest"
+rustc --edition 2021 -O --test closed.rs -o "$T/thermal-tests"
+"$T/thermal-tests"
+rustc --edition 2021 cooling/layout.rs -o "$T/layout"
+"$T/layout"
+rustc --edition 2021 cooling/plot.rs -o "$T/plot"
+"$T/plot"
+"$KICAD_CLI" pcb render --side bottom --width 1400 --height 560 --quality high --background opaque --zoom 1.85 -o cooling/carrier.png seed/seed.kicad_pcb
+)
+```
+
+The geometry guard checks the current KiCad text representation. Recheck seats, drills, nodes and datums if the PCB is reserialized. The copper edit changes the carrier layout only. Compare all seven exported netlists against the ones used in the ARM trials when reusing those captures. The thermal model uses the largest recorded 48-frame speaker power as a sustained load and retains the full haptic and accessory reserves.
