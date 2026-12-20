@@ -1030,14 +1030,15 @@
 <rect x="-126.1" y="33.9" width="18.1" height="52.5" rx="1" fill="#15374d"/>
 <circle cx="159" cy="60" r="25" fill="#00786d"/><circle cx="159" cy="60" r="14" fill="#045650"/>
 <rect x="91" y="45" width="26" height="34" rx="1" fill="#b8551e"/>
-<rect x="70" y="32" width="24" height="5" rx="1" fill="#b8551e"/>
-<rect x="11" y="37.37415097208581" width="63" height="49.611344127262434" rx="1" fill="#b8551e"/>
+<rect x="67.5" y="43" width="22.5" height="12" rx="1" fill="#b8551e"/>
+<rect x="14" y="49" width="53.5" height="34.4" rx="1" fill="#b8551e"/>
+<rect x="11" y="47.5" width="62" height="38" rx="1" fill="none" stroke="#b8551e" stroke-dasharray="2 1" stroke-width=".6"/>
 <text x="-117" y="-57" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Seed3</text>
 <text x="-59" y="-43" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Carrier</text>
 <text x="-60" y="-56" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">25 wires</text>
 <text x="104" y="-61" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">5 V</text>
-<text x="42" y="-62" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">PKCELL • 23°</text>
-<text x="42" y="-53" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">63 × 50.5 × 8</text>
+<text x="40.75" y="-67" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">22E • FLAT</text>
+<text x="40.75" y="-59" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">53.5 × 34.4 × 11</text>
 <text x="159" y="-58" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">J9</text>
 <text x="159" y="-76" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Ø50</text>
 <text x="-114" y="-26.5" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">1L</text>
@@ -1218,7 +1219,7 @@
 <circle cx="189.72572999999997" cy="-62.65966834536397" r="2.15" fill="#07675d"/>
 <circle cx="208.77572999999998" cy="-62.65966834536397" r="2.15" fill="#07675d"/>
 </g><text x="76" y="742" font-size="19">Green dots   100 Hall positions            White rings   62 seats            Amber   ribbon lanes            Purple   row haptics</text><text x="76" y="798" font-size="21">Above Seed3</text><text x="76" y="843" font-size="34" font-weight="bold" fill="#106a5e">1.59 mm</text>
-<text x="405" y="798" font-size="21">Above pack</text><text x="405" y="843" font-size="34" font-weight="bold" fill="#106a5e">1.75 mm</text>
+<text x="405" y="798" font-size="21">Above pack</text><text x="405" y="843" font-size="34" font-weight="bold" fill="#106a5e">6.33 mm</text>
 <text x="734" y="798" font-size="21">Below ribbon 4</text><text x="734" y="843" font-size="34" font-weight="bold" fill="#106a5e">1.60 mm</text>
 <text x="1063" y="798" font-size="21">Above motor 5L</text><text x="1063" y="843" font-size="34" font-weight="bold" fill="#106a5e">0.75 mm</text>
 </g></svg>

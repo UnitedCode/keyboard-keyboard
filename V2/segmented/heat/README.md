@@ -1,6 +1,6 @@
 # Heat in the original case envelope
 
-**Comparison baseline.** This page retains the earlier integrated 5 V supply and single actuator. Use the [AC307046 and ten-zone analysis](../battery/README.md) for the current input candidate.
+**Comparison baseline.** This page retains the earlier integrated 5 V supply and single actuator. Use the [flat Enepower 22E and ten-zone analysis](../battery/README.md) for the current input candidate.
 
 [Full load sweep](sweep.tsv) · [Six-hour step response](soak.tsv) · [Audio replays](replay.tsv) · [Lower shell](../case/README.md) · [Bench procedure](../bench.md#closed-case-qualification)
 

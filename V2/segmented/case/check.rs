@@ -11,12 +11,10 @@ const MID: f64 = 121.231855;
 const CENTER: f64 = 188.30427;
 // Grille datum, with assumed magnetic center. Z is independent of rim height.
 const SPK: P = [159., 60., 13.];
-const BAY: P = [11., 40.5, 3.1]; // front lower corner
-const TILT: f64 = 23_f64.to_radians();
-// Vertical height from the reference floor to the tilted pack's lower face.
-fn support_top(y: f64) -> f64 {
-    BAY[2] + (y - BAY[1]) * TILT.tan()
-}
+#[path = "../battery/envelope.rs"]
+mod envelope;
+use envelope::{PACK, PAD};
+const BAY: P = [14., 49., PAD[2]];
 const MOTORS: [P; 5] = [
     [0.5, 22., 6.],
     [-28., 1., 2.],
@@ -24,7 +22,6 @@ const MOTORS: [P; 5] = [
     [-9., -44., -1.5],
     [0.5, -62., -1.25],
 ];
-const DEPTH: f64 = 8.;
 const NAMES: [&str; 10] = ["1L", "1R", "2L", "2R", "3L", "3R", "4L", "4R", "5L", "5R"];
 const ORIGINAL: [P; 10] = [
     [-114., 22., 6.],
@@ -128,16 +125,6 @@ impl Part {
             return None;
         }
         match label {
-            "pack" => {
-                // Intersect a vertical line with both pairs of sloping planes.
-                let (s, c) = TILT.sin_cos();
-                let t = y - BAY[1];
-                Some((
-                    z + (t * s / c).max(-t * c / s),
-                    z + ((DEPTH + t * s) / c).min((50.5 - t * c) / s),
-                ))
-            }
-            "cradle" => Some((z, support_top(y))),
             "speaker" | "cylinder" => {
                 let r = (x - a - 25.).hypot(y - b - 25.);
                 // SparkFun gives OD, depth and base diameter only. Trial 2 mm
@@ -154,15 +141,10 @@ impl Part {
     }
 }
 fn parts(pairs: [P; 10]) -> Vec<Part> {
-    let (s, c) = TILT.sin_cos();
     let mut p = vec![
-        Part("cradle", [32., 42., 0.], [40., 43., support_top(85.)]),
-        Part(
-            "pack",
-            [BAY[0], BAY[1] - DEPTH * s, BAY[2]],
-            [63., 50.5 * c + DEPTH * s, 50.5 * s + DEPTH * c],
-        ),
-        Part("lead", [70., 32., 2.], [24., 5., 6.]),
+        Part("pad", [11., 47.5, 0.], PAD),
+        Part("pack", BAY, PACK),
+        Part("lead", [67.5, 43., 2.], [22.5, 12., 9.]),
         Part("boost", [91., 45., 1.], [26., 34., 9.]),
         Part(
             "speaker",
@@ -187,7 +169,7 @@ fn inspect(base: &Base, parts: &[Part], dy: f64, dz: f64) -> Gaps {
     for &part @ Part(k, [x, y, _], [w, d, _]) in parts {
         for i in 0..=(w * SCALE).ceil() as i32 {
             for j in 0..=(d * SCALE).ceil() as i32 {
-                let a = x + i as f64 / SCALE;
+                let a = (x + i as f64 / SCALE).min(x + w);
                 let b = (y + j as f64 / SCALE).min(y + d);
                 let Some((z, top)) = part.range(a, b) else {
                     continue;
@@ -304,6 +286,56 @@ fn triangles(dir: &str) -> Vec<P> {
     }
     t
 }
+// Keep the speaker and electronics in place. Compare the previous pack laid
+// flat against the 22E at nominal and expanded dimensions on a level pad.
+fn flat_fit(base: &Base, parts: &[Part]) {
+    let mut log=String::from("trial\tx\ty\tlength\twidth\theight\tpad_mm\tpad_to_shell_mm\tmin_upper_mm\tnearest_xy_mm\n");
+    let pack = *parts.iter().find(|p| p.0 == "pack").unwrap();
+    for (name, Part(_, p, d)) in [
+        ("22E", pack),
+        (
+            "22E_plus_1mm_each_side_and_top",
+            Part(
+                "pack",
+                [BAY[0] - 1., BAY[1] - 1., BAY[2]],
+                [PACK[0] + 2., PACK[1] + 2., PACK[2] + 1.],
+            ),
+        ),
+        (
+            "AC307046_flat_control",
+            Part("pack", [11., 36.5, 1.], [63., 50.5, 8.]),
+        ),
+    ] {
+        let [x, y, z] = p;
+        let [w, h, t] = d;
+        let mut overhead = f64::INFINITY;
+        let mut floor = f64::INFINITY;
+        // Include the pad as occupied volume. The lead starts on the pack edge.
+        for dy in [-0.5, 0., 0.5] {
+            let study = inspect(base, &[Part("stack", [x, y, 0.], [w, h, z + t])], dy, -0.5);
+            overhead = overhead.min(study.0["above/stack"].0);
+            floor = floor.min(study.0["base/stack"].0);
+        }
+        let adjacent = parts
+            .iter()
+            .filter(|q| !matches!(q.0, "lead" | "pack" | "pad"))
+            .map(|&Part(_, [a, b, _], [u, v, _])| {
+                (x - a - u).max(a - x - w).max(y - b - v).max(b - y - h)
+            })
+            .fold(f64::INFINITY, f64::min);
+        writeln!(
+            log,
+            "{name}\t{x}\t{y}\t{w}\t{h}\t{t}\t{z}\t{floor:.3}\t{overhead:.3}\t{adjacent:.3}"
+        )
+        .unwrap();
+        if name.starts_with("22E") {
+            assert!(floor >= 0. && overhead > 0. && adjacent > 0., "{log}");
+        } else {
+            assert!(floor < 0., "{log}");
+        }
+    }
+    fs::write("case/flat.tsv", log).unwrap();
+}
 fn assemble(dir: String, t: Vec<P>, base: Base) {
     for x in [-129., -105.] {
         assert!((base.z(x, 80.33) - 10.).abs() < 0.06);
@@ -311,13 +343,7 @@ fn assemble(dir: String, t: Vec<P>, base: Base) {
     let pairs = placement::search(&base);
     module(&dir, &t);
     let parts = parts(pairs);
-    // Only the inside of the lower face may touch the proposed wedge.
-    let pack = parts.iter().find(|p| p.0 == "pack").unwrap();
-    for x in [32., 72.] {
-        for y in [42., 85.] {
-            assert!((pack.range(x, y).unwrap().0 - support_top(y)).abs() < 1e-9);
-        }
-    }
+    flat_fit(&base, &parts);
     grille::verify(&base, &parts);
     let g = inspect(&base, &parts, 0., 0.);
     qualify(&base, &parts, &g, pairs);
@@ -559,21 +585,7 @@ fn scene(dir: &str, tri: &[P], parts: &[Part]) {
         }
         let v = |i: usize| {
             let bit = |j: usize| ((i >> j) & 1) as f64;
-            if label == "cradle" {
-                let y = p[1] + d[1] * bit(1);
-                [p[0] + d[0] * bit(0), y, support_top(y) * bit(2)]
-            } else if label == "pack" {
-                let (s, c) = TILT.sin_cos();
-                let u = bit(1) * 50.5;
-                let h = bit(2) * DEPTH;
-                [
-                    BAY[0] + bit(0) * 63.,
-                    BAY[1] + u * c - h * s,
-                    BAY[2] + u * s + h * c,
-                ]
-            } else {
-                std::array::from_fn(|j| p[j] + d[j] * bit(j))
-            }
+            std::array::from_fn(|j| p[j] + d[j] * bit(j))
         };
         let pts = [
             0, 2, 3, 0, 3, 1, 4, 5, 7, 4, 7, 6, 0, 1, 5, 0, 5, 4, 2, 6, 7, 2, 7, 3, 0, 4, 6, 0, 6,
@@ -654,7 +666,10 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
     for &Part(k, [x, y, _], [w, h, _]) in parts.iter().rev() {
         let color = match k {
             "carrier" | "tab" => "#246886",
-            "cradle" => continue,
+            "pad" => {
+                writeln!(s,r##"<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1" fill="none" stroke="#b8551e" stroke-dasharray="2 1" stroke-width=".6"/>"##).unwrap();
+                continue;
+            }
             "pack" | "lead" | "boost" => "#b8551e",
             "speaker" => {
                 writeln!(s,r##"<circle cx="{}" cy="{}" r="25" fill="#00786d"/><circle cx="{}" cy="{}" r="14" fill="#045650"/>"##,SPK[0],SPK[1],SPK[0],SPK[1]).unwrap();
@@ -674,8 +689,8 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
         ("Carrier", -59., 45.),
         ("25 wires", -60., 58.),
         ("5 V", 104., 63.),
-        ("PKCELL • 23°", 42., 64.),
-        ("63 × 50.5 × 8", 42., 55.),
+        ("22E • FLAT", 40.75, 69.),
+        ("53.5 × 34.4 × 11", 40.75, 61.),
         ("J9", SPK[0], SPK[1]),
         ("Ø50", SPK[0], SPK[1] + 18.),
     ]

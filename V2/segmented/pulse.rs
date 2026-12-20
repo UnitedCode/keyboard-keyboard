@@ -33,10 +33,12 @@ fn performance(file: &str) -> Vec<Edge> {
     events
 }
 pub fn run(stimulus: &str, audio: f64) {
+    let mut corners=String::from("pattern\tPH_V\tboost_V\teta\tpack_DC_ohm\tPH_A\tguard_margin_mA\tmin_OCV_V\tmean_W\tair_C\tpack_C\tIC_C\tload_gate\n");
+    let mut qualified_trials = 0;
     let mut study = String::from(
-        "pattern\taudio_W\tskin_to_floor_K_per_W\tXH_peak_A\tmean_W\tair_C\tpack_C\tIC_C\tgate\n",
+        "pattern\taudio_W\tskin_to_floor_K_per_W\tPH_peak_A\tmean_W\tair_C\tpack_C\tIC_C\tgate\n",
     );
-    let mut table=String::from("pattern\tkit\twidth_ms\tperiod_ms\tpeak_active\tmean_active\thottest_duty\tpeak_XH_A\tJ8_V\tmean_W\tair_C\tcell_C\thottest_LRA_C\tpeak_IC_C\tgate\n");
+    let mut table=String::from("pattern\tkit\twidth_ms\tperiod_ms\tpeak_active\tmean_active\thottest_duty\tpeak_PH_A\tJ8_V\tmean_W\tair_C\tcell_C\thottest_LRA_C\tpeak_IC_C\tgate\n");
     let arm = performance("arm.txt");
     timing(&arm);
     // Matched five-motor comparison. Collapse each row's two sides into
@@ -67,10 +69,32 @@ pub fn run(stimulus: &str, audio: f64) {
         let logic = LOGIC_A * channels as f64 / 10.;
         for width in [10, 15, 20, 30, 50, 80] {
             let pulses = cycle(&events, period * 1_000_000, width);
-            for kit in [Kit::Stock, Kit::Weak, Kit::Blocked, Kit::Suspended] {
-                let feed = supply(4.8);
+            let mut trials = vec![];
+            if stimulus == "design" && width == 15 && matches!(name, "arm_chords" | "lockout_limit")
+            {
+                for out in [4.8, 5., 5.2] {
+                    for eta in [0.85, 0.88, ETA, 0.95] {
+                        for r in [0.1, CORE_R, 0.15, 0.2] {
+                            for voltage in [3.7, FLOOR_V] {
+                                trials.push((Kit::Weak, out, eta, r, voltage, true));
+                            }
+                        }
+                    }
+                }
+            }
+            for kit in [
+                Kit::Stock,
+                Kit::Weak,
+                Kit::PadOnly,
+                Kit::Blocked,
+                Kit::Suspended,
+            ] {
+                trials.push((kit, 4.8, ETA, CORE_R, FLOOR_V, false));
+            }
+            for (kit, out, eta, r, voltage, sweep) in trials {
+                let feed = supply(out);
                 let rail = feed.solve(branch(audio, logic), 1.65);
-                let p = rail.pack * 4.8;
+                let p = rail.pack * out;
                 let mut w = budget(feed, audio, logic, 0.05, power::BANK, 1.);
                 let mut duties = [0.; 10];
                 let mut maximum = 0;
@@ -88,20 +112,20 @@ pub fn run(stimulus: &str, audio: f64) {
                     }
                     let n = mask.count_ones() as usize;
                     let direct = ACTIVE_W * n as f64 + IDLE_W * (channels - n) as f64;
-                    let i = input(3.5, p / ETA + direct);
-                    if channels == 10 {
+                    let i = input(voltage, p / eta + direct);
+                    if channels == 10 && eta == ETA && voltage == FLOOR_V {
                         assert!((i - concurrent(p, n)).abs() < 1e-9);
                     }
                     let motor = 1.2 * 0.080 * n as f64;
                     maximum = maximum.max(n);
                     ipeak = ipeak.max(i);
-                    mean += weight * (3.5 + CORE_R * i) * i;
-                    w[CELL] += weight * CORE_R * i * i;
+                    mean += weight * (voltage + r * i) * i;
+                    w[CELL] += weight * r * i * i;
                     guard += weight * INPUT_R * i * i;
                     w[LRA] += weight * motor;
                     w[DECK] += weight * (direct - motor);
                 }
-                let q = p * (1. / ETA - 1.) + guard;
+                let q = p * (1. / eta - 1.) + guard;
                 let mut m = Model::build(kit, true);
                 if channels == 10 {
                     m.link(LRA, KEYS, 125. / 5.);
@@ -121,8 +145,11 @@ pub fn run(stimulus: &str, audio: f64) {
                     let ok = passes(t)
                         && ic < 85.
                         && rail.vin >= 4.25
-                        && rail.j8 >= 5.
-                        && ipeak < LIMIT * 0.9;
+                        && (5.0..=5.25).contains(&rail.j8)
+                        && rail.pack <= 1.25
+                        && rail.output <= 0.8
+                        && voltage + ipeak * r < 4.2
+                        && ipeak < GUARD_MIN;
                     (t, ic, ok)
                 };
                 if kit == Kit::Suspended
@@ -130,7 +157,7 @@ pub fn run(stimulus: &str, audio: f64) {
                     && matches!(name, "arm_chords" | "lockout_limit")
                 {
                     let mut previous = 0.;
-                    for resistance in [10., 15., 20., 25., 35., 50., 80., f64::INFINITY] {
+                    for resistance in [5., 10., 15., 20., 25., 35., 50., 80., f64::INFINITY] {
                         let mut cradle = Model {
                             g: m.g,
                             outside: m.outside,
@@ -139,7 +166,7 @@ pub fn run(stimulus: &str, audio: f64) {
                         let (t, ic, ok) = assess(&cradle);
                         assert!(t[CELL] > previous);
                         previous = t[CELL];
-                        if resistance == 15. {
+                        if resistance == 10. {
                             assert!(ok);
                         }
                         if resistance.is_infinite() {
@@ -149,7 +176,24 @@ pub fn run(stimulus: &str, audio: f64) {
                     }
                 }
                 let (t, ic, ok) = assess(&m);
-                if width == 15 && matches!(kit, Kit::Stock | Kit::Weak) && name != "lockout_limit" {
+                if sweep {
+                    writeln!(corners,"{name}\t{voltage}\t{out}\t{eta}\t{r}\t{ipeak:.4}\t{:.1}\t{:.3}\t{mean:.3}\t{:.2}\t{:.2}\t{ic:.2}\t{}",(GUARD_MIN-ipeak)*1000.,voltage+ipeak*r,t[AIR],t[CELL],if ok{"pass"}else{"hold"}).unwrap();
+                    // Lower voltage trials deliberately ignore the early cutoff.
+                    if voltage == FLOOR_V && r <= CORE_R {
+                        assert!(ok, "{name} {out} {eta} {r}");
+                        qualified_trials += 1;
+                    }
+                    if name == "lockout_limit"
+                        && voltage == FLOOR_V
+                        && eta == ETA
+                        && out == 4.8
+                        && r >= 0.15
+                    {
+                        assert!(!ok && t[CELL] > 55.);
+                    }
+                    continue;
+                }
+                if width == 15 && matches!(kit, Kit::Stock | Kit::Weak) {
                     assert!(ok, "{name}");
                 }
                 if name == "lockout_limit" && width >= 24 && kit == Kit::Weak {
@@ -161,6 +205,8 @@ pub fn run(stimulus: &str, audio: f64) {
     }
     fs::write(format!("battery/cradle-{stimulus}.tsv"), study).unwrap();
     if stimulus == "design" {
+        assert_eq!(qualified_trials, 48);
+        fs::write("battery/flat-corners.tsv", corners).unwrap();
         fs::write("battery/pulses.tsv", table).unwrap();
     }
 }

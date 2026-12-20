@@ -101,14 +101,19 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         (
             "harness",
             "power harness",
-            "XH to guard and boost, PH at J32 1 positive, independent actuator feed",
+            "22E PHR-3 mate to guard with NTC sense, PH at J32 1 positive, separate actuator feed",
         ),
         ("harness", "J33 to J8", "PH to soldered pair, 1 positive"),
         ("harness", "J9 to speaker", "PH, 8 ohm floating load"),
         (
             "accessory",
             "protected battery",
-            "PKCELL AC307046 20230717 XHR-2P 2.5 A RFQ HOLD",
+            "Enepower LIPB-103450-1S1P-22E RL802 PHR-3 10k NTC RFQ HOLD",
+        ),
+        (
+            "hardware",
+            "flat thermal interface",
+            "62 x 38 x 1.5 mm insulated spreader assembly, validate <=10 K/W",
         ),
         ("accessory", "OLED", "SSD1306 128x64 3.3 V I2C 0x3C"),
         (

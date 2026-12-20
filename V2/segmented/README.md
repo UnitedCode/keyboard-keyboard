@@ -1,6 +1,6 @@
 # Keyboard Keyboard V2 · segmented instrument
 
-**[SparkFun COM-09151 fit](case/README.md#occupied-space)** · The deck drives one 8 Ω speaker directly at J9. The revised battery position clears the factory grille. Confirm basket and clip clearance, Hall pickup and the [tilted battery support’s heat path](battery/README.md#tilted-cradle) before fabrication.
+**[SparkFun COM-09151 fit](case/README.md#occupied-space)** · The deck drives one 8 Ω speaker directly at J9. The revised battery position clears the factory grille. Confirm basket and clip clearance, Hall pickup and the [flat battery thermal interface](battery/README.md#flat-thermal-interface) before fabrication.
 
 **[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). Prototype a single row before populating all ten haptic channels.
 
@@ -12,7 +12,7 @@
 
 ![Rear edge of the control deck with two banks of five drivers](controller/drivers.png)
 
-**[Battery and paired row haptics](battery/README.md)** · [Placement](case/plan.svg) · [Trigger timing](battery/timing.svg) · [Pulsed load results](battery/pulses.tsv). Each musical key selects the closer motor on its row. With repeated chords, 15 ms drive windows, 100 mW audio, 40 °C ambient and weak cooling, the model predicts 50.7 °C at the pack with a 15 K/W support path and 56.9 °C if that path is lost. The protected PKCELL AC307046 and ten motor envelopes clear the sampled lower shell. The lid, mounts, driver operation, harness, actual thermal paths, protection, Hall pickup and feel still require physical verification. Hold fabrication.
+**[Battery and paired row haptics](battery/README.md)** · [Placement](case/plan.svg) · [Trigger timing](battery/timing.svg) · [Pulsed load results](battery/pulses.tsv). Each musical key selects the closer motor on its row. With repeated chords, 15 ms drive windows, 100 mW audio, 40 °C ambient and weak cooling, the model predicts 50.7 °C at the pack with a 10 K/W path to the floor and 60.4 °C if that path is lost. The flat Enepower LIPB-103450-1S1P-22E and ten motor envelopes clear the sampled lower shell. The lid, mounts, driver operation, harness, actual thermal paths, protection, Hall pickup and feel still require physical verification. Hold fabrication.
 
 The [separately regulated deck supply](power.md) raised the minimum modeled voltage from **4.806 V to 5.134 V** during the same standalone performance. The ten-zone model includes both logic banks on the deck and powers the motors separately from the guarded branch. [Playback plot](replay.svg) · [Power qualification before fabrication](bench.md#supply-checks)
 

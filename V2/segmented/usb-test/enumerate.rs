@@ -331,7 +331,7 @@ fn concurrent_inputs_under_load() {
     assert_eq!(stream.next(), None);
     assert!(sounded >= 85);
     assert_eq!(block, [0; 128]);
-    let mut peak_xh = 0_f64;
+    let mut peak_ph = 0_f64;
     let pulses = pack::events(include_str!("../arm.txt"));
     let mut max_active = 0;
     for (i, window) in speaker::speaker(output.into_iter()).chunks(48).enumerate() {
@@ -348,7 +348,7 @@ fn concurrent_inputs_under_load() {
             1.65,
         );
         assert!(row_supply.j8 >= 5. && row_supply.vin >= 4.25);
-        peak_xh = peak_xh.max(pack::concurrent(4.8 * row_supply.pack, count));
+        peak_ph = peak_ph.max(pack::concurrent(4.8 * row_supply.pack, count));
         let rail = feed.solve(power::stress_branch(watts, true, true), 1.65);
         assert!(rail.vin >= 4.25 && rail.pack <= 1.25 && rail.output <= 0.8);
         hottest = hottest.max(watts);
@@ -356,7 +356,7 @@ fn concurrent_inputs_under_load() {
     }
     assert!(hottest > 0.005 && hottest <= 0.10 && worst >= 5.);
     assert_eq!(max_active, 10);
-    println!("USB + DIN + AUX + {panel} panel notes, zone replay and accessory, {hottest:.5} W peak, {worst:.4} V minimum J8 control, AC307046 timed ten-zone peak {peak_xh:.4} A");
+    println!("USB + DIN + AUX + {panel} panel notes, zone replay and accessory, {hottest:.5} W peak, {worst:.4} V minimum J8 control, LIPB-103450-1S1P-22E timed ten-zone peak {peak_ph:.4} A");
 }
 #[path = "../speaker.rs"]
 mod speaker;

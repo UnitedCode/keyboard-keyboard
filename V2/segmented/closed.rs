@@ -25,10 +25,13 @@ const NAMES: &str =
 const MASS: State = [
     3., 530., 230., 140., 110., 4., 19., 0.08, 0.12, 4., 85., 15., 12., 52.,
 ];
+#[path = "battery/envelope.rs"]
+mod envelope;
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Kit {
     Stock,
     Weak,
+    PadOnly,
     Suspended,
     Blocked,
     HotCore,
@@ -58,11 +61,8 @@ impl Model {
     }
     fn build(kit: Kit, discrete: bool) -> Self {
         let mut m = Self::default();
-        let scale = if matches!(kit, Kit::Weak | Kit::Suspended) {
-            0.75
-        } else {
-            1.
-        };
+        let weak = matches!(kit, Kit::Weak | Kit::Suspended | Kit::PadOnly);
+        let scale = if weak { 0.75 } else { 1. };
         let base = 0.447 * 0.17;
         let top = base + 2. * (0.447 + 0.17) * 0.026;
         let abs = if kit == Kit::PoorShell {
@@ -73,14 +73,17 @@ impl Model {
         let bottom = if kit == Kit::Blocked { 1. } else { 7. * scale };
         m.reject(TOP, top / (abs + 1. / (9. * scale)));
         let floor = 0.008 / (if kit == Kit::PoorShell { 0.14 } else { 0.18 });
-        let patch = if discrete {
-            0.063 * 0.0505
+        let [w, d, _] = if !discrete {
+            [105., 50., 0.]
+        } else if kit == Kit::PadOnly {
+            envelope::PACK
         } else {
-            0.105 * 0.050
+            envelope::PAD
         };
+        let patch = w * d * 1e-6;
         m.reject(BASE, (base - patch) / (floor + 1. / bottom));
         m.reject(PATCH, patch / (floor + 1. / bottom));
-        let perimeter = if discrete { 0.227 } else { 0.31 };
+        let perimeter = 2. * (w + d) * 1e-3;
         m.link(PATCH, BASE, 0.025 / (0.18 * 0.008 * perimeter));
         m.link(TOP, AIR, 1. / (3. * top));
         m.link(BASE, AIR, 1. / (2.5 * (base - patch)));
@@ -92,15 +95,30 @@ impl Model {
         // Thin enclosed module on insulating cradle, no clamping force or external heat sink.
         // 0.005 m² face. Require the tested housing-to-floor path to meet this budget.
         m.link(CELL, SKIN, if kit == Kit::HotCore { 6. } else { 3. });
-        let ratio = if discrete { patch / 0.00525 } else { 1. };
+        // Only the footprint on the floor grows with the spreader.
+        let ratio = if discrete {
+            envelope::PACK[0] * envelope::PACK[1] / 5250.
+        } else {
+            1.
+        };
         m.link(SKIN, AIR, 1. / (3. * 0.006 * ratio));
         m.link(SKIN, KEYS, 1. / (4. * 0.005 * ratio));
-        // The tilted cradle can lose the entire assumed direct floor path.
+        // Screen failed contact separately from the flat pack on a dielectric pad.
         if kit != Kit::Suspended {
             m.link(
                 SKIN,
                 PATCH,
-                (if kit == Kit::Weak { 12. } else { 8. }) / ratio,
+                if discrete {
+                    if weak {
+                        10.
+                    } else {
+                        5.
+                    }
+                } else if kit == Kit::Weak {
+                    12.
+                } else {
+                    8.
+                },
             );
         }
         m.link(MCU, AIR, 45.);

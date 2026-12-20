@@ -97,7 +97,7 @@ rustc --edition 2021 -O --test closed.rs -o "$T/thermal-tests"
 
 ## Case geometry
 
-The normal geometry pass writes the [speaker placement trials](case/grille.tsv) and [radial depth limits](case/basket.tsv). The tapered basket must clear at the nominal grille, the former battery must overlap and the full-depth cylinder must fail. Keep the four photo corner failures visible. The thermal command also writes the [USB](battery/cradle-usb_din_aux.tsv) and [100 mW](battery/cradle-design.tsv) cradle sweeps. These check rising pack temperature with increasing resistance, a passing 15 K/W trial and a failing suspended control.
+The normal geometry pass writes the [speaker placement trials](case/grille.tsv) and [radial depth limits](case/basket.tsv). The tapered basket must clear at the nominal grille, the former battery must overlap and the full-depth cylinder must fail. Keep the four photo corner failures visible. The thermal command also writes the [USB](battery/cradle-usb_din_aux.tsv) and [100 mW](battery/cradle-design.tsv) cradle sweeps. The [flat pack comparison](case/flat.tsv) tests the 22E, an expanded envelope and the old pack laid flat. The [sensitivity sweep](battery/flat-corners.tsv) checks the low-voltage tradeoff and requires all 48 full-load trials at 3.80 V with 100 or 120 mΩ to pass. Check the 10 K/W floor path and failed contact control. Treat the lower-voltage rows as hypothetical loads with cutoff bypassed in simulation only.
 
 When moving actuators or changing keys, run this step before rebuilding the ARM image. The case check regenerates case/routes.tsv and firmware/src/zones.rs. Rerun both ARM trials and the thermal tests afterward.
 

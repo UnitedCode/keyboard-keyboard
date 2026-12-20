@@ -26,7 +26,8 @@ For each line please include manufacturer, exact part and revision, packing, MOQ
 | KGM32LR51E476MU | 3 | 105 | C37, 47 µF 25 V 1210 |
 | JST B2B-PH-SM4-TB | 6 | 210 | Carrier J32 and J33, include mating harnesses |
 | 128 × 64 SSD1306 display | 3 | 105 | 3.3 V I²C, 0x3C |
-| PKCELL LP785060 AC307046 | 3 | 105 | 20230717 protected assembly only, XHR-2P, 2.5 A continuous. Supply drawings, discharge and temperature data, swelling clearance and charger details. |
+| [Enepower LIPB-103450-1S1P-22E](https://www.master-instruments.com.au/products/63858/LIPB-103450-1S1P-22E.html) | 3 | 105 | Confirm RL802 stock 88003-061, nominal voltage, 53.5 × 34.4 × 11 mm and tolerances, 2.5 A PCM, 50 mm 24 AWG JST PHR-3 with 10 kΩ NTC, approval documents and external charger. Supply total pack DC resistance over life and temperature. Target ≤120 mΩ. |
+| Flat insulated heat spreader | 3 | 105 | 62 × 38 × 1.5 mm complete stack. Qualify ≤10 K/W skin to case without clamping. |
 | Pololu U3V40F5 #4012 and input guard | 3 each | 105 each | Separate quote for the [guard and thermal fixture](../battery/README.md). |
 | DRV2605LDGSR and VG0825001U | 30 each | 1050 each | Ten channels per unit. Include lead and adhesive dimensions, static field and peak field change at 10 mm during start, rated drive and braking on all three axes. |
 | TCA9548APWR and 74HC238PW | 6 each | 210 each | Two banks on the deck |
@@ -64,6 +65,6 @@ Quote 3 and 105 low-profile, clamped looms. Solder 25 wires directly from J31 to
 
 Quote 3 and 105 of each assembly. Include conductor size, contact resistance, strain relief and keyed plug drawings. Test polarity, continuity, and isolation on each unit. Final lengths depend on the shell trial.
 
-- Quote the [protected harness](../battery/README.md#wiring-proposal) with a fuse and switch ahead of both branches, ≤80 mΩ loop through the guard and ≤85 mΩ boost-to-J32 loop including contacts. Verify polarity, loop resistance and loom lengths on the revised fixture with the power assembly at X 91–117 mm and J32 at the left of the battery.
+- Quote the [protected harness](../battery/README.md#wiring-proposal) with a keyed three-contact PH mate, thermistor sense, fuse and switch ahead of both branches, ≤80 mΩ loop through the guard and ≤85 mΩ boost-to-J32 loop including contacts. Verify polarity, loop resistance and loom lengths on the revised fixture with the power assembly at X 91–117 mm and J32 at the left of the battery.
 - From J33 to J8, use JST PH to solder tails. Target at most 40 mΩ round trip. J33 moved 10 mm right. Keep complete loop inductance below 300 nH. Label the two PH plugs separately for input and output. Pin 1 is positive on J32, J33 and J8.
 - From J9 to one SparkFun COM-09151 (8 Ω, 0.5 W) per unit, use a separate floating twisted pair with JST PH at the board. Pin 1 is OUT− and pin 2 is OUT+. Keep this plug physically segregated from all power leads. No amplifier breakout. Obtain the basket and terminal drawing, polarity mark and magnetic leakage data before lot approval.

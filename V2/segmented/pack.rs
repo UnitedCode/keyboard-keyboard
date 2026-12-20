@@ -4,7 +4,13 @@ pub const IDLE_W: f64 = 0.003;
 pub const LOGIC_A: f64 = 0.020;
 pub const INPUT_R: f64 = 0.080;
 pub const ETA: f64 = 0.90;
-pub const LIMIT: f64 = 2.2;
+// Enepower LIPB-103450-1S1P-22E with 24 AWG JST PH.
+// Allow 10% eFuse error plus a further percentage point for programming.
+pub const FLOOR_V: f64 = 3.80;
+pub const LIMIT: f64 = 1.78;
+pub const GUARD_MIN: f64 = LIMIT * 0.89;
+pub const GUARD_MAX: f64 = LIMIT * 1.11;
+const _: () = assert!(GUARD_MAX < 2.0 && GUARD_MIN > 1.5);
 pub fn input(v: f64, p: f64) -> f64 {
     let d = v * v - 4. * INPUT_R * p;
     assert!(d > 0.);
@@ -15,10 +21,10 @@ pub fn input(v: f64, p: f64) -> f64 {
 pub fn concurrent(deck_w: f64, active: usize) -> f64 {
     assert!(active <= 10);
     let i = input(
-        3.5,
+        FLOOR_V,
         deck_w / ETA + ACTIVE_W * active as f64 + IDLE_W * (10 - active) as f64,
     );
-    assert!(i < 0.9 * LIMIT);
+    assert!(i < GUARD_MIN);
     i
 }
 

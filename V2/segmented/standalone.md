@@ -26,10 +26,10 @@ The [Rust synth](firmware/src/engine.rs) handles 12 simultaneous voices, velocit
 
 ## Battery and power
 
-Use the [protected AC307046, independent shutdown and regulated boost](battery/README.md). Verify with bench power and a dummy pack first. Disconnect for external charging. The cell must never connect directly to J32.
+Use the [protected Enepower LIPB-103450-1S1P-22E, independent shutdown and regulated boost](battery/README.md). Route the third PH contact to the guard’s thermistor input. Verify pin order on the delivered pack. Verify with bench power and a dummy pack first. Disconnect for external charging. The cell must never connect directly to J32.
 
 ```text
-AC307046 → fuse → switch → guard → boost → J32 → U31 ┬─ Seed3 VIN
+22E PH-3 → fuse → switch → guard → boost → J32 → U31 ┬─ Seed3 VIN
                                                   └─ U32 ─ J33 ─ J8 ┬─ analog / MIDI / amp
                                                                      └─ U4 ─ deck / strips / J3
 Guard output before boost → deck J40 → U40–49 → ten floating motor pairs
