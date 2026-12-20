@@ -373,6 +373,10 @@ fn soak() {
     fs::write("heat/soak.tsv", out).unwrap();
 }
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--rear") {
+        battery::rear::run();
+        return;
+    }
     guard_geometry();
     sweep();
     soak();

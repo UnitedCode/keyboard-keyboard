@@ -16,7 +16,7 @@ rustc --edition 2024 --test segmented/parts.rs -o "$T/frame-tests" && "$T/frame-
 rustc --edition 2024 segmented/fit.rs -o "$T/fit" && "$T/fit" "$T"
 ```
 
-On other platforms set KICAD_CLI and LIB to the equivalent local paths. Exports 1–5 are the key rows, 6 is the controller and 7 is the Seed3 carrier. Review library warnings in e1–7.json and d1–7.json before relying on the pad audit. The programs expect KiCad 9 field names and formatting. The KiCad sources are authoritative.
+On other platforms set KICAD_CLI and LIB to the equivalent local paths. Exports 1–5 are the key rows, 6 is the controller, 7 is the Seed3 carrier and 8 is the rear board. Review library warnings in e1–8.json and d1–8.json before relying on the pad audit. The programs expect KiCad 9 field names and formatting. The KiCad sources are authoritative.
 
 All five strips now come from this directory. The parts check also runs [frame.rs](frame.rs), verifies the M2 pattern and underside labels, and samples the interconnects. It emits the [underside map](mounts.svg), [cable metrics](ribbons.tsv) and [sampled paths](flex-paths.tsv). The fit check writes the [post locations](seats.tsv) from the six individual meshes and footprint centers. Inspect the full-size print against real hardware. This model omits posts below the seating face, thread engagement, cable spring forces and tool access.
 
@@ -90,6 +90,7 @@ cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir .
 cd segmented
 rustc --edition 2021 -O closed.rs -o "$T/closed"
 "$T/closed" "$T/usbtest"
+"$T/closed" --rear "$T/usbtest"
 rustc --edition 2021 -O --test closed.rs -o "$T/thermal-tests"
 "$T/thermal-tests"
 )

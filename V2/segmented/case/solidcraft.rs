@@ -7,10 +7,15 @@ mod battery;
 #[path = "../../analysis/stack.rs"]
 mod stack;
 fn boards(tmp: &Path, parts: &Path) {
-    let models = env::var("SEED3_MODELS").unwrap();
-    assert!(Path::new(&models)
-        .join("ES_Daisy_Seed3_Rev5.step")
-        .is_file());
+    let reuse_seed = env::args().any(|arg| arg == "--reuse-seed");
+    if reuse_seed {
+        assert!(parts.join("seed.step").is_file());
+    } else {
+        let models = env::var("SEED3_MODELS").unwrap();
+        assert!(Path::new(&models)
+            .join("ES_Daisy_Seed3_Rev5.step")
+            .is_file());
+    }
     let local = [
         ("../../", "switch-envelope", "../switch-envelope.wrl"),
         ("../../", "pot-envelope", "../pot-envelope.wrl"),
@@ -30,7 +35,11 @@ fn boards(tmp: &Path, parts: &Path) {
         "row-5",
         "controller",
         "seed",
+        "rear",
     ] {
+        if d == "seed" && reuse_seed {
+            continue;
+        }
         let mut pcb = fs::read_to_string(format!("{d}/{d}.kicad_pcb")).unwrap();
         for (prefix, name, _) in local {
             pcb = pcb.replace(
@@ -94,7 +103,7 @@ fn main() {
     let args: Vec<_> = env::args().collect();
     assert!(
         matches!(args.len(), 4 | 5),
-        "solidcraft shell.step scratch-directory delivery-directory [--reuse]"
+        "solidcraft shell.step scratch-directory delivery-directory [--reuse|--reuse-seed]"
     );
     let tmp = Path::new(&args[2]);
     assert!(tmp.is_absolute() && tmp.is_dir());
@@ -197,8 +206,9 @@ fn parts_list(parts: &Path) -> Vec<Part> {
     for (name, pos, size) in [
         ("22E-pack", [14., 49., 1.5], battery::PACK),
         ("Insulated-pad", [11., 47.5, 0.], battery::PAD),
-        ("Pack-lead-space", [67.5, 43., 2.], [22.5, 12., 9.]),
-        ("Boost-space", [91., 45., 1.], [26., 34., 9.]),
+        // The PH tail now turns in front of the PCB before rising to J61.
+        ("Pack-lead-space", [67.5, 43., 2.], [22.5, 9., 9.]),
+        ("S13V20F5-envelope", [96., 40., 2.], [12.1, 8.9, 5.6]),
         ("J31-harness-space", [-91., 52., 2.7], [61., 12., 4.]),
         ("J32-plug-space", [-39., 69., 2.7], [11., 11., 14.]),
         ("J33-plug-space", [-6., 69., 2.7], [11., 11., 14.]),
@@ -208,6 +218,11 @@ fn parts_list(parts: &Path) -> Vec<Part> {
     }
     save(parts, "COM-09151", vec![speaker()]);
     add("COM-09151", "COM-09151 grille", [159., 60., 0.5], 0., false);
+    add("rear", "Rear power and audio", [84., 103., 8.], 0., false);
+    save(parts, "DIN-180", din());
+    for (x, name) in [(-56., "MIDI IN"), (-20., "MIDI OUT")] {
+        add("DIN-180", name, [x, 104., 17.], -90., false);
+    }
     let mut motor = block([9., 9., 2.8]);
     for p in &mut motor.points {
         p[0] -= 4.5;
@@ -249,7 +264,7 @@ fn parts_list(parts: &Path) -> Vec<Part> {
         save(parts, &key, vec![cable(&path)]);
         add(&key, &key, path[0], 0., true);
     }
-    assert_eq!(list.len(), 33);
+    assert_eq!(list.len(), 36);
     list
 }
 fn assemble(case: &Path, dest: &Path, parts: &Path, tmp: &Path) {

@@ -1,0 +1,109 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -123,
+          86.5,
+          5.98
+        ],
+        "length": 12,
+        "width": 36,
+        "height": 7,
+        "body_name": "DataPlug"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          90,
+          104.1,
+          6.9
+        ],
+        "length": 12,
+        "width": 22,
+        "height": 7,
+        "body_name": "PowerPlug"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          162.3,
+          105,
+          12.1
+        ],
+        "axis": "Y",
+        "diameter": 11,
+        "height": 32,
+        "body_name": "Plug0"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          185.3,
+          105,
+          12.1
+        ],
+        "axis": "Y",
+        "diameter": 11,
+        "height": 32,
+        "body_name": "Plug1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -56,
+          105,
+          17
+        ],
+        "axis": "Y",
+        "diameter": 21,
+        "height": 32,
+        "body_name": "Plug2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -20,
+          105,
+          17
+        ],
+        "axis": "Y",
+        "diameter": 21,
+        "height": 32,
+        "body_name": "Plug3"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          111,
+          106.6,
+          7.25
+        ],
+        "length": 14,
+        "width": 16,
+        "height": 9,
+        "body_name": "SwitchAccess"
+      }
+    },
+    {
+      "command": "inspect.interference",
+      "params": {
+        "skip_within": "occurrence",
+        "budget_s": 225
+      }
+    }
+  ]
+}

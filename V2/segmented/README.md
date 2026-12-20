@@ -1,10 +1,12 @@
 # Keyboard Keyboard V2 · segmented instrument
 
+**[Rear I/O, battery charging and play](rear/README.md)** · [KiCad project](rear/rear.kicad_pro) · [SolidCraft assembly](case/solidcraft.md) · [Power and heat](rear/play.tsv) · [Plug transitions](rear/handoff.tsv). This eight-board revision supersedes the earlier battery harness, converter placement and deck jack population in the drawings below. Use the rear wiring table for the current build.
+
 **[SparkFun COM-09151 fit](case/README.md#occupied-space)** · The deck drives one 8 Ω speaker directly at J9. The revised battery position clears the factory grille. Confirm basket and clip clearance, Hall pickup and the [flat battery thermal interface](battery/README.md#flat-thermal-interface) before fabrication.
 
 **[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). Prototype a single row before populating all ten haptic channels.
 
-**Five flat key rows, a control deck and a [Seed3 daughterboard](seed/README.md).** The firmware generates its own sound. No computer, audio return or external synthesizer is required. [System map](wiring.svg) · [Hear the engine](listen.wav) · [Standalone wiring and limits](standalone.md). V1 is unchanged.
+**Five flat key rows, a control deck, a [Seed3 daughterboard](seed/README.md) and a [rear power and audio board](rear/README.md).** The firmware generates its own sound. No computer, audio return or external synthesizer is required. [System map](wiring.svg) · [Hear the engine](listen.wav) · [Standalone wiring and limits](standalone.md). V1 is unchanged.
 
 ![Seed3 carrier with rear USB-C and protected power](seed/seed.png)
 
@@ -22,7 +24,7 @@ The [separately regulated deck supply](power.md) raised the minimum modeled volt
 
 ![Six separate boards, exploded for visibility](six.png)
 
-**Engineering prototype. Hold fabrication.** Verify the physical stack, source current and hot-case margins below. The KiCad views show separated boards with extra space for visibility, simplified switches, and no harness. The six-board view omits the remote carrier. Use the 1:1 print for actual spacing.
+**Engineering prototype. Hold fabrication.** Verify the physical stack, source current and hot-case margins below. The KiCad views show separated boards with extra space for visibility, simplified switches, and no harness. The six-board view omits the remote carrier and rear PCB. Use the 1:1 print for actual spacing.
 
 | KiCad 9 project | Keys | Depth, mm | Tilt | Controller socket | Address table |
 |---|---:|---:|---:|---|---|
@@ -33,7 +35,7 @@ The [separately regulated deck supply](power.md) raised the minimum modeled volt
 | [Row 4](row-4/row-4.kicad_pro) | 20 | 19.20 | −8.746° | J24 | [Channels](row-4/channels.tsv) |
 | [Row 5](row-5/row-5.kicad_pro) | 19 | 28.900 | −13.076° | J25 | [Channels](row-5/channels.tsv) |
 
-Use all five strip projects in this directory. The historical two-row fixture has a different mount pattern. Open each project separately. References are local to each PCB. The [parts table](parts.tsv) lists all footprints including mounting holes and both possible module sites. Order one Seed3 for the instrument. Deck A1 is a harness landing only. J11 monitors the trigger. J40 takes guarded 1S and J41–50 go to the actuators. Keep the repository intact for shared symbols, models and firmware modules.
+Use all five strip projects in this directory. The historical two-row fixture has a different mount pattern. Open each project separately. References are local to each PCB. The [parts table](parts.tsv) lists all footprints including mounting holes and both possible module sites. Order one Seed3 for the instrument. Deck A1 is a harness landing only. J11 monitors the trigger. J40 takes RUN from rear J63 and J41–50 go to the actuators. Keep the repository intact for shared symbols, models and firmware modules.
 
 ![Rigid tangents, mounting holes and ribbon paths](assembly.svg)
 

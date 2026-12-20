@@ -1,4 +1,4 @@
-//! Run KiCad 9 from V2. Keep project-local references separate across the six core netlists and the optional carrier.
+//! Run KiCad 9 from V2. Keep project-local references separate across the six core netlists, carrier and rear board.
 use std::{env, fmt::Write, fs, path::Path, process::Command};
 fn cli(args: &[&str]) {
     let result = Command::new(env::var_os("KICAD_CLI").unwrap_or_else(|| "kicad-cli".into()))
@@ -17,9 +17,11 @@ fn main() {
     let mut report = String::from(
         "board\terc_errors\tdrc_errors\topen\tparity\tsymbol_warnings\tfootprint_warnings\n",
     );
-    for i in 1..=7 {
+    for i in 1..=8 {
         let root = "segmented";
-        let d = if i == 7 {
+        let d = if i == 8 {
+            "rear".to_string()
+        } else if i == 7 {
             "seed".to_string()
         } else if i == 6 {
             "controller".to_string()

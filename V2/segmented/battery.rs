@@ -9,6 +9,7 @@ const CORE_R: f64 = 0.120;
 const DIRECT_W: f64 = 5. * ACTIVE_W;
 #[path = "pulse.rs"]
 mod pulse;
+pub use pulse::rear;
 fn supply(out: f64) -> power::Feed {
     power::Feed {
         supply: out,

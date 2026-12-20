@@ -244,6 +244,45 @@ pub fn block([x, y, z]: P) -> Solid {
             .to_vec(),
     )
 }
+/// Panel DIN keepout, in a frame with +Z pointing out of the enclosure.
+/// The rear cylinder includes the solder tabs. The flange and rim are
+/// separate solids in one placement. Verify the actual purchased socket.
+pub fn din() -> Vec<Solid> {
+    let mut barrel = loft(
+        [-22., -1.5]
+            .map(|z| {
+                (0..48)
+                    .map(|i| {
+                        let (s, c) = (i as f64 * std::f64::consts::TAU / 48.).sin_cos();
+                        [9. * c, 9. * s, z]
+                    })
+                    .collect()
+            })
+            .to_vec(),
+    );
+    barrel.tint = Some([0.08, 0.09, 0.11]);
+    let mut flange = block([32., 20., 1.5]);
+    for p in &mut flange.points {
+        p[0] -= 16.;
+        p[1] -= 10.;
+        p[2] -= 1.5;
+    }
+    flange.tint = Some([0.14, 0.15, 0.17]);
+    let mut rim = loft(
+        [0., 0.65]
+            .map(|z| {
+                (0..48)
+                    .map(|i| {
+                        let (s, c) = (i as f64 * std::f64::consts::TAU / 48.).sin_cos();
+                        [8. * c, 8. * s, z]
+                    })
+                    .collect()
+            })
+            .to_vec(),
+    );
+    rim.tint = Some([0.32, 0.34, 0.36]);
+    vec![barrel, flange, rim]
+}
 pub fn speaker() -> Solid {
     loft(
         [(25., 0.), (25., 2.), (14., 10.), (14., 16.)]

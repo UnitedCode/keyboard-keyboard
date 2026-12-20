@@ -1,5 +1,7 @@
 # Playing Keyboard Keyboard V2
 
+**[Rear panel and charging](rear/README.md)** replaces the power connections in the older drawing below. J1, J2, J4 and J5 on the deck are now wire landings. The external audio ports are J64 and J65. SW60 controls the load independently of charging.
+
 [Seed3 carrier](seed/README.md) · [Full wiring](README.md) · [Synth example](listen.wav) · [ARM output with silent AUX](standalone.wav) · [Pilot plan](bench.md)
 
 **Engineering build only.** The five row boards and the full-width deck retain their original outlines. See the [lower shell placement](case/README.md) for the revised harness and module heights. The rear speaker, battery, display and headphone option mount to the case. The ten motors mount to the row supports. Reserve their volumes in the actual shell before approving any order.
@@ -19,24 +21,24 @@ With the display, harness, all five strips and controller attached, start with h
 | Headphones | Optional powered [TPA6132 board](https://pmdway.com/products/tpa6132-differential-balance-headphone-amplifier-board-with-socket) after J2, with a dual-gang audio volume control ahead of the module. Verify input reference and gain on the exact module. Bench it separately before budgeting its supply. J2 is line level. Never use J9 for headphones. |
 | J3 | Pin 1 deck 3.3 V, 2 ground, 3 SDA, 4 SCL. Fit a [128 × 64 SSD1306](https://learn.adafruit.com/monochrome-oled-breakouts/wiring-128x64-oleds) configured for 0x3C. Check module pin order and pull-ups at 400 kHz before connecting. The added lower area displays engine status and voice. |
 | J11 | Logic only. Pin 1 trigger through 1 kΩ, 2 ground. The onboard decoders take this signal. |
-| J40 | Switched and guarded 1S, pin 1 positive, pin 2 ground. |
+| J40 | Switched RUN from rear J63, pin 1 positive, pin 2 ground. |
 | J41–50 | Floating LRA pairs in row order, left then right. Pin 1 OUT+, pin 2 OUT−. |
 
 The [Rust synth](firmware/src/engine.rs) handles 12 simultaneous voices, velocity, program, bend, sustain, channel volume and all-notes-off. Programs repeat triangle, pulse and saw every three numbers. Percussion uses a low oscillator and noise table. These are simple waveforms and can alias at high notes. The push encoder steps programs and requests all notes off. USB, DIN and the local keys have independent note ownership. Panel panic also sends CC123 externally. A sensor reference fault mutes the full internal mix until restart.
 
 ## Battery and power
 
-Use the [protected Enepower LIPB-103450-1S1P-22E, independent shutdown and regulated boost](battery/README.md). Route the third PH contact to the guard’s thermistor input. Verify pin order on the delivered pack. Verify with bench power and a dummy pack first. Disconnect for external charging. The cell must never connect directly to J32.
+Use the [rear power board and charging harness](rear/README.md) with the protected Enepower LIPB-103450-1S1P-22E. Verify the PH contact order with the delivered pack. Validate the charger with a bidirectional cell simulator first. Keep raw battery voltage away from J32.
 
 ```text
-22E PH-3 → fuse → switch → guard → boost → J32 → U31 ┬─ Seed3 VIN
+J60 USB-C or fused J61 → U64 → U63 → J62 → S13V20F5 → J32 → U31 ┬─ Seed3 VIN
                                                   └─ U32 ─ J33 ─ J8 ┬─ analog / MIDI / amp
                                                                      └─ U4 ─ deck / strips / J3
-Guard output before boost → deck J40 → U40–49 → ten floating motor pairs
+Rear J63 on RUN → deck J40 → U40–49 → ten floating motor pairs
 Seed3 I/O ─ J31 ─ 25-wire soldered loom ─ deck A1 holes
 ```
 
-Use a short, keyed harness with a fuse near the source. Size the fuse for the wiring, measured inrush and pack fault current. The 1.25 A steady design limit is separate from the fuse rating. Use a regulated 5 V bench source at J32 for the carrier. For the populated haptic deck, sequence a separate current-limited 1S simulator at J40 with common ground before the deck logic comes up. Never jumper J32 to J40. [U31](https://www.ti.com/lit/ds/symlink/lm66100.pdf) is an LM66100 ideal diode with CE sensing VOUT, status grounded and local ceramic bypass on both sides. It provides reverse protection with finite response and reverse-current thresholds. It does not regulate, limit shorts, charge cells or sequence the logic rails. J32 and J33 are JST PH, pin 1 positive. Use a PH to soldered pair to J8. Insulate J31 pins 38 and 39 individually.
+Use a short, keyed harness with a fuse near the source. Size the fuse for the wiring, measured inrush and pack fault current. The 1.25 A steady design limit is separate from the fuse rating. Use a regulated 5 V bench source at J32 for the carrier. For an isolated deck test with rear leads disconnected, sequence a separate current-limited 1S simulator at J40 with common ground before the deck logic comes up. Never jumper J32 to J40. [U31](https://www.ti.com/lit/ds/symlink/lm66100.pdf) is an LM66100 ideal diode with CE sensing VOUT, status grounded and local ceramic bypass on both sides. It provides reverse protection with finite response and reverse-current thresholds. It does not regulate, limit shorts, charge cells or sequence the logic rails. J32 and J33 are JST PH, pin 1 positive. Use a PH to soldered pair to J8. Insulate J31 pins 38 and 39 individually.
 
 [Seed3 documentation, pp. 10–11](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10) permits USB and VIN together on the module. USB alone can keep the processor running after the deck shuts down. For the assembled prototype turn on instrument power before attaching USB and unplug USB before removing instrument power. Until backfeed tests pass, use the isolated carrier for USB development. A firmware mute alone cannot stop current through unpowered I/O. Never apply the wider module VIN range to J32.
 

@@ -1,4 +1,4 @@
-//! Six independent KiCad exports joined by the five physical ribbons.
+//! Five strips, control deck, Seed carrier and rear power board.
 use circuit_workbench::{electrical::rc_pair, netlist::Graph, Result};
 use std::{env, fmt::Write, fs};
 #[path = "firmware/src/constants.rs"]
@@ -12,6 +12,8 @@ mod magnetic;
 mod monitor;
 mod pack;
 mod rails;
+#[path = "rear/harness.rs"]
+mod rear;
 mod rotation;
 mod speaker;
 mod transient;
@@ -194,11 +196,12 @@ impl Network {
 }
 fn main() -> Result<()> {
     let dir = env::args().nth(1).ok_or("missing export directory")?;
-    let boards = (1..=7)
+    let boards = (1..=8)
         .map(|i| Graph::xml(&fs::read_to_string(format!("{dir}/n{i}.xml"))?))
         .collect::<Result<Vec<_>>>()?;
     let cables = [0, 1, 2, 3, 4];
     let n = connect(&boards, cables, false)?;
+    let rear_report = rear::verify(&boards[7], &boards[5], &boards[6])?;
     magnetic::check(&boards[5], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])?;
     magnetic::bus(&boards[5])?;
     assert!(magnetic::check(&boards[5], [1, 0, 2, 3, 4, 5, 6, 7, 8, 9]).is_err());
@@ -247,7 +250,7 @@ fn main() -> Result<()> {
     let map = harness(&boards[5], &boards[6], false)?;
     assert!(harness(&boards[5], &boards[6], true).is_err());
     fs::write("segmented/seed/harness.tsv", map)?;
-    bench(n.clone(), &boards[5])?;
+    bench(n.clone(), &boards[5], rear_report)?;
     transient::run(card, &boards[5])?;
     rails::check(&boards[..5])?;
     if let Some(elf) = env::args().nth(2) {
@@ -345,10 +348,9 @@ fn screen(mut n: Network, stroke: f64, noise: f64, isolated: bool) -> Result<Str
     }
     Ok(trace)
 }
-fn bench(mut n: Network, g: &Graph) -> Result<()> {
+fn bench(mut n: Network, g: &Graph, mut report: String) -> Result<()> {
     use circuit_workbench::spice;
-    let mut report =
-        String::from("6 core netlists, 5 ribbons, swapped sockets and reversed wiring rejected.\n");
+    report.push_str("6 core netlists, 5 ribbons, swapped sockets and reversed wiring rejected.\n");
     for (label, stroke, noise, single) in [
         ("individual", 0.359676, 0., true),
         ("chords", 0.359676, 0., false),

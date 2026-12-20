@@ -1,5 +1,7 @@
 # Lower case fit · V2
 
+**[Eight-board SolidCraft revision](solidcraft.md)** adds the rear PCB, two MIDI sockets, supports and panel openings. Use that assembly for the current converter, harness envelope and rear-wall geometry. The earlier sampled model below remains a reference for the row and deck seats, speaker and flat pack.
+
 [Export the movable SolidCraft STEP assembly and render it with KiCad](solidcraft.md)
 
 **Hold fabrication.** The proposed assembly clears the sampled base of the supplied replacement shell. The export has three solids called Base, LeftLeg and RightLeg. It lacks the matching lid. Use the [Mod Mmm stack](https://github.com/dcpedit/mod-mmm#the-build-stack) as a starting point for key positions. This is a fit study for this particular model. Other Model M shells can have different controller brackets.

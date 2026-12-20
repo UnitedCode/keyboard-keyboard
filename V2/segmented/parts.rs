@@ -105,9 +105,11 @@ fn main() {
     let mut misses = 0;
     let mut drawing = template::start();
     frame::verify();
-    for i in [6, 1, 2, 3, 4, 5, 7] {
+    for i in [6, 1, 2, 3, 4, 5, 7, 8] {
         let root = "segmented";
-        let d = if i == 7 {
+        let d = if i == 8 {
+            "rear".to_string()
+        } else if i == 7 {
             "seed".to_string()
         } else if i == 6 {
             "controller".to_string()
@@ -120,7 +122,7 @@ fn main() {
         } else if i == 6 {
             copper::audit(&pcb);
         }
-        if i != 7 {
+        if i <= 6 {
             let start = drawing.len();
             template::add(&mut drawing, &pcb, i);
             if i == 6 {
@@ -138,6 +140,7 @@ fn main() {
             let folder = match l {
                 "KK2" => "KK2.pretty".to_string(),
                 "KK3" => "segmented/seed/KK3.pretty".to_string(),
+                "Panel" => "segmented/rear/Panel.pretty".to_string(),
                 "HE60" => "../keyboard_keyboard/kicad/lib/HE60.pretty".to_string(),
                 _ => format!("{lib}/{l}.pretty"),
             };
@@ -154,9 +157,17 @@ fn main() {
                 }
                 misses += 1;
             }
+            let tail = i == 6 && matches!(r, "J1" | "J2" | "J4" | "J5");
+            if tail {
+                assert!(sub(f, "attr ").contains(" dnp"), "deck {r}");
+            }
             bom.entry((
                 d.clone(),
-                val.to_string(),
+                if tail {
+                    format!("DNP - wire pads ({val})")
+                } else {
+                    val.to_string()
+                },
                 name.to_string(),
                 quoted(sub(f, "layer ")).to_string(),
             ))

@@ -9889,7 +9889,7 @@
 		(path "/8f28a3a2-8244-4ad5-983c-000000000275")
 		(sheetname "/")
 		(sheetfile "controller.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(fp_line
 			(start -0.9 2.1)
 			(end 3.7 2.1)
@@ -10614,7 +10614,7 @@
 		(path "/8f28a3a2-8244-4ad5-983c-0000000002c6")
 		(sheetname "/")
 		(sheetfile "controller.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(fp_line
 			(start -0.9 2.1)
 			(end 3.7 2.1)
@@ -23685,7 +23685,7 @@
 		(path "/8f28a3a2-8244-4ad5-983c-000000000311")
 		(sheetname "/")
 		(sheetfile "controller.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(fp_line
 			(start 10.06 0.5)
 			(end 9.45 0.5)
@@ -24194,7 +24194,7 @@
 		(path "/8f28a3a2-8244-4ad5-983c-00000000034b")
 		(sheetname "/")
 		(sheetfile "controller.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(fp_line
 			(start 10.06 0.5)
 			(end 9.45 0.5)

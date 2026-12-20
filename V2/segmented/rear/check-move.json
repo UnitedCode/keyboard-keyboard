@@ -1,0 +1,756 @@
+{
+  "commands": [
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          193
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          193
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          264
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          264
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          265
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          265
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          183
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          183
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          961
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          961
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          968
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          968
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          977
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          977
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          981
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          981
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          985
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          985
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          989
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          989
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          993
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          993
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          10
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          10
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          278
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          278
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          439
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          439
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          545
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          545
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          655
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          655
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          749
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          749
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          851
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          851
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          177
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          177
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          191
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "command": "occurrence.drag",
+      "params": {
+        "path": [
+          2,
+          191
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          -12
+        ]
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {
+        "compact": true
+      }
+    }
+  ]
+}
