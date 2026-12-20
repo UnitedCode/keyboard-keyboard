@@ -96,8 +96,10 @@
     {"command":"occurrence.drag","params":{"path":[1000],"at":[0,0,0],"point":[0,0,-12]}},
     {"command":"occurrence.drag","params":{"path":[1004],"at":[0,0,0],"point":[0,0,12]}},
     {"command":"occurrence.drag","params":{"path":[1004],"at":[0,0,0],"point":[0,0,-12]}},
-    {"command":"occurrence.drag","params":{"path":[1008],"at":[0,0,0],"point":[0,0,12]}},
-    {"command":"occurrence.drag","params":{"path":[1008],"at":[0,0,0],"point":[0,0,-12]}},
+    {"command":"occurrence.drag","params":{"path":[1010],"at":[0,0,0],"point":[0,0,12]}},
+    {"command":"occurrence.drag","params":{"path":[1010],"at":[0,0,0],"point":[0,0,-12]}},
+    {"command":"occurrence.drag","params":{"path":[1014],"at":[0,0,0],"point":[0,0,12]}},
+    {"command":"occurrence.drag","params":{"path":[1014],"at":[0,0,0],"point":[0,0,-12]}},
     {"command":"component.list","params":{"compact":true}}
   ]
 }

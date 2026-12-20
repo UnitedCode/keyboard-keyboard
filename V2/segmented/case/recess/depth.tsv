@@ -1,0 +1,4 @@
+part	x_mm	mouth_y_mm	shell_y_mm	protrusion_mm
+LINE IN	-98.65	89.7918	89.7918	0.0000
+LINE OUT	-135.35	89.7918	89.7918	0.0000
+Recess USB-C power and MIDI	-117.00	89.7918	89.7918	0.0000

@@ -1,10 +1,10 @@
-//! Alternate mechanical fit. Move the entire populated carrier and use a
-//! removable cassette in the old cable pocket. Coordinates are mm.
+//! Alternate mechanical fit behind the original recessed wall, in mm.
 use super::*;
 use std::f64::consts::{FRAC_PI_2, TAU};
 
 mod offsets;
-use offsets::{INLET_Y, SHIFT};
+use offsets::{INLET_Y, SHIFT, WALL};
+const JACK_PITCH: f64 = 18.35;
 const AUDIO_OD: f64 = 2.4;
 const BEND: f64 = 7.;
 fn sub(a: P, b: P) -> P {
@@ -43,8 +43,8 @@ fn lead(path: &[P], od: f64, r: f64) -> (Solid, f64) {
                 .collect(),
         );
     };
-    let mut u = [0., 0., 1.];
     let mut t = unit(sub(path[1], path[0]));
+    let mut u = unit(cross(t, [1., 0., 0.]));
     let mut previous = path[0];
     let mut length = 0.;
     put(previous, t, u);
@@ -84,20 +84,13 @@ fn lead(path: &[P], od: f64, r: f64) -> (Solid, f64) {
 }
 
 fn route(side: f64) -> Vec<P> {
-    let start = -117. + side * 16.5;
-    let lane = -117. + side * 7.;
+    let start = -117. + side * JACK_PITCH;
     // Pass in front of the tall rib at X=76.5, Y=60.1.
     let y = if side < 0. { 53.5 } else { 57.5 };
     let z = 18.6;
     // Stop at the breakout near J1/J2. Individual stripped conductors
     // and solder joints are checked during the physical mock-up.
-    let mut p = vec![
-        [start, 101., 4.1],
-        [lane, 101., 4.1],
-        [lane, 84., 4.1],
-        [lane, 84., z],
-        [lane, y, z],
-    ];
+    let mut p = vec![[start, 78., 15.45], [start, y, z]];
     if side < 0. {
         p.extend([[202., y, z], [202., 45.5, z]]);
     } else {
@@ -128,22 +121,30 @@ fn jack() -> Vec<Solid> {
             nose.faces.push(vec![a + i, a + j, b + j, b + i]);
         }
     }
+    // Roll both jacks 180 degrees about their mating axes. The solder
+    // tabs and internal brackets must sit above the carrier.
+    for body in &mut pieces {
+        for [x, _, z] in &mut body.points {
+            *x = 4.6 - *x;
+            *z = 5.8 - *z;
+        }
+    }
     pieces
 }
 
 // A compact shielded link from J70 to J34. Leave the fan-outs at
 // the solder pads out of the jacket. The last bend clears the Seed.
 fn usb_link() -> (Solid, P, f64, f64) {
-    let start = [-116.6, 92., 10.2];
-    let middle = [-78.5, 80., 16.2];
+    let start = [-116.6, 72.5, 10.2];
+    let middle = [-78.5, 74.5, 16.2];
     let end = [-65.77, 75.56, 7.7];
     let mut rings = Vec::new();
     let mut length = 0.;
     let mut min_radius = f64::INFINITY;
     let mut last = start;
     for [a, b, c, d] in [
-        [start, [-112., 86., 10.5], [-83.5, 81., 16.5], middle],
-        [middle, [-73.5, 79., 15.9], [-66.5, 77., 13.], end],
+        [start, [-108., 68., 10.5], [-83.5, 74., 16.5], middle],
+        [middle, [-73.5, 75., 15.9], [-66.5, 75., 13.], end],
     ] {
         for i in 0..=36 {
             if i == 0 && !rings.is_empty() {
@@ -207,7 +208,7 @@ pub fn layout(list: &mut Vec<Part>, parts: &Path) {
         list.push(Part {
             file: "Line-jack".into(),
             label: format!("LINE {id}"),
-            at: [path[0][0] - 2.3, 97.75, 6.95],
+            at: [path[0][0] - 2.3, WALL - 12.1, 6.95],
             tilt: 0.,
             upper: false,
         });
@@ -245,22 +246,31 @@ mod tests {
     }
 
     #[test]
-    fn inserted_jacks_match_plugs_and_clear_rib() {
+    fn ports_match_recess_and_clear_rib() {
         let fit = compact(include_str!("recess/fit.json"));
         let check = compact(include_str!("recess/check-fit.json"));
+        assert!(!fit.contains("\"Face\"") && !fit.contains("\"Floor\""));
+        assert!(fit.contains(&format!(
+            "[-127.2,{:.4},1.98],\"length\":20.4,\"width\":0.4",
+            WALL - 0.4
+        )));
+        assert!(check.contains(&format!("[-123,{:.4},6.35]", WALL + 0.05)));
+        let nose = jack().pop().unwrap();
+        let reach = nose.points.iter().map(|p| p[1]).reduce(f64::max).unwrap();
+        assert!((reach - 12.1).abs() < 1e-6);
         for side in [-1., 1.] {
             let path = route(side);
             let x = path[0][0];
-            assert!(fit.contains(&format!("[{x},108.5,9.85]")));
-            assert!(check.contains(&format!("[{x},110.05,9.85]")));
+            assert!(fit.contains(&format!("[{x},87.2,9.85],\"axis\":\"Y\",\"diameter\":6.6,\"height\":2.9,\"operation\":\"cut\",\"targets\":[\"Base\"]")));
+            assert!(check.contains(&format!("[{x},{:.4},9.85]", WALL + 0.05)));
             let (wire, l) = lead(&path, AUDIO_OD, BEND);
-            assert!((370.0..392.0).contains(&l));
+            assert!((320.0..366.0).contains(&l));
             assert!(wire
                 .points
                 .iter()
                 .map(|&p| step(p, path[0], 1.))
                 .all(|[x, y, _]| x < 0. || y < 59.1));
-            assert!((x + 117.).abs() - 6. - 4.25 >= 6.);
+            assert!((x + 117.).abs() - 6. - 4.25 >= 8.);
         }
     }
     #[test]

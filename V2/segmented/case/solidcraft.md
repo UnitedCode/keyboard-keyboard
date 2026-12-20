@@ -1,6 +1,6 @@
 # Keyboard Keyboard V2 in SolidCraft
 
-Open **Keyboard-Keyboard-V2-Pocket.sc** for the [relocated carrier and three-port insert](recess/README.md). Its separate export uses the same nine routed boards and different jack population. The original Rev C procedure follows.
+Open **Keyboard-Keyboard-V2-Flush.sc** for the [relocated carrier and flush rear ports](recess/README.md). Its separate export uses the same nine routed boards and different jack population. The original Rev C procedure follows.
 
 Use **Keyboard-Keyboard-V2-RevC.sc** for the nine-board revision. **Keyboard-Keyboard-V2-Interior.sc** hides the key rows, deck and flex cables to expose the power components. The STEP below is the starting geometry before the two panels, five rear supports, inlet support and cuts. The user's original shell export remains intact.
 

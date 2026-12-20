@@ -1,6 +1,6 @@
 # Keyboard Keyboard V2 · segmented instrument
 
-**[Current mechanical trial · relocated Seed and shared rear recess](case/recess/README.md)**. The removable insert holds LINE IN, USB-C and LINE OUT. Keep the existing DIN positions. Leave the shell undrilled for this trial.
+**[Current mechanical trial · flush rear ports](case/recess/README.md)**. USB-C sits inside the original opening. LINE IN and LINE OUT use two round holes in the recessed wall. Keep the existing DIN positions. Verify the donor and actual plugs before drilling.
 
 **[Rev C electronics](rear/README.md)** · [KiCad](rear/rear.kicad_pro) · [SolidCraft](case/solidcraft.md) · [Thermal and electrical limits](rear/qualification.md). [One USB-C cable](inlet/README.md) powers the instrument and carries USB MIDI in the factory recess. Use a 5 V source advertising 3 A. Steady amber means the protected supply is down. The [two additional round openings](rear/wall.tsv) apply only to the previous board-mounted jack layout.
 

@@ -28,7 +28,7 @@ D65 protects the data pair at the inlet ([TI pinout](https://www.ti.com/lit/ds/s
 
 ## Mechanical trial
 
-The [shared insert](../case/recess/README.md) shifts the inlet 1.8 mm rearward and the Seed carrier 38.5 mm sideways. Its USB cable model covers 57.8 mm of jacket. Budget extra for the terminations and test the complete link. The dimensions below describe the earlier Rev C installation.
+The [flush mounting trial](../case/recess/README.md) places the inlet at Y 89.2168 mm and shifts the Seed carrier 38.5 mm sideways. Its USB cable model covers 55.6 mm of jacket. Budget extra for the terminations and test the complete link. The dimensions below describe the earlier Rev C installation.
 
 The PCB is 19.2 × 16 × 1.2 mm. Its origin in the assembly is (−126.6, 106.2, 7.05) mm. Board Y increases toward the player. H70 and H71 center at X −124.6 and −109.4, Y 103.7. Use heads and posts no larger than Ø3.8 mm. The [separate support](../rear/panels.json) uses a bonded shelf and two tapped post envelopes. Trial the shelf bond, threads, plug cycling and strain relief before production. Verify wire exit, overmold and upper lid in the donor. Keep the old Seed USB socket empty. No new USB cut, switch hole or LED hole.
 

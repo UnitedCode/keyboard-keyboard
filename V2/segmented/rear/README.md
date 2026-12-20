@@ -1,6 +1,6 @@
 # Rear power and audio · V2
 
-**For the [shared recess trial](../case/recess/README.md), skip the audio bores and the J64–J67 board assembly below.** Wire the two insert jacks directly to J1 and J2. The positions and drilling instructions below apply to Rev C only.
+**For the [flush recess trial](../case/recess/README.md), use the two round holes in the recessed wall and omit J64–J67 on the power board.** Wire the two internal jacks directly to J1 and J2. The positions and drilling instructions below apply to Rev C only.
 
 **USB-C only, prototype C.** Use a regulated 5 V C-to-C supply advertising 3 A. [Plug-in power, MIDI, amber indicator and optional switch](../inlet/README.md). [Test record](validation.md) · [Source, fault, copper and heat limits](qualification.md).
 
