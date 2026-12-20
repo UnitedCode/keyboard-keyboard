@@ -1,0 +1,6 @@
+node	parallel	length_mm	width_mm	thickness_mm	pad_face_mm2_each	pad_total_mm	interfaces_and_spreading_K_W
+Seed	1	24	20	1	144	2	9
+deck	5	20	12	1	72	2	4.5
+battery_floor	1	36	28	1	168	1	11
+carrier	1	25	18	1	108	2	10
+rows	10	38	10	1	60	2	6

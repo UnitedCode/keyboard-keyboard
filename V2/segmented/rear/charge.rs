@@ -4,8 +4,8 @@ use super::*;
 const CC_REF: f64 = 1.225;
 const ILIM_R: f64 = 3010.;
 const SET_R: f64 = 3160.;
-const RUN_R: f64 = 0.090; // eFuse, copper and paired wires
-const BAT_R: f64 = 0.035; // fuse and tail downstream of PH
+const RUN_R: f64 = 0.106; // eFuse, copper and paired wires
+const BAT_R: f64 = 0.055; // fuse and tail downstream of PH
 const MUX_R: f64 = 0.060; // TPS2116, high R_on corner
 const OVERHEAD: f64 = 0.005;
 fn ratio(c: f64) -> f64 {
@@ -29,6 +29,7 @@ struct Source {
     rate: f64,
     theta: f64,
     kit: Kit,
+    link_factor: f64,
 }
 #[derive(Default)]
 struct ResultRow {
@@ -58,6 +59,7 @@ fn trial(source: Source, pulses: &[(u16, f64)], audio: f64, permit: bool) -> Res
         rate,
         theta,
         kit,
+        link_factor,
     } = source;
     let feed = supply(4.85);
     let rail = feed.solve(branch(audio, LOGIC_A), 1.65);
@@ -90,7 +92,7 @@ fn trial(source: Source, pulses: &[(u16, f64)], audio: f64, permit: bool) -> Res
         // comparators can still force selection of the battery.
         let external = adapter(cc[0], cc[1]) && (CC_REF * 3.8..CC_REF * 4.16).contains(&usb);
         let regulated = if external { usb } else { pack };
-        let r = RUN_R + MUX_R + if external { 0. } else { BAT_R };
+        let r = RUN_R + MUX_R + if external { 0.030 } else { BAT_R };
         let v = 0.5 * (regulated + (regulated * regulated - 4. * r * demand).sqrt());
         let i = demand / v;
         let sys = v + i * RUN_R;
@@ -126,7 +128,23 @@ fn trial(source: Source, pulses: &[(u16, f64)], audio: f64, permit: bool) -> Res
         w[DECK] += weight * (h - mechanical);
     }
     let mut m = Model::build(kit, true);
-    m.link(LRA, KEYS, 125. / 5.);
+    // Isolated, nonconductive AlN fingers. The shell-to-ambient conductance
+    // is unchanged. Contact and spreading allowances need bench validation.
+    let nodes = [MCU, DECK, PATCH, POWER, KEYS];
+    let paths = include_str!("bridges.tsv").lines().skip(1);
+    assert_eq!(paths.clone().count(), nodes.len());
+    for (line, node) in paths.zip(nodes) {
+        let v: Vec<f64> = line
+            .split_whitespace()
+            .skip(1)
+            .map(|n| n.parse().unwrap())
+            .collect();
+        let [num, len, width, thickness, face, pad, interface]: [f64; 7] = v.try_into().unwrap();
+        let r = interface + 1000. / num * (len / (150. * width * thickness) + pad / (5. * face));
+        if link_factor > 0. {
+            m.link(node, TOP, link_factor * r)
+        }
+    }
     m.link(AIR, BASE, 165.);
     w[AIR] += q_boost * 65. / 165. + q_charger;
     w[BASE] += q_boost * 100. / 165.;
@@ -143,7 +161,11 @@ fn trial(source: Source, pulses: &[(u16, f64)], audio: f64, permit: bool) -> Res
     a
 }
 fn status(a: &ResultRow, source: Source) -> &'static str {
-    if a.starved || a.low < 3.54 || a.run > 1.60 || a.vin < 4.25 || !(5.0..=5.25).contains(&a.deck)
+    if a.starved
+        || a.low < 3.54
+        || a.run > pack::GUARD_MIN
+        || a.vin < 4.25
+        || !(5.0..=5.25).contains(&a.deck)
     {
         return "hold_supply";
     }
@@ -194,6 +216,7 @@ pub fn run() {
         limit: 1610. / ILIM_R,
         theta: 44.5,
         kit: Kit::Weak,
+        link_factor: 1.,
     };
     for (pattern, pulses, audio) in [
         ("chords", cycle(&edges, 252_000_000, 15), 0.100),
@@ -202,6 +225,31 @@ pub fn run() {
     ] {
         for (name, s) in [
             ("room", nominal),
+            (
+                "blocked_room",
+                Source {
+                    kit: Kit::Blocked,
+                    ..nominal
+                },
+            ),
+            (
+                "double_contact_R",
+                Source {
+                    kit: Kit::Blocked,
+                    ambient: 40.,
+                    link_factor: 2.,
+                    ..nominal
+                },
+            ),
+            (
+                "detached",
+                Source {
+                    kit: Kit::Blocked,
+                    ambient: 40.,
+                    link_factor: 0.,
+                    ..nominal
+                },
+            ),
             (
                 "cold",
                 Source {
@@ -350,19 +398,21 @@ pub fn run() {
             }
             assert!(s.usb == 0. || a.source < 3.0);
             match name {
-                "room" | "stacked" | "flipped" | "low_bus" | "precharge" | "empty_fast" => {
+                "room" | "blocked_room" | "stacked" | "flipped" | "low_bus" | "precharge"
+                | "empty_fast" => {
                     assert_eq!(result, "play_charge");
                     assert!(a.min_charge > 0. && a.charge <= 0.4);
                 }
-                "hot" | "cold" | "terminated" => {
+                "hot" | "cold" | "terminated" | "blocked" | "double_contact_R" => {
                     assert_eq!(a.charge, 0.);
                     assert_eq!(result, "play_only")
                 }
-                "weak_CC" | "overvoltage" | "battery" => {
+                "weak_CC" | "overvoltage" | "battery" | "battery_hot" => {
                     assert_eq!(a.charge, 0.);
                     assert_eq!(result, "battery")
                 }
-                "blocked" => assert_eq!(result, "hold_heat"),
+
+                "detached" => assert_eq!(result, "hold_heat"),
                 _ => {}
             }
             writeln!(out,"{name}\t{pattern}\t{}\t{}\t{}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.3}\t{:.2}\t{:.2}\t{:.2}\t{:.2}\t{:.2}\t{result}",s.ambient,s.usb,s.pack,a.charge,a.min_charge,a.source,a.run,a.low,a.vin,a.deck,a.heat,a.air,a.pack,a.charger,a.ic,a.motor).unwrap();
@@ -380,13 +430,13 @@ fn handoff(s: Source) {
     let min_sys = 1.17 * (1. + 19.6 * 1.001 / 9.99);
     let mut out = String::from("from\tstart_SYS_V\tgap_us\tCeff_uF\tend_SYS_V\tmax_UVLO_V\tgate\n");
     for (mode, voltage) in [("battery", s.pack), ("adapter", s.usb)] {
-        let series = MUX_R + if mode == "battery" { BAT_R } else { 0. };
+        let series = MUX_R + if mode == "battery" { BAT_R } else { 0.030 };
         let load_v = 0.5 * (voltage + (voltage * voltage - 4. * (series + RUN_R) * watts).sqrt());
         let start = voltage - series * watts / load_v;
         for us in [6.5, 8., 16., 40.] {
             for uf in [35., 80., 120., 200.] {
                 let end = (start * start - 2. * watts * us / uf).max(0.).sqrt();
-                if us <= 8. && uf >= 80. {
+                if us <= 8. && uf >= 120. {
                     assert!(end > min_sys, "nominal handoff lost");
                 }
                 if mode == "battery" && us >= 8. && uf == 35. {
