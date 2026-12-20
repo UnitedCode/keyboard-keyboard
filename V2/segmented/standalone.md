@@ -1,8 +1,8 @@
 # Playing Keyboard Keyboard V2
 
-**[Rear panel and USB-C supply](rear/README.md)** · J1, J2, J4 and J5 are wire landings. Use J64 and J65 for audio. The J69 remote switch is optional.
+**[Rear panel and USB-C supply](rear/README.md)** · J4 and J5 are DIN wire landings. J80 and J81 are board-mounted stereo jacks. J69 is the optional remote switch.
 
-[Seed3 carrier](seed/README.md) · [Full wiring](README.md) · [Synth example](listen.wav) · [ARM output with silent AUX](standalone.wav) · [Pilot plan](bench.md)
+[Seed3 carrier](case/recess/README.md) · [Full wiring](README.md) · [Synth example](listen.wav) · [ARM output with silent AUX](standalone.wav) · [Pilot plan](bench.md)
 
 **Engineering build only.** The five row boards and the full-width deck retain their original outlines. See the [lower shell placement](case/README.md) for the revised harness and module heights. The rear speaker and display mount to the case. The ten motors mount to the row supports. Reserve their volumes in the actual shell before approving any order.
 
@@ -10,12 +10,12 @@
 
 ## Getting sound
 
-With the display, harness, all five strips and controller attached, start with hands off the keys, J10 open and a high-impedance monitor at J2. Leave AUX and MIDI disconnected. The onboard engine should play immediately after startup calibration. For the rear speaker, power down, attach the floating speaker pair and close J10 after the dummy-load tests. No computer or synth return is needed.
+With the display, harness, all five strips and controller attached, start with hands off the keys, J10 open and a high-impedance monitor at J81. Leave AUX and MIDI disconnected. The onboard engine should play immediately after startup calibration. For the rear speaker, power down, attach the floating speaker pair and close J10 after the dummy-load tests. No computer or synth return is needed.
 
 | Connection | Wiring and behavior |
 |---|---|
-| J1 | Stereo line input, tip left, ring right, common sleeve. Limit the source to the [Seed3 input range](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=4). No mic bias. |
-| J2 | Stereo line output with local voices centered and independent AUX channels at 0.35 gain. Software clips the mix to ±0.40 full scale. RV1 sends CC7 on the melody channel. It does not mute the AUX return or drums. |
+| J80 | Stereo line input, tip left, ring right, common sleeve. Limit the source to the [Seed3 input range](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=4). No mic bias. |
+| J81 | Stereo line output with local voices centered and independent AUX channels at 0.35 gain. Software clips the mix to ±0.40 full scale. RV1 sends CC7 on the melody channel. It does not mute the AUX return or drums. |
 | J9 | Rear passive SparkFun COM-09151 (8 Ω, 0.5 W) via two wires, pin 1 OUT−, pin 2 OUT+. Keep both terminals isolated from ground. Route the twisted pair away from magnets and analog inputs. Opposite stereo phases cancel in the mono sum. |
 | J10 | Open for hardware speaker mute. Use a normally closed isolated jack switch here for automatic speaker mute on headphone insertion. Do not put the jack contacts in the speaker path. |
 | J3 | Pin 1 deck 3.3 V, 2 ground, 3 SDA, 4 SCL. Fit a [128 × 64 SSD1306](https://learn.adafruit.com/monochrome-oled-breakouts/wiring-128x64-oleds) configured for 0x3C. Check module pin order and pull-ups at 400 kHz before connecting. The added lower area displays engine status and voice. |
@@ -33,8 +33,8 @@ Plug into the [recessed inlet](inlet/README.md) with the [rear board](rear/READM
 J60 → F60 → U60 → J62 → S13V20F5 ┬─ J32 → U31 ┬─ Seed3 VIN
                                  │             └─ U32 → J33 → J8 → deck and rows
                                  └─ J40 → U40–49 → ten floating motor pairs
-J60 USB data → D65 → J70 → J34 → Seed3 USB1
-Seed3 I/O → J31 → 25-wire soldered loom → deck A1 holes
+J60 USB data → D65 → Seed3 USB1
+Seed3 I/O → J31 → 23-wire soldered loom → deck A1 holes
 ```
 
 Use J60 alone. The switch bypass R74 is installed by default. Keep the onboard Seed socket empty. Steady amber indicates that the protected rail is unavailable with input present. Check the source first. Confirm [Seed3 pin functions](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=6) and test for data-line backfeed with power inhibited. Never apply the wider module VIN range to J32.
@@ -61,4 +61,4 @@ Use the [routed deck and Hall interference checks](controller/README.md) and [ca
 
 The panel drives DIN and, with the USB feature, the USB-C MIDI port. DIN input now parses channel messages and running status into local voices. No MIDI thru loop. USB implements the [USB MIDI 2.0 class](https://www.usb.org/sites/default/files/USB%20MIDI%20v2_0.pdf) with a legacy alternate setting and one bidirectional UMP group. The implementation covers note on/off, control, program and pitch bend. Internal controls retain 7-bit velocity and 14-bit pitch resolution. The [UMP stream handler](https://amei.or.jp/midistandardcommittee/MIDI2.0/MIDI2.0-DOCS/M2-104-UM_v1-1-1_UMP_and_MIDI_2-0_Protocol_Specification.pdf#page=32) answers endpoint, identity, name, product instance, configuration and function block queries. MIDI-CI, JR timestamps, per-note controllers and SysEx remain outside the implementation. The legacy DIN sockets carry MIDI 1.0 only. The USB 2.0 configuration reports bus power with a 500 mA descriptor field. The independent hardware detector requires a 3 A Type-C advertisement for the instrument. Validate attach, host current and suspend behavior. Use assigned USB and MIDI identifiers before distribution. The development pair is a placeholder.
 
-[Reproduce tests](verify.md). The ARM run uses a Rev4 proxy and the seven core and carrier netlists. The two new power-path netlists are checked separately. [Daisy documents pin compatibility](https://docs.daisy.audio/hardware/Seed3/) and [the same audio configuration](https://community.daisy.audio/t/seed3-is-here/9440?page=2). The virtual board lacks the Seed3 codec and USB peripheral model. A separate software USB bus exercises the compiled class logic. The [musical example](listen.wav) uses the production synth on the host with panel, DIN and UMP events. Only [this other capture](standalone.wav) comes from executing the ARM image. No physical prototype measurements are claimed.
+[Reproduce tests](verify.md). The ARM run uses a Rev4 proxy and the seven core and carrier netlists. The protected supply and integrated ports are checked separately. [Daisy documents pin compatibility](https://docs.daisy.audio/hardware/Seed3/) and [the same audio configuration](https://community.daisy.audio/t/seed3-is-here/9440?page=2). The virtual board lacks the Seed3 codec and USB peripheral model. A separate software USB bus exercises the compiled class logic. The [musical example](listen.wav) uses the production synth on the host with panel, DIN and UMP events. Only [this other capture](standalone.wav) comes from executing the ARM image. No physical prototype measurements are claimed.

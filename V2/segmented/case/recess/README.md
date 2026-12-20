@@ -1,50 +1,49 @@
-# V2 · combined I/O and side-access Seed3
+# V2 · Seed3 with integrated rear audio and USB-C
 
-Open **Keyboard-Keyboard-V2-Service.sc** for the fitted assembly. **Keyboard-Keyboard-V2-Interior.sc** hides the deck, key rows, haptics and ribbons for service inspection. **Keyboard-Keyboard-V2-Test-fit.sc** adds a movable plug and wire gauge at the Seed socket. The rectangular gauge represents the space a plug needs. Facing the back, the factory recess carries **LINE IN · USB-C power + MIDI · LINE OUT**. Both DIN sockets stay above the seam at the donor positions. Plugging in powers the instrument. Preserve the [3 A source check, warning light and optional switch](../../inlet/README.md).
+Use **Keyboard-Keyboard-V2-Service.sc** for the assembled model, **Program.sc** for the same model with service gauges, or **Test-fit.sc** for their exposed view. The file prefix is Keyboard-Keyboard-V2. The gray blocks are clearance gauges. This is a prototype. Confirm the donor, real plug sizes and assembly tolerances before drilling.
 
-## Which boards to build
+## Eight boards
 
-Use five flat rows, one controller, the [side-facing Seed3 carrier](../../sidecar/sidecar.kicad_pro), the [protected power board](../../rear/rear.kicad_pro) and **one [I/O daughterboard](../../ports/ports.kicad_pro)**. Use sidecar in place of seed and ports in place of inlet. Omit J64/J65 on the power board and leave J66/J67 unwired. Keep the controller's A1, J1 and J2 positions free of their original modules and jacks.
+Five rigid key rows, a controller, a [six-layer Seed3 carrier](../../sidecar/sidecar.kicad_pro) and the [protected power board](../../rear/rear.kicad_pro). The carrier takes the place of the separate ports, inlet and seed projects. Their library files remain dependencies. Use the [current parts list](../../parts.tsv), [carrier schematic](../../sidecar/sidecar.kicad_sch), [PCB](../../sidecar/sidecar.kicad_pcb), [port pin map](../../sidecar/ports.tsv) and [scale check](../../sidecar/fit.svg).
 
-- [I/O PCB](../../ports/ports.kicad_pcb) · [Schematic](../../ports/ports.kicad_sch) · [Pin list](../../ports/parts.tsv). The four-layer 48.2 × 19.2 × 1.2 mm board has two stepped shoulders. Rotate 180° about Y before translating to (−107.4, 89.2168, 13.945) mm. Components face down. H70/H71 and H80/H81 use Ø2.2 mm holes. The two lower post feet have reliefs for the shell rib. Check screw heads, pin trim, strain relief and support retention on hardware.
-- [Carrier PCB](../../sidecar/sidecar.kicad_pcb) · [Schematic](../../sidecar/sidecar.kicad_sch) · [Harness](../../seed/harness.tsv). Same [Mod Mmm outline](../../seed/README.md#mechanical-reference) and 1.2 mm six-layer stack. A1 pin 1 is now at (66.60, 92.40) mm, rotated 90°. J31 pin 1 moves to (79.30, 61.00) and J34 to (74.22, 72.05). Use the same pin mapping including the two omitted power pins. Remeasure the loom. H3 moves from (69.77, 71.99) to (69.10, 64.50) for routing. Its Ø4 mm hole center in shell coordinates is X −98.17, Y 68.72. H1, H2 and H4 stay in place. Discard the old carrier drilling print for this variant.
+- Install the Seed3 only on carrier A1, pin 1 at (66.60, 80.40) mm, 90°. The 188.60 × 54.803 × 1.2 mm board includes the stepped port area. Keep H1, H2 and H4. H70/H71 and H80/H81 support the connectors. Two Ø4.1 mm holes clear the molded guides. Check torque transfer, support retention and underside lead trim.
+- J80 line in and J81 line out go directly to A1 pins 16/17 and 18/19 respectively. Tip is left, R1 right, R2 and sleeve ground. Check contacts on purchased PJ320E jacks. J60 D+ and D− go to A1 pins 37 and 36. J1/J2 on the controller, J64–67 on the rear board, J82/J83 and the J70–J34 cable are gone.
+- Use [23 wires](../../sidecar/harness.tsv) from the split J31 solder pads to the empty controller A1 position. Numbering follows the Seed, with pins 1–20 left to right and 40–21 left to right below. Skip 16/17, insulate 38/39 and omit every dash in the schedule. The output pair also feeds the speaker summer at deck R9/R10. Keep the amp on the speaker end and the floating J9 pair at the factory grille. The jacks work independently of those two speaker feeds.
+- Retain [power and CC wiring](../../inlet/README.md) J72 to J73 and J74 to J75. Feed the deck via J33 to J8. Keep the [3 A source check, amber warning and switch bypass](../../rear/README.md). The CAD checks landing space, not the complete hand-formed loom.
 
-## Direct USB testing
+## Programmer clearance
 
-The Seed3 socket points toward the left edge of the carrier when viewed from above with the keys towards you. Its front is 0.879 mm past the carrier edge, centered at Y 48.489, Z 12.026. Use it with the case open. There is no new service hole. Leave it empty during normal use.
+The [Seed3 team](https://community.daisy.audio/t/seed3-is-here/9440?page=2) describes the unpopulated 2 × 7, 1.27 mm footprint. Fit a matching through-hole header, check pin 1, verify [STDC14 wiring](https://www.st.com/resource/en/user_manual/dm00813040-.pdf#page=11) and use a low-profile cable. The check uses all 14 bore centers on both faces of the vendor model. The header center is (−93.099, 60.489) mm at Z 10.346. The first layout had 9.324 mm above the module and blocked extraction by 3.69 mm. Moving A1 12 mm toward the rear gives [14.136 mm](programmer.tsv) to the sloping controller.
 
-For an isolated Seed test remove the rear USB cable, disconnect the J32 supply, J33, J31 and the J34 data harness before plugging into the module. Use an unconnected carrier on the bench if the wires are soldered. Never use the module jack as a second supply or to run the assembled instrument. Verify isolation and current limits on the bench. The fit simulation models a straight 32 × 12 × 7 mm overmold, 10 mm extraction travel and another 32 mm of Ø4 mm cable. Actual finger access and bend relief need checking.
+| Trial envelope | Seated clearance | Clearance raised 5 mm |
+|---|---:|---:|
+| 5 × 11 mm housing, 8 mm total mated stack above Seed | 6.122 mm | 1.122 mm |
+| First 32 mm of ribbon, 8.89 × 1 mm toward +X | 7.105 mm | 2.105 mm |
 
-## Rear wall
+With the shell open, approach from the module USB side above the header and seat vertically. The [swept gauges](check-fit.json) check an additional 49.831 mm of side access for the raised housing. Clearance assumes the header pins disengage within 5 mm. Keep the lead flat. Check finger or tool access, pin engagement, solder tails, the rest of the ribbon route and the actual connector on a dry assembly. Allow at least 1 mm above the raised plug after tolerances. Taller shrouds, adapters and top-exit cables need a new check. Preconnect before fitting the deck if needed.
 
-| Rear view | X mm | Center Z mm | Shell opening | Trial straight plug |
+## Side USB service
+
+The module USB faces −X and projects 0.879 mm past the carrier. A straight Ø4 mm lead collided with the rib at X −147 to −149. Use a compact overmold up to 22 × 12 × 7 mm, with 10 mm of extraction travel. Guide the cable toward the keys around the rib. The [seated trial](service.json) allows 10 mm of straight cable then two opposite 35° arcs of 20 mm centerline radius. The check reserves the plug sweep and a stepped corridor for 42 mm beyond it. Confirm the actual cable can flex this way.
+
+Both USB sockets share one data pair. **Use one host only.** For direct module tests disconnect the rear cable, isolate J32, J33 and J31 and use a bench carrier if soldered. Check for backfeed first. The fit gauges can be displayed together without implying simultaneous electrical use. No extra external port.
+
+## Rear openings
+
+| Facing rear | X mm | Z mm | Shell opening | Trial plug body |
 |---|---:|---:|---|---|
-| LINE IN | −98.65 | 9.85 | Ø6.6 mm | Ø8.5 × 32 mm |
-| USB-C | −117 | 11.02 | Existing slot | 12 × 7 × 28 mm |
-| LINE OUT | −135.35 | 9.85 | Ø6.6 mm | Ø8.5 × 32 mm |
+| LINE IN | −98.65 | 8.145 | Ø6.6 mm | Ø8.5 × 32 mm |
+| USB-C power and MIDI | −117 | 6.975 | Existing slot | 12 × 7 × 28 mm |
+| LINE OUT | −135.35 | 8.145 | Ø6.6 mm | Ø8.5 × 32 mm |
 
-The optional 0.4 mm liner stays inside the existing slot. The three mouths share the original wall at Y 89.7918. [Depth check](depth.tsv) samples 1,440 points around both bores and the surrounding 1 mm lands. All intersect the unmodified shell. Adjacent plug bodies have 8.1 mm lateral clearance. Only the two round bores are new. Verify the physical donor, actual plug shoulders, roof clearance and panel tolerances before drilling. The PJ320E STEP is a body envelope with a Ø5.8 mm nose. Validate against purchased jacks.
-
-## Harness
-
-| Jack or pads | Destination | Jacket length | Assumed OD | Centerline bend |
-|---|---|---:|---:|---:|
-| J80 via J82 | Controller J1 breakout | 314.5 mm | 2.4 mm | 7 mm |
-| J81 via J83 | Controller J2 breakout | 356.1 mm | 2.4 mm | 7 mm |
-| J70 | Carrier J34 | 30.5 mm | 2 mm | 10.4 mm minimum sampled |
-
-Lengths exclude solder tails and service slack. Use screened stereo leads. Pads 1, 2 and 3 connect to T, R1 and sleeve respectively. Each jack joins R2 and sleeve. IN_RET and OUT_RET stay separate from one another and USB ground on this board and return at the deck. Verify contacts with a TRS plug. The leads pass forward of the X 76.5 rib and above the speaker. Check coupling with the class-D leads, display and haptics active.
-
-J70 to J34 carries 1 D+, 2 D− and 3 GND only. Both 0.2 mm carrier escapes are 5.11 mm long. Keep the terminated differential link within 60 mm and check the impedance, eye and enumeration with both plug orientations. Follow the [original protected power and CC wiring](../../inlet/README.md) for J72 and J74. Only their local wire exit space is modeled.
+[All three mouths](depth.tsv) are flush at Y 89.7918. Keep the DIN openings above the seam. The two round audio bores are the only new openings. Adjacent plug bodies have 8.1 mm lateral space. Discard previous jack height templates. Verify actual plug shoulders, shell wall, panel and hole fits on the donor.
 
 ## Virtual checks
 
-- [KiCad results](kicad.tsv) for nine projects show zero ERC or DRC errors, open connections or schematic differences on saved fills. Library differences include seven footprint warnings on ports and one on sidecar. Review overrides and refill all copper zones in KiCad before a manufacturing check.
-- [Network replay](virtual.txt) verifies the exported harness, including 146 rear and inlet pins, swapped leads, individual and chord scans, pickup and control inputs. [Trace sums](traces.tsv) treat branches as series bounds. [Selected paths](routes.tsv) exclude connectors, return planes and cables. The [field screen](stray.tsv) peaks at 8.0499 combined modeled counts at HE81. It reuses the prior haptic assumptions and approximate power corridors. It excludes actual speaker leakage and signal-wire pickup.
-- SolidCraft checked 1,795 bodies with five exterior plug gauges, two local wire spaces and the service sweep. No skipped pairs, budget cutoff or truncation. All 52 reported overlaps are in pre-existing categories, 28 from J32/J33 plug spaces intersecting their own models and 24 within the Seed (3), deck (11) and rows (2 each). No reported interference involves the added ports, shell, liner, supports, service plug or cables. The check excludes pairs within a single occurrence.
-- [Movement replay](move.json) moved 47 occurrences by +12 mm and back individually. All 798 transforms returned within 0.001 mm. Regenerate cable paths if moving assemblies.
-- The haptic-only ARM replay on the Rev4 proxy produced 613 scans, 83,271 ADC reads, 34,018 audio frames and 100 driver writes across all ten zones. Its [reference trace](../../arm.txt) matched apart from the rebuilt ELF hash. The USB-enabled firmware compiled, but its peripheral is unmapped on the proxy. All 11 separate host tests passed, including simulated enumeration and concurrent DIN, USB, AUX and 90 panel notes. The source model peaked at 1.3933 A for that workload.
-- Seven geometry tests and the magnetic cancellation test passed. Upper-shell closure, solder tails, USB signal integrity, audio noise, physical access and closed-case temperatures still require validation.
+- [KiCad](kicad.tsv) found no ERC/DRC errors, open connections or parity differences across eight projects on saved fills. Review the library differences, refill planes and recheck before fabrication. [Pad audit](../../pads.tsv) compared 2,262 entries across 711 footprints.
+- [Network replay](virtual.txt) checked 123 power and port pins, swapped wiring, 100 Hall channels, chords, pickup and speaker behavior. The 11 USB host tests and 15 power/thermal tests passed. The [load sweep](../../rear/play.tsv) reused existing ARM timing and thermal estimates. Hot 40 °C concurrent USB/DIN/AUX passed. The 45 °C cases and selected obstructed cooling controls still fail. Validate the changed board area, thermal links and closed lid physically.
+- [Trace estimates](traces.tsv) include series bounds on branches. [Selected routes](routes.tsv) exclude connectors, returns and cables. The [field screen](stray.tsv) peaks at 8.0499 combined modeled counts at HE81. It uses assumed haptic leakage and approximate power corridors. Check actual speaker pickup, USB signal integrity, channel isolation, transient noise and Hall response on hardware.
+- SolidCraft checked 1,832 bodies with no skipped pairs or truncation. None of the 52 reported overlaps involves the service gauges or external test plugs. There are 28 J32/J33 plug-space overlaps with their own connectors, three internal to the carrier models, eleven within the controller and two per row. Review before manufacturing. [Movement replay](move.json) moved 41 occurrences individually 12 mm and back. All 791 transforms returned within 0.001 mm.
 
 ## Rebuild
 
@@ -57,11 +56,13 @@ rustc --edition 2021 --test case/solidcraft.rs -o "$T/tests"
 rustc --edition 2021 -O case/solidcraft.rs -o "$T/export"
 "$T/export" "$SHELL_STEP" "$T" "$OUT" --recess
 rustc --edition 2021 case/import.rs -o "$T/import"
-for part in Shell ports sidecar
+for part in Shell controller sidecar
 do
     "$T/import" "$OUT/Parts/$part.step" "$T"
     "$KICAD_CLI" pcb export stl --force -o "$T/$part.stl" "$T/reference.kicad_pcb"
 done
+rustc --edition 2021 -O case/programmer.rs -o "$T/programmer"
+"$T/programmer" "$T"
 rustc --edition 2021 -O rear/wall.rs -o "$T/wall"
 "$T/wall" "$T/Shell.stl" --flush "$T" "$OUT/Placement.tsv"
 P="$OUT/Keyboard-Keyboard-V2"
@@ -70,10 +71,11 @@ P="$OUT/Keyboard-Keyboard-V2"
 "$C" run case/recess/move.json --in "$P-Service.sc" --results --json-out "$T/move.out"
 "$C" run case/recess/interior.json --in "$P-Service.sc" --save "$P-Interior.sc"
 "$C" run case/recess/service.json --in "$P-Interior.sc" --save "$P-Test-fit.sc"
+"$C" run case/recess/service.json --in "$P-Service.sc" --save "$P-Program.sc"
 rustc --edition 2021 --test rear/screen.rs -o "$T/field-test"
 "$T/field-test"
 rustc --edition 2021 -O rear/screen.rs -o "$T/screen"
 "$T/screen" --recess
 ```
 
-From V2, use the [verification procedure](../../verify.md) with `"$T/export" "$T" --recess` for the combined variant. Export slots 7 and 9 now select sidecar and ports. Use a scratch working directory for replay outputs or preserve the original tables first. The network runner automatically selects J80–J83 when present. Use the haptic-only ELF for the ARM proxy and the host USB tests for USB behavior. The proxy lacks the USB peripheral.
+Run the [electrical verification](../../verify.md) from V2. Slots 7 and 8 select sidecar and rear. The ARM proxy uses the haptic-only ELF. Use the host tests for USB behavior.

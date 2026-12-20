@@ -1,6 +1,6 @@
 # Reproduce the segmented V2 checks
 
-**[USB-C power and thermal replay](rear/qualification.md)** uses the current nine boards. Save concurrent USB output to $T/usb.log and run the rear checks after ARM replay. Battery fixture comparisons below are historical.
+**[USB-C power and thermal replay](rear/qualification.md)** uses the current eight boards. Save concurrent USB output to $T/usb.log and run the rear checks after ARM replay. Battery fixture comparisons below are historical.
 
 Run from the repository's **V2** directory. Keep V1 at its existing path for the reused firmware modules and component libraries. Use KiCad 9.0.8, its standard libraries, stable Rust supporting Edition 2024, the thumbv7em-none-eabihf target and libngspice. See [circuit lab setup](../../circuits/virtual-devices.md) for workbench dependencies. The initial Cargo build needs access to pinned dependencies. Add `--offline` to Cargo commands when cached.
 
@@ -18,7 +18,7 @@ rustc --edition 2024 --test segmented/parts.rs -o "$T/frame-tests" && "$T/frame-
 rustc --edition 2024 segmented/fit.rs -o "$T/fit" && "$T/fit" "$T"
 ```
 
-On other platforms set KICAD_CLI and LIB to the equivalent local paths. Exports 1–5 are the key rows, 6 is the controller, 7 is the Seed3 carrier, 8 is the rear board and 9 is the inlet. Review library warnings in e1–9.json and d1–9.json before relying on the pad audit. The programs expect KiCad 9 field names and formatting. The KiCad sources are authoritative.
+On other platforms set KICAD_CLI and LIB to the equivalent local paths. Exports 1–5 are the key rows, 6 is the controller, 7 is the Seed3 carrier with all three recessed ports and 8 is rear protection. Review library warnings in e1–8.json and d1–8.json before relying on the pad audit. The programs expect KiCad 9 field names and formatting. The KiCad sources are authoritative.
 
 All five strips now come from this directory. The parts check also runs [frame.rs](frame.rs), verifies the M2 pattern and underside labels, and samples the interconnects. It emits the [underside map](mounts.svg), [cable metrics](ribbons.tsv) and [sampled paths](flex-paths.tsv). The fit check writes the [post locations](seats.tsv) from the six individual meshes and footprint centers. Inspect the full-size print against real hardware. This model omits posts below the seating face, thread engagement, cable spring forces and tool access.
 
@@ -103,6 +103,8 @@ rustc --edition 2021 -O --test closed.rs -o "$T/thermal-tests"
 The normal geometry pass writes the [speaker placement trials](case/grille.tsv) and [radial depth limits](case/basket.tsv). The tapered basket must clear at the nominal grille, the former battery must overlap and the full-depth cylinder must fail. Keep the four photo corner failures visible. The thermal command also writes the [USB](battery/cradle-usb_din_aux.tsv) and [100 mW](battery/cradle-design.tsv) cradle sweeps. The [flat pack comparison](case/flat.tsv) tests the 22E, an expanded envelope and the old pack laid flat. The [sensitivity sweep](battery/flat-corners.tsv) checks the low-voltage tradeoff and requires all 48 full-load trials at 3.80 V with 100 or 120 mΩ to pass. Check the 10 K/W floor path and failed contact control. Treat the lower-voltage rows as hypothetical loads with cutoff bypassed in simulation only.
 
 When moving actuators or changing keys, run this step before rebuilding the ARM image. The case check regenerates case/routes.tsv and firmware/src/zones.rs. Rerun both ARM trials and the thermal tests afterward.
+
+For the integrated carrier, follow the [current fit replay](case/recess/README.md#rebuild). The original seed placement study below is historical.
 
 Supply the local Part Studio 1.step, plus the [vendor Seed3 STEP](seed/README.md) under SEED3_MODELS. From V2, reuse the exports and temporary directory above. The final argument is an existing local folder for the review OBJ and MTL. Omit that argument to write only the derived results. Keep the input meshes and assembly local.
 

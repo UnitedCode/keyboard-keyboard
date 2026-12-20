@@ -1,10 +1,10 @@
 design	path	copper_um	mohm	via_mohm	mV_at_1.6A
-ports	J60-left-F60	35	12.246	0.000	19.59
-ports	J60-left-F60	60	7.144	0.000	11.43
-ports	J60-right-F60	35	23.063	0.000	36.90
-ports	J60-right-F60	60	13.454	0.000	21.53
-ports	F60-J72	35	1.801	0.000	2.88
-ports	F60-J72	60	1.051	0.000	1.68
+sidecar	J60-left-F60	35	11.499	0.000	18.40
+sidecar	J60-left-F60	60	6.708	0.000	10.73
+sidecar	J60-right-F60	35	21.753	0.000	34.80
+sidecar	J60-right-F60	60	12.689	0.000	20.30
+sidecar	F60-J72	35	1.801	0.000	2.88
+sidecar	F60-J72	60	1.051	0.000	1.68
 usb	J73-U60	35	12.604	0.000	20.17
 usb	J73-U60	60	7.352	0.000	11.76
 usb	U60-J62	35	10.650	0.000	17.04

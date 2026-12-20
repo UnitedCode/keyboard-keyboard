@@ -38,11 +38,10 @@ controller	5V+	KK2:Haptic_WirePair	B.Cu	1	J40
 controller	6N138	Package_DIP:DIP-8_W7.62mm	F.Cu	1	U2
 controller	74HC238PW	Package_SO:TSSOP-16_4.4x5mm_P0.65mm	B.Cu	2	U52, U53
 controller	DNP - wire pads (DIN WIRE)	Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical	B.Cu	2	J4, J5
-controller	DNP - wire pads (PJ320E)	Connector_Audio:Jack_3.5mm_PJ320E_Horizontal	F.Cu	2	J1, J2
+controller	DNP - wire pads (Electrosmith_Daisy_Seed_Rev4)	Module:Electrosmith_Daisy_Seed	B.Cu	1	A1
 controller	DRV2605LDGSR	Package_SO:VSSOP-10_3x3mm_P0.5mm	B.Cu	10	U40, U41, U42, U43, U44, U45, U46, U47, U48, U49
 controller	EC11E18244AU	Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm	F.Cu	1	SW1
 controller	EXT 8R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	F.Cu	1	J9
-controller	Electrosmith_Daisy_Seed_Rev4	Module:Electrosmith_Daisy_Seed	B.Cu	1	A1
 controller	FH12-12S-0.5SH	Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	B.Cu	5	J21, J22, J23, J24, J25
 controller	HAPTIC LOGIC	KK2:Haptic_WirePair	F.Cu	1	J11
 controller	LED	LED_THT:LED_D3.0mm	F.Cu	3	D1, D2, D3
@@ -55,14 +54,6 @@ controller	SWITCH WIRE	MountingHole:MountingHole_3mm	F.Cu	2	W1, W2
 controller	Screen Connector	Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical	F.Cu	1	J3
 controller	TCA9548APWR	Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm	B.Cu	2	U50, U51
 controller	TSR_1-2433	Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT	F.Cu	1	U4
-inlet	3A_fast_32V	Fuse:Fuse_1206_3216Metric	F.Cu	1	F60
-inlet	CC_sense	Panel:CC	F.Cu	1	J74
-inlet	Fused_feed	Panel:Feed	F.Cu	1	J72
-inlet	M2	Panel:M2_recess	F.Cu	2	H70, H71
-inlet	PESD5V0S1BA	Diode_SMD:D_SOD-323	F.Cu	2	D61, D63
-inlet	Seed_USB_FS	Panel:USB_pair	F.Cu	1	J70
-inlet	TPD2E2U06DCKR	Package_TO_SOT_SMD:SOT-323_SC-70	F.Cu	1	D65
-inlet	USB-C_MIDI_5V_3A	Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal	F.Cu	1	J60
 rear	0R_default	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R74
 rear	100k_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R71
 rear	100n_50V	Capacitor_SMD:C_0603_1608Metric	F.Cu	1	C65
@@ -84,17 +75,13 @@ rear	5k10	Resistor_SMD:R_0603_1608Metric	F.Cu	2	R68, R69
 rear	Amber_power_fault	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J71
 rear	Boost_thermal_NC	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J68
 rear	CC_sense	Panel:CC	F.Cu	1	J75
-rear	Deck_J1	Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J66
-rear	Deck_J2	Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J67
 rear	Fused_feed	Panel:Feed	F.Cu	1	J73
 rear	GREEN	LED_SMD:LED_0603_1608Metric	F.Cu	1	D64
 rear	LM4040A12DBZ	Package_TO_SOT_SMD:SOT-23	F.Cu	1	D62
-rear	M2	MountingHole:MountingHole_2.2mm_M2	F.Cu	5	H60, H61, H62, H63, H64
+rear	M2	MountingHole:MountingHole_2.2mm_M2	F.Cu	4	H60, H61, H62, H63
 rear	Remote_enable	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J69
 rear	S13_VIN	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J62
 rear	SMAJ12A	Diode_SMD:D_SMA	F.Cu	1	D60
-rear	Stereo_IN	Panel:Jack_3.5mm_PJ320E_Horizontal	F.Cu	1	J64
-rear	Stereo_OUT	Panel:Jack_3.5mm_PJ320E_Horizontal	F.Cu	1	J65
 rear	TLV1702ID	Package_SO:SOIC-8_3.9x4.9mm_P1.27mm	F.Cu	1	U61
 rear	TPS259470LRPW	Panel:Texas_RPW0010A	F.Cu	1	U60
 row-1	1.5U	HE60:MX-1.5U	F.Cu	1	MX14
@@ -136,18 +123,26 @@ row-5	FH12-12S-0.5SH	Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Ho
 row-5	MountingHole	MountingHole:MountingHole_2.2mm_M2	F.Cu	9	H1, H2, H3, H4, H5, H6, H7, H8, H9
 row-5	SN74LV4051APWR	Package_SO:TSSOP-16_4.4x5mm_P0.65mm	B.Cu	3	AM1, AM2, AM3
 row-5	XL40L	Package_TO_SOT_SMD:SOT-23-3	B.Cu	19	HE59, HE60, HE61, HE62, HE63, HE64, HE65, HE66, HE67, HE68, HE69, HE70, HE78, HE79, HE80, HE97, HE98, HE99, HE100
-seed	10k	Resistor_SMD:R_0402_1005Metric	F.Cu	1	R32
-seed	1u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C31, C32
-seed	22u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C33, C35
-seed	25 WIRE	Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical	F.Cu	1	J31
-seed	3.5mm	KK2:Guide_3.5mm	F.Cu	2	H1, H2
-seed	47u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C34, C36
-seed	47u	Capacitor_SMD:C_1210_3225Metric	F.Cu	1	C37
-seed	4mm	MountingHole:MountingHole_4mm	F.Cu	2	H3, H4
-seed	93.1k	Resistor_SMD:R_0402_1005Metric	F.Cu	1	R31
-seed	LM66100DCKR	Package_TO_SOT_SMD:SOT-363_SC-70-6	F.Cu	1	U31
-seed	PACK_5V_IN	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J32
-seed	REG_TO_J8	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J33
-seed	Seed3	Module:Electrosmith_Daisy_Seed	F.Cu	1	A1
-seed	TPSM83101SIUR	KK3:SIU0008A	F.Cu	1	U32
-seed	USB_FS	KK3:USB_FS	F.Cu	1	J34
+sidecar	10k	Resistor_SMD:R_0402_1005Metric	F.Cu	1	R32
+sidecar	1u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C31, C32
+sidecar	22u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C33, C35
+sidecar	23 WIRE	KK3:Harness_2x20_Split	F.Cu	1	J31
+sidecar	3.5mm	KK2:Guide_3.5mm	F.Cu	2	H1, H2
+sidecar	3A_fast_32V	Fuse:Fuse_1206_3216Metric	F.Cu	1	F60
+sidecar	47u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C34, C36
+sidecar	47u	Capacitor_SMD:C_1210_3225Metric	F.Cu	1	C37
+sidecar	4mm	MountingHole:MountingHole_4mm	F.Cu	1	H4
+sidecar	93.1k	Resistor_SMD:R_0402_1005Metric	F.Cu	1	R31
+sidecar	CC_sense	Panel:CC	F.Cu	1	J74
+sidecar	Fused_feed	Panel:Feed	F.Cu	1	J72
+sidecar	LM66100DCKR	Package_TO_SOT_SMD:SOT-363_SC-70-6	F.Cu	1	U31
+sidecar	M2	Panel:M2_recess	F.Cu	4	H80, H81, H70, H71
+sidecar	PACK_5V_IN	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J32
+sidecar	PESD5V0S1BA	Diode_SMD:D_SOD-323	F.Cu	2	D61, D63
+sidecar	REG_TO_J8	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J33
+sidecar	Seed3	Module:Electrosmith_Daisy_Seed	F.Cu	1	A1
+sidecar	Stereo_IN	Panel:Jack_3.5mm_PJ320E_Horizontal	F.Cu	1	J80
+sidecar	Stereo_OUT	Panel:Jack_3.5mm_PJ320E_Horizontal	F.Cu	1	J81
+sidecar	TPD2E2U06DCKR	Package_TO_SOT_SMD:SOT-323_SC-70	F.Cu	1	D65
+sidecar	TPSM83101SIUR	KK3:SIU0008A	F.Cu	1	U32
+sidecar	USB-C_MIDI_5V_3A	Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal	F.Cu	1	J60

@@ -167,11 +167,11 @@ pub fn seed(pcb: &str) {
 <style>text{font-family:Helvetica,Arial,sans-serif;font-size:3.4px;fill:#173644}.h{font-size:5.2px;font-weight:bold}</style>
 <text x="20" y="15" class="h">Keyboard Keyboard   /   V2 Seed3</text>
 <text x="20" y="22">Mod Mmm pocket   •   1.2 mm FR-4   •   Component side up   •   Rear edge and USB at top</text>
-<text x="105" y="34" text-anchor="middle">150.000 mm</text>
-<text x="187" y="65">50.00</text><text x="187" y="70">mm</text>
-<g transform="translate(-34.77 -6.99)" fill="none" stroke="#18384a" stroke-width=".16">
-<rect x="79.4" y="47.1" width="18.64" height="51.4" fill="#d0ebe5" stroke="none"/>
-<rect x="114.7" y="67.4" width="58.86" height="9.2" fill="#e2e5ef" stroke="none"/>"##,
+<text x="105" y="34" text-anchor="middle">188.600 mm</text>
+
+<g transform="translate(-15.47 -6.99)" fill="none" stroke="#18384a" stroke-width=".16">
+<rect x="64.77" y="63.46" width="51.4" height="18.64" fill="#d0ebe5" stroke="none"/>
+<rect x="65" y="86.35" width="51.4" height="7.8" fill="#e2e5ef" stroke="none"/>"##,
     );
     let mut edges = 0;
     let mut holes = 0;
@@ -222,13 +222,13 @@ pub fn seed(pcb: &str) {
             holes += 1;
         }
     }
-    assert_eq!((edges, holes), (16, 86));
+    assert_eq!((edges, holes), (27, 115));
     drawing += r##"</g>
-<text x="54" y="66" text-anchor="middle">Seed3</text><text x="110" y="78" text-anchor="middle">J31   /   To control deck</text>
-<text x="20" y="102">51.816 mm overall depth with tab   •   3 mm corner radii   •   Keep clear of both 3.5 mm guides</text>
+<text x="75" y="67" text-anchor="middle">Seed3</text><text x="75" y="96" text-anchor="middle">J31   /   To control deck</text>
+<text x="20" y="102">54.803 mm deep   •   J81 OUT, J60 USB-C and J80 IN from left to right when viewed from above</text>
 <text x="20" y="110">Print at 100% and check the scale line. Shaded areas are approximate. Dry fit only.</text>
 <path d="M20 120v6M20 123h100M120 120v6" stroke="#173644" fill="none" stroke-width=".2"/>
 <text x="70" y="130" text-anchor="middle">100 mm</text></svg>
 "##;
-    std::fs::write("segmented/seed/fit.svg", drawing).unwrap()
+    std::fs::write("segmented/sidecar/fit.svg", drawing).unwrap()
 }

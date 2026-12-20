@@ -196,12 +196,12 @@ impl Network {
 }
 fn main() -> Result<()> {
     let dir = env::args().nth(1).ok_or("missing export directory")?;
-    let boards = (1..=9)
+    let boards = (1..=8)
         .map(|i| Graph::xml(&fs::read_to_string(format!("{dir}/n{i}.xml"))?))
         .collect::<Result<Vec<_>>>()?;
     let cables = [0, 1, 2, 3, 4];
     let n = connect(&boards, cables, false)?;
-    let rear_report = rear::verify(&boards[8], &boards[7], &boards[5], &boards[6])?;
+    let rear_report = rear::verify(&boards[7], &boards[5], &boards[6])?;
     magnetic::check(&boards[5], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])?;
     magnetic::bus(&boards[5])?;
     assert!(magnetic::check(&boards[5], [1, 0, 2, 3, 4, 5, 6, 7, 8, 9]).is_err());
@@ -249,7 +249,7 @@ fn main() -> Result<()> {
     assert_ne!(card.net("J33.1")?, card.net("J31.39")?);
     let map = harness(&boards[5], &boards[6], false)?;
     assert!(harness(&boards[5], &boards[6], true).is_err());
-    fs::write("segmented/seed/harness.tsv", map)?;
+    fs::write("segmented/sidecar/harness.tsv", map)?;
     bench(n.clone(), &boards[5], rear_report)?;
     transient::run(card, &boards[5])?;
     rails::check(&boards[..5])?;
@@ -403,12 +403,8 @@ fn bench(mut n: Network, g: &Graph, mut report: String) -> Result<()> {
         ("R13.2", "J11.1"),
         ("R13.1", "J11.2"),
         ("J11.2", "A1.40"),
-        ("A1.16", "J1.T"),
-        ("A1.17", "J1.R1"),
-        ("A1.18", "J2.T"),
-        ("A1.19", "J2.R1"),
-        ("R9.1", "J2.T"),
-        ("R10.1", "J2.R1"),
+        ("R9.1", "A1.18"),
+        ("R10.1", "A1.19"),
         ("R9.2", "R10.2"),
         ("R9.2", "C304.1"),
         ("C304.2", "U3.3"),
@@ -613,19 +609,27 @@ fn harness(deck: &Graph, carrier: &Graph, reverse: bool) -> Result<String> {
             writeln!(map, "38\t-\t38\tSeed 3V3 output - insulate, no wire")?;
             continue;
         }
+        if matches!(i, 16 | 17) {
+            if !unused || !carrier.net(&b)?.starts_with("unconnected-") {
+                return Err("line inputs must stay on the carrier".into());
+            }
+            carrier.connected(&a, if i == 16 { "J80.T" } else { "J80.R1" })?;
+            writeln!(map, "{i}\t-\t{i}\tLine input from J80 only")?;
+            continue;
+        }
         if matches!(i, 36 | 37) {
             let (net, pad) = if i == 36 {
-                ("USB_DM", 2)
+                ("USB_DM", 7)
             } else {
-                ("USB_DP", 1)
+                ("USB_DP", 6)
             };
             if !unused || !carrier.net(&b)?.starts_with("unconnected-") {
                 return Err("USB pair must bypass J31 and deck".into());
             }
             pin(carrier, &a, net)?;
-            carrier.connected(&a, &format!("J34.{pad}"))?;
-            assert_eq!(carrier.nets[net].len(), 2);
-            writeln!(map, "{i}\t-\t{i}\t{net} via J34.{pad} only - no J31 wire")?;
+            carrier.connected(&a, &format!("J60.A{pad}"))?;
+            assert_eq!(carrier.nets[net].len(), 4);
+            writeln!(map, "{i}\t-\t{i}\t{net} via J60.A{pad} only - no J31 wire")?;
             continue;
         }
         if unused {
@@ -643,6 +647,6 @@ fn harness(deck: &Graph, carrier: &Graph, reverse: bool) -> Result<String> {
             wires += 1;
         }
     }
-    assert_eq!(wires, 25);
+    assert_eq!(wires, 23);
     Ok(map)
 }

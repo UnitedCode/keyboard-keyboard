@@ -112,7 +112,7 @@ fn overload_and_disconnection() {
 fn protection_values_match_fitted_board() {
     let parts = concat!(
         include_str!("parts.tsv"),
-        include_str!("../inlet/parts.tsv")
+        include_str!("../sidecar/ports.tsv")
     );
     for (part, expected) in [
         ("U60", "TPS259470LRPW"),
@@ -140,7 +140,7 @@ fn protection_values_match_fitted_board() {
             "{part}"
         );
     }
-    for line in include_str!("routes.tsv").lines().skip(1) {
+    for line in include_str!("../case/recess/routes.tsv").lines().skip(1) {
         let f: Vec<_> = line.split('\t').collect();
         if f[2] != "35" {
             continue;

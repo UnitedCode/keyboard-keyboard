@@ -1,33 +1,27 @@
 //! Compare exported KiCad pins with the assembly schedule before starting the instrument.
-use super::{pin, Graph, Result};
+use super::{Graph, Result, pin};
 
-fn audio(rear: &Graph, deck: &Graph, conductors: [&str; 3]) -> Result<()> {
-    let combined = rear.components.contains_key("J80");
-    let sockets = if combined {
-        [
-            (80, 82, 1, ["LIN", "RIN", "IN_RET"]),
-            (81, 83, 2, ["LOUT", "ROUT", "OUT_RET"]),
-        ]
-    } else {
-        [
-            (64, 66, 1, ["LIN", "RIN", "GND"]),
-            (65, 67, 2, ["LOUT", "ROUT", "GND"]),
-        ]
-    };
-    for (socket, tail, header, signals) in sockets {
-        for (i, contact) in ["T", "R1", "S"].iter().enumerate() {
-            let end = format!("J{tail}.{}", i + 1);
-            pin(rear, &end, signals[i])?;
-            rear.connected(&end, &format!("J{socket}.{contact}"))?;
-            let target = format!("J{header}.{}", conductors[i]);
-            let deck_signal = if i == 2 {
-                "A1.40".into()
-            } else {
-                format!("A1.{}", 14 + header * 2 + i)
-            };
-            deck.connected(&target, &deck_signal)?;
+fn audio(card: &Graph, deck: &Graph, pins: [usize; 4]) -> Result<()> {
+    for (i, port) in ["J80.T", "J80.R1", "J81.T", "J81.R1"]
+        .into_iter()
+        .enumerate()
+    {
+        let seed = format!("A1.{}", pins[i]);
+        card.connected(&seed, port)?;
+        if i < 2 {
+            assert_eq!(card.nets[card.net(port)?].len(), 2);
+            assert!(
+                card.net(&format!("J31.{}", 16 + i))?
+                    .starts_with("unconnected-")
+            );
+            assert!(deck.net(&seed)?.starts_with("unconnected-"));
+        } else {
+            card.connected(port, &format!("J31.{}", pins[i]))?;
+            deck.connected(&seed, &format!("R{}.1", 7 + i))?;
         }
-        pin(rear, format!("J{socket}.R2"), signals[2])?;
+    }
+    for pad in ["J80.R2", "J80.S", "J81.R2", "J81.S"] {
+        pin(card, pad, "GND")?;
     }
     Ok(())
 }
@@ -41,19 +35,6 @@ fn midi(deck: &Graph, j: u8, source: u8, sink: u8) -> Result<()> {
     };
     deck.connected(&format!("J{j}.{source}"), supply)?;
     deck.connected(&format!("J{j}.{sink}"), ret)?;
-    Ok(())
-}
-
-fn usb(rear: &Graph, carrier: &Graph, tail: [usize; 3]) -> Result<()> {
-    for (i, (net, seed)) in [("USB_DP", 37), ("USB_DM", 36), ("GND", 40)]
-        .iter()
-        .enumerate()
-    {
-        pin(rear, format!("J70.{}", i + 1), net)?;
-        let landing = format!("J34.{}", tail[i]);
-        pin(carrier, &landing, net)?;
-        carrier.connected(&landing, &format!("A1.{seed}"))?;
-    }
     Ok(())
 }
 
@@ -97,15 +78,19 @@ fn audit(rear: &Graph, table: &str) -> Result<usize> {
     Ok(checked)
 }
 
-pub fn verify(inlet: &Graph, rear: &Graph, deck: &Graph, carrier: &Graph) -> Result<String> {
-    let combined = inlet.components.contains_key("J80");
-    let jacks = if combined { inlet } else { rear };
-    let inlet_parts = if combined {
-        include_str!("../ports/parts.tsv")
-    } else {
-        include_str!("../inlet/parts.tsv")
-    };
-    let checked = audit(rear, include_str!("parts.tsv"))? + audit(inlet, inlet_parts)?;
+pub fn verify(rear: &Graph, deck: &Graph, carrier: &Graph) -> Result<String> {
+    let inlet = carrier;
+    let checked = audit(rear, include_str!("parts.tsv"))?
+        + audit(carrier, include_str!("../sidecar/ports.tsv"))?;
+    for (g, removed) in [
+        (deck, &["J1", "J2"][..]),
+        (carrier, &["J34", "J70", "J82", "J83"][..]),
+        (rear, &["J64", "J65", "J66", "J67"][..]),
+    ] {
+        for r in removed {
+            assert!(!g.components.contains_key(*r), "{r} still present");
+        }
+    }
     assert!(!rear.components.contains_key("J61") && !rear.components.contains_key("J60"));
     let leads = ["J73.1", "J73.2", "J75.1", "J75.2"];
     feed(inlet, rear, leads)?;
@@ -121,9 +106,9 @@ pub fn verify(inlet: &Graph, rear: &Graph, deck: &Graph, carrier: &Graph) -> Res
         ("BUS", "F60.2 J72.1"),
         ("CC1", "J60.A5 D61.1 J74.1"),
         ("CC2", "J60.B5 D63.1 J74.2"),
-        ("USB_DP", "J60.A6 J60.B6 J70.1 D65.2"),
-        ("USB_DM", "J60.A7 J60.B7 J70.2 D65.1"),
-        ("GND", "J60.S1 D65.3 J70.3 J72.2"),
+        ("USB_DP", "J60.A6 J60.B6 A1.37 D65.2"),
+        ("USB_DM", "J60.A7 J60.B7 A1.36 D65.1"),
+        ("GND", "J60.S1 D65.3 J72.2"),
     ] {
         for p in points.split_whitespace() {
             pin(inlet, p, net)?;
@@ -164,13 +149,12 @@ pub fn verify(inlet: &Graph, rear: &Graph, deck: &Graph, carrier: &Graph) -> Res
     ] {
         assert!(rear.connected("J62.1", p).is_err());
     }
-    usb(inlet, carrier, [1, 2, 3])?;
-    for crossed in [[2, 1, 3], [3, 2, 1], [1, 3, 2]] {
-        assert!(usb(inlet, carrier, crossed).is_err());
+    audio(carrier, deck, [16, 17, 18, 19])?;
+    for swap in [[17, 16, 18, 19], [16, 17, 19, 18], [18, 19, 16, 17]] {
+        assert!(audio(carrier, deck, swap).is_err());
     }
-    audio(jacks, deck, ["T", "R1", "S"])?;
-    assert!(audio(jacks, deck, ["R1", "T", "S"]).is_err());
-    assert!(audio(jacks, deck, ["S", "R1", "T"]).is_err());
+    assert!(carrier.connected("J60.A6", "A1.36").is_err());
+    assert!(carrier.connected("J60.A7", "A1.37").is_err());
     for jack in [4, 5] {
         midi(deck, jack, 2, 4)?;
         assert!(midi(deck, jack, 4, 2).is_err());
@@ -178,6 +162,6 @@ pub fn verify(inlet: &Graph, rear: &Graph, deck: &Graph, carrier: &Graph) -> Res
     pin(deck, "J5.3", "GND")?;
     assert!(deck.net("J4.3")?.starts_with("unconnected-"));
     Ok(format!(
-        "9-board assembly, {checked} rear and inlet pins checked. Crossed power, CC, USB, line tails and reversed DIN pairs rejected.\n"
+        "8 boards, {checked} power and port pins checked. Direct stereo and USB verified. Crossed power, CC, USB, audio and reversed DIN rejected.\n"
     ))
 }

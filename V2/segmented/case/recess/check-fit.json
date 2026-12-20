@@ -4,13 +4,13 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          -125.25,
-          69.5,
-          8.8
+          -113,
+          70,
+          5.35
         ],
         "length": 4.1,
-        "width": 3.6,
-        "height": 1.8,
+        "width": 5,
+        "height": 4,
         "body_name": "CCSpace"
       }
     },
@@ -18,12 +18,12 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          -114,
-          69.6,
-          8.8
+          -126,
+          69,
+          5.35
         ],
         "length": 6,
-        "width": 4,
+        "width": 5.6,
         "height": 3.8,
         "body_name": "FeedSpace"
       }
@@ -34,7 +34,7 @@
         "corner": [
           -123,
           89.8418,
-          7.52
+          3.475
         ],
         "length": 12,
         "width": 28,
@@ -48,7 +48,7 @@
         "base": [
           -98.65,
           89.8418,
-          9.85
+          8.145
         ],
         "axis": "Y",
         "diameter": 8.5,
@@ -62,7 +62,7 @@
         "base": [
           -135.35,
           89.8418,
-          9.85
+          8.145
         ],
         "axis": "Y",
         "diameter": 8.5,
@@ -102,28 +102,658 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          -145.43,
-          42.49,
+          -135.43,
+          54.49,
           8.526
         ],
-        "length": 42,
+        "length": 32,
         "width": 12,
         "height": 7,
         "body_name": "Seed_service_plug_with_removal_travel"
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "solid.box",
       "params": {
-        "base": [
-          -177.43,
-          48.49,
-          12.026
+        "corner": [
+          -94.369,
+          56.044,
+          10.36
         ],
-        "axis": "X",
-        "diameter": 4,
-        "height": 32,
-        "body_name": "Test_lead"
+        "length": 2.54,
+        "width": 8.89,
+        "height": 1.5,
+        "body_name": "SWD_header"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -95.599,
+          54.989,
+          11.86
+        ],
+        "length": 5,
+        "width": 11,
+        "height": 11.5,
+        "body_name": "SWD_plug"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -90.599,
+          56.044,
+          16.8
+        ],
+        "length": 32,
+        "width": 8.89,
+        "height": 6,
+        "body_name": "SWD_ribbon"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -145.43,
+          54.989,
+          16.86
+        ],
+        "length": 49.831,
+        "width": 11,
+        "height": 6.5,
+        "body_name": "SWD_side_access"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -136.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 11.23392,
+        "height": 4,
+        "body_name": "Cable_space_0"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -137.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 11.21118,
+        "height": 4,
+        "body_name": "Cable_space_1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -138.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 11.14282,
+        "height": 4,
+        "body_name": "Cable_space_2"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -139.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 11.02841,
+        "height": 4,
+        "body_name": "Cable_space_3"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -140.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 10.86723,
+        "height": 4,
+        "body_name": "Cable_space_4"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -141.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 10.65820,
+        "height": 4,
+        "body_name": "Cable_space_5"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -142.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 10.39993,
+        "height": 4,
+        "body_name": "Cable_space_6"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -143.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 10.09057,
+        "height": 4,
+        "body_name": "Cable_space_7"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -144.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 9.72782,
+        "height": 4,
+        "body_name": "Cable_space_8"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -145.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 9.30878,
+        "height": 4,
+        "body_name": "Cable_space_9"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -146.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 8.82984,
+        "height": 4,
+        "body_name": "Cable_space_10"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -147.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 8.28648,
+        "height": 4,
+        "body_name": "Cable_space_11"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -148.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.67301,
+        "height": 4,
+        "body_name": "Cable_space_12"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -149.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_13"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -150.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_14"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -151.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_15"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -152.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_16"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -153.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_17"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -154.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_18"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -155.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_19"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -156.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_20"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -157.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_21"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -158.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_22"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -159.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_23"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -160.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_24"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -161.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_25"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -162.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_26"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -163.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_27"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -164.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_28"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -165.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_29"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -166.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_30"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -167.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_31"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -168.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_32"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -169.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_33"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -170.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_34"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -171.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_35"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -172.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_36"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -173.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_37"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -174.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_38"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -175.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_39"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -176.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_40"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -177.4300,
+          51.25608,
+          10.026
+        ],
+        "length": 1,
+        "width": 7.25526,
+        "height": 4,
+        "body_name": "Cable_space_41"
       }
     },
     {

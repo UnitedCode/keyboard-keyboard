@@ -1,6 +1,6 @@
 # Seed3 instrument daughterboard
 
-**[Current side-access build](../case/recess/README.md)** uses [sidecar](../sidecar/sidecar.kicad_pro). Use its placement and H3 coordinates. The rear-facing board and fit print below are the earlier revision.
+**[Integrated carrier](../case/recess/README.md)** · Use the new placement, support pattern and template. The original carrier below is historical.
 
 [KiCad project](seed.kicad_pro) · [PCB](seed.kicad_pcb) · [Schematic](seed.kicad_sch) · [1:1 fit print](fit.svg) · [Harness](harness.tsv) · [Full instrument](../README.md)
 

@@ -4,10 +4,6 @@ J75	CC_sense	Panel:CC	17.5	4	180	CC1 CC2
 R74	0R_default	Resistor_SMD:R_0603_1608Metric	34	8	0	SWITCH BUS
 J69	Remote_enable	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	32	3	0	SWITCH BUS
 J62	S13_VIN	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	13	39	0	RUN GND
-J64	Stereo_IN	Panel:Jack_3.5mm_PJ320E_Horizontal	76	10.3	0	T=LIN R1=RIN R2=GND S=GND
-J65	Stereo_OUT	Panel:Jack_3.5mm_PJ320E_Horizontal	99	10.3	0	T=LOUT R1=ROUT R2=GND S=GND
-J66	Deck_J1	Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm	62	12.8	0	LIN RIN GND
-J67	Deck_J2	Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm	86	12.8	0	LOUT ROUT GND
 J68	Boost_thermal_NC	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	31	12	0	SWITCH SAFE
 R68	5k10	Resistor_SMD:R_0603_1608Metric	15.1	9	0	CC1 GND
 R69	5k10	Resistor_SMD:R_0603_1608Metric	11	6.5	180	CC2 GND
@@ -16,7 +12,6 @@ H60	M2	MountingHole:MountingHole_2.2mm_M2	3	3	0
 H61	M2	MountingHole:MountingHole_2.2mm_M2	43	4	0
 H62	M2	MountingHole:MountingHole_2.2mm_M2	43	40	0
 H63	M2	MountingHole:MountingHole_2.2mm_M2	4	47	0
-H64	M2	MountingHole:MountingHole_2.2mm_M2	114	8	0
 D60	SMAJ12A	Diode_SMD:D_SMA	8	16.5	0	BUS GND
 C60	2u2_35V	Capacitor_SMD:C_1206_3216Metric	10	20	0	BUS GND
 U60	TPS259470LRPW	Panel:Texas_RPW0010A	12	24	0	EN OV - - BUS RUN SLEW GND ILM -

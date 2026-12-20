@@ -4,7 +4,6 @@ row-2	0	0	0	0	0	23
 row-3	0	0	0	0	0	19
 row-4	0	0	0	0	0	21
 row-5	0	0	0	0	0	20
-controller	0	0	0	0	1	11
-sidecar	0	0	0	0	0	1
-rear	0	0	0	0	0	34
-ports	0	0	0	0	0	7
+controller	0	0	0	0	1	10
+sidecar	0	0	0	0	0	8
+rear	0	0	0	0	0	31

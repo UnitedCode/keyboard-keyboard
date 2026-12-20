@@ -11,11 +11,11 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          -135.43,
-          42.49,
+          -125.43,
+          54.49,
           8.526
         ],
-        "length": 32,
+        "length": 22,
         "width": 12,
         "height": 7,
         "body_name": "Seed_service_plug"
@@ -25,14 +25,326 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          -177.43,
-          48.49,
+          -135.43,
+          60.49,
           12.026
         ],
         "axis": "X",
         "diameter": 4,
-        "height": 42,
+        "height": 10,
         "body_name": "Test_lead"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -135.43000,
+          60.49000,
+          12.026
+        ],
+        "axis": [
+          -0.9990482,
+          -0.0436194,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -137.17311,
+          60.41389,
+          12.026
+        ],
+        "axis": [
+          -0.9914449,
+          -0.1305262,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -138.90296,
+          60.18616,
+          12.026
+        ],
+        "axis": [
+          -0.9762960,
+          -0.2164396,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -140.60638,
+          59.80852,
+          12.026
+        ],
+        "axis": [
+          -0.9537170,
+          -0.3007058,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -142.27040,
+          59.28385,
+          12.026
+        ],
+        "axis": [
+          -0.9238795,
+          -0.3826834,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_5"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -143.88237,
+          58.61616,
+          12.026
+        ],
+        "axis": [
+          -0.8870108,
+          -0.4617486,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_6"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -145.43000,
+          57.81051,
+          12.026
+        ],
+        "axis": [
+          -0.8433914,
+          -0.5372996,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_7"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -146.90153,
+          56.87304,
+          12.026
+        ],
+        "axis": [
+          -0.8433914,
+          -0.5372996,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_8"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -148.37306,
+          55.93557,
+          12.026
+        ],
+        "axis": [
+          -0.8870108,
+          -0.4617486,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_9"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -149.92069,
+          55.12993,
+          12.026
+        ],
+        "axis": [
+          -0.9238795,
+          -0.3826834,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_10"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -151.53265,
+          54.46223,
+          12.026
+        ],
+        "axis": [
+          -0.9537170,
+          -0.3007058,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_11"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -153.19668,
+          53.93757,
+          12.026
+        ],
+        "axis": [
+          -0.9762960,
+          -0.2164396,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_12"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -154.90009,
+          53.55993,
+          12.026
+        ],
+        "axis": [
+          -0.9914449,
+          -0.1305262,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_13"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -156.62994,
+          53.33219,
+          12.026
+        ],
+        "axis": [
+          -0.9990482,
+          -0.0436194,
+          0
+        ],
+        "height": 1.74478,
+        "diameter": 4,
+        "body_name": "Service_lead_14"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -158.37306,
+          53.25608,
+          12.026
+        ],
+        "axis": [
+          -1.0000000,
+          -0E-7,
+          0
+        ],
+        "height": 19.05694,
+        "diameter": 4,
+        "body_name": "Service_lead_15"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -94.369,
+          56.044,
+          10.36
+        ],
+        "length": 2.54,
+        "width": 8.89,
+        "height": 1.5,
+        "body_name": "SWD_header"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -95.599,
+          54.989,
+          11.86
+        ],
+        "length": 5,
+        "width": 11,
+        "height": 6.5,
+        "body_name": "SWD_plug"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -90.599,
+          56.044,
+          16.8
+        ],
+        "length": 32,
+        "width": 8.89,
+        "height": 1,
+        "body_name": "SWD_ribbon"
       }
     },
     {

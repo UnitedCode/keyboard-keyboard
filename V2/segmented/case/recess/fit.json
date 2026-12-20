@@ -332,46 +332,6 @@
     {
       "command": "component.create",
       "params": {
-        "name": "H64 support",
-        "grounded": false
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          198,
-          95,
-          3.35
-        ],
-        "diameter": 4.5,
-        "height": 4.65,
-        "body_name": "Post64"
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          198,
-          95,
-          3.15
-        ],
-        "diameter": 1.65,
-        "height": 5.15,
-        "operation": "cut",
-        "targets": [
-          "Post64"
-        ]
-      }
-    },
-    {
-      "command": "component.activate.parent",
-      "params": {}
-    },
-    {
-      "command": "component.create",
-      "params": {
         "name": "Rear AlN and interfaces",
         "grounded": false
       }
@@ -425,61 +385,34 @@
     {
       "command": "component.create",
       "params": {
-        "name": "I-O board supports",
+        "name": "Integrated I-O supports",
         "grounded": false
       }
     },
     {
-      "command": "solid.box",
-      "params": {
-        "corner": [
-          -126.6,
-          81.9,
-          6.4
-        ],
-        "length": 19.2,
-        "width": 7.2,
-        "height": 1.2,
-        "body_name": "InletShelf"
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "corner": [
-          -126.6,
-          83,
-          -1.42
-        ],
-        "length": 19.2,
-        "width": 3.8,
-        "height": 7.82,
-        "body_name": "InletFoot"
-      }
-    },
-    {
       "command": "solid.cylinder",
       "params": {
         "base": [
-          -109.4,
+          -124.6,
           86.7168,
-          7.6
+          -1.42
         ],
         "diameter": 3.8,
-        "height": 5.15,
+        "height": 5.47,
         "body_name": "Post70"
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "solid.box",
       "params": {
-        "base": [
-          -109.4,
-          86.7168,
-          7.5
+        "corner": [
+          -126.8,
+          87.3,
+          -1.55
         ],
-        "diameter": 1.65,
-        "height": 5.4,
+        "length": 4.4,
+        "width": 1.5,
+        "height": 3.6,
         "operation": "cut",
         "targets": [
           "Post70"
@@ -492,23 +425,40 @@
         "base": [
           -124.6,
           86.7168,
-          7.6
+          -0.1
         ],
-        "diameter": 3.8,
-        "height": 5.15,
-        "body_name": "Post71"
+        "diameter": 1.65,
+        "height": 4.35,
+        "operation": "cut",
+        "targets": [
+          "Post70"
+        ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
         "base": [
-          -124.6,
+          -109.4,
           86.7168,
-          7.5
+          -1.42
         ],
-        "diameter": 1.65,
-        "height": 5.4,
+        "diameter": 3.8,
+        "height": 5.47,
+        "body_name": "Post71"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -111.60000000000001,
+          87.3,
+          -1.55
+        ],
+        "length": 4.4,
+        "width": 1.5,
+        "height": 3.6,
         "operation": "cut",
         "targets": [
           "Post71"
@@ -519,12 +469,28 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          -104.75,
+          -109.4,
+          86.7168,
+          -0.1
+        ],
+        "diameter": 1.65,
+        "height": 4.35,
+        "operation": "cut",
+        "targets": [
+          "Post71"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -129.25,
           73.2168,
           -1.42
         ],
         "diameter": 3.8,
-        "height": 14.17,
+        "height": 5.47,
         "body_name": "Post80"
       }
     },
@@ -532,7 +498,7 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          -106.85,
+          -131.35,
           74.1,
           -1.5
         ],
@@ -549,12 +515,12 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          -104.75,
+          -129.25,
           73.2168,
-          7.5
+          -0.1
         ],
         "diameter": 1.65,
-        "height": 5.4,
+        "height": 4.35,
         "operation": "cut",
         "targets": [
           "Post80"
@@ -565,12 +531,12 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          -129.25,
+          -104.75,
           73.2168,
           -1.42
         ],
         "diameter": 3.8,
-        "height": 14.17,
+        "height": 5.47,
         "body_name": "Post81"
       }
     },
@@ -578,7 +544,7 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          -131.35,
+          -106.85,
           74.1,
           -1.5
         ],
@@ -595,12 +561,12 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          -129.25,
+          -104.75,
           73.2168,
-          7.5
+          -0.1
         ],
         "diameter": 1.65,
-        "height": 5.4,
+        "height": 4.35,
         "operation": "cut",
         "targets": [
           "Post81"
@@ -728,46 +694,6 @@
     {
       "command": "component.create",
       "params": {
-        "name": "Carrier support H3",
-        "grounded": false
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          -98.17,
-          68.72,
-          -1.42
-        ],
-        "diameter": 6,
-        "height": 5.47,
-        "body_name": "Boss3"
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          -98.17,
-          68.72,
-          -1.6
-        ],
-        "diameter": 2.5,
-        "height": 6,
-        "operation": "cut",
-        "targets": [
-          "Boss3"
-        ]
-      }
-    },
-    {
-      "command": "component.activate.parent",
-      "params": {}
-    },
-    {
-      "command": "component.create",
-      "params": {
         "name": "Carrier support H4",
         "grounded": false
       }
@@ -811,7 +737,7 @@
         "base": [
           -135.35,
           87.2,
-          9.85
+          8.145
         ],
         "axis": "Y",
         "diameter": 6.6,
@@ -828,7 +754,7 @@
         "base": [
           -98.65,
           87.2,
-          9.85
+          8.145
         ],
         "axis": "Y",
         "diameter": 6.6,
@@ -866,7 +792,7 @@
         "corner": [
           -122.05,
           89.25,
-          8.92
+          4.875
         ],
         "length": 10.1,
         "width": 0.8,

@@ -1,0 +1,41 @@
+J31	deck_A1_pad	seed_pin	net
+1	-	-	NC
+2	2	2	led_3
+3	3	3	ROW2
+4	4	4	ROW1
+5	5	5	ROW0
+6	6	6	led_2
+7	7	7	led_1
+8	8	8	SEL0
+9	9	9	SEL1
+10	10	10	SEL2
+11	11	11	HAPTIC_GPIO
+12	12	12	SCL
+13	13	13	SDA
+14	14	14	MIDI_out_device
+15	15	15	MIDI_in_device
+16	-	16	Line input from J80 only
+17	-	17	Line input from J80 only
+18	18	18	Audio_out_1
+19	19	19	Audio_out_2
+20	20	20	GND
+21	-	-	NC
+22	22	22	BANK0
+23	23	23	BANK1
+24	24	24	BANK2
+25	25	25	POT_ADC0
+26	26	26	POT_ADC1
+27	-	-	NC
+28	-	-	NC
+29	-	-	NC
+30	-	-	NC
+31	-	-	NC
+32	-	-	NC
+33	-	-	NC
+34	-	-	NC
+35	-	-	NC
+36	-	36	USB_DM via J60.A7 only - no J31 wire
+37	-	37	USB_DP via J60.A6 only - no J31 wire
+38	-	38	Seed 3V3 output - insulate, no wire
+39	-	39	VIN - omit wire, deck powered via J33 to J8
+40	40	40	GND

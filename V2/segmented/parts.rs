@@ -105,14 +105,12 @@ fn main() {
     let mut misses = 0;
     let mut drawing = template::start();
     frame::verify();
-    for i in [6, 1, 2, 3, 4, 5, 7, 8, 9] {
+    for i in [6, 1, 2, 3, 4, 5, 7, 8] {
         let root = "segmented";
-        let d = if i == 9 {
-            "inlet".to_string()
-        } else if i == 8 {
+        let d = if i == 8 {
             "rear".to_string()
         } else if i == 7 {
-            "seed".to_string()
+            "sidecar".to_string()
         } else if i == 6 {
             "controller".to_string()
         } else {
@@ -159,7 +157,7 @@ fn main() {
                 }
                 misses += 1;
             }
-            let tail = i == 6 && matches!(r, "J1" | "J2" | "J4" | "J5");
+            let tail = i == 6 && matches!(r, "A1" | "J4" | "J5");
             if tail {
                 assert!(sub(f, "attr ").contains(" dnp"), "deck {r}");
             }

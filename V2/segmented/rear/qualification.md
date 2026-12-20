@@ -1,6 +1,6 @@
 # USB-C revision C qualification
 
-**Prototype only.** [Wiring and rear openings](README.md) · [KiCad results](../kicad.tsv) · [Pin map](parts.tsv) · [Source model](input.rs) · [Combined trials](play.tsv)
+**Prototype only.** [Wiring and rear openings](README.md) · [KiCad results](../case/recess/kicad.tsv) · [Pin map](parts.tsv) · [Source model](input.rs) · [Combined trials](play.tsv)
 
 ## Power protection
 
@@ -30,9 +30,9 @@ The empty bay removes cell, skin and pad heat exchange. The [insulating links](b
 
 ## Trace and field checks
 
-[Connectivity-based route estimates](routes.tsv) at 35 µm copper, 20 µm via plating and elevated resistivity give 36.90 + 2.88 + 20.17 + 17.04 = 76.99 mV positive copper drop at 1.6 A using the longer inlet leg. [Whole-net totals](traces.tsv) include branches and overstate series drop. Main sections are 1 mm wide with short 0.18 mm escapes. Measure those necks and vias thermally. The input model allows 98 mΩ before U60 including the fuse and 28 mΩ inlet pair, 134 mΩ downstream including U60, return and leads. Verify by four-wire measurement. At the full-load low corner the converter sees 4.201 V, the star delivers 1.053 A, Seed sees 4.659 V, J8 sees 5.042 V and the far haptic estimate is 4.690 V. Verify transient overshoot against the [5.2 V driver ceiling](https://www.ti.com/lit/ds/symlink/drv2605l.pdf). A [5 V ±3% regulator](https://www.pololu.com/product/4085) leaves 50 mV on the upper side before overshoot.
+[Connectivity-based route estimates](../case/recess/routes.tsv) at 35 µm copper, 20 µm via plating and elevated resistivity give 34.80 + 2.88 + 20.17 + 17.04 = 74.89 mV positive copper drop at 1.6 A using the longer inlet leg. [Whole-net totals](../case/recess/traces.tsv) include branches and overstate series drop. Main sections are 1 mm wide with short 0.18 mm escapes. Measure those necks and vias thermally. The input model allows 98 mΩ before U60 including the fuse and 28 mΩ inlet pair, 134 mΩ downstream including U60, return and leads. Verify by four-wire measurement. At the full-load low corner the converter sees 4.201 V, the star delivers 1.053 A, Seed sees 4.659 V, J8 sees 5.042 V and the far haptic estimate is 4.690 V. Verify transient overshoot against the [5.2 V driver ceiling](https://www.ti.com/lit/ds/symlink/drv2605l.pdf). A [5 V ±3% regulator](https://www.pololu.com/product/4085) leaves 50 mV on the upper side before overshoot.
 
-[100 Hall sites](stray.tsv) include synthetic paired plane returns, 1.5 and 10 mm lead separation, converter leakage assumed 200 µT at 10 mm and the earlier speaker and shield estimates. The maximum increment is 0.312 counts and combined estimate is 8.049 counts. [Eddy estimates](eddy.tsv) cover ideal isolated copper rings. Twist pairs individually and keep the black printed support. Measure the switching spectra, aliasing, actuator response and [near-threshold false notes](../shield/README.md). This is a sensitivity study, with no measured EMI or immunity certification.
+[100 Hall sites](../case/recess/stray.tsv) include synthetic paired plane returns, 1.5 and 10 mm lead separation, converter leakage assumed 200 µT at 10 mm and the earlier speaker and shield estimates. The maximum increment is 0.315 counts and combined estimate is 8.049 counts. [Eddy estimates](eddy.tsv) cover ideal isolated copper rings. Twist pairs individually and keep the black printed support. Measure the switching spectra, aliasing, actuator response and [near-threshold false notes](../shield/README.md). This is a sensitivity study, with no measured EMI or immunity certification.
 
 ## Reproduce
 
@@ -40,14 +40,9 @@ Run [the netlist, ARM and USB tests](../verify.md) first. Save the single-thread
 
 ```sh
 rustc --edition 2021 -O rear/screen.rs -o "$T/screen"
-"$T/screen"
+"$T/screen" --recess
 rustc --edition 2021 -O --test closed.rs -o "$T/thermal-tests"
 "$T/thermal-tests"
 rustc --edition 2021 -O closed.rs -o "$T/thermal"
 "$T/thermal" --rear "$T/usb.log"
-rustc --edition 2021 case/import.rs -o "$T/import"
-"$T/import" "$SHELL_STEP" "$T"
-"$KICAD_CLI" pcb export stl -f -o "$T/shell.stl" "$T/reference.kicad_pcb"
-rustc --edition 2021 -O rear/wall.rs -o "$T/wall"
-"$T/wall" "$T/shell.stl"
 ```

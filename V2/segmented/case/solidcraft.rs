@@ -28,31 +28,18 @@ fn omit_models(pcb: &mut String, model: &str, count: usize) {
         pcb.replace_range(pos..=pos + end, "");
     }
 }
-fn boards(tmp: &Path, parts: &Path, shared: bool) {
-    let reuse_seed = env::args().any(|arg| arg == "--reuse-seed");
-    assert!(
-        !shared || !reuse_seed,
-        "The side-facing Seed requires a new export"
-    );
-    if reuse_seed {
-        assert!(parts.join("seed.step").is_file());
-    } else {
-        let models = env::var("SEED3_MODELS").unwrap();
-        assert!(Path::new(&models)
-            .join("ES_Daisy_Seed3_Rev5.step")
-            .is_file());
-    }
+fn boards(tmp: &Path, parts: &Path) {
+    let models = env::var("SEED3_MODELS").unwrap();
+    assert!(Path::new(&models)
+        .join("ES_Daisy_Seed3_Rev5.step")
+        .is_file());
     let local = [
         ("../../", "switch-envelope", "../switch-envelope.wrl"),
         ("../../", "pot-envelope", "../pot-envelope.wrl"),
         ("../../", "jack-envelope", "../jack-envelope.wrl"),
         ("../../segmented/", "encoder", "encoder.wrl"),
-        (if shared { "../seed/" } else { "" }, "PH2", "seed/PH2.wrl"),
-        (
-            if shared { "../seed/" } else { "" },
-            "SIU0008A",
-            "seed/SIU0008A.wrl",
-        ),
+        ("../seed/", "PH2", "seed/PH2.wrl"),
+        ("../seed/", "SIU0008A", "seed/SIU0008A.wrl"),
     ];
     for (_, name, f) in local {
         save(parts, name, vrml(f));
@@ -64,27 +51,18 @@ fn boards(tmp: &Path, parts: &Path, shared: bool) {
         "row-4",
         "row-5",
         "controller",
-        if shared { "sidecar" } else { "seed" },
+        "sidecar",
         "rear",
-        if shared { "ports" } else { "inlet" },
     ] {
-        if d == "seed" && reuse_seed {
-            continue;
-        }
         let mut pcb = fs::read_to_string(format!("{d}/{d}.kicad_pcb")).unwrap();
-        if d == "ports" {
+        if d == "sidecar" {
             pcb = pcb.replace(
-                "${KIPRJMOD}/PJ320E.step",
+                "${KIPRJMOD}/../ports/PJ320E.step",
                 fs::canonicalize("ports/PJ320E.step")
                     .unwrap()
                     .to_str()
                     .unwrap(),
             );
-        }
-        if shared && d == "rear" {
-            // Off-board assembly option. Only suppress the original jack bodies
-            // in this disposable STEP export. Retain the pads on the power board.
-            omit_models(&mut pcb, "${KIPRJMOD}/../../jack-envelope.wrl", 2);
         }
         for (prefix, name, _) in local {
             pcb = pcb.replace(
@@ -135,8 +113,11 @@ fn boards(tmp: &Path, parts: &Path, shared: bool) {
 fn main() {
     let args: Vec<_> = env::args().collect();
     assert!(
-        args.len() >= 4 && args[4..].iter().all(|a|matches!(a.as_str(), "--reuse"|"--reuse-seed"|"--recess")),
-        "solidcraft shell.step scratch-directory delivery-directory [--reuse|--reuse-seed] [--recess]"
+        args.len() >= 4
+            && args[4..]
+                .iter()
+                .all(|a| matches!(a.as_str(), "--reuse" | "--recess")),
+        "solidcraft shell.step scratch-directory delivery-directory [--reuse] [--recess]"
     );
     let tmp = Path::new(&args[2]);
     assert!(tmp.is_absolute() && tmp.is_dir());
@@ -144,15 +125,10 @@ fn main() {
     let parts = dest.join("Parts");
     assert!(parts.is_absolute() && !parts.to_str().unwrap().contains(['"', '\\', '\n']));
     fs::create_dir_all(&parts).unwrap();
-    let shared = args.iter().any(|a| a == "--recess");
     let marker = parts.join("rear-population.txt");
-    let population = if shared {
-        "combined ports and sidecar"
-    } else {
-        "board jacks"
-    };
+    let population = "integrated audio and Seed3";
     if !args.iter().any(|a| a == "--reuse") {
-        boards(tmp, &parts, shared);
+        boards(tmp, &parts);
         fs::write(marker, population).unwrap();
     } else {
         let previous = fs::read_to_string(marker).unwrap_or_else(|_| "board jacks".into());
@@ -161,7 +137,7 @@ fn main() {
             "re-export the boards for this jack population"
         );
     }
-    assemble(Path::new(&args[1]), dest, &parts, tmp, shared);
+    assemble(Path::new(&args[1]), dest, &parts, tmp);
 }
 
 use stack::{MID, RADIUS as R};
@@ -250,8 +226,8 @@ fn parts_list(parts: &Path) -> Vec<Part> {
         add("Shell", name, [0., 0., -1.62], 0., false);
     }
     add(
-        "seed",
-        "Seed3 daughterboard",
+        "sidecar",
+        "Seed3 with USB-C and stereo I-O",
         [-205.77, 132.42, 1.5],
         0.,
         false,
@@ -267,20 +243,7 @@ fn parts_list(parts: &Path) -> Vec<Part> {
     }
     save(parts, "COM-09151", vec![speaker()]);
     add("COM-09151", "COM-09151 grille", [159., 60., 0.5], 0., false);
-    add(
-        "rear",
-        "Protected power and audio",
-        [84., 103., 8.],
-        0.,
-        false,
-    );
-    add(
-        "inlet",
-        "Recess USB-C power and MIDI",
-        [-126.6, 106.2, 7.05],
-        0.,
-        false,
-    );
+    add("rear", "Protected power", [84., 103., 8.], 0., false);
     save(parts, "DIN-180", din());
     for (name, center) in MIDI_CENTERS.into_iter().rev() {
         add("DIN-180", name, center, -90., false);
@@ -326,14 +289,12 @@ fn parts_list(parts: &Path) -> Vec<Part> {
         save(parts, &key, vec![cable(&path)]);
         add(&key, &key, path[0], 0., true);
     }
-    assert_eq!(list.len(), 34);
+    assert_eq!(list.len(), 33);
     list
 }
-fn assemble(case: &Path, dest: &Path, parts: &Path, tmp: &Path, shared: bool) {
+fn assemble(case: &Path, dest: &Path, parts: &Path, tmp: &Path) {
     let mut list = parts_list(parts);
-    if shared {
-        recess::layout(&mut list, parts);
-    }
+    recess::layout(&mut list);
     fs::copy(case, parts.join("Shell.step")).unwrap();
     write_assembly(&list, dest, parts);
     fixtures(&list, parts, tmp);

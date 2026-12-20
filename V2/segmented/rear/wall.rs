@@ -87,16 +87,15 @@ fn flush(pts: &[Point], scratch: &str, placement: &str) {
             .map(|[x, y, z]| [read(2) + s * x, read(3) + y, read(4) + s * z])
             .collect::<Vec<_>>()
     };
-    let ports = placed("ports", true);
     let sidecar = placed("sidecar", false);
     let mut report = String::from("part\tx_mm\ty_mm\tz_mm\taxis\tdatum_mm\tprotrusion_mm\n");
     let mut datum = 0.;
     for (name, expected_x, expected_z) in [
-        ("LINE IN", -98.65, 9.85),
-        ("LINE OUT", -135.35, 9.85),
-        ("USB-C power and MIDI", -117., 11.02),
+        ("LINE IN", -98.65, 8.145),
+        ("LINE OUT", -135.35, 8.145),
+        ("USB-C power and MIDI", -117., 6.975),
     ] {
-        let points = ports.iter().filter(|p| (p[0] - expected_x).abs() < 5.);
+        let points = sidecar.iter().filter(|p| (p[0] - expected_x).abs() < 5.);
         let mouth = points.clone().map(|p| p[1]).reduce(f64::max).unwrap();
         let [x, _, z] = face_center(points.filter(|p| p[1] > mouth - 0.01));
         assert!(
@@ -125,10 +124,11 @@ fn flush(pts: &[Point], scratch: &str, placement: &str) {
         )
         .unwrap();
     }
-    let tip = sidecar.iter().map(|p| p[0]).reduce(f64::min).unwrap();
-    let [x, y, z] = face_center(sidecar.iter().filter(|p| p[0] < tip + 0.01));
+    let service = sidecar.iter().filter(|p| p[1] < 67. && p[2] > 10.);
+    let tip = service.clone().map(|p| p[0]).reduce(f64::min).unwrap();
+    let [x, y, z] = face_center(service.filter(|p| p[0] < tip + 0.01));
     let edge = -102.50;
-    assert!((x + 103.38).abs() < 0.01 && (y - 48.49).abs() < 0.01 && (z - 12.026).abs() < 0.01);
+    assert!((x + 103.38).abs() < 0.01 && (y - 60.49).abs() < 0.01 && (z - 12.026).abs() < 0.01);
     writeln!(
         report,
         "Seed service USB-C\t{x:.4}\t{y:.4}\t{z:.3}\t-X\t{edge:.4}\t{:.4}",

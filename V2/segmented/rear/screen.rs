@@ -110,21 +110,15 @@ fn main() {
     let place = |board: &str, pos, back| {
         let mut p = place(board, pos, back);
         if pocket {
-            match board {
-                "seed" => p = shifted(p),
-                "inlet" => {
-                    p[0] = -107.4 - pos[0];
-                    p[1] += offsets::INLET_Y;
-                    p[2] = 12.75 + if back { 1.2 } else { 0. };
-                }
-                _ => {}
+            if matches!(board, "seed" | "inlet") {
+                p = shifted(place("seed", pos, back));
             }
         }
         p
     };
     let board_file = |b: &str| {
         let d = match (pocket, b) {
-            (true, "inlet") => "ports",
+            (true, "inlet") => "sidecar",
             (true, "seed") => "sidecar",
             _ => b,
         };
@@ -147,7 +141,7 @@ fn main() {
     if pocket {
         fs::write(
             "case/recess/routes.tsv",
-            routes.replace("inlet\t", "ports\t"),
+            routes.replace("inlet\t", "sidecar\t"),
         )
         .unwrap();
     } else {
@@ -164,6 +158,15 @@ fn main() {
         ("seed", 54, "DECK_REG", 0.45),
         ("controller", 302, "HAP_5V", 0.46),
     ] {
+        let n = if pocket && b == "inlet" {
+            if n == 2 {
+                56
+            } else {
+                61
+            }
+        } else {
+            n
+        };
         let file = board_file(b);
         let s = fs::read_to_string(file).unwrap();
         assert!(s.contains(&format!("(net {n} \"{name}\")")));
@@ -212,7 +215,7 @@ fn main() {
         fs::write(
             "case/recess/traces.tsv",
             table
-                .replace("\tinlet\t", "\tports\t")
+                .replace("\tinlet\t", "\tsidecar\t")
                 .replace("\tseed\t", "\tsidecar\t"),
         )
         .unwrap();
@@ -240,7 +243,7 @@ fn fields(keys: &[P], pickup: &[f64], bare: &[f64], pocket: bool) {
     ];
     let mut inductors = [[102., 45., 6.], [-14., 79., 3.]];
     if pocket {
-        cables[0].0 = [-109.4, 74.8168, 12.75];
+        cables[0].0 = [-124.60, 74.8168, 5.25];
         cables[4].1 = shifted(cables[4].1);
         cables[5].0 = shifted(cables[5].0);
         inductors[1] = shifted(inductors[1]);
@@ -350,6 +353,13 @@ fn paths(s: &str, out: &mut String, design: &str) {
         ]
     };
     for (id, name, a, b) in &mut paths {
+        if design == "inlet" && s.contains("(net 56 \"VBUS\")") {
+            *id = if *id == 2 { 56 } else { 61 };
+            for p in [&mut *a, &mut *b] {
+                p[0] += 40.67;
+                p[1] += 44.0032;
+            }
+        }
         let mut points = BTreeSet::new();
         let mut traces = vec![];
         let mut holes = vec![];

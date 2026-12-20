@@ -1,6 +1,6 @@
 # Keyboard Keyboard V2 in SolidCraft
 
-Open **Keyboard-Keyboard-V2-Service.sc** for the [relocated carrier and flush rear ports](recess/README.md). The current nine-board export substitutes sidecar and ports for seed and inlet. The carrier has a side-facing service socket. The combined I/O board mounts component side down. The original Rev C procedure follows.
+Open **Keyboard-Keyboard-V2-Service.sc** for the [current eight-board model](recess/README.md). The Seed3, line jacks and USB-C share one PCB. Use the [current rebuild procedure](recess/README.md#rebuild) for this version. The Rev C notes below record the earlier design.
 
 Use **Keyboard-Keyboard-V2-RevC.sc** for the nine-board revision. **Keyboard-Keyboard-V2-Interior.sc** hides the key rows, deck and flex cables to expose the power components. The STEP below is the starting geometry before the two panels, five rear supports, inlet support and cuts. The user's original shell export remains intact.
 
