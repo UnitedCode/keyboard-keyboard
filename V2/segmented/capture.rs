@@ -171,6 +171,11 @@ fn main() {
     let a = fs::read_to_string("segmented/arm.txt").unwrap();
     compare_field(
         &a,
+        &fs::read_to_string("segmented/controller/shield-arm.txt").unwrap(),
+        "segmented/shield/note-deltas.tsv",
+    );
+    compare_field(
+        &a,
         &fs::read_to_string("segmented/controller/magnetic-arm.txt").unwrap(),
         "segmented/controller/note-deltas.tsv",
     );

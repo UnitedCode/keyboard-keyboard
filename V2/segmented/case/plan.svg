@@ -1028,17 +1028,16 @@
 <rect x="-39" y="69" width="11" height="11" rx="1" fill="#15374d"/>
 <rect x="-91" y="52" width="61" height="12" rx="1" fill="#15374d"/>
 <rect x="-126.1" y="33.9" width="18.1" height="52.5" rx="1" fill="#15374d"/>
-<rect x="-188" y="54" width="28" height="28" rx="1" fill="#594987"/>
-<rect x="166" y="45" width="26" height="34" rx="1" fill="#b8551e"/>
-<rect x="148" y="28.5" width="30" height="5" rx="1" fill="#b8551e"/>
-<rect x="89" y="34" width="63" height="50.5" rx="1" fill="#b8551e"/>
+<rect x="151" y="52" width="16" height="16" rx="1" fill="#00786d"/>
+<rect x="43" y="45" width="26" height="34" rx="1" fill="#b8551e"/>
+<rect x="62" y="28.5" width="21" height="5" rx="1" fill="#b8551e"/>
+<rect x="79" y="34" width="63" height="50.5" rx="1" fill="#b8551e"/>
 <text x="-117" y="-57" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Seed3</text>
 <text x="-59" y="-43" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Carrier</text>
 <text x="-60" y="-56" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">25 wires</text>
-<text x="-174" y="-66" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">Speaker</text>
-<text x="179" y="-61" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">5 V</text>
-<text x="120" y="-59" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">PKCELL</text>
-<text x="120" y="-51" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">63 × 50.5 × 8</text>
+<text x="56" y="-61" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">5 V</text>
+<text x="110" y="-59" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">PKCELL</text>
+<text x="110" y="-51" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">63 × 50.5 × 8</text>
 <text x="-114" y="-26.5" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">1L</text>
 <text x="142" y="-26.5" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">1R</text>
 <text x="-123" y="-6.25" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="5.6">2L</text>
@@ -1111,7 +1110,10 @@
 <circle cx="114.14572999999999" cy="-73.79486955920113" r="1.8" fill="#fffdf8" stroke="#334b53" stroke-width=".55"/>
 <circle cx="180.19573" cy="-56.81936524265635" r="1.8" fill="#fffdf8" stroke="#334b53" stroke-width=".55"/>
 <circle cx="218.69573" cy="-73.79486955920113" r="1.8" fill="#fffdf8" stroke="#334b53" stroke-width=".55"/>
-<rect x="64.44573" y="19.246326980434034" width="6.5" height="11.36074223874883" fill="#db941c"/>
+<circle cx="159" cy="60" r="16" stroke="#594987" fill="none" stroke-width="1.1"/>
+<text x="158" y="-58" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="6">J9</text>
+<path d="M169 67 L178 77 H196" fill="none" stroke="#594987" stroke-width=".6"/>
+<text x="186" y="-80" transform="scale(1 -1)" text-anchor="middle" fill="#39285e" font-weight="bold" font-size="5.5">J9 speaker</text><rect x="64.44573" y="19.246326980434034" width="6.5" height="11.36074223874883" fill="#db941c"/>
 <rect x="129.94573" y="7.434542790805611" width="6.5" height="23.172526428377253" fill="#db941c"/>
 <rect x="92.44573" y="-13.02385347027" width="6.5" height="43.630922689452866" fill="#db941c"/>
 <rect x="117.44573" y="-34.05343822809269" width="6.5" height="64.66050744727555" fill="#db941c"/>

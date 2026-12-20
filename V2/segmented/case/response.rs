@@ -43,8 +43,86 @@ fn solve(mut a: Vec<Vec<f64>>) -> Vec<Vec<f64>> {
     }
     a
 }
+struct Rail {
+    pairs: [P; 10],
+    seats: Vec<Vec<String>>,
+}
+impl Rail {
+    fn solve_for(
+        &self,
+        mass: f64,
+        ei: f64,
+        support: f64,
+        cross: f64,
+        w: f64,
+        extra_kg: f64,
+    ) -> Vec<Vec<f64>> {
+        let pairs = self.pairs;
+        let seats = &self.seats;
+        let mut a = vec![vec![0.; 2 * D + 35]; 2 * D];
+        for (r, [x, _, _]) in MOTORS.into_iter().enumerate() {
+            // Curvature energy EI/(2 dx^3) sum (y_i-1 - 2y_i + y_i+1)^2.
+            for j in 1..N - 1 {
+                for (u, b) in [1., -2., 1.].into_iter().enumerate() {
+                    for (v, c) in [1., -2., 1.].into_iter().enumerate() {
+                        a[r * N + j - 1 + u][r * N + j - 1 + v] +=
+                            ei * b * c / (PITCH * 0.001).powi(3);
+                    }
+                }
+            }
+            let label = format!("row-{}", r + 1);
+            for s in seats.iter().filter(|s| s[0] == label) {
+                let i = node(r, n(&s[4]) - CENTER);
+                a[i][i] += support;
+                if r < 4 {
+                    let k = cross * support;
+                    a[i][i] += k;
+                    a[i + N][i + N] += k;
+                    a[i][i + N] -= k;
+                    a[i + N][i] -= k;
+                }
+            }
+            a[node(r, x)][2 * D + r] = 1.;
+            // Alternate fixture with independent left and right drive.
+            a[node(r, pairs[2 * r][0])][2 * D + 5 + r] = 1.;
+            a[node(r, pairs[2 * r + 1][0])][2 * D + 10 + r] = 1.;
+        }
+        for (j, q) in ORIGINAL.into_iter().chain(pairs).enumerate() {
+            for (i, weight) in between((j % 10) / 2, q[0]) {
+                a[i][2 * D + 15 + j] = weight;
+            }
+        }
+        let inertia = mass * w * w / N as f64;
+        for i in 0..D {
+            for j in 0..D {
+                let k = a[i][j];
+                assert!((k - a[j][i]).abs() < 0.001);
+                a[i + D][j + D] = k;
+            }
+            a[i][i] -= inertia;
+            a[i + D][i + D] -= inertia;
+            a[i + D][i] = 0.12 * inertia;
+            a[i][i + D] = -0.12 * inertia;
+        }
+        // Consistent point masses on the two beam nodes under each can.
+        for (z, q) in pairs.iter().enumerate() {
+            let weights = between(z / 2, q[0]);
+            for (i, u) in weights {
+                for (j, v) in weights {
+                    let added = extra_kg * u * v * w * w;
+                    a[i][j] -= added;
+                    a[i + D][j + D] -= added;
+                }
+            }
+        }
+        solve(a)
+    }
+}
 pub fn screen(pairs: [P; 10]) {
-    let seats = rows("seats.tsv");
+    let rail = Rail {
+        pairs,
+        seats: rows("seats.tsv"),
+    };
     let keys: Vec<_> = (0..5)
         .flat_map(|r| {
             rows(&format!("row-{}/channels.tsv", r + 1))
@@ -61,52 +139,7 @@ pub fn screen(pairs: [P; 10]) {
                 for cross in [0., 0.05, 0.5] {
                     for hz in [220., 240., 260.] {
                         let w = hz * std::f64::consts::TAU;
-                        let mut a = vec![vec![0.; 2 * D + 35]; 2 * D];
-                        for (r, [x, _, _]) in MOTORS.into_iter().enumerate() {
-                            // Curvature energy EI/(2 dx^3) sum (y_i-1 - 2y_i + y_i+1)^2.
-                            for j in 1..N - 1 {
-                                for (u, b) in [1., -2., 1.].into_iter().enumerate() {
-                                    for (v, c) in [1., -2., 1.].into_iter().enumerate() {
-                                        a[r * N + j - 1 + u][r * N + j - 1 + v] +=
-                                            ei * b * c / (PITCH * 0.001).powi(3);
-                                    }
-                                }
-                            }
-                            let label = format!("row-{}", r + 1);
-                            for s in seats.iter().filter(|s| s[0] == label) {
-                                let i = node(r, n(&s[4]) - CENTER);
-                                a[i][i] += support;
-                                if r < 4 {
-                                    let k = cross * support;
-                                    a[i][i] += k;
-                                    a[i + N][i + N] += k;
-                                    a[i][i + N] -= k;
-                                    a[i + N][i] -= k;
-                                }
-                            }
-                            a[node(r, x)][2 * D + r] = 1.;
-                            // Alternate fixture with independent left and right drive.
-                            a[node(r, pairs[2 * r][0])][2 * D + 5 + r] = 1.;
-                            a[node(r, pairs[2 * r + 1][0])][2 * D + 10 + r] = 1.;
-                        }
-                        for (j, q) in ORIGINAL.into_iter().chain(pairs).enumerate() {
-                            for (i, weight) in between((j % 10) / 2, q[0]) {
-                                a[i][2 * D + 15 + j] = weight;
-                            }
-                        }
-                        let inertia = mass * w * w / N as f64;
-                        for i in 0..D {
-                            for j in 0..D {
-                                let k = a[i][j];
-                                assert!((k - a[j][i]).abs() < 0.001);
-                                a[i + D][j + D] = k;
-                            }
-                            a[i][i] -= inertia;
-                            a[i + D][i + D] -= inertia;
-                            a[i + D][i] = 0.12 * inertia;
-                            a[i][i + D] = -0.12 * inertia;
-                        }
-                        let x = solve(a);
+                        let x = rail.solve_for(mass, ei, support, cross, w, 0.);
                         let mut levels = [vec![], vec![]];
                         let mut neighbor = [0; 2];
                         let mut opposite = [0; 2];
@@ -203,4 +236,82 @@ pub fn screen(pairs: [P; 10]) {
     assert_eq!(comparison.lines().count(), 109);
     fs::write("case/localization.tsv", comparison).unwrap();
     fs::write("case/response.tsv", table).unwrap();
+}
+
+// Effective-width surrogate for a printed web, including a stiffer case
+// where the attached row PCB contributes to bending stiffness.
+pub(super) fn printed(pairs: [P; 10], foil: f64) {
+    let rail = Rail {
+        pairs,
+        seats: rows("seats.tsv"),
+    };
+    let keys: Vec<_> = rows("case/routes.tsv")
+        .into_iter()
+        .filter(|r| !(71..=80).contains(&r[0].parse::<usize>().unwrap()))
+        .map(|r| {
+            let z = NAMES.iter().position(|&id| id == r[5]).unwrap();
+            (z, n(&r[2]))
+        })
+        .collect();
+    assert_eq!(keys.len(), 90);
+    let mut out=String::from("row_kg\tEI_Nm2\tseat_N_m\tcross_fraction\tHz\tadded_g_per_can\twithin_1dB\tmin_change_dB\tmax_change_dB\tP90_P10_spread_dB\tP10_adjacent_contrast_dB\tneighbor_stronger\twithin_1dB_if_force_down_10pct\n");
+    println!("foil mass {:.3} g each", foil * 1e3);
+    for mass in [0.09, 0.18] {
+        for ei in [
+            1e9 * 0.016 * 0.0016_f64.powi(3) / 12.,
+            3e9 * 0.016 * 0.002_f64.powi(3) / 12.,
+            0.2,
+        ] {
+            for support in [5000., 50000.] {
+                for cross in [0.05, 0.5] {
+                    for hz in [220., 240., 260.] {
+                        let w = hz * std::f64::consts::TAU;
+                        let mut base = vec![];
+                        for extra in [0., foil, foil + 0.0001] {
+                            let x = rail.solve_for(mass, ei, support, cross, w, extra);
+                            let mut dbs = vec![];
+                            let mut contrast = vec![];
+                            let mut delta = vec![];
+                            for (k, &(z, col)) in keys.iter().enumerate() {
+                                let amp = |r| {
+                                    let input = 2 * D + 25 + z;
+                                    let (mut re, mut im) = (0.0_f64, 0.0_f64);
+                                    for (i, u) in between(r, col) {
+                                        re += x[i][input] * u;
+                                        im += x[i + D][input] * u;
+                                    }
+                                    re.hypot(im) * w * w
+                                };
+                                let r = z / 2;
+                                let local = amp(r);
+                                let other = (0..5)
+                                    .filter(|&i| r.abs_diff(i) == 1)
+                                    .map(amp)
+                                    .fold(0., f64::max);
+                                let db = 20. * local.log10();
+                                assert!(db.is_finite());
+                                if extra == 0. {
+                                    base.push(db);
+                                }
+                                dbs.push(db);
+                                contrast.push(20. * (local / other).log10());
+                                delta.push(db - base[k]);
+                            }
+                            delta.sort_by(f64::total_cmp);
+                            dbs.sort_by(f64::total_cmp);
+                            contrast.sort_by(f64::total_cmp);
+                            let held = |force: f64| {
+                                delta
+                                    .iter()
+                                    .filter(|&&x| (x + 20. * force.log10()).abs() <= 1.)
+                                    .count()
+                            };
+                            writeln!(out,"{mass}\t{ei:.6}\t{support}\t{cross}\t{hz}\t{:.4}\t{}\t{:.3}\t{:.3}\t{:.3}\t{:.3}\t{}\t{}",extra*1000.,held(1.),delta[0],delta[89],dbs[80]-dbs[8],contrast[8],contrast.iter().filter(|&&x|x<0.).count(),held(0.9)).unwrap();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    fs::write("shield/rails.tsv", out).unwrap();
 }

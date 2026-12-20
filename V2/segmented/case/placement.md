@@ -30,7 +30,7 @@ The [search](placement.rs) scores the highest sum of aligned pickup over 100 Hal
 | Peak with one active motor | 5.30 counts | 4.17 counts |
 | Peak with ten aligned | 6.86 counts | 4.67 counts |
 | RMS across 100 locations, ten aligned | 2.13 counts | 1.53 counts |
-| Peak including other allowances | 10.05 counts | 7.90 counts |
+| Peak including other allowances at the former speaker location | 10.05 counts | 7.90 counts |
 | Highest injected signal in the ARM performance | 5.4863 mV | 3.7620 mV |
 
 [Sensor by sensor](changes.tsv), 74 readings fell, 24 rose and two were unchanged at the reported precision. HE75 had the largest increase, from 0.65 to 1.31 counts. HE48 now sets the peak. The [previous traces](https://github.com/UnitedCode/keyboard-keyboard/tree/950ad8f/V2/segmented/controller) and [current firmware comparison](../controller/README.md#hall-interference) use the same ARM image. Note timing and velocity deltas were unchanged despite the smaller injected voltages. The Hall-axis leakage of the real motor remains unknown.

@@ -1,0 +1,3 @@
+width_mm	X_min	X_max	Y_min	Y_max	pack_X_gap_mm	floor_gap_mm	upper_gap_mm
+28	137	180	41	80	-5	1.005	4.814
+16	143	174	47	74	1	1.005	8.310

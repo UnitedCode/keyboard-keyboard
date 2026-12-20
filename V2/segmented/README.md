@@ -1,5 +1,7 @@
 # Keyboard Keyboard V2 · segmented instrument
 
+**[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). Prototype a single row before populating all ten haptic channels.
+
 **Five flat key rows, a control deck and a [Seed3 daughterboard](seed/README.md).** The firmware generates its own sound. No computer, audio return or external synthesizer is required. [System map](wiring.svg) · [Hear the engine](listen.wav) · [Standalone wiring and limits](standalone.md). V1 is unchanged.
 
 ![Seed3 carrier with rear USB-C and protected power](seed/seed.png)
@@ -39,7 +41,7 @@ The original developed envelope is 447.040 × 162.814 mm. All six 1 mm boards ar
 
 ### Mounting without a steel backplate
 
-Use a custom nonmagnetic frame with **nine M2 seats per strip and 17 on the deck**. Each 2.2 mm unplated hole takes a low-profile screw. Allow up to 4 mm diameter for both the insulated head and the mating post. Keep metal off the traces. Install screws before fitting the switches. Do not countersink the 1 mm laminate. Use clearance in the frame or floating nuts to accommodate the long hole pattern. Try a full-length blank before fixing the post locations.
+Use a black 3D-printed nonmagnetic polymer backplate with **nine M2 seats per strip and 17 on the deck**. Each 2.2 mm unplated hole takes a low-profile screw. Allow up to 4 mm diameter for both the insulated head and the mating post. Keep metal off the traces. Install screws before fitting the switches. Do not countersink the 1 mm laminate. Use clearance in the frame or floating nuts to accommodate the long hole pattern. Try a full-length blank before fixing the post locations.
 
 ![Mounting points and matching cable labels viewed from underneath](mounts.svg)
 
@@ -124,7 +126,7 @@ J1 is a stereo line input. J2 carries the mix of synth and AUX. J9 is for a floa
 
 J11 strobes the row and side decoders after the ADC scan. Its logic model reached 3.264 V into 1 MΩ and 200 pF. See the [ten-zone trial](battery/README.md#row-feedback-fixture).
 
-The [installed field screen](case/field.tsv) places the wired speaker at the left rear, at least 49.8 mm from any sensor. Scaling assumed leakage from 0.5 mT at 30 mm by inverse distance cubed, the worst combined change from the speaker, wiring and 99 other keys is 5.13 counts. The [100 mm reference](hall.tsv) gives 3.42 counts. The 20-count allocation must also cover the actuator, power wiring, converters, magnet tolerances and drift. Measure these before freezing the frame.
+The [installed field screen](case/field.tsv) places the wired speaker at the factory grille on the player’s right, nominally at least 42.1 mm from any sensor. Scaling assumed leakage from 0.5 mT at 30 mm by inverse distance cubed, the worst combined change from the speaker, wiring and 99 other keys is 6.98 counts. The [100 mm reference](hall.tsv) gives 3.42 counts. The 20-count allocation must also cover the actuator, power wiring, converters, magnet tolerances and drift. Measure these before freezing the frame.
 
 ## Bench sequence
 

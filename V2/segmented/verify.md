@@ -33,6 +33,7 @@ cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --b
 cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" moving
 cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" magnetic
 cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" half-field
+cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" shield
 cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T"
 cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" --monitor
 rustc --edition 2024 segmented/capture.rs -o "$T/capture" && "$T/capture"
@@ -111,9 +112,16 @@ rustc --edition 2021 case/import.rs -o "$T/import"
 "$KICAD_CLI" pcb export stl -f --component-filter A1 -o "$T/a.stl" seed/seed.kicad_pcb
 rustc --edition 2021 -O case/check.rs -o "$T/check"
 "$T/check" "$T" "$T"
+"$T/check" --shield "$T"
 )
 ```
 
 The importer uses a temporary fixture 1000 mm below the case so that KiCad can triangulate the STEP assembly. The solver discards the fixture. Review the [registration, assumptions and exclusions](case/README.md) before using the results. Recheck model coordinates, mesh offsets and hole sizes if either STEP or the KiCad version changes.
 
 The case run searches [mount options](case/search.tsv), recalculates the previous and selected matrices, writes [rigid offset gains](case/corners.tsv), and compares [local response](case/localization.tsv). Keep the same geometry through every ARM run. The no-ELF circuit run checks the original 12-position boundary control and the selected nominal result, then generates [offset](controller/corners.tsv) and [distance](controller/mount-sensitivity.tsv) stress reports. The capture tool also compares non-note message identities and saves changes to [pitch bend and CC values](controller/note-controls.tsv). See the [placement trial](case/placement.md) for interpretation.
+
+## Shield and printed backplate
+
+From V2/segmented, compile case/check.rs with Rust 2021 and optimization as above. Run the normal case pass and then `"$T/check" --shield "$T"` before the ARM runs. This uses the same imported ref.stl, verifies projected speaker position, and produces shield/gains.tsv, the through-window and fit study, magnetic sweep and printed support comparisons. Without the final mesh directory the shield command only runs the field and rail studies from saved geometry. Keep the generated matrices unchanged during playback.
+
+The added ARM scenario uses the same haptic ELF. The no-ELF circuit run exercises the saved gains at all four offset corners and the new speaker location. Capture verifies shielded notes against the no-field recording. The [shield results](shield/README.md) separate motor-only firmware replay, host speaker injection, mechanical response and assumed fields. The thermal replay retains the same lumped thermal paths and does not resolve the relocated power module or loss of a metal heat path.

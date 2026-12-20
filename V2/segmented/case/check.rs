@@ -1,13 +1,16 @@
 // Lower-shell clearance study. Run in V2/segmented. Coordinates in mm.
 // Keep third-party meshes local. Publish fitted part positions and section measurements.
 use std::{collections::BTreeMap, env, fmt::Write, fs};
+mod grille;
 mod placement;
 mod response;
+#[path = "../shield/field.rs"]
+mod shield;
 type P = [f64; 3];
 const MID: f64 = 121.231855;
 const CENTER: f64 = 188.30427;
-const SPK: P = [-174., 68., 5.];
-const BAY: P = [89., 34., 1.];
+const SPK: P = [159., 60., 5.];
+const BAY: P = [79., 34., 1.];
 const MOTORS: [P; 5] = [
     [0.5, 22., 6.],
     [-28., 1., 2.],
@@ -115,9 +118,9 @@ struct Part(&'static str, P, P);
 fn parts(pairs: [P; 10]) -> Vec<Part> {
     let mut p = vec![
         Part("pack", BAY, [63., 50.5, DEPTH]),
-        Part("lead", [148., 28.5, 1.], [30., 5., 6.]),
-        Part("boost", [166., 45., 1.], [26., 34., 9.]),
-        Part("speaker", [SPK[0] - 14., SPK[1] - 14., 1.], [28., 28., 8.]),
+        Part("lead", [62., 28.5, 1.], [21., 5., 6.]),
+        Part("boost", [43., 45., 1.], [26., 34., 9.]),
+        Part("speaker", [SPK[0] - 8., SPK[1] - 8., 1.], [16., 16., 8.]),
         Part("Seed3", [-126.1, 33.90, 2.70], [18.1, 52.5, 8.50]),
         Part("J31", [-91., 52., 2.70], [61., 12., 4.]),
         Part("J32", [-39., 69., 2.70], [11., 11., 14.]),
@@ -218,19 +221,46 @@ fn surfaces(mut check: impl FnMut(&str, P)) {
     }
 }
 fn main() {
+    assert_eq!(grille::center(), [SPK[0], SPK[1]]);
+    if env::args().nth(1).as_deref() == Some("--shield") {
+        let pairs = rows("case/mounts.tsv");
+        assert_eq!(pairs.len(), 10);
+        let motors = std::array::from_fn(|i| {
+            let r = &pairs[i];
+            assert_eq!(r[0], NAMES[i]);
+            [n(&r[4]), n(&r[5]), n(&r[6])]
+        });
+        shield::run(motors, placement::sensors());
+        response::printed(motors, shield::mass_kg());
+        if let Some(dir) = env::args().nth(2) {
+            shield::fit(&base_mesh(&dir), motors);
+        }
+        return;
+    }
     let dir = env::args().nth(1).unwrap();
+    let t = triangles(&dir);
+    let base = Base::new(&t);
+    assemble(dir, t, base);
+}
+fn base_mesh(dir: &str) -> Base {
+    Base::new(&triangles(dir))
+}
+fn triangles(dir: &str) -> Vec<P> {
     let mut t = ascii(&format!("{dir}/ref.stl"));
     t.retain(|p| p[2] > 500.);
     for p in &mut t {
         p[2] -= 1001.62;
     }
-    let base = Base::new(&t);
+    t
+}
+fn assemble(dir: String, t: Vec<P>, base: Base) {
     for x in [-129., -105.] {
         assert!((base.z(x, 80.33) - 10.).abs() < 0.06);
     }
     let pairs = placement::search(&base);
     module(&dir, &t);
     let parts = parts(pairs);
+    grille::verify(&base, &parts);
     let g = inspect(&base, &parts, 0., 0.);
     qualify(&base, &parts, &g, pairs);
     response::screen(pairs);
@@ -275,7 +305,9 @@ fn qualify(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
         assert!(d < 0.);
         writeln!(log, "{name}\t{label}\t{d:.3}").unwrap();
     }
-    assert!(g.0.values().all(|v| v.0 >= 0.));
+    for (name, (gap, point)) in &g.0 {
+        assert!(*gap >= 0., "{name} {gap} at {point:?}");
+    }
     let mut hall = BTreeMap::new();
     for r in rows("hall.tsv") {
         hall.insert(r[0].clone(), n(&r[1]));
@@ -432,7 +464,7 @@ fn scene(dir: &str, tri: &[P], parts: &[Part]) {
             posts.extend([a, b, c, a, c, d]);
         }
     }
-    group("seat_envelopes", "0.49 0.54 0.56", &posts);
+    group("seat_envelopes", "0.08 0.09 0.10", &posts);
     for &Part(label, p, d) in parts {
         if matches!(label, "carrier" | "tab" | "Seed3") {
             continue;
@@ -518,7 +550,7 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
         let color = match k {
             "carrier" | "tab" => "#246886",
             "pack" | "lead" | "boost" => "#b8551e",
-            "speaker" => "#594987",
+            "speaker" => "#00786d",
             _ if NAMES.contains(&k) => "#594987",
             _ => "#15374d",
         };
@@ -532,10 +564,9 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
         ("Seed3", -117., 59.),
         ("Carrier", -59., 45.),
         ("25 wires", -60., 58.),
-        ("Speaker", -174., 68.),
-        ("5 V", 179., 63.),
-        ("PKCELL", 120., 61.),
-        ("63 × 50.5 × 8", 120., 53.),
+        ("5 V", 56., 63.),
+        ("PKCELL", 110., 61.),
+        ("63 × 50.5 × 8", 110., 53.),
     ]
     .into_iter()
     .chain(
@@ -550,6 +581,10 @@ fn draw(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
         let [x, y, _] = rotate([n(&r[4]), n(&r[6]), n(&r[7])]);
         writeln!(s,r##"<circle cx="{x}" cy="{y}" r="1.8" fill="#fffdf8" stroke="#334b53" stroke-width=".55"/>"##).unwrap();
     }
+    s.push_str(r##"<circle cx="159" cy="60" r="16" stroke="#594987" fill="none" stroke-width="1.1"/>
+<text x="158" y="-58" transform="scale(1 -1)" text-anchor="middle" fill="white" font-size="6">J9</text>
+<path d="M169 67 L178 77 H196" fill="none" stroke="#594987" stroke-width=".6"/>
+<text x="186" y="-80" transform="scale(1 -1)" text-anchor="middle" fill="#39285e" font-weight="bold" font-size="5.5">J9 speaker</text>"##);
     for r in rows("ribbons.tsv") {
         let x = n(&r[2]) - CENTER;
         let y = rotate([0., 153., -0.7])[1];

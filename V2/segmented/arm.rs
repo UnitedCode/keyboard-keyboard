@@ -173,6 +173,7 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
     let moving = env::args().nth(3).as_deref() == Some("moving");
     let (field_mt, output) = match env::args().nth(3).as_deref() {
         Some("magnetic") => (magnetic::TRIAL, "magnetic-arm"),
+        Some("shield") => (magnetic::TRIAL, "shield-arm"),
         Some("half-field") => (0.5 * magnetic::TRIAL, "half-field-arm"),
         Some("moving") | None => (0., ""),
         _ => return Err("unknown ARM scenario".into()),
@@ -180,7 +181,9 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
     let magnetic = field_mt > 0.;
     let (h, carrier) = shared(Rack {
         field_mt,
-        coupling: if magnetic {
+        coupling: if output == "shield-arm" {
+            Some(magnetic::shield_matrix()?)
+        } else if magnetic {
             Some(magnetic::matrix()?)
         } else {
             None
@@ -425,6 +428,9 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
     );
     if magnetic {
         assert!(d.peak_pickup > 0.);
+        if output == "shield-arm" {
+            writeln!(report,"Trial shield, 0.051 mm cup and plate, effective relative permeability 1000, 0.025 mm joint, {:.0}% field bypass",magnetic::BYPASS*100.)?;
+        }
         writeln!(
             report,
             "Closed loop, assumed {} mT at 10 mm, peak injected {:.4} mV, {} paired notes",

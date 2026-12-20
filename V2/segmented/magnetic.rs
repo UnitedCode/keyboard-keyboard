@@ -1,12 +1,51 @@
 //! Applied sensor-axis field sensitivity. Not a measured field map.
 use super::*;
+#[path = "shield/replay.rs"]
+mod shield_test;
 use std::f64::consts::TAU;
 pub type Matrix = [[f64; 10]; 100];
 pub const TRIAL: f64 = 0.2;
+pub const BYPASS: f64 = 0.2;
 const GAIN: f64 = 0.02225;
 
 pub fn matrix() -> Result<Matrix> {
     load_distances("segmented/case/coupling-mm.tsv")
+}
+fn shields() -> Result<Vec<(String, Matrix)>> {
+    let file = fs::read_to_string("segmented/shield/gains.tsv")?;
+    let mut lines = file.lines();
+    assert_eq!(
+        lines.next(),
+        Some("dy_mm\tdz_mm\tsensor\t1L\t1R\t2L\t2R\t3L\t3R\t4L\t4R\t5L\t5R")
+    );
+    let mut out = vec![];
+    for offset in ["0\t0", "-0.5\t-0.5", "0.5\t-0.5", "-0.5\t0.5", "0.5\t0.5"] {
+        let mut m = [[0.; 10]; 100];
+        for (i, row) in m.iter_mut().enumerate() {
+            let mut fields = lines
+                .next()
+                .unwrap()
+                .strip_prefix(&format!("{offset}\tHE{}\t", i + 1))
+                .unwrap()
+                .split('\t');
+            for a in row {
+                *a = fields.next().unwrap().parse::<f64>()?;
+                assert!(*a > 0.);
+            }
+            assert!(fields.next().is_none());
+        }
+        out.push((offset.into(), m));
+    }
+    assert!(lines.next().is_none());
+    Ok(out)
+}
+pub fn shield_matrix() -> Result<Matrix> {
+    let mut m = matrix()?;
+    let shield = &shields()?[0].1;
+    for (a, b) in m.iter_mut().flatten().zip(shield.iter().flatten()) {
+        *a = *a * BYPASS + *b * (1. - BYPASS);
+    }
+    Ok(m)
 }
 fn load_distances(file: &str) -> Result<Matrix> {
     let mut m = [[0.; 10]; 100];
@@ -163,6 +202,17 @@ fn replay(
     stroke: f64,
     grouped: bool,
 ) -> [Response; 100] {
+    replay_with_speaker(&mut n, m, waves, amplitude, stroke, grouped, |_, _| 0.)
+}
+fn replay_with_speaker(
+    n: &mut Network,
+    m: &Matrix,
+    waves: &[[f64; 10]],
+    amplitude: f64,
+    stroke: f64,
+    grouped: bool,
+    speaker: impl Fn(usize, usize) -> f64,
+) -> [Response; 100] {
     use switch::{ChannelFilter, SwitchEvent, SwitchState};
     n.harness_pf = 60.;
     let mut states = [SwitchState::new(); 100];
@@ -177,7 +227,7 @@ fn replay(
                     let voltage = n.sample(row, sel, bank, SETTLE_US as f64 * 1e-6, |k| {
                         let start = if grouped { arm::strike(k) } else { 30. };
                         let age = tick as f64 - start;
-                        let err = volts(&m[k - 1], wave, amplitude);
+                        let err = volts(&m[k - 1], wave, amplitude) + speaker(k - 1, tick);
                         out[k - 1].peak = out[k - 1].peak.max(err.abs() * 4095. / 3.3);
                         2.18 - stroke * age.min(18. - age).clamp(0., 6.) / 6. + err
                     });
@@ -244,6 +294,7 @@ pub fn screen(n: Network) -> Result<()> {
         .unwrap()
         .parse::<u64>()?;
     let start = first + CALIBRATION_SAMPLES as u64 * 1_000_000;
+    shield_test::check(&n, &events, start)?;
     margin(&m, &other)?;
     draw(&m)?;
     let mut negative = false;
