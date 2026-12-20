@@ -240,3 +240,104 @@ fn discovery() {
     );
     assert_eq!(&cfg[..4], &[0, 2, 6, 240]);
 }
+
+#[path = "../power.rs"]
+mod power;
+
+// Combine time-stamped panel traffic, simultaneous USB and DIN notes, AUX,
+// full-load haptic current and the optional accessory. No STM32 USB timing model.
+#[test]
+fn concurrent_inputs_under_load() {
+    let _guard = SERIAL.lock().unwrap();
+    let mut link = usb::connect(Box::leak(Box::new(UsbBusAllocator::new(Bus::default()))));
+    *link.0.bus().event.lock().unwrap() = Some(PollResult::Reset);
+    usb::service(&mut link);
+    exchange(&mut link, true, &[0, 5, 2, 0, 0, 0, 0, 0]);
+    exchange(&mut link, true, &[0, 9, 1, 0, 0, 0, 0, 0]);
+    exchange(&mut link, true, &[1, 11, 1, 0, 1, 0, 0, 0]);
+    midi::IN.lock().unwrap().clear();
+    let mut stream = include_str!("../arm.txt")
+        .lines()
+        .filter_map(|line| {
+            let (t, packet) = line.split_once(" ns   ")?;
+            let mut p = engine::Parser::default();
+            let e = packet
+                .split_whitespace()
+                .find_map(|v| p.feed(u8::from_str_radix(v, 16).unwrap()))
+                .unwrap();
+            Some((t.parse::<u64>().unwrap(), e))
+        })
+        .peekable();
+    let mut synth = engine::Engine::new();
+    let mut din = engine::Parser::default();
+    let mut panel = 0;
+    let mut sounded = 0;
+    let mut hottest = 0f64;
+    let mut worst = 6f64;
+    let mut block = [0; 128];
+    let mut output = Vec::new();
+    let feed = power::Feed {
+        target: power::setpoint(-1.),
+        ..power::LOW
+    };
+    for b in 0..300 {
+        // Hold both external notes across all nine ten-key groups.
+        if b == 68 || b == 188 {
+            let on = b == 68;
+            let status = if on { 0x90 } else { 0x80 };
+            let velocity = if on { 110 } else { 0 };
+            let e = Event(status | 3, 67, velocity);
+            let (packet, n) = wire::encode(e, true);
+            exchange(&mut link, false, &packet[..n]);
+            let got = midi::IN.lock().unwrap().pop().unwrap();
+            assert_eq!(got, e);
+            synth.event(USB, got);
+            for byte in [status | 4, 43, velocity] {
+                if let Some(note) = din.feed(byte) {
+                    synth.event(engine::DIN, note);
+                }
+            }
+        }
+        let ns = b as u64 * 128 * 1_000_000_000 / 48014;
+        while stream.peek().is_some_and(|(time, _)| *time <= ns) {
+            let (_, e) = stream.next().unwrap();
+            if e.0 >> 4 == 9 {
+                panel += 1;
+            }
+            synth.event(engine::PANEL, e);
+            *midi::OUT.lock().unwrap() = Some(e);
+            usb::service(&mut link);
+            let got = std::mem::take(&mut *link.0.bus().response.lock().unwrap());
+            assert_eq!(got, wire::encode(e, true).0);
+        }
+        synth.render(&mut block);
+        if (75..165).contains(&b) && block.iter().any(|v| *v != 0) {
+            sounded += 1;
+        }
+        for (i, v) in block.iter().enumerate() {
+            let t = (b * 128 + i) as f32 / 48014.;
+            let aux = if b < 245 {
+                0.25 * (std::f32::consts::TAU * 440. * t).sin()
+            } else {
+                0.
+            };
+            let (left, right) = engine::mix(*v, aux, aux);
+            output.push(f64::from((left + right) * 0.5) * std::f64::consts::SQRT_2);
+        }
+    }
+    assert_eq!(panel, 90);
+    assert_eq!(stream.next(), None);
+    assert!(sounded >= 85);
+    assert_eq!(block, [0; 128]);
+    for window in speaker::speaker(output.into_iter()).chunks(48) {
+        let watts = window.iter().sum::<f64>() / window.len() as f64;
+        let rail = feed.solve(power::stress_branch(watts, true, true), 1.65);
+        assert!(rail.vin >= 4.25 && rail.pack <= 1.25 && rail.output <= 0.8);
+        hottest = hottest.max(watts);
+        worst = worst.min(rail.j8);
+    }
+    assert!(hottest > 0.005 && hottest <= 0.10 && worst >= 5.);
+    println!("USB + DIN + AUX + {panel} panel notes, continuous actuator and accessory, {hottest:.5} W peak, {worst:.4} V minimum J8");
+}
+#[path = "../speaker.rs"]
+mod speaker;

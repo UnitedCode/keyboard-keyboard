@@ -293,3 +293,4 @@ Peak 0.40000, last 400 peak 0.000000, DRV2605L writes 10, SSD1306 64 rows true l
 650400888 ns   C0 02
 651040888 ns   C9 00
 EC11 installed = true, CC123 channels at push = 16, channels released after rail fault = 0
+First ADC read 105160594 ns after reset

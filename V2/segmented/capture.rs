@@ -112,6 +112,7 @@ fn main() {
 #[test]
 fn trace_header_is_not_an_event() {
     assert_eq!(uart("709000001 ns virtual, 613 scans"), None);
+    assert_eq!(uart("First ADC read 101500000 ns after reset"), None);
     assert_eq!(
         uart("521885155 ns   C0 03"),
         Some((521885155, vec![0xc0, 3]))
@@ -131,10 +132,7 @@ fn exported_events_match_uart() {
         assert_eq!(&smf[22..29], &[0, 0xff, 0x51, 3, 7, 0xa1, 0x20]);
         let mut track = &smf[29..];
         let mut ticks = 0u64;
-        for line in trace
-            .lines()
-            .filter(|l| l.contains(" ns ") && !l.contains("virtual"))
-        {
+        for line in trace.lines().filter(|l| l.contains(" ns   ")) {
             let mut elapsed = 0u64;
             loop {
                 let b = track[0];

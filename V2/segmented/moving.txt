@@ -290,3 +290,4 @@ AUX 440 Hz 0.08538 and held DIN C5 0.07635 before rail fault
 695513153 ns   BE 7B 00
 696473153 ns   BF 7B 00
 EC11 installed = false, CC123 channels at push = 0, channels released after rail fault = 16
+First ADC read 105160594 ns after reset

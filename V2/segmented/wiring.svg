@@ -34,15 +34,15 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="332" y="175" text-anchor="middle" class="t">Positive lead</text>
 <rect x="396" y="96" width="390" height="122" rx="8" fill="#163643"/>
 <text x="415" y="128" class="w b">Seed3 daughterboard</text>
-<text x="415" y="157" class="w">J32 → U31 → VIN and J33</text>
-<text x="415" y="195" class="w">J33   ·   5 V out</text><text x="622" y="195" class="w">J31   ·   signals</text>
+<text x="415" y="157" class="w">J32 → U31 → Seed3 VIN + U32 input</text>
+<text x="415" y="195" class="w">U32 → J33   ·   5.155 V</text><text x="622" y="195" class="w">J31   ·   signals</text>
 <text x="875" y="131" class="b">USB-C   ·   optional</text>
 <text x="875" y="158">MIDI 1.0 / 2.0</text><text x="875" y="182" class="t">Check partial power first</text>
 <path d="M786 149H860" stroke="#167867" stroke-width="3"/>
 <text x="467" y="260" class="a" text-anchor="end">PH → Micro-Fit</text><text x="467" y="283" class="t" text-anchor="end">Pin 1 positive</text>
 <text x="696" y="260" class="k">25 conductors</text><text x="696" y="283" class="t">Insulate pins 38 and 39</text>
 <rect x="350" y="319" width="440" height="336" rx="9" fill="#00594f"/>
-<text x="439" y="349" class="w">J8   ·   5 V</text><text x="586" y="349" class="w">A1   ·   harness only</text>
+<text x="439" y="349" class="w">J8   ·   deck</text><text x="586" y="349" class="w">A1   ·   harness only</text>
 <text x="570" y="422" class="w head" text-anchor="middle">Control deck</text>
 <text x="570" y="462" class="w" text-anchor="middle">12 pots   /   push encoder</text>
 <text x="570" y="493" class="w" text-anchor="middle">U4   ·   3.3 V to rows and display</text>

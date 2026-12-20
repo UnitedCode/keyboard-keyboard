@@ -4,6 +4,8 @@
 
 ![Seed3 carrier with rear USB-C and protected power](seed/seed.png)
 
+The [separately regulated deck supply](power.md) raised the minimum modeled voltage from **4.8021 V to 5.1213 V** during the same standalone performance. Under continuous full load at the lowest specified pack output it held 5.0233 V. [Playback plot](replay.svg) · [Power qualification before fabrication](bench.md#supply-checks)
+
 [Screw and cable map](mounts.svg) · [Mount locations](seats.tsv) · [Board angles](assembly.svg) · [Rigid 3D fit](assembly.stl) · [Full-scale print](fit.svg) · [Assembly list](parts.tsv) · [First article plan](bench.md) · [Virtual test results](#virtual-instrument) · [Firmware](firmware/src/main.rs)
 
 [January sourcing plan for 100 instruments](sourcing/README.md) · [Pilot and production quantities](sourcing/quantities.tsv) · [Supplier quote request](sourcing/rfq.md)
@@ -94,11 +96,11 @@ The [test fixture](arm.rs) uses the carrier path with 60 pF extra per return. Th
 
 Both ARM runs returned 70 melody and 20 percussion note pairs across nine ten-note groups. Maximum spacing between the first and last serial Note On of a group was 8.640 ms. The longest scan interval was 1.005181 ms. These timings describe the simulated processor and UART. They do not measure key-to-sound latency.
 
-Each run captured 34,018 stereo frames and ended with 400 silent frames. With AUX silent the internal synth reached 0.08388 full-scale RMS over the measurement interval. Both runs used the lower half of the OLED, sent ten driver setup writes and triggered nine clicks, one per group. The [combined replay](monitor.txt) applies the captured waveform and trigger times to the speaker and supply models. It predicts a peak 1 ms speaker load of 75.30 mW, up to 940 mA from a fixed 5 V source and a minimum of 4.802 V at J8. Voltage margin above the 4.75 V design target is only 52 mV. Check transients on hardware.
+Each run captured 34,018 stereo frames and ended with 400 silent frames. With AUX silent the internal synth reached 0.08388 full-scale RMS over the measurement interval. Both runs used the lower half of the OLED, sent ten driver setup writes and triggered nine clicks, one per group. The [combined replay](monitor.txt) applies the audio and trigger times of both runs to the original and regulated deck supplies. The [new regulator](power.md) also passed the 4.75 V source test at full continuous load. The [fault run audio](moving.wav) includes a held DIN note and stereo AUX before the forced sensor fault.
 
 The fault came after the note groups while the processor remained powered. CC123 requests All Notes Off and can leave sustained notes sounding. Test a real receiver with sustain held. The rail test does not simulate physically switching off the supply.
 
-- KiCad 9.0.8 found zero ERC or DRC errors, opens or schematic parity issues across the six core boards and the Seed3 carrier. The core has 116 footprint warnings and one symbol warning (U2). The carrier has one footprint warning. The audit matched 1,786 pad and hole entries across 579 footprints to local libraries by type, number, local center, size, drill and angle modulo 180° after accounting for the back side. Mask, plating, courtyards, vendor tolerances, symbol semantics and ordered packages need review.
+- KiCad 9.0.8 found zero ERC or DRC errors, opens or schematic parity issues across the six core boards and the Seed3 carrier. The core has 116 footprint warnings and one symbol warning (U2). The carrier has one footprint warning. The audit matched 1,808 pad and hole entries across 587 footprints to local libraries by type, number, local center, size, drill and angle modulo 180° after accounting for the back side. Mask, plating, courtyards, vendor tolerances, symbol semantics and ordered packages need review.
 - [The network runner](instrument.rs) checks five actual ribbons in the schematic model, rejects reversed wiring and a row swap, exercises all 100 Hall channels individually and in ten-key groups, and drives the 12 wipers through low, mid and high. Rest is 1.02 V. A 785.714 mV drop over 6 ms models a strike, with 6 ms hold and 6 ms return. Both nominal and ±16 mV common pickup tests yielded 100 matched transitions with zero strays or stuck keys. A 90 mV stroke triggered none. These tests count all sensors including controls.
 - The RC approximation uses a recovered source at each visit, 1 kΩ source resistance, 4.7 nF filter, two 100 Ω switches, previous bank voltage, and 70–110 pF lumped load. The remote test adds 60 pF. It excludes charge injection, nonlinear sensor recovery, PCB extraction and radiation. The EC11 test uses 4.8 kΩ and 125 pF plus the harness load. It also checks bounce, reversal, an illegal quadrature jump and a held push. The host test uses 10 µs settling and the firmware's filters, calibration tables and transition code.
 - [Virtual Daisy](arm.rs) uses the Rev4 profile as a processor and audio proxy. It checks netlist-driven ADC samples, all 90 musical keys, controls, J11 pulses, DRV2605L register writes and SSD1306 traffic. USB runs separately on a host bus fixture. Hardware timing, codec behavior, battery, speaker, actuator and magnetic measurements remain open.
@@ -106,7 +108,7 @@ The fault came after the note groups while the processor remained powered. CC123
 
 ## Power, heat, sound and feedback
 
-[Power sweep](power.tsv) · [Hall estimates](hall.tsv) · [Split-supply model](power.rs) · [Haptic driver trial](standalone.md#haptic-option)
+[Regulated power design](power.md) · [Power sweep](power.tsv) · [Hall estimates](hall.tsv) · [Split-supply model](power.rs) · [Haptic driver trial](standalone.md#haptic-option)
 
 Use the [Seed3 power path, monitoring limits and battery instructions](standalone.md). The instrument accepts only switched, fused 5 V at J32. J33 feeds J8. Do not power the deck or strips through the Seed.
 
@@ -121,7 +123,7 @@ The tilted-row dipole screen sums all 99 other keys, 0.01 mT wire pickup and 0.0
 ## Bench sequence
 
 1. Check both print rulers, cut each outline separately and try all seats and cables in the actual case. Include the [carrier template](seed/fit.svg) for the remote A1. Confirm guide diameters and USB access.
-2. With power off check every harness and absence of rail shorts. Use the switched and externally fused J32 harness described above. Check that A1.38 is isolated from U4 output and verify J31.38 and J31.39 are insulated. Check U31 orientation and keep J33 output only. Keep USB disconnected while assembled.
+2. With power off check every harness and absence of rail shorts. Use the switched and externally fused J32 harness described above. Check that A1.38 is isolated from U4 output and verify J31.38 and J31.39 are insulated. Check U31 and U32 orientation and keep J33 output only. Keep USB disconnected while assembled.
 3. Bring up the deck muted on a current-limited supply. Check rails, then add rows individually with power off between changes. Fit row 1 first for the low reference. Check firmware with all five connected and reboot with hands off. Record each sensor's rest and bottom counts, signed stroke, timing and releases. Check crossed ribbons only in simulation.
 4. Compare MIDI captures to the ARM traces. Sweep all controls and repeat rapid chords, held notes, panic, power cycles and warm starts. Measure audio differentially at J9. Log temperatures through equilibrium in the closed case. Repeat with speaker and haptics disabled, then individually and together. Follow the [bench trial](../two-row/bench/README.md) for measurement methods, using the V2 mapping here.
 

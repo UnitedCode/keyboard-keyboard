@@ -74,3 +74,18 @@ After the [parts and frame checks](../verify.md), run from V2/segmented. Regener
 rustc --edition 2024 sourcing/plan.rs -o "$T/plan" && "$T/plan"
 rustc --edition 2024 --test sourcing/plan.rs -o "$T/plan-tests" && "$T/plan-tests"
 ```
+
+## Regulated carrier additions
+
+The [power design](../power.md) uses the following parts. The [DigiKey listing for TPSM83101SIUR](https://www.digikey.com/en/products/detail/texas-instruments/TPSM83101SIUR/25318415) showed 3,457 in an indexed snapshot. Reconfirm directly before quoting January delivery. The [TPSM83100](https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM83100SIUR?qs=17ckDYBRdembJwsYYPsw7Q%3D%3D) showed a backorder. It also lacks the chosen variant's active output discharge. Treat it as an engineering change.
+
+| Seed carrier | Candidate | Pilot | Production incl. spares |
+|---|---|---:|---:|
+| U32 | [TI TPSM83101SIUR](https://www.ti.com/lit/ds/symlink/tpsm83100.pdf) | 3 | 105 |
+| R31 | [Yageo RT0402BRD0793K1L](https://www.digikey.com/en/products/detail/yageo/RT0402BRD0793K1L/1069430) | 3 | 105 |
+| R32 | [Yageo RT0402BRD0710KL](https://www.digikey.com/en/products/detail/yageo/RT0402BRD0710KL/1068998) | 3 | 105 |
+| C33, C35 | [TDK C2012X5R1A226M125AE](https://www.digikey.com/en/products/detail/tdk/C2012X5R1A226M125AE/9991384) | 6 | 210 |
+| C34, C36 | [Murata GRM21BR61A476ME15L](https://www.digikey.com/en/products/detail/murata-electronics/GRM21BR61A476ME15L/4905529) | 6 | 210 |
+| C37 | [KYOCERA AVX KGM32LR51E476MU](https://www.digikey.com/en/products/detail/kyocera-avx/KGM32LR51E476MU/11231511) | 3 | 105 |
+
+Confirm that the effective capacitors meet the bias, temperature and aging floor in the RFQ. The 47 µF 1210 count in quantities.tsv includes deck C303 in addition to C37. Review the pairs separately. Do not combine the 0402 divider parts with the pot or generic resistor orders. Verify the divider ratio over temperature. Allow for the 10 mm J33 move in each harness quotation.

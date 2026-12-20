@@ -28,26 +28,20 @@ Use **one** enclosed, protected pack with a fixed 5 V output. The internal [Volt
 
 ```text
 fixed 5 V pack ─ fuse ─ master switch ─ J32 ─ U31 ┬─ Seed3 VIN
-                                                  └─ J33 ─ J8 ┬─ analog / MIDI / amp
-                                                               └─ U4 ─ deck / strips / J3
+                                                  └─ U32 ─ J33 ─ J8 ┬─ analog / MIDI / amp
+                                                                     └─ U4 ─ deck / strips / J3
 Seed3 I/O ─ J31 ─ 25-wire keyed breakout ─ deck A1 holes
 ```
 
-Use a short, keyed harness with a fuse near the source. Evaluate a 1.25 A time-delay fuse against actual inrush and wire limits. Use only a regulated 5 V bench source in place of the pack during first article testing. [U31](https://www.ti.com/lit/ds/symlink/lm66100.pdf) is an LM66100 ideal diode with CE sensing VOUT, status grounded and local ceramic bypass on both sides. It provides reverse protection with finite response and reverse-current thresholds. It does not regulate, limit shorts, charge cells or sequence the logic rails. J32 and J33 are JST PH, pin 1 positive. Use a PH to Micro-Fit harness to J8. Insulate J31 pins 38 and 39 individually.
+Use a short, keyed harness with a fuse near the source. Size the fuse for the wiring, measured inrush and pack fault current. The 1.25 A steady design limit is separate from the fuse rating. Use only a regulated 5 V bench source in place of the pack during first article testing. [U31](https://www.ti.com/lit/ds/symlink/lm66100.pdf) is an LM66100 ideal diode with CE sensing VOUT, status grounded and local ceramic bypass on both sides. It provides reverse protection with finite response and reverse-current thresholds. It does not regulate, limit shorts, charge cells or sequence the logic rails. J32 and J33 are JST PH, pin 1 positive. Use a PH to Micro-Fit harness to J8. Insulate J31 pins 38 and 39 individually.
 
 [Seed3 documentation, pp. 10–11](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10) permits USB and VIN together on the module. USB alone can keep the processor running after the deck shuts down. For the assembled prototype turn on instrument power before attaching USB and unplug USB before removing instrument power. Until backfeed tests pass, use the isolated carrier for USB development. A firmware mute alone cannot stop current through unpowered I/O. Never apply the wider module VIN range to J32.
 
 ### Power and thermal screen
 
-The [180 cases](power.tsv) model five sources, four audio and actuator loads, three ambient temperatures and three enclosure thermal resistances. The [solver](power.rs) balances both branches, including path losses. It budgets 270–360 mA for sensors, 200–400 mA Seed3 equivalent at 3.3 V, 85–135 mA deck peripherals, 15 mA average or 150 mA peak haptic allowance and 100 mW speaker output. External headphones and charging are excluded.
+The [regulated deck design](power.md) adds a buck-boost converter between the protected input and J33. U32 targets 5.155 V. Verify J8 at U4 under load. The [360 steady cases](power.tsv), [60 load steps](transient.tsv), [row estimates](row-power.tsv) and [instrument replay](monitor.txt) cover the electrical limits. At 25 °C and 3 K/W, the model estimates 14.5 hours of typical playing or 6.0 hours under continuous full load. Charging is excluded.
 
-| At 25 °C and 3 K/W | Pack current | J8 | Internal air | Model runtime |
-|---|---:|---:|---:|---:|
-| Playing, occasional clicks | 473 mA | 4.921 V | 32.9 °C | 15.2 h |
-| Stress, occasional clicks | 827 mA | 4.828 V | 40.1 °C | 7.9 h |
-| Stress, continuous click load | 947 mA | 4.801 V | 42.3 °C | 6.9 h |
-
-These are estimates using 47 Wh, an 85% reserve-adjusted capacity factor and 82–90% pack conversion efficiency. The pack's own temperature can exceed the estimated case air. Target ≤3 K/W at 25 °C, ≤65 mΩ combined source, fuse and switch loop, ≤40 mΩ J33 to deck loop, and measure the pack itself. At 5 K/W the stress click case reaches 53.9 °C air, above the 50 °C project screen. A 4.90 V source under stress misses U4's 4.75 V target. Reject that setup. The 2 W abuse case fails, even with only 3 K/W. Keep the monitor limited. The simulator's linear speaker result of 0.267 W at 1 Vrms scales to about 0.086 W for a worst-case full-time square signal at the software ceiling using the Seed3 1 Vrms sine reference. Measure differential output, turn-on transients and temperature. There is no independent output limiter.
+Keep the rear monitor within 100 mW during qualification. The linear speaker model predicts 0.267 W at 1 Vrms, or about 0.086 W for a sustained square wave at the software ceiling. Check J9 differentially for overshoot, startup transients and actual power. There is no independent hardware limiter. A 2 W load exceeds the design budget.
 
 ## Haptic option
 

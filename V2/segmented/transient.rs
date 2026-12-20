@@ -1,0 +1,120 @@
+//! Charge-deficit envelope, not a switching macromodel. Current starts tracking
+//! the new demand after a swept lag. No recharge credit in the first 60 us.
+use super::{power, Graph, Result};
+use circuit_workbench::spice;
+use std::{fmt::Write, fs};
+
+pub fn run(card: &Graph, deck: &Graph) -> Result<()> {
+    let out_nom = card.value("C34")? + card.value("C36")? + card.value("C37")?;
+    let deck_nom = deck.value("C303")? + deck.value("C314")?;
+    for cap in ["C303.1", "C314.1"] {
+        deck.connected(cap, "J8.1")?;
+    }
+    for cap in ["C303.2", "C314.2"] {
+        deck.connected(cap, "J8.2")?;
+    }
+    assert!((out_nom - 141e-6).abs() < 1e-10 && (deck_nom - 57e-6).abs() < 1e-10);
+    ramp(out_nom + deck_nom)?;
+    let mut results=String::from("bank\tedge\tlag_us\tloop_nH\tloop_mohm\tU32_effective_uF\tdeck_effective_uF\tJ33_min_V\tJ33_max_V\tJ8_min_V\tJ8_max_V\tlow_margin_mV\thigh_margin_mV\tgate\n");
+    let mut control_failed = false;
+    for (bank, local, remote) in [("target", 40, 20), ("derated", 16, 8)] {
+        for (edge, from, to, corner) in [("rise", 0.30, 0.70, -1.), ("fall", 0.70, 0.30, 1.)] {
+            for lag in [2, 5, 10, 20, 40] {
+                for (ind, res) in [(100, 30), (300, 60), (800, 100)] {
+                    // Rinit supplies the operating point only. The current sources
+                    // exactly balance before each edge. Include capacitor ESR.
+                    let model = format!(
+                        "Deck load step
+Vref ref 0 {}
+Rinit ref reg 100k
+Istage 0 reg PWL(0 {from} {}u {from} {}u {to})
+Rlocal reg co 0.018
+Cout co 0 {local}u
+Rloop reg wire {res}m
+Lloop wire deck {ind}n
+Rdeck deck cd 0.025
+Cdeck cd 0 {remote}u
+Iload deck 0 PWL(0 {from} 5u {from} 7u {to})
+.end",
+                        power::setpoint(corner),
+                        5 + lag,
+                        7 + lag
+                    );
+                    let sim = spice::solve(&model, "tran 25n 65u", &["time", "v(reg)", "v(deck)"])?;
+                    let extrema = |net: &str| {
+                        let v = &sim.vectors[net];
+                        assert!(v.iter().all(|x| x.is_finite()));
+                        (
+                            v.iter().copied().fold(f64::INFINITY, f64::min),
+                            v.iter().copied().fold(f64::NEG_INFINITY, f64::max),
+                        )
+                    };
+                    let (lo, hi) = extrema("v(deck)");
+                    let (a, b) = extrema("v(reg)");
+                    assert!(
+                        (sim.vectors["v(deck)"][0]
+                            - (power::setpoint(corner) - from * f64::from(res) / 1000.))
+                            .abs()
+                            < 0.002
+                    );
+                    let low = (lo - power::FLOOR) * 1000.;
+                    let high = (power::MAXIMUM - hi.max(b)) * 1000.;
+                    let required = bank == "target" && lag <= 10 && ind <= 300;
+                    let pass = low >= 150. && high >= 100.;
+                    if required {
+                        assert!(pass, "{edge}, lag {lag}, {ind} nH, {lo}..{hi}");
+                    }
+                    if bank == "derated" && lo < power::FLOOR {
+                        control_failed = true;
+                    }
+                    let gate = match (required, pass) {
+                        (true, true) => "required_pass",
+                        (_, true) => "extra_pass",
+                        _ if low < 0. || high < 0. => "outside_limits",
+                        _ => "margin_shortfall",
+                    };
+                    writeln!(results,"{bank}\t{edge}\t{lag}\t{ind}\t{res}\t{local}\t{remote}\t{a:.5}\t{b:.5}\t{lo:.5}\t{hi:.5}\t{low:.1}\t{high:.1}\t{gate}")?;
+                }
+            }
+        }
+    }
+    assert!(control_failed);
+    fs::write("segmented/transient.tsv", results)?;
+    Ok(())
+}
+
+// At the end of a linear soft start, capacitor charging power is at its
+// maximum. Lump both banks at the far end with an upper bound on voltage.
+// This adds a small amount of extra wiring loss. It excludes J32 inrush.
+fn ramp(total: f64) -> Result<()> {
+    let mut table =
+        String::from("load\tcap_uF\tramp_ms\tcharging_A\tU32_A\tU31_A\tseed_V\tU31_headroom_mA\n");
+    let feed = power::Feed {
+        target: power::setpoint(1.),
+        ..power::LOW
+    };
+    for (mode, audio, click) in [("boot", 0., false), ("all", 0.10, true)] {
+        for cap in [60e-6, total, 1.20 * total] {
+            for ms in [6.42, 7.55, 8.68] {
+                let charging = cap * feed.target * 1000. / ms;
+                let load = power::stress_branch(audio, click, true);
+                let rail = feed.solve(load + charging * feed.target, 3.3 * 0.4 / 0.8);
+                let headroom = 1000. * (1.50 - rail.pack);
+                assert!(headroom > 0. && rail.vin >= 4.25);
+                if !click {
+                    assert!(rail.pack < 1.25);
+                }
+                writeln!(
+                    table,
+                    "{mode}\t{:.1}\t{ms}\t{charging:.4}\t{:.4}\t{:.4}\t{:.4}\t{headroom:.1}",
+                    cap * 1e6,
+                    rail.output,
+                    rail.pack,
+                    rail.vin
+                )?;
+            }
+        }
+    }
+    fs::write("segmented/ramp.tsv", table)?;
+    Ok(())
+}

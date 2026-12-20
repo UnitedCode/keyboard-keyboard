@@ -2,4 +2,5 @@
   (version 7)
   (lib (name "KK2")(type "KiCad")(uri "${KIPRJMOD}/../../KK2.pretty")(options "")(descr "V2 wire terminations"))
   (lib (name "HE60")(type "KiCad")(uri "${KIPRJMOD}/../../../keyboard_keyboard/kicad/lib/HE60.pretty")(options "")(descr ""))
+  (lib (name "KK3")(type "KiCad")(uri "${KIPRJMOD}/KK3.pretty")(options "")(descr "Seed3 power"))
 )

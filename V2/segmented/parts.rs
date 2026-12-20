@@ -133,6 +133,7 @@ fn main() {
             let (l, n) = name.split_once(':').unwrap();
             let folder = match l {
                 "KK2" => "KK2.pretty".to_string(),
+                "KK3" => "segmented/seed/KK3.pretty".to_string(),
                 "HE60" => "../keyboard_keyboard/kicad/lib/HE60.pretty".to_string(),
                 _ => format!("{lib}/{l}.pretty"),
             };

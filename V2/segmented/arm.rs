@@ -15,6 +15,7 @@ struct Rack {
     oled: Oled,
     config: usize,
     start: u64,
+    first_adc: Option<u64>,
     moving: bool,
     frames: usize,
     samples: usize,
@@ -70,6 +71,7 @@ impl Carrier for Rack {
         t: u64,
     ) -> std::result::Result<u32, Error> {
         let (r, s) = select(g);
+        self.first_adc.get_or_insert(t);
         let b = adc_index(ch).map_err(|_| Error::from("ADC route"))?;
         if r >= 5 || b >= 5 || adc != 1 {
             return Err("unwired ADC/row".into());
@@ -211,7 +213,6 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
     assert!(loudest <= 0.401 && end < 0.0002);
     if !moving {
         assert_eq!(peak(&pcm_out[..7000]), 0.0);
-        save_audio(&pcm_out)?;
     }
     if moving {
         let tone = |hz: f64| {
@@ -323,6 +324,13 @@ pub(super) fn run(n: Network, elf: &str) -> Result<()> {
     assert!(cc.iter().any(|&(_, n, v)| n == 1 && v > 0));
     assert!(rms > 0.001 && rms <= 0.401);
     assert!(d.oled.tall && d.oled.lower_pixels());
+    let first = d.first_adc.unwrap();
+    writeln!(report, "First ADC read {first} ns after reset")?;
+    assert!(
+        first > 10_180_000,
+        "scan starts before U32 maximum soft start interval"
+    );
+    save_audio(&pcm_out, moving)?;
     fs::write(
         if moving {
             "segmented/moving.txt"
@@ -353,7 +361,7 @@ fn strike(k: usize) -> f64 {
     }
 }
 
-fn save_audio(frames: &[[f32; 2]]) -> Result<()> {
+fn save_audio(frames: &[[f32; 2]], moving: bool) -> Result<()> {
     let bytes = frames.len() as u32 * 4;
     let mut wav = b"RIFF".to_vec();
     wav.extend((bytes + 36).to_le_bytes());
@@ -368,6 +376,13 @@ fn save_audio(frames: &[[f32; 2]]) -> Result<()> {
     for v in frames.iter().flatten() {
         wav.extend(((v * 32767.).round() as i16).to_le_bytes());
     }
-    fs::write("segmented/standalone.wav", wav)?;
+    fs::write(
+        if moving {
+            "segmented/moving.wav"
+        } else {
+            "segmented/standalone.wav"
+        },
+        wav,
+    )?;
     Ok(())
 }

@@ -4,9 +4,9 @@
 
 ![Seed3 with USB-C toward the rear, J31 and U31 with J32 and J33 pads](seed.png)
 
-Fit one [Daisy Seed3 65 MB](https://docs.daisy.audio/hardware/Seed3/) on this carrier. The [deck A1 holes](../controller/controller.kicad_pcb) terminate the harness. Leave that module unpopulated. This version adds protected power distribution to the existing seven-board instrument. See the [system wiring](../standalone.md) before connecting any supply.
+Fit one [Daisy Seed3 65 MB](https://docs.daisy.audio/hardware/Seed3/) on this carrier. The [deck A1 holes](../controller/controller.kicad_pcb) terminate the harness. Leave that module unpopulated. This version regulates the deck separately with U32. Read the [power analysis](../power.md) and [system wiring](../standalone.md) before connecting any supply.
 
-The KiCad model variable SEED3_MODELS points at the folder containing ES_Daisy_Seed3_Rev5.step from the [official archive](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Seed3-models.zip). The 10.5 mm header standoff in the preview is provisional. The JST header bodies are absent from the render. Reserve room for both mated vertical plugs. The board and symbol use the original 40-pin pattern. The 40 drill locations, diameters and pad sizes were compared with DAISY_SEED in the [vendor library](https://daisy.nyc3.cdn.digitaloceanspaces.com/libraries/DaisyKiCad-main.zip).
+The KiCad model variable SEED3_MODELS points at the folder containing ES_Daisy_Seed3_Rev5.step from the [official archive](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Seed3-models.zip). The 10.5 mm header standoff in the preview is provisional. The [JST PH](https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf#page=4) and [SIU](https://www.ti.com/lit/ds/symlink/tpsm83100.pdf#page=21) local models are simplified envelopes. Verify vertical clearance with real hardware. Reserve room for both mated vertical plugs. The board and symbol use the original 40-pin pattern. The 40 drill locations, diameters and pad sizes were compared with DAISY_SEED in the [vendor library](https://daisy.nyc3.cdn.digitaloceanspaces.com/libraries/DaisyKiCad-main.zip).
 
 ## Mechanical reference
 
@@ -21,6 +21,7 @@ Measured from the [Mod Mmm KiCad board](https://github.com/dcpedit/mod-mmm/blob/
 | Two circular profile cuts retained from the solenoid footprint | Ø2.2 at (133.43, 25.479) and (143.43, 19.479). No solenoid populated. |
 | A1 pin 1 | (16.38, 1.778), front, USB toward the rear edge. Module centerline X 24. |
 | J31 pin 1 | (55.23, 26.27), front, keyed 2×20 vertical IDC, pitch 2.54 mm |
+| J32 and J33 pin 1 | (106.23, 11.01) and (139.23, 11.01). Both positive. J33 moved 10 mm right from the direct feed. |
 
 The [scale print](fit.svg) uses all 16 perimeter elements and 86 holes. Check the 100 mm scale first. The reference uses a different microcontroller. Dry-fit the actual Seed, USB-C plug, reset access, solder tails and IDC plug with strain relief. The H1/H2 footprint assumes narrow insulating guides up to 4.5 mm OD. The USB silk outline was trimmed where it crossed the board edge. Neither USB alignment nor lid clearance is proven.
 
@@ -28,6 +29,10 @@ The [scale print](fit.svg) uses all 16 perimeter elements and 86 holes. Check th
 
 Use a keyed 40-position IDC socket breakout with **25 wires** to the same numbered deck holes. Use 2–20, 22–26 and 40. The deck pattern cannot accept an IDC plug. Insulate all other ends separately, including 38 (module 3.3 V) and 39 (protected VIN). Keep both ground returns. Check pin numbers with a fixture and clamp the harness. This differs from the original Mod Mmm FFC and the earlier 26-wire V2 cable.
 
-**J32 is the only instrument input.** Its switched, fused 5 V feeds U31, the Seed3 and J33. J33 supplies J8 on the deck. Use pad 1 positive and pad 2 ground at both ends. J32 and J33 have identical housings. Label and restrain the harnesses before installation. Feeding J33 would bypass U31. Make no connection to raw cells.
+**J32 is the only instrument input.** Its switched, fused 5 V goes through U31 to the Seed3 and U32. U32 supplies J33 at 5.155 V nominal. Connect J33 only to the deck J8. Use pad 1 positive and pad 2 ground at both ends. J32 and J33 have identical housings. Label and restrain the harnesses before installation. Feeding J33 would bypass U31. Make no connection to raw cells.
 
-The [network runner](../instrument.rs) verifies the five flex pin maps, J31 wiring, J32, C31, U31, C32, J33 and the deck supply landing against KiCad exports. The remote model adds 60 pF to each analog return. Measure signal settling, common impedance, I²C rise time, audio noise and the separate J8 voltage drop on the assembled harness.
+The [network runner](../instrument.rs) verifies the five flex pin maps, J31 wiring, J32, U31, U32, C31–37, R31–32, J33 and the deck supply landing against KiCad exports. The remote model adds 60 pF to each analog return. Measure signal settling, common impedance, I²C rise time, audio noise and the separate J8 voltage drop on the assembled harness.
+
+## Copper verification
+
+The saved planes include manually generated clearances around the new power vias. KiCad 9 CLI checked the saved fills. Before plotting, refill all zones in the PCB editor, save, inspect the return paths and thermal connections at U31 and U32, and repeat [DRC and the other board checks](../verify.md#board-and-fit-checks).

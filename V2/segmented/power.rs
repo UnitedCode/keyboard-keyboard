@@ -1,89 +1,273 @@
-//! Regulated battery pack feeding a protected star. These are engineering budgets, not measurements.
+//! Steady-state power balance for the two supply branches. SI units.
+//! Converter efficiencies and cooling are test assumptions, not measured specifications.
 use std::fmt::Write;
-pub fn rails(supply: f64, series: f64, deck_r: f64, branch: f64, cpu: f64) -> (f64, f64, f64) {
-    let (mut bus, mut j8) = (supply, supply);
-    for _ in 0..16 {
-        let input = branch / j8 + cpu / bus;
-        bus = supply - input * series;
-        j8 = bus - deck_r * branch / j8;
+pub const TARGET: f64 = 5.155;
+pub const FLOOR: f64 = 4.75;
+pub const MAXIMUM: f64 = 5.5;
+const SET_ERROR: f64 = 0.020; // allocation for load and line regulation beyond reference error
+pub fn setpoint(corner: f64) -> f64 {
+    // R31 and R32 independent opposing tolerance + temperature budgets.
+    let delta = 0.0025 * corner;
+    (0.500 + 0.005 * corner) * (1. + 9.31 * (1. + delta) / (1. - delta)) + corner * SET_ERROR
+}
+#[derive(Clone, Copy)]
+pub struct Feed {
+    pub supply: f64,
+    pub leads: f64,
+    pub diode: f64,
+    pub copper: f64,
+    pub loop_r: f64,
+    pub target: f64,
+    pub efficiency: f64,
+}
+pub const PLAY: Feed = Feed {
+    supply: 5.,
+    leads: 0.060,
+    diode: 0.079,
+    copper: 0.025,
+    loop_r: 0.050,
+    target: TARGET,
+    efficiency: 0.94,
+};
+pub const STRESS: Feed = Feed {
+    supply: 5.,
+    leads: 0.085,
+    diode: 0.135,
+    copper: 0.040,
+    loop_r: 0.060,
+    target: TARGET,
+    efficiency: 0.90,
+};
+pub const LOW: Feed = Feed {
+    supply: 4.75,
+    ..STRESS
+};
+pub struct Rails {
+    pub vin: f64,
+    pub j8: f64,
+    pub pack: f64,
+    pub output: f64,
+    pub u32_loss: f64,
+    pub u31_loss: f64,
+    pub j32: f64,
+}
+impl Feed {
+    pub fn solve(self, branch: f64, cpu: f64) -> Rails {
+        // Solve the high-voltage roots of V^2 - Vs V + R P = 0 for constant power loads.
+        let root = |v: f64, r: f64, p: f64| 0.5 * (v + (v * v - 4. * r * p).sqrt());
+        let j8 = root(self.target, self.loop_r, branch);
+        let output = branch / j8;
+        let u32_loss = output * self.target * (1. / self.efficiency - 1.);
+        let total = cpu + output * self.target + u32_loss;
+        let r = self.leads + self.diode + self.copper;
+        let vin = root(self.supply, r, total);
+        let pack = total / vin;
+        assert!(
+            (self.supply * pack
+                - branch
+                - cpu
+                - output * output * self.loop_r
+                - u32_loss
+                - pack * pack * r)
+                .abs()
+                < 1e-8
+        );
+        Rails {
+            vin,
+            j8,
+            pack,
+            output,
+            u32_loss,
+            u31_loss: pack * pack * self.diode,
+            j32: self.supply - pack * self.leads,
+        }
     }
-    (bus, j8, branch / j8 + cpu / bus)
+}
+impl Rails {
+    fn passes(&self) -> bool {
+        self.vin >= 4.25
+            && self.j8 >= FLOOR + 0.25
+            && self.j8 <= MAXIMUM - 0.25
+            && self.pack <= 1.25
+            && self.output <= 0.80
+            && self.j32 <= 5.5
+    }
+}
+// Retain the previous current and harness assumptions solely for the matched replay.
+pub fn legacy(branch: f64, cpu: f64) -> f64 {
+    let (mut vin, mut j8) = (5., 5.);
+    for _ in 0..16 {
+        vin = 5. - 0.185 * (branch / j8 + cpu / vin);
+        j8 = vin - 0.04 * branch / j8;
+    }
+    j8
+}
+pub fn stress_branch(audio: f64, click: bool, accessory: bool) -> f64 {
+    let load = 0.36
+        + 0.135
+        + 0.005
+        + 3. * 3.3 / 4700.
+        + if click { 0.15 } else { 0. }
+        + if accessory { 0.05 } else { 0. };
+    3.3 * load / 0.8 + 0.04 + audio / 0.8 + 0.05
 }
 pub fn calculate() -> String {
-    let mut out=String::from("case\tload\tambient_C\tcase_K_W\tsource_V\tfuse_leads_ohm\tU31_ohm\tdeck_loop_ohm\tU4_A\tpack_A\tseed_V\tJ8_V\tU31_loss_W\tpack_loss_W\ttotal_heat_W\tinternal_C\tU31_C\tseed_proxy_C\tU4_C\tamp_C\tHall_C\tpack_hours_est\tgate\n");
-    // Nominal 47 Wh usable nameplate assumption, further reduced for reserve, aging and conversion.
-    for (name, supply, lead, ron, deck_r, sensor, seed, aux, eta, boost) in [
+    let mut out=String::from("case\tload\tambient_C\tcase_K_W\tsource_V\tfuse_leads_ohm\tU31_ohm\tboard_ohm\tdeck_loop_ohm\tU4_A\tpack_A\tJ32_V\tseed_V\tJ33_V\tJ8_V\tmargin_mV\tU32_A\tU31_loss_W\tU32_loss_W\tpack_loss_W\ttotal_heat_W\tinternal_C\tU31_C\tU32_C\tseed_proxy_C\tU4_C\tamp_C\tHall_C\tpack_hours_est\tgate\n");
+    let low = Feed {
+        target: setpoint(-1.),
+        ..LOW
+    };
+    for (name, source) in [
+        ("typ", PLAY),
+        ("stress", STRESS),
         (
-            "typ", 5.00, 0.060, 0.079, 0.04, 0.0027, 0.20, 0.085, 0.90, 0.90,
+            "low",
+            Feed {
+                supply: 4.90,
+                ..STRESS
+            },
+        ),
+        ("floor", low),
+        (
+            "high",
+            Feed {
+                supply: 5.25,
+                target: setpoint(1.),
+                ..STRESS
+            },
         ),
         (
-            "stress", 5.00, 0.065, 0.120, 0.04, 0.0036, 0.40, 0.135, 0.80, 0.82,
+            "long",
+            Feed {
+                leads: 0.2,
+                loop_r: 0.10,
+                ..low
+            },
         ),
         (
-            "low", 4.90, 0.065, 0.120, 0.04, 0.0036, 0.40, 0.135, 0.80, 0.82,
+            "weak",
+            Feed {
+                supply: 4.4,
+                leads: 0.2,
+                loop_r: 0.10,
+                ..low
+            },
         ),
         (
-            "long", 5.00, 0.20, 0.120, 0.10, 0.0036, 0.40, 0.135, 0.80, 0.82,
-        ),
-        (
-            "weak", 4.75, 0.20, 0.120, 0.10, 0.0036, 0.40, 0.135, 0.80, 0.82,
+            "lossy",
+            Feed {
+                efficiency: 0.85,
+                ..low
+            },
         ),
     ] {
-        for (mode, audio, haptic) in [
-            ("muted", 0., 0.),
-            ("monitor", 0.10, 0.015),
-            ("click", 0.10, 0.15),
-            ("overdrive", 2., 0.15),
+        let typical = name == "typ";
+        let (sensor, seed, aux, eta, boost) = if typical {
+            (0.0027, 0.20, 0.085, 0.90, 0.90)
+        } else {
+            (0.0036, 0.40, 0.135, 0.80, 0.82)
+        };
+        for (mode, audio, haptic, accessory) in [
+            ("muted", 0., 0., 0.),
+            ("monitor", 0.10, 0.015, 0.),
+            ("click", 0.10, 0.15, 0.),
+            ("all", 0.10, 0.15, 0.05),
+            ("overdrive", 2., 0.15, 0.05),
         ] {
-            let deck = 100. * sensor + aux + 0.005 + 3. * 3.3 / 4700. + haptic;
+            let deck = 100. * sensor + aux + 0.005 + 3. * 3.3 / 4700. + haptic + accessory;
             let logic = 3.3 * deck / eta;
             let cpu = 3.3 * seed / eta;
             let amp = if audio == 0. { 0. } else { 0.04 + audio / 0.80 };
             let branch = logic + amp + 0.05;
-            let (bus, j8, input) = rails(supply, lead + ron, deck_r, branch, cpu);
-            let protection = input * input * ron;
-            let drawn = supply * input;
+            if mode == "all" && !typical {
+                assert!((stress_branch(audio, true, true) - branch).abs() < 1e-8);
+            }
+            let rail = source.solve(branch, cpu);
+            let drawn = source.supply * rail.pack;
             let loss = drawn * (1. / boost - 1.);
-            // All the input energy including sound is counted inside the closed case.
             let heat = drawn + loss;
             let runtime = 47. * 0.85 / heat;
-            assert!(
-                (drawn
-                    - (branch
-                        + cpu
-                        + input * input * (ron + lead)
-                        + deck_r * (branch / j8).powi(2)))
-                .abs()
-                    < 1e-7
-            );
-            let electrical = bus >= 4.0 && j8 >= 4.75 && deck <= 1.0 && input <= 1.25;
-            if name == "weak" {
-                assert!(!electrical)
+            let margin = (rail.j8 - FLOOR) * 1000.;
+            let electrical = rail.passes() && deck <= 0.8;
+            let required =
+                matches!(name, "typ" | "stress" | "low" | "floor" | "high") && mode != "overdrive";
+            if required {
+                assert!(electrical, "{name} {mode}");
             }
-            if matches!(name, "typ" | "stress") && mode != "overdrive" {
-                assert!(electrical)
+            if name == "weak" || (!typical && mode == "overdrive") {
+                assert!(!electrical);
             }
             for ambient in [25., 40., 55.] {
                 for case in [3., 5., 10.] {
                     let air = ambient + heat * case;
-                    let diode = air + protection * 192.;
+                    let diode = air + rail.u31_loss * 192.;
+                    let module = air + rail.u32_loss * 100.;
                     let proc = air + (cpu - 3.3 * seed) * 40.;
                     let reg = air + (logic - 3.3 * deck) * 40.;
                     let speaker = air + (amp - audio) * 115.;
                     let hall = air + sensor * 3.3 * 333.2;
-                    // Air is only a lower bound on pack temperature. A 50 C screen leaves room below cutoff.
-                    let thermal =
-                        air < 50. && diode.max(proc).max(reg).max(speaker).max(hall) <= 85.;
+                    let thermal = air < 50.
+                        && diode.max(module).max(proc).max(reg).max(speaker).max(hall) <= 85.;
+                    if required && ambient == 25. && case == 3. {
+                        assert!(thermal, "{name} {mode} {module}");
+                    }
                     let gate = match (electrical, thermal) {
                         (true, true) => "screen_pass",
                         (true, false) => "thermal",
                         (false, true) => "input",
                         _ => "both",
                     };
-                    writeln!(out,"{name}\t{mode}\t{ambient}\t{case}\t{supply}\t{lead}\t{ron}\t{deck_r}\t{deck:.4}\t{input:.4}\t{bus:.4}\t{j8:.4}\t{protection:.4}\t{loss:.3}\t{heat:.3}\t{air:.1}\t{diode:.1}\t{proc:.1}\t{reg:.1}\t{speaker:.1}\t{hall:.1}\t{runtime:.2}\t{gate}").unwrap();
+                    let Feed {
+                        supply,
+                        leads,
+                        diode: ron,
+                        copper,
+                        loop_r,
+                        target,
+                        ..
+                    } = source;
+                    let Rails {
+                        pack,
+                        j32,
+                        vin,
+                        j8,
+                        output,
+                        u31_loss,
+                        u32_loss,
+                    } = rail;
+                    writeln!(out,"{name}\t{mode}\t{ambient}\t{case}\t{supply}\t{leads}\t{ron}\t{copper}\t{loop_r}\t{deck:.4}\t{pack:.4}\t{j32:.4}\t{vin:.4}\t{target:.4}\t{j8:.4}\t{margin:.1}\t{output:.4}\t{u31_loss:.4}\t{u32_loss:.4}\t{loss:.3}\t{heat:.3}\t{air:.1}\t{diode:.1}\t{module:.1}\t{proc:.1}\t{reg:.1}\t{speaker:.1}\t{hall:.1}\t{runtime:.2}\t{gate}").unwrap();
                 }
             }
         }
     }
     out
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn entire_sweep() {
+        let out = calculate();
+        assert_eq!(out.lines().count(), 361);
+        assert!(out
+            .lines()
+            .any(|s| s.starts_with("lossy\tall\t25\t3\t") && s.ends_with("thermal")));
+    }
+    #[test]
+    fn deck_headroom() {
+        let p = stress_branch(0.1, true, true);
+        assert!(legacy(p, 1.65) < 4.8);
+        assert!((setpoint(0.) - TARGET).abs() < 1e-10);
+        for v in 475..=525 {
+            for k in [-1., 0., 1.] {
+                let rail = Feed {
+                    supply: v as f64 / 100.,
+                    target: setpoint(k),
+                    ..STRESS
+                }
+                .solve(p, 1.65);
+                assert!(rail.passes());
+            }
+        }
+    }
 }

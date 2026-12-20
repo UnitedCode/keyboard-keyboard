@@ -18,10 +18,17 @@ For each line please include manufacturer, exact part and revision, packing, MOQ
 | Lite-On 6N138 DIP-8 | 3 | 105 | Qualification sample |
 | Daisy Seed3 65 MB | 3 | 105 | Primary, confirm header configuration and hardware revision |
 | TI LM66100DCKR | 3 | 105 | U31, SC-70-6 |
+| TI TPSM83101SIUR | 3 | 105 | U32, active discharge, SIU0008A, no automatic substitution |
+| RT0402BRD0793K1L and RT0402BRD0710KL | 3 each | 105 each | R31 and R32, 0.1%, 25 ppm/K or better |
+| C2012X5R1A226M125AE | 6 | 210 | C33 and C35, 22 µF 10 V 0805 |
+| GRM21BR61A476ME15L | 6 | 210 | C34 and C36, 47 µF 10 V 0805 |
+| KGM32LR51E476MU | 3 | 105 | C37, 47 µF 25 V 1210 |
 | JST B2B-PH-SM4-TB | 6 | 210 | Carrier J32 and J33, include mating harnesses |
 | 128 × 64 SSD1306 display | 3 | 105 | 3.3 V I²C, 0x3C |
 | Enclosed protected V50 pack | 3 | 105 | Confirm fixed 5 V output under load, revision, dimensions, safety and transport documents |
 | DRV2605L module and VG1036001D trial LRA | 3 | 105 | Optional, external edge input, 3.3 V logic |
+
+For MLCCs include bias curves and worst-case effective capacitance after tolerance, temperature and aging. Require at least 10 µF total at 5.25 V across C33 and C35, at least 40 µF total at 5.4 V across C34, C36 and C37, and at least 20 µF total at 5.4 V across deck C303 and C314.
 
 ## Row jumpers
 
@@ -48,5 +55,5 @@ Quote 3 and 105 keyed 40-position 2.54 mm IDC socket breakouts for a 2 × 20 hea
 Quote 3 and 105 of each assembly. Include conductor size, contact resistance, strain relief and keyed plug drawings. Test polarity, continuity, and isolation on each unit. Final lengths depend on the shell trial.
 
 - From the fixed 5 V USB-A output to J32, include a fuse near the source and a DC master switch in the positive line. Target at most 65 mΩ round trip including fuse, switch and contacts. Confirm cold and warm resistance before selecting the fuse.
-- From J33 to J8, use JST PH to Micro-Fit 3.0. Target at most 40 mΩ round trip. Label the two PH plugs separately for input and output. Pin 1 is positive on J32, J33 and J8.
+- From J33 to J8, use JST PH to Micro-Fit 3.0. Target at most 40 mΩ round trip. J33 moved 10 mm right. Keep complete loop inductance below 300 nH. Label the two PH plugs separately for input and output. Pin 1 is positive on J32, J33 and J8.
 - From J9 to the rear speaker, use a separate floating twisted pair with JST PH at the board. Pin 1 is OUT− and pin 2 is OUT+. Keep this plug physically segregated from all power leads.

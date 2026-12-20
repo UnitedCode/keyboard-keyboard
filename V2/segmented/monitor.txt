@@ -1,4 +1,14 @@
+arm
 Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 df4cc26fc348fb81f2808469536864395e60a82c8c14e64b47be990960e35a9c
 Linear J9 reference 0.26775 W vs ngspice 0.26736 W
 34018 frames, 9 trigger rises. 5 V stress budget, 150 mA for 15 ms per trigger, quasi-static 1 ms bins.
-131 bins with actuator load and >0.1 mW audio. Peak window 75.30 mW into 4 ohms, 940.4 mA at pack, minimum 4.8021 V at J8.
+131 bins with actuator load and >0.1 mW audio. Peak window 75.30 mW into 4 ohms.
+5 V replay, prior J8 4.8021 V, regulated J8 5.1213 V, 371.3 mV margin, pack 1027.8 mA peak.
+4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 5.0237 V, 273.7 mV margin, Seed3 4.4523 V, pack 1144.9 mA peak.
+moving
+Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 df4cc26fc348fb81f2808469536864395e60a82c8c14e64b47be990960e35a9c
+Linear J9 reference 0.26775 W vs ngspice 0.26736 W
+34018 frames, 9 trigger rises. 5 V stress budget, 150 mA for 15 ms per trigger, quasi-static 1 ms bins.
+144 bins with actuator load and >0.1 mW audio. Peak window 91.55 mW into 4 ohms.
+5 V replay, prior J8 4.8011 V, regulated J8 5.1211 V, 371.1 mV margin, pack 1032.9 mA peak.
+4.75 V pack, low regulation corner, extra 50 mA on 3.3 V. J8 5.0234 V, 273.4 mV margin, Seed3 4.4509 V, pack 1150.5 mA peak.

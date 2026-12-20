@@ -19,12 +19,12 @@
 <rect transform="translate(184 60) rotate(-0)" x="0.22499999999999998" y="0.45" width="1.325" height="0.4" fill="#c78c47"/>
 <rect transform="translate(184 60) rotate(-0)" x="0.22499999999999998" y="-0.2" width="1.325" height="0.4" fill="#c78c47"/>
 <rect transform="translate(184 60) rotate(-0)" x="0.22499999999999998" y="-0.8500000000000001" width="1.325" height="0.4" fill="#c78c47"/>
-<rect transform="translate(188 59.05) rotate(90)" x="-1.45" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
-<rect transform="translate(188 59.05) rotate(90)" x="0.44999999999999996" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
-<rect transform="translate(194.5 59) rotate(90)" x="-1.5" y="-2.25" width="1" height="5.5" fill="#c78c47"/>
-<rect transform="translate(194.5 59) rotate(90)" x="0.5" y="-2.25" width="1" height="5.5" fill="#c78c47"/>
-<rect transform="translate(194.5 59) rotate(90)" x="-4.2" y="-3.25" width="1.6" height="3" fill="#c78c47"/>
-<rect transform="translate(194.5 59) rotate(90)" x="2.5999999999999996" y="-3.25" width="1.6" height="3" fill="#c78c47"/>
+<rect transform="translate(187.3 59.05) rotate(90)" x="-1.45" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(187.3 59.05) rotate(90)" x="0.44999999999999996" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(204.5 59) rotate(90)" x="-1.5" y="-2.25" width="1" height="5.5" fill="#c78c47"/>
+<rect transform="translate(204.5 59) rotate(90)" x="0.5" y="-2.25" width="1" height="5.5" fill="#c78c47"/>
+<rect transform="translate(204.5 59) rotate(90)" x="-4.2" y="-3.25" width="1.6" height="3" fill="#c78c47"/>
+<rect transform="translate(204.5 59) rotate(90)" x="2.5999999999999996" y="-3.25" width="1.6" height="3" fill="#c78c47"/>
 <circle transform="translate(81.15 48.768) rotate(-0)" cx="0" cy="0" r="0.55"/>
 <circle transform="translate(81.15 48.768) rotate(-0)" cx="0" cy="2.54" r="0.55"/>
 <circle transform="translate(81.15 48.768) rotate(-0)" cx="0" cy="5.08" r="0.55"/>
@@ -127,6 +127,28 @@
 <path d="M211.77 96.99 L 101.092 96.99"/>
 <path d="M214.77 49.99 L 214.77 93.99"/>
 <path d="M214.77 93.99 A3 3 0 0 1 211.77 96.99"/>
+<rect transform="translate(192 52.2) rotate(-90)" x="-0.865" y="-1.03" width="0.53" height="0.26" fill="#c78c47"/>
+<rect transform="translate(192 52.2) rotate(-90)" x="-0.865" y="-0.43" width="0.53" height="0.26" fill="#c78c47"/>
+<rect transform="translate(192 52.2) rotate(-90)" x="-0.865" y="0.16999999999999998" width="0.53" height="0.26" fill="#c78c47"/>
+<rect transform="translate(192 52.2) rotate(-90)" x="-0.865" y="0.77" width="0.53" height="0.26" fill="#c78c47"/>
+<rect transform="translate(192 52.2) rotate(-90)" x="0.33499999999999996" y="0.77" width="0.53" height="0.26" fill="#c78c47"/>
+<rect transform="translate(192 52.2) rotate(-90)" x="0.33499999999999996" y="0.16999999999999998" width="0.53" height="0.26" fill="#c78c47"/>
+<rect transform="translate(192 52.2) rotate(-90)" x="0.33499999999999996" y="-0.43" width="0.53" height="0.26" fill="#c78c47"/>
+<rect transform="translate(192 52.2) rotate(-90)" x="0.33499999999999996" y="-1.03" width="0.53" height="0.26" fill="#c78c47"/>
+<rect transform="translate(190.15 54.9) rotate(-0)" x="-1.45" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(190.15 54.9) rotate(-0)" x="0.44999999999999996" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(190.15 57) rotate(-0)" x="-1.45" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(190.15 57) rotate(-0)" x="0.44999999999999996" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(193.85 54.9) rotate(-0)" x="-1.45" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(193.85 54.9) rotate(-0)" x="0.44999999999999996" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(193.85 57) rotate(-0)" x="-1.45" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(193.85 57) rotate(-0)" x="0.44999999999999996" y="-0.725" width="1" height="1.45" fill="#c78c47"/>
+<rect transform="translate(198 51.5) rotate(-0)" x="-2.05" y="-1.35" width="1.15" height="2.7" fill="#c78c47"/>
+<rect transform="translate(198 51.5) rotate(-0)" x="0.9000000000000001" y="-1.35" width="1.15" height="2.7" fill="#c78c47"/>
+<rect transform="translate(194.48 51.6) rotate(-0)" x="-0.78" y="-0.32" width="0.54" height="0.64" fill="#c78c47"/>
+<rect transform="translate(194.48 51.6) rotate(-0)" x="0.24" y="-0.32" width="0.54" height="0.64" fill="#c78c47"/>
+<rect transform="translate(192.81 50.1) rotate(-0)" x="-0.78" y="-0.32" width="0.54" height="0.64" fill="#c78c47"/>
+<rect transform="translate(192.81 50.1) rotate(-0)" x="0.24" y="-0.32" width="0.54" height="0.64" fill="#c78c47"/>
 </g>
 <text x="54" y="66" text-anchor="middle">Seed3</text><text x="110" y="78" text-anchor="middle">J31   /   To control deck</text>
 <text x="20" y="102">51.816 mm overall depth with tab   •   3 mm corner radii   •   Keep clear of both 3.5 mm guides</text>
