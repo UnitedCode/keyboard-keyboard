@@ -49,14 +49,14 @@ The [supply and thermal model](charge.rs) consumes the ARM timing and mixed-audi
 
 | [Selected trials](play.tsv) at 5 V | Peak input | Charge | Pack | Hottest modeled IC |
 |---|---:|---:|---:|---:|
-| USB + DIN + AUX, 25 °C | 1.396 A | 282 mA | 29.9 °C | 51.3 °C |
-| ARM chords, 100 mW, 25 °C | 1.428 A | 282 mA | 30.0 °C | 52.5 °C |
-| Maximum rate, 100 mW, 25 °C | 1.428 A | 282 mA | 30.8 °C | 55.5 °C |
-| Maximum rate, 40 °C | 1.147 A | inhibited | 45.2 °C | 70.0 °C |
+| USB + DIN + AUX, 25 °C | 1.396 A | 282 mA | 29.8 °C | 48.5 °C |
+| ARM chords, 100 mW, 25 °C | 1.428 A | 282 mA | 30.0 °C | 49.9 °C |
+| Maximum rate, 100 mW, 25 °C | 1.428 A | 282 mA | 30.7 °C | 50.9 °C |
+| Maximum rate, 40 °C | 1.147 A | inhibited | 45.2 °C | 65.1 °C |
 
-The combined stress case uses 5.08 V input, 3.10 V pack, high charge-current tolerance, 85% conversion and 70 K/W charger thermal resistance at 25 °C ambient. At maximum rate the first 2.49 kΩ R61 design reached 93.2 °C at U60. The fitted 3.16 kΩ value brought that estimate to 79.4 °C. This trades charging speed for heat margin. Specify 0.1% R62. The [timer range](https://www.ti.com/lit/ds/symlink/bq24074.pdf#page=13) gives about 7.14–11.93 hours. A nominal 2.35 Ah pack from empty would need at least 8.35 hours at 282 mA before accounting for taper. Early timer expiry is possible. Verify full-cycle behavior without disabling the safety timer.
+The combined stress case uses 5.08 V input, 3.10 V pack, high charge-current tolerance, 85% conversion and 70 K/W charger thermal resistance at 25 °C ambient. At maximum rate the first 2.49 kΩ R61 design reached 93.2 °C at U60. The fitted 3.16 kΩ value brought that estimate to 79.2 °C. This trades charging speed for heat margin. Specify 0.1% R62. The [timer range](https://www.ti.com/lit/ds/symlink/bq24074.pdf#page=13) gives about 7.14–11.93 hours. A nominal 2.35 Ah pack from empty would need at least 8.35 hours at 282 mA before accounting for taper. Early timer expiry is possible. Verify full-cycle behavior without disabling the safety timer.
 
-The 69 trials include 36 simultaneous play and charge cases, 18 USB play-only cases, 12 battery cases and three thermal holds when all thermal links are removed. Charging is a constant-current or precharge estimate. The model does not predict the CV taper, cell aging, switching noise, charger loop stability or actual closed-case temperatures.
+The 81 trials include 42 simultaneous play and charge cases, 18 USB play-only cases, 15 battery cases, three supply failures at high path resistance and 3.80 V, and three thermal holds when all thermal links are removed. Charging is a constant-current or precharge estimate. The model does not predict the CV taper, cell aging, switching noise, charger loop stability or actual closed-case temperatures.
 
 [Hot plugging](handoff.tsv) is a separate constant-power capacitor discharge calculation. At full load, the first 69 µF design dropped to 3.475 V against nominal 3.531 V after 8 µs. Revised C69/C71 are each 100 µF nominal. Require at least 120 µF combined effective after DC bias, temperature, age and tolerance. At 8 µs the revised model predicts 3.516 V against 3.468 V. At 80 µF it fails. Scope both directions with a cell simulator, real cables, contact bounce and maximum load. Measure SYS, RUN, J32, J40, charge current, inrush, audio continuity and resets. Use power before playing until hot plugging is proven.
 

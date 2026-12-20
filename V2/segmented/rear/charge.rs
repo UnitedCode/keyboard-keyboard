@@ -30,6 +30,7 @@ struct Source {
     theta: f64,
     kit: Kit,
     link_factor: f64,
+    extra_r: f64,
 }
 #[derive(Default)]
 struct ResultRow {
@@ -60,6 +61,7 @@ fn trial(source: Source, pulses: &[(u16, f64)], audio: f64, permit: bool) -> Res
         theta,
         kit,
         link_factor,
+        extra_r,
     } = source;
     let feed = supply(4.85);
     let rail = feed.solve(branch(audio, LOGIC_A), 1.65);
@@ -92,7 +94,7 @@ fn trial(source: Source, pulses: &[(u16, f64)], audio: f64, permit: bool) -> Res
         // comparators can still force selection of the battery.
         let external = adapter(cc[0], cc[1]) && (CC_REF * 3.8..CC_REF * 4.16).contains(&usb);
         let regulated = if external { usb } else { pack };
-        let r = RUN_R + MUX_R + if external { 0.030 } else { BAT_R };
+        let r = RUN_R + MUX_R + if external { 0.030 } else { BAT_R } + extra_r;
         let v = 0.5 * (regulated + (regulated * regulated - 4. * r * demand).sqrt());
         let i = demand / v;
         let sys = v + i * RUN_R;
@@ -145,9 +147,17 @@ fn trial(source: Source, pulses: &[(u16, f64)], audio: f64, permit: bool) -> Res
             m.link(node, TOP, link_factor * r)
         }
     }
-    m.link(AIR, BASE, 165.);
-    w[AIR] += q_boost * 65. / 165. + q_charger;
-    w[BASE] += q_boost * 100. / 165.;
+    // Insulated 2 mm interface below the converter, 60 mm² usable area.
+    // 6.67 K/W bulk plus 33.33 K/W for package, floor and interfaces.
+    let pad = if link_factor > 0. {
+        1. / (40. * link_factor)
+    } else {
+        0.
+    };
+    let floor = 1. / (1. / 65. + pad);
+    m.link(AIR, BASE, 100. + floor);
+    w[AIR] += q_boost * floor / (100. + floor) + q_charger;
+    w[BASE] += q_boost * 100. / (100. + floor);
     a.heat = w.iter().sum();
     assert!((a.heat - net).abs() < 1e-6);
     let t = m.steady(w).map(|v| v + ambient);
@@ -157,7 +167,7 @@ fn trial(source: Source, pulses: &[(u16, f64)], audio: f64, permit: bool) -> Res
     a.motor = t[KEYS] + duties.into_iter().fold(0., f64::max) * 125. * 0.096;
     a.ic = peak(t)
         .max(a.charger)
-        .max((65. * a.air + 100. * t[BASE] + 6500. * q_boost) / 165.);
+        .max((floor * a.air + 100. * t[BASE] + 100. * floor * q_boost) / (100. + floor));
     a
 }
 fn status(a: &ResultRow, source: Source) -> &'static str {
@@ -217,6 +227,7 @@ pub fn run() {
         theta: 44.5,
         kit: Kit::Weak,
         link_factor: 1.,
+        extra_r: 0.,
     };
     for (pattern, pulses, audio) in [
         ("chords", cycle(&edges, 252_000_000, 15), 0.100),
@@ -225,6 +236,40 @@ pub fn run() {
     ] {
         for (name, s) in [
             ("room", nominal),
+            (
+                "wire_USB",
+                Source {
+                    extra_r: 0.045,
+                    ..nominal
+                },
+            ),
+            (
+                "wire_USB_blocked",
+                Source {
+                    extra_r: 0.045,
+                    kit: Kit::Blocked,
+                    ..nominal
+                },
+            ),
+            (
+                "wire_battery_380",
+                Source {
+                    extra_r: 0.102,
+                    usb: 0.,
+                    ambient: 40.,
+                    ..nominal
+                },
+            ),
+            (
+                "wire_battery_405",
+                Source {
+                    extra_r: 0.102,
+                    usb: 0.,
+                    ambient: 40.,
+                    pack: 4.05,
+                    ..nominal
+                },
+            ),
             (
                 "blocked_room",
                 Source {
@@ -398,8 +443,8 @@ pub fn run() {
             }
             assert!(s.usb == 0. || a.source < 3.0);
             match name {
-                "room" | "blocked_room" | "stacked" | "flipped" | "low_bus" | "precharge"
-                | "empty_fast" => {
+                "room" | "wire_USB" | "wire_USB_blocked" | "blocked_room" | "stacked"
+                | "flipped" | "low_bus" | "precharge" | "empty_fast" => {
                     assert_eq!(result, "play_charge");
                     assert!(a.min_charge > 0. && a.charge <= 0.4);
                 }
@@ -407,12 +452,13 @@ pub fn run() {
                     assert_eq!(a.charge, 0.);
                     assert_eq!(result, "play_only")
                 }
-                "weak_CC" | "overvoltage" | "battery" | "battery_hot" => {
+                "weak_CC" | "overvoltage" | "battery" | "battery_hot" | "wire_battery_405" => {
                     assert_eq!(a.charge, 0.);
                     assert_eq!(result, "battery")
                 }
 
                 "detached" => assert_eq!(result, "hold_heat"),
+                "wire_battery_380" => assert_eq!(result, "hold_supply"),
                 _ => {}
             }
             writeln!(out,"{name}\t{pattern}\t{}\t{}\t{}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.3}\t{:.2}\t{:.2}\t{:.2}\t{:.2}\t{:.2}\t{result}",s.ambient,s.usb,s.pack,a.charge,a.min_charge,a.source,a.run,a.low,a.vin,a.deck,a.heat,a.air,a.pack,a.charger,a.ic,a.motor).unwrap();

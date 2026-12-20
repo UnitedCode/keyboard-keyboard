@@ -108,6 +108,20 @@ fn main() {
     let mut pickup = [0.; 100];
     let mut bare = [0.; 100];
     let old = env::args().nth(1);
+    let mut routes = String::from("design\tpath\tcopper_um\tmohm\tvia_mohm\tmV_at_1.6A\n");
+    if let Some(dir) = &old {
+        paths(
+            &fs::read_to_string(format!("{dir}/rear.pcb")).unwrap(),
+            &mut routes,
+            "original",
+        );
+    }
+    paths(
+        &fs::read_to_string("rear/rear.kicad_pcb").unwrap(),
+        &mut routes,
+        "wide",
+    );
+    fs::write("rear/routes.tsv", routes).unwrap();
     let mut table=String::from("design\tboard\tnet\tlength_mm\tmin_mm\tmax_mm\tvias\tall_series_mohm\tstress_A\tall_series_mV\tall_series_mW\n");
     for (b, n, name, i) in [
         ("rear", 2, "VBUS", 1.6),
@@ -265,4 +279,111 @@ fn cancellation() {
     let p = [1., 1., 1.];
     assert_eq!(paired(p, [0.; 3], [1., 0., 0.], 1., 1, 0.), 0.);
     assert!((norm(wire([0., 10., 0.], [-1000., 0., 0.], [1000., 0., 0.], 1.)) - 20.).abs() < 0.01);
+}
+
+// Trace only the selected high-current paths, splitting at T junctions.
+// Explicit layer matching prevents a crossing being mistaken for a via.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+struct Node(i32, i32, u8);
+fn node(xy: [f64; 2], l: u8) -> Node {
+    Node(
+        (xy[0] * 1000.).round() as i32,
+        (xy[1] * 1000.).round() as i32,
+        l,
+    )
+}
+fn paths(s: &str, out: &mut String, design: &str) {
+    use std::collections::{BTreeMap, BTreeSet};
+    let mut paths = [
+        (2, "J60-U64", [14.4, 6.8], [29.3, 19.3]),
+        (14, "J61-F60", [4., 41.], [2.6, 35.]),
+        (22, "F60-U64", [5.4, 35.], [30.7, 19.3]),
+        (13, "U64-U63", [30.7, 18.8], [32.1, 33.3]),
+        (16, "U63-J62", [34., 33.8], [26., 46.]),
+        (16, "U63-J63", [34., 33.8], [36., 46.]),
+    ];
+    for (id, name, a, b) in &mut paths {
+        let mut points = BTreeSet::new();
+        let mut traces = vec![];
+        let mut holes = vec![];
+        for t in records(s, "(segment").filter(|t| field(t, "(net ") == id.to_string()) {
+            let layer = match field(t, "(layer ") {
+                "\"F.Cu\"" => 0,
+                "\"In2.Cu\"" => 1,
+                "\"B.Cu\"" => 2,
+                _ => panic!(),
+            };
+            let p = node(xy(t, "(start "), layer);
+            let q = node(xy(t, "(end "), layer);
+            points.extend([p, q]);
+            traces.push((p, q, field(t, "(width ").parse::<f64>().unwrap()));
+        }
+        for v in records(s, "(via(")
+            .chain(records(s, "(via\n"))
+            .filter(|v| field(v, "(net ") == id.to_string())
+        {
+            let at = xy(v, "(at ");
+            let d = field(v, "(drill ").parse::<f64>().unwrap();
+            let barrel = [0, 1, 2].map(|l| node(at, l));
+            points.extend(barrel);
+            holes.push((barrel, 0.022 * 1.2 / (PI * d * 0.020)));
+        }
+        let mut edges = vec![];
+        for (barrel, r) in holes {
+            for i in 0..3 {
+                for j in 0..i {
+                    edges.push((barrel[i], barrel[j], 0., r))
+                }
+            }
+        }
+        for (p, q, w) in traces {
+            let mut pts = vec![];
+            for &t in &points {
+                if t.2 != p.2 {
+                    continue;
+                }
+                let (u, v) = ((q.0 - p.0) as i64, (q.1 - p.1) as i64);
+                let (x, y) = ((t.0 - p.0) as i64, (t.1 - p.1) as i64);
+                if u * y == v * x && (0..=u * u + v * v).contains(&(x * u + y * v)) {
+                    pts.push(t)
+                }
+            }
+            for z in pts.windows(2) {
+                let [u, v] = [z[0], z[1]];
+                let len = ((u.0 - v.0) as f64).hypot((u.1 - v.1) as f64) / 1000.;
+                edges.push((u, v, len / w, 0.))
+            }
+        }
+        for thickness in [0.035, 0.060] {
+            let mut best = BTreeMap::new();
+            best.insert(node(*a, 0), (0., 0.));
+            for _ in 0..points.len() {
+                let mut change = false;
+                for &(u, v, sq, h) in &edges {
+                    for (x, y) in [(u, v), (v, u)] {
+                        if let Some(&(d, l)) = best.get(&x) {
+                            let r = d + 0.022 * sq / thickness + h;
+                            if !best.contains_key(&y) || best[&y].0 > r {
+                                best.insert(y, (r, l + h));
+                                change = true
+                            }
+                        }
+                    }
+                }
+                if !change {
+                    break;
+                }
+            }
+            let &(r, via) = best
+                .get(&node(*b, 0))
+                .unwrap_or_else(|| panic!("missing path {name}"));
+            writeln!(
+                out,
+                "{design}\t{name}\t{:.0}\t{r:.3}\t{via:.3}\t{:.2}",
+                1000. * thickness,
+                r * 1.60
+            )
+            .unwrap();
+        }
+    }
 }
