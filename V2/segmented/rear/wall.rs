@@ -124,11 +124,37 @@ fn flush(pts: &[Point], scratch: &str, placement: &str) {
         )
         .unwrap();
     }
-    let service = sidecar.iter().filter(|p| p[1] < 67. && p[2] > 10.);
+    let service = sidecar.iter().filter(|p| p[1] < 60. && p[2] > 10.);
     let tip = service.clone().map(|p| p[0]).reduce(f64::min).unwrap();
     let [x, y, z] = face_center(service.filter(|p| p[0] < tip + 0.01));
-    let edge = -102.50;
-    assert!((x + 103.38).abs() < 0.01 && (y - 60.49).abs() < 0.01 && (z - 12.026).abs() < 0.01);
+    let pcb = fs::read_to_string("sidecar/sidecar.kicad_pcb").unwrap();
+    let edge = pcb
+        .lines()
+        .map(str::trim)
+        .filter(|s| s.starts_with("(gr_line") && s.contains("Edge.Cuts"))
+        .filter_map(|s| {
+            let pt = |tag: &str| {
+                let mut coords = s
+                    .split_once(tag)
+                    .unwrap()
+                    .1
+                    .split(')')
+                    .next()
+                    .unwrap()
+                    .split_whitespace()
+                    .map(|n| n.parse::<f64>().unwrap());
+                (coords.next().unwrap(), coords.next().unwrap())
+            };
+            let (a, b) = pt("(start ");
+            let (c, d) = pt("(end ");
+            let v = 133.22 - y;
+            ((b > v) != (d > v)).then(|| a + (c - a) * (v - b) / (d - b) - 167.27)
+        })
+        .reduce(f64::min)
+        .unwrap();
+    assert!(
+        (edge - x - 0.99875).abs() < 0.01 && (y - 52.99).abs() < 0.01 && (z - 12.026).abs() < 0.01
+    );
     writeln!(
         report,
         "Seed service USB-C\t{x:.4}\t{y:.4}\t{z:.3}\t-X\t{edge:.4}\t{:.4}",
@@ -153,7 +179,9 @@ fn main() {
         .flatten()
         .copied()
         .collect();
-    let mut out=String::from("ref\tx_mm\tz_mm\tbore_mm\trequired_diameter_mm\tprobe_extra_mm\tangles\twall_hits\tmin_depth_mm\n");
+    let mut out = String::from(
+        "ref\tx_mm\tz_mm\tbore_mm\trequired_diameter_mm\tprobe_extra_mm\tangles\twall_hits\tmin_depth_mm\n",
+    );
     let mut ok = true;
     for (id, x, z, bore, plug) in [
         ("J64", 162.3, 12.1, 10., 8.5),

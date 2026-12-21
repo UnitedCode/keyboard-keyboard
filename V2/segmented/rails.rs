@@ -4,7 +4,10 @@ use std::{fmt::Write, fs};
 
 pub fn check(rows: &[Graph]) -> Result<()> {
     let cables = fs::read_to_string("segmented/ribbons.tsv")?;
-    let mut table=String::from("row\tkeys\tlength_allowance_mm\trow_mA\tper_supply_contact_mA\tloop_mohm\tfar_end_V\tground_lift_mV\n");
+    let drops = fs::read_to_string("segmented/distribution.tsv")?;
+    let mut table = String::from(
+        "row\tkeys\tlength_allowance_mm\trow_mA\tper_supply_contact_mA\tcable_loop_mohm\tfar_end_V\tground_lift_mV\n",
+    );
     let mut total = 0;
     for (i, line) in cables.lines().skip(1).enumerate() {
         let g = &rows[i];
@@ -29,10 +32,20 @@ pub fn check(rows: &[Graph]) -> Result<()> {
         let conductor = 0.022 * length / 1000. / (0.25 * 0.035) + 0.10;
         let feed = conductor / 2.;
         let ground = conductor / 4.;
-        // Allocate 40 mΩ more round-trip on the row PCB and 25 mV on the deck.
-        let resistance = feed + ground + 0.040;
-        let worst = 3.3 * 0.98 - 0.025 - 0.025 - current * resistance;
-        let lift = current * (ground + 0.020);
+        let d: Vec<f64> = drops
+            .lines()
+            .nth(i + 1)
+            .unwrap()
+            .split('\t')
+            .map(str::parse)
+            .collect::<std::result::Result<_, _>>()?;
+        assert_eq!(d[0], (i + 1) as f64);
+        let resistance = feed + ground;
+        // Keep 25 mV deck allowance for loads other than the five row branches
+        // and a separate 25 mV transient allowance.
+        let worst =
+            3.3 * 0.98 - 0.025 - 0.025 - current * resistance - d[1..].iter().sum::<f64>() / 1000.;
+        let lift = current * ground + (d[2] + d[4]) / 1000.;
         assert!(worst > 3.10 && lift < 0.016);
         writeln!(
             table,

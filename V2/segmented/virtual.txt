@@ -1,4 +1,4 @@
-9-board assembly, 132 rear and inlet pins checked. Crossed power, CC, USB, line tails and reversed DIN pairs rejected.
+7 boards, 115 power and port pins checked. Direct stereo and USB verified. Power and CC pins verified on carrier. Crossed USB, audio and reversed DIN rejected.
 6 core netlists, 5 ribbons, swapped sockets and reversed wiring rejected.
 individual   100 paired, zero stray or stuck transitions
 chords   100 paired, zero stray or stuck transitions

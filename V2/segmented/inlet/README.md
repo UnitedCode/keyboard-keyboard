@@ -1,5 +1,7 @@
 # One USB-C inlet · V2
 
+> **Historical reference.** The [current seven-board design](../review/README.md) combines protection, ports and Seed3 on one carrier. Earlier board counts, rear layouts, battery options, CAD placements and quotes are superseded.
+
 **[Current carrier](../case/recess/README.md)** integrates the inlet. J60, J72 and J74 retain their functions. Use the power wiring below.
 
 **Plug in to play.** J60 occupies the existing Model M cable recess. Rear legend target **USB MIDI · 5 V ⎓ 3 A**. Leave the Seed3's own socket inside, inaccessible in use. It is for servicing an isolated module only.

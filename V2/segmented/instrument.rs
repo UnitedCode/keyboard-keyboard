@@ -215,7 +215,7 @@ fn main() -> Result<()> {
         pin(card, p, "PACK_5V")?;
     }
     for p in [
-        "U31.3", "U31.6", "C32.1", "A1.39", "J31.39", "U32.1", "U32.8", "C33.1", "C35.1",
+        "U31.3", "U31.6", "C32.1", "A1.39", "U32.1", "U32.8", "C33.1", "C35.1",
     ] {
         pin(card, p, "VIN")?;
     }
@@ -246,7 +246,8 @@ fn main() -> Result<()> {
     }
     // The controller retains its local VIN name. Only the J33 harness feeds that rail.
     pin(&boards[5], "J8.1", "VIN")?;
-    assert_ne!(card.net("J33.1")?, card.net("J31.39")?);
+    pin(card, "J31.39", "unconnected-(J31-Pin_39-Pad39)")?;
+    assert_eq!(card.nets[card.net("J31.39")?].len(), 1);
     let map = harness(&boards[5], &boards[6], false)?;
     assert!(harness(&boards[5], &boards[6], true).is_err());
     fs::write("segmented/sidecar/harness.tsv", map)?;
@@ -596,17 +597,17 @@ fn harness(deck: &Graph, carrier: &Graph, reverse: bool) -> Result<String> {
         let name = deck.net(&format!("A1.{dest}"))?;
         let unused = name.starts_with("unconnected-");
         if i == 39 {
-            writeln!(
-                map,
-                "39\t-\t39\tVIN - omit wire, deck powered via J33 to J8"
-            )?;
+            writeln!(map, "39\t-\t39\tJ31 isolated, deck powered via J33 to J8")?;
             continue;
         }
         if i == 38 {
             pin(deck, &a, "unconnected-(A1-3V3_D-Pad38)")?;
-            carrier.connected(&a, &b)?;
-            assert_eq!(carrier.nets[carrier.net(&a)?].len(), 2);
-            writeln!(map, "38\t-\t38\tSeed 3V3 output - insulate, no wire")?;
+            pin(carrier, &a, "unconnected-(A1-3V3_D-Pad38)")?;
+            pin(carrier, &b, "unconnected-(J31-Pin_38-Pad38)")?;
+            for pad in [&a, &b] {
+                assert_eq!(carrier.nets[carrier.net(pad)?].len(), 1);
+            }
+            writeln!(map, "38\t-\t38\tSeed 3V3 isolated from J31, no wire")?;
             continue;
         }
         if matches!(i, 16 | 17) {

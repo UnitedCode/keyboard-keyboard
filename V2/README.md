@@ -1,6 +1,6 @@
 # Keyboard Keyboard V2
 
-**Current design · [five rigid rows, control deck, Seed3 carrier with integrated rear ports and protected power PCB](segmented/README.md)**
+**Current design · [five rigid rows, control deck, one two-layer Seed3 carrier with integrated ports and protected power](segmented/README.md)**
 
 [Controller PCB](segmented/controller/controller.kicad_pcb) · [Model M Seed3 daughterboard](segmented/case/recess/README.md) · [Top-left encoder](segmented/README.md#top-left-control) · [Power and heat](segmented/README.md#power-heat-sound-and-feedback) · [Virtual tests](segmented/verify.md)
 

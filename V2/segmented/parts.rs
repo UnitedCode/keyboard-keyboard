@@ -1,6 +1,7 @@
 //! Compare installed pad geometry and collect a project-qualified assembly list.
 #[path = "controller/copper.rs"]
 mod copper;
+mod distribution;
 mod frame;
 mod template;
 use std::{collections::BTreeMap, env, fmt::Write, fs};
@@ -104,6 +105,9 @@ fn main() {
     let mut audit = BTreeMap::<_, (usize, usize)>::new();
     let mut misses = 0;
     let mut drawing = template::start();
+    let mut drops =
+        String::from("row\tdeck_supply_mV\tdeck_ground_mV\tstrip_supply_mV\tstrip_ground_mV\n");
+    let mut deck = [[0.; 5]; 2];
     frame::verify();
     for i in [6, 1, 2, 3, 4, 5, 7] {
         let root = "segmented";
@@ -117,8 +121,55 @@ fn main() {
         let pcb = read(&format!("{root}/{d}/{d}.kicad_pcb"));
         if i == 7 {
             template::seed(&pcb);
+            // Retain the checked electrical pin schedule and refresh only the
+            // measured positions of its components on the unified carrier.
+            let path = "segmented/sidecar/ports.tsv";
+            let old = read(path);
+            let mut schedule = String::from(old.lines().next().unwrap());
+            schedule.push('\n');
+            let footprints = groups(&pcb)
+                .into_iter()
+                .filter(|g| g.starts_with("(footprint "))
+                .collect::<Vec<_>>();
+            for entry in old.lines().skip(1) {
+                let f: Vec<_> = entry.split('\t').collect();
+                let g = *footprints
+                    .iter()
+                    .find(|g| prop(g, "Reference") == f[0])
+                    .unwrap();
+                assert_eq!(quoted(g), f[2]);
+                let at = nums(sub(g, "at "));
+                writeln!(
+                    schedule,
+                    "{}\t{}\t{}\t{}{}",
+                    f[..3].join("\t"),
+                    at[0],
+                    at[1],
+                    at.get(2).unwrap_or(&0.),
+                    if f.len() > 6 && !f[6].is_empty() {
+                        format!("\t{}", f[6..].join("\t"))
+                    } else {
+                        String::new()
+                    }
+                )
+                .unwrap();
+            }
+            fs::write(path, schedule).unwrap();
         } else if i == 6 {
             copper::audit(&pcb);
+            deck = [2, 1].map(|n| distribution::estimate(&pcb, n, true));
+        } else {
+            let [v, g] = [2, 1].map(|n| distribution::estimate(&pcb, n, false)[0]);
+            writeln!(
+                drops,
+                "{i}\t{:.5}\t{:.5}\t{v:.5}\t{g:.5}",
+                deck[0][i - 1],
+                deck[1][i - 1]
+            )
+            .unwrap();
+            if i == 5 {
+                fs::write("segmented/distribution.tsv", &drops).unwrap()
+            }
         }
         if i <= 6 {
             let start = drawing.len();

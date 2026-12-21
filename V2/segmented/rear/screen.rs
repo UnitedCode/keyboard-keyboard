@@ -60,7 +60,13 @@ fn keys() -> Vec<P> {
     keys
 }
 fn place(b: &str, [x, y]: [f64; 2], back: bool) -> P {
-    let dz = if back { -1.2 } else { 0. };
+    let dz = if !back {
+        0.
+    } else if b == "sidecar" {
+        -1.2
+    } else {
+        -1.0
+    };
     match b {
         "sidecar" => [x - 167.27, 133.22 - y, 5.25 + dz],
         _ => {
@@ -112,7 +118,9 @@ fn main() {
         "sidecar",
     );
     fs::write("case/recess/routes.tsv", routes).unwrap();
-    let mut table=String::from("design\tboard\tnet\tlength_mm\tmin_mm\tmax_mm\tvias\tall_series_mohm\tstress_A\tall_series_mV\tall_series_mW\n");
+    let mut table = String::from(
+        "design\tboard\tnet\tlength_mm\tmin_mm\tmax_mm\tvias\tall_series_mohm\tstress_A\tall_series_mV\tall_series_mW\n",
+    );
     for (b, n, name, i) in [
         ("sidecar", 56, "VBUS", 1.6),
         ("sidecar", 61, "BUS", 1.6),
@@ -170,16 +178,18 @@ fn main() {
     fields(&keys, &pickup, &bare);
 }
 fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
-    let mut t=String::from("key\tpaired_PCB_uT\tno_return_PCB_uT\tpaired_leads_uT\tloose_leads_uT\tconverter_uT\tadditional_counts\tcombined_counts\n");
+    let mut t = String::from(
+        "key\tpaired_PCB_uT\tno_return_PCB_uT\tpaired_leads_uT\tloose_leads_uT\tconverter_uT\tadditional_counts\tcombined_counts\n",
+    );
     let old = fs::read_to_string("shield/combined.tsv").unwrap();
     // Coordinates of routing corridors, not measured harness paths. DC-DC magnetic moment is a test input.
     let cables = [
-        ([-36.27, 42.72, 5.25], [102., 45., 6.], 1.6),
-        ([102., 45., 6.], [-6.57, 73.62, 5.25], 0.85),
-        ([26.43, 73.62, 5.25], [25., 62., 17.], 0.45),
+        ([-69.27, 42.72, 5.25], [102., 45., 6.], 1.6),
+        ([102., 45., 6.], [-39.57, 73.62, 5.25], 0.85),
+        ([-6.57, 73.62, 5.25], [25., 62., 17.], 0.45),
         ([102., 45., 6.], [-56., 75., 30.], 0.46),
     ];
-    let inductors = [[102., 45., 6.], [13.93, 80.42, 5.25]];
+    let inductors = [[102., 45., 6.], [-19.07, 80.42, 5.25]];
     for ((k, &p), line) in keys.iter().enumerate().zip(old.lines().skip(1)) {
         let prev: f64 = line.split_whitespace().last().unwrap().parse().unwrap();
         let harness = |gap| {
@@ -213,7 +223,9 @@ fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
     }
     assert_eq!(t.lines().count(), 101);
     fs::write("case/recess/stray.tsv", t).unwrap();
-    let mut e=String::from("source\tHz\tpeak_uT\tradius_mm\tR_mohm\tL_nH\tpeak_emf_mV\tpeak_mA\tmean_mW\taxis_at_5mm_uT\tskin_um\n");
+    let mut e = String::from(
+        "source\tHz\tpeak_uT\tradius_mm\tR_mohm\tL_nH\tpeak_emf_mV\tpeak_mA\tmean_mW\taxis_at_5mm_uT\tskin_um\n",
+    );
     // One closed copper annulus of 1 mm radial width, 35 um thickness. Free-space inductance.
     let mu = 4e-7 * PI;
     let rho = 1.72e-8;
@@ -271,9 +283,9 @@ fn paths(s: &str, out: &mut String, design: &str) {
     let mut paths = [
         (56, "J60-left-F60", [47.87, 50.8032], [45.87, 55.7032]),
         (56, "J60-right-F60", [52.67, 50.8032], [45.87, 55.7032]),
-        (61, "F60-U60", [43.07, 55.7032], [129.8, 74.4]),
-        (66, "U60-J62", [130.3, 76.6], [131., 90.5]),
-        (3, "U31-Seed", [172.3125, 61.25], [69.14, 65.16]),
+        (61, "F60-U60", [43.07, 55.7032], [96.8, 74.4]),
+        (66, "U60-J62", [97.3, 76.6], [98., 90.5]),
+        (3, "U31-Seed", [139.3125, 61.25], [30.42, 72.66]),
     ];
     for (id, name, a, b) in &mut paths {
         let mut points = BTreeSet::new();
@@ -282,8 +294,7 @@ fn paths(s: &str, out: &mut String, design: &str) {
         for t in records(s, "(segment").filter(|t| field(t, "(net ") == id.to_string()) {
             let layer = match field(t, "(layer ") {
                 "\"F.Cu\"" => 0,
-                "\"In2.Cu\"" => 1,
-                "\"B.Cu\"" => 2,
+                "\"B.Cu\"" => 1,
                 _ => panic!(),
             };
             let p = node(xy(t, "(start "), layer);
@@ -297,22 +308,13 @@ fn paths(s: &str, out: &mut String, design: &str) {
         {
             let at = xy(v, "(at ");
             let d = field(v, "(drill ").parse::<f64>().unwrap();
-            let barrel = [0, 1, 2].map(|l| node(at, l));
+            let barrel = [0, 1].map(|l| node(at, l));
             points.extend(barrel);
             holes.push((barrel, 0.022 * 1.2 / (PI * d * 0.020)));
         }
         let mut edges = vec![];
-        if *id == 3 {
-            // J31 pin 39 is unwired but the plated through hole joins F and B.
-            edges.push((
-                node([69.14, 93.], 0),
-                node([69.14, 93.], 2),
-                0.,
-                0.022 * 1.2 / (PI * 1.0 * 0.020),
-            ));
-        }
         for (barrel, r) in holes {
-            for i in 0..3 {
+            for i in 0..2 {
                 for j in 0..i {
                     edges.push((barrel[i], barrel[j], 0., r))
                 }
@@ -357,7 +359,7 @@ fn paths(s: &str, out: &mut String, design: &str) {
                 }
             }
             let &(r, via) = best
-                .get(&node(*b, if *id == 3 { 2 } else { 0 }))
+                .get(&node(*b, 0))
                 .unwrap_or_else(|| panic!("missing path {name}"));
             writeln!(
                 out,

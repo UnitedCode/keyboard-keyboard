@@ -1,5 +1,7 @@
 # Keyboard Keyboard V2 in SolidCraft
 
+> **Historical reference.** The [current seven-board design](../review/README.md) combines protection, ports and Seed3 on one carrier. Earlier board counts, rear layouts, battery options, CAD placements and quotes are superseded.
+
 Open **Keyboard-Keyboard-V2-Service.sc** for the [current eight-board model](recess/README.md). The Seed3, line jacks and USB-C share one PCB. Use the [current rebuild procedure](recess/README.md#rebuild) for this version. The Rev C notes below record the earlier design.
 
 Use **Keyboard-Keyboard-V2-RevC.sc** for the nine-board revision. **Keyboard-Keyboard-V2-Interior.sc** hides the key rows, deck and flex cables to expose the power components. The STEP below is the starting geometry before the two panels, five rear supports, inlet support and cuts. The user's original shell export remains intact.

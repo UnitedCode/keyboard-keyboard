@@ -22,7 +22,7 @@ HE60:MX-1.5U	5	10
 HE60:MX-1U	95	190
 KK2:Guide_3.5mm	2	2
 KK2:Haptic_WirePair	12	24
-KK3:Harness_2x20_Split	1	40
+KK3:Harness_2x20_Compact	1	40
 KK3:SIU0008A	1	8
 LED_SMD:LED_0603_1608Metric	1	2
 LED_THT:LED_D3.0mm	3	6

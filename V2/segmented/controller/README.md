@@ -2,7 +2,7 @@
 
 [Open PCB](controller.kicad_pcb) · [Schematic](controller.kicad_sch) · [Parts](../parts.tsv) · [Reproduce](../verify.md)
 
-**Prototype only.** The ten drivers fit on the underside of the existing six-layer controller. The five sensor strips, Seed3 carrier, board outlines, mount holes and row ribbons are unchanged. No separate driver board. Use two removable motor tabs per row support and leave the speaker on its own floating J9 pair.
+**Prototype only.** The ten drivers fit on the underside of the two-layer controller. The five sensor strips, Seed3 carrier, board outlines, mount holes and row ribbons are unchanged. No separate driver board. Use two removable motor tabs per row support and leave the speaker on its own floating J9 pair.
 
 ![Underside viewed from the rear edge. Reading from the left, the right bank appears first.](drivers.png)
 
@@ -27,7 +27,7 @@ The pad with the white index mark is pin 1. Use the actual pad numbers in KiCad 
 
 [Saved KiCad checks](../kicad.tsv) · [Routed lengths](copper.tsv) · [ngspice rise times](i2c.tsv)
 
-KiCad 9.0.8 finds zero errors, opens or schematic mismatches. The controller retains one symbol warning and 11 footprint library warnings. The geometry audit checks all installed pad shapes, centers and drills against library pads. The saved plane fills include calculated via cutouts. Refill in the native editor and repeat DRC before fabrication. The netlist test checks driver pins, supplies, passives, bus channels, decoder outputs and ten output pairs. Deliberate side and row swaps must fail.
+KiCad 9.0.8 finds zero errors, opens or schematic mismatches. The controller retains one symbol warning and 10 footprint library warnings. The geometry audit checks all installed pad shapes, centers and drills against library pads. The saved fills use both outer layers. Refill in the native editor and repeat DRC before fabrication. The netlist test checks driver pins, supplies, passives, bus channels, decoder outputs and ten output pairs. Deliberate side and row swaps must fail.
 
 The firmware uses 400 kHz I²C. A lumped ngspice model tests 30–70% release time with both banks isolated and with each port selected. The [Fast-mode limit is 300 ns](https://www.ti.com/lit/an/slva689/slva689.pdf). The model uses summed PCB lengths, 0.12 or 0.18 pF/mm, 60 or 120 pF additional upstream load, 15 pF per selected device and a 10 Ω switch. With the heavier load the original 2.2 kΩ control reached 336 ns on the isolated bus. The 1.8 kΩ design peaked at 275 ns. Both values were tested separately in ngspice. The ARM emulator uses ideal bus transactions. Check actual harness capacitance, sink current, pull-ups and propagation on the assembled deck.
 

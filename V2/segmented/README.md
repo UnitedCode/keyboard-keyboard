@@ -1,14 +1,14 @@
 # Keyboard Keyboard V2 · segmented instrument
 
-**[Current V2 layout and test record](case/recess/README.md)** · [Seed3 with direct audio and USB-C](sidecar/sidecar.kicad_pro). USB-C sits inside the original opening. LINE IN and LINE OUT use two round holes in the recessed wall. Keep the existing DIN positions. Verify the donor and actual plugs before drilling.
+**[Two-layer PCB review and open issues](review/README.md)** · [Seed3 carrier](sidecar/sidecar.kicad_pro) · [Service access](case/recess/README.md) · [Thermal and electrical limits](rear/qualification.md). Hold fabrication.
 
-**[Rev C electronics](rear/README.md)** · [KiCad](rear/rear.kicad_pro) · [SolidCraft](case/solidcraft.md) · [Thermal and electrical limits](rear/qualification.md). [One USB-C cable](inlet/README.md) powers the instrument and carries USB MIDI in the factory recess. Use a 5 V source advertising 3 A. Steady amber means the protected supply is down. The [two additional round openings](rear/wall.tsv) apply only to the previous board-mounted jack layout.
+One exterior USB-C cable powers the instrument and carries USB MIDI in the factory recess. Use a 5 V source advertising 3 A. Steady amber indicates the protected supply is down. LINE IN and LINE OUT use two round holes. Keep the existing DIN positions.
 
 **[Speaker fit](case/README.md#occupied-space)** · One wired SparkFun COM-09151 at the factory grille. Confirm basket clearance and Hall pickup before fabrication.
 
 **[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). Prototype a single row before populating all ten haptic channels.
 
-**Five flat key rows, a control deck, a [Seed3 carrier with audio and USB-C](sidecar/sidecar.kicad_pro) and a [rear power board](rear/README.md).** The firmware generates its own sound. No computer, audio return or external synthesizer is required. [System map](wiring.svg) · [Hear the engine](listen.wav) · [Standalone wiring and limits](standalone.md). V1 is unchanged.
+**Five flat key rows, a control deck and one combined Seed3 carrier.** All seven boards use two layers. No battery or separate rear board. [Hear the engine](listen.wav) · [Carrier harness](sidecar/harness.tsv). V1 is unchanged.
 
 ![Integrated carrier and port layout](sidecar/fit.svg)
 
@@ -22,11 +22,11 @@ The [separately regulated deck supply](power.md) raised the minimum modeled volt
 
 [Screw and cable map](mounts.svg) · [Mount locations](seats.tsv) · [Board angles](assembly.svg) · [Rigid 3D fit](assembly.stl) · [Full-scale print](fit.svg) · [Assembly list](parts.tsv) · [First article plan](bench.md) · [Virtual test results](#virtual-instrument) · [Firmware](firmware/src/main.rs)
 
-[January sourcing plan for 100 instruments](sourcing/README.md) · [Pilot and production quantities](sourcing/quantities.tsv) · [Supplier quote request](sourcing/rfq.md)
+[Historical sourcing plan for 100 instruments](sourcing/README.md) · [Pilot and production quantities](sourcing/quantities.tsv) · [Supplier quote request](sourcing/rfq.md)
 
 ![Six separate boards, exploded for visibility](six.png)
 
-**Engineering prototype. Hold fabrication.** Verify the physical stack, source current and hot-case margins below. The KiCad views show separated boards with extra space for visibility, simplified switches, and no harness. The six-board view omits the remote carrier and rear PCB. Use the 1:1 print for actual spacing.
+**Engineering prototype. Hold fabrication.** Verify the physical stack, source current and hot-case margins below. Earlier illustrations predate the two-layer routing. The KiCad views show separated boards with extra space for visibility, simplified switches, and no harness. The six-board view omits the remote carrier and rear PCB. Use the 1:1 print for actual spacing.
 
 | KiCad 9 project | Keys | Depth, mm | Tilt | Controller socket | Address table |
 |---|---:|---:|---:|---|---|
@@ -43,7 +43,7 @@ Use all five strip projects in this directory. The historical two-row fixture ha
 
 ## Fit and interconnects
 
-The original developed envelope is 447.040 × 162.814 mm. All six 1 mm boards are full width. Four-layer row boards use ground and 3.3 V internal planes. The six-layer controller uses ground, 3.3 V, VIN and ground internally. The [fit check](fit.rs) compares all 100 switch centers, 100 sensor centers, 12 pots, J3–J5 and A1 to the original V2 datums. It poses each exported mesh rigidly at the [Mod Mmm center radius](https://github.com/dcpedit/mod-mmm#the-build-stack) of 272.135 mm, normalizing KiCad's 0.91 mm core export to 1 mm. The [closest modeled gap](fit.tsv) is 1.322 mm between rows 2 and 3. The front notches and rounded outer corners remain.
+The original developed envelope is 447.040 × 162.814 mm. All six 1 mm boards are full width. The rows and controller use outer-layer routing with ground pours. The [fit check](fit.rs) compares all 100 switch centers, 100 sensor centers, 12 pots, J3–J5 and A1 to the original V2 datums. It poses each exported mesh rigidly at the [Mod Mmm center radius](https://github.com/dcpedit/mod-mmm#the-build-stack) of 272.135 mm, normalizing KiCad's 0.91 mm core export to 1 mm. The [closest modeled gap](fit.tsv) is 1.322 mm between rows 2 and 3. The front notches and rounded outer corners remain.
 
 ### Mounting without a steel backplate
 
@@ -91,13 +91,13 @@ Each row has three always-enabled SN74LV4051A switches. AM16–18 select the row
 The [Alps Alpine EC11E18244AU](https://tech.alpsalpine.com/e/products/detail/EC11E18244AU/) at SW1 uses the [Mod Mmm top-left key datum](https://github.com/dcpedit/mod-mmm/blob/228b78df25835c51398d56bd28dee304df039c78/pcb/pcb.kicad_pcb). From the top-left bounding corner it sits at (14.478, 20.158055) mm. The pad A origin is offset from the shaft. The [scale print](fit.svg) marks the center and the 15 mm knob envelope. Verify the 20 mm shaft height, knob skirt, 0.5 mm push travel, solder tabs, nearby M2 heads and Model M plate opening. The render uses an approximate knob and body.
 
 - **Encoder build** — Fit SW1 and R14–16. Rotation changes the melody program 0–127 with wraparound, one step per detent. The existing three voice buttons also set the current program. Each program change releases notes on that channel. Push sends MIDI CC123 on all 16 channels. These assignments are firmware choices. Check the direction and behavior with the target synthesizer.
-- **Plug-in power** — Fit R74 on the rear board and leave J69 empty. Keep the encoder. A future accessible latching switch can replace R74 via J69. Leave J68 in series with enable.
+- **Plug-in power** — Fit R74 on the carrier and leave J69 empty. Keep the encoder. A future accessible latching switch can replace R74 via J69. Leave J68 in series with enable.
 
 AM15 X0, X1 and X2 read A, B and push through the second wiper ADC. Common, S2 and both metal tabs connect to ground. The [decoder](firmware/src/corner.rs) filters transitions, counts two edges per detent (36 detents, 18 pulses), rejects diagonal jumps and requires eight stable push samples. The signals share the 1 kHz scan. The [rotation sweep](rotation.tsv) tested 16 starting phases in both directions, with 125 µs contact sampling skew, with and without a 1 ms bounce. All 36 detents registered through 240 rpm. The bounce model missed steps at 300 rpm and produced some reversals at 480 rpm. These are synthetic cases. The sweep measures decoding only and excludes MIDI transmission. Confirm switch contact reliability at 3.3 V and measure the long traces under audio load.
 
 ## Virtual instrument
 
-[KiCad checks](kicad.tsv) · [Footprint audit](pads.tsv) · [Electrical results](case/recess/virtual.txt) · [Per-key transitions](presses.tsv) · [ARM normal boot](arm.txt) · [ARM moving keys at boot](moving.txt)
+[KiCad checks](case/recess/kicad.tsv) · [Footprint audit](pads.tsv) · [Electrical results](case/recess/virtual.txt) · [Per-key transitions](presses.tsv) · [ARM normal boot](arm.txt) · [ARM moving keys at boot](moving.txt)
 
 [Encoder MIDI](arm.mid) · [Power-switch option MIDI](moving.mid) · [Paired notes](notes.tsv)
 
@@ -114,7 +114,7 @@ Each run captured 34,018 stereo frames and ended with 400 silent frames. With AU
 
 The fault came after the note groups while the processor remained powered. CC123 requests All Notes Off and can leave sustained notes sounding. Test a real receiver with sustain held. The rail test does not simulate physically switching off the supply.
 
-- [KiCad 9 checks](case/recess/kicad.tsv) show no ERC or DRC errors, opens or parity issues on all eight boards. Review 154 footprint differences and one symbol warning. The [geometry audit](pads.tsv) checked 2,262 pad and hole entries across 711 footprints. Confirm pin functions, stencil, mask, plating, assembly tolerances and manufacturer drawings before release.
+- [KiCad 9 checks](case/recess/kicad.tsv) show no ERC or DRC errors, opens or parity issues on all seven boards. Review 150 footprint differences and one symbol warning. The [geometry audit](pads.tsv) checked 2,250 pad and hole entries across 703 footprints. Confirm pin functions, stencil, mask, plating, assembly tolerances and manufacturer drawings before release.
 - [The network runner](instrument.rs) checks five actual ribbons in the schematic model, rejects reversed wiring and a row swap, exercises all 100 Hall channels individually and in ten-key groups, and drives the 12 wipers through low, mid and high. Rest is 2.18 V at zero field. A 359.676 mV drop over 6 ms models a strike, with 6 ms hold and 6 ms return. Both nominal and ±16 mV common pickup tests yielded 100 matched transitions with zero strays or stuck keys. A 90 mV stroke triggered none. These tests count all sensors including controls.
 - The RC approximation uses a recovered source at each visit, 1 kΩ source resistance, 51 pF filter, two 100 Ω switches, previous bank voltage, and 70–110 pF lumped load. The remote test adds 60 pF. It excludes charge injection, nonlinear sensor recovery, PCB extraction and radiation. The EC11 test uses 4.8 kΩ and 125 pF plus the harness load. It also checks bounce, reversal, an illegal quadrature jump and a held push. The host test uses 10 µs settling and the firmware's filters, calibration tables and transition code.
 - [Virtual Daisy](arm.rs) uses the Rev4 profile as a processor and audio proxy. It checks netlist-driven ADC samples, all 90 musical keys, controls, J11 pulses, DRV2605L register writes and SSD1306 traffic. USB runs separately on a host bus fixture. Hardware timing, codec behavior, battery, speaker, actuator and magnetic measurements remain open.

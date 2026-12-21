@@ -1,5 +1,7 @@
 # Revision C verification record
 
+> **Historical reference.** The [current seven-board design](../review/README.md) combines protection, ports and Seed3 on one carrier. Earlier board counts, rear layouts, battery options, CAD placements and quotes are superseded.
+
 The [instrument](../README.md) uses the five row boards, controller, Seed3 carrier, rear protection PCB and recessed USB-C inlet. This record applies to the encoder configuration with R74 fitted, J69 vacant and the J68 interlock healthy.
 
 | Check | Observed |

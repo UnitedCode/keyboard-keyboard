@@ -1,8 +1,8 @@
 design	board	net	length_mm	min_mm	max_mm	vias	all_series_mohm	stress_A	all_series_mV	all_series_mW
 usb	sidecar	VBUS	12.70	0.20	1.00	0	21.75	1.60	34.80	55.69
-usb	sidecar	BUS	180.36	0.18	2.35	10	120.89	1.60	193.43	309.48
+usb	sidecar	BUS	147.36	0.18	2.35	10	112.71	1.60	180.33	288.53
 usb	sidecar	RUN	31.68	0.18	1.00	0	34.90	1.60	55.84	89.35
 usb	sidecar	PACK_5V	12.67	0.45	1.35	0	7.90	0.85	6.72	5.71
-usb	sidecar	VIN	179.72	0.40	1.45	2	123.09	0.85	104.62	88.93
+usb	sidecar	VIN	174.33	0.40	1.45	2	93.51	0.85	79.48	67.56
 usb	sidecar	DECK_REG	22.16	0.45	1.35	0	13.52	0.45	6.09	2.74
-usb	controller	HAP_5V	361.19	0.20	1.25	14	399.79	0.46	183.90	84.60
+usb	controller	HAP_5V	360.99	0.20	1.25	14	399.43	0.46	183.74	84.52

@@ -1,6 +1,6 @@
 gauge	deck_min_z	room_above_seed_mm	gauge_top_z	clearance_mm
-plug	24.482	14.136	18.360	6.122
-ribbon	24.905	14.559	17.800	7.105
-vertical_extraction_5mm	24.482	14.136	23.360	1.122
-ribbon_extraction_5mm	24.905	14.559	22.800	2.105
-side_approach	24.482	14.136	23.360	1.122
+plug	21.474	11.128	18.360	3.114
+ribbon	21.897	11.551	17.800	4.097
+vertical_extraction_5mm	21.474	11.128	23.360	-1.886
+ribbon_extraction_5mm	21.897	11.551	22.800	-0.903
+side_approach	21.474	11.128	23.360	-1.886

@@ -31,7 +31,7 @@ fn at(s: &str, tag: &str) -> Pt {
 }
 fn locations(s: &str) -> Points {
     let mut out = Points::new();
-    for fp in s.split("\n\t(footprint \"").skip(1) {
+    for fp in s.split("(footprint \"").skip(1) {
         let r = field(fp, "(property \"Reference\" \"");
         assert!(out.insert(r.to_owned(), at(fp, "(at ")).is_none());
     }

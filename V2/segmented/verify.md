@@ -1,12 +1,12 @@
 # Reproduce the segmented V2 checks
 
-**[USB-C power and thermal replay](rear/qualification.md)** uses the current eight boards. Save concurrent USB output to $T/usb.log and run the rear checks after ARM replay. Battery fixture comparisons below are historical.
+**[USB-C power and thermal replay](rear/qualification.md)** uses the current seven boards. Save concurrent USB output to $T/usb.log and run the rear checks after ARM replay. Battery fixture comparisons below are historical.
 
 Run from the repository's **V2** directory. Keep V1 at its existing path for the reused firmware modules and component libraries. Use KiCad 9.0.8, its standard libraries, stable Rust supporting Edition 2024, the thumbv7em-none-eabihf target and libngspice. See [circuit lab setup](../../circuits/virtual-devices.md) for workbench dependencies. The initial Cargo build needs access to pinned dependencies. Add `--offline` to Cargo commands when cached.
 
 ## Board and fit checks
 
-Use a fresh temporary directory. The Rust tools write the derived tables, fit drawings, assembly mesh and results here under segmented. The controller revision has calculated cutouts in the saved inner planes. Refill zones in KiCad and save before manufacturing verification. The export tool checks the saved fills. KiCad 9 CLI does not refill them here.
+Use a fresh temporary directory. The Rust tools write the derived tables, fit drawings, assembly mesh and results here under segmented. The [two-layer revision](review/README.md) has saved ground fills on the outer layers. Refill zones in KiCad and save before manufacturing verification. The export tool checks the saved fills. KiCad 9 CLI does not refill them here.
 
 ```sh
 T=$(mktemp -d)
@@ -18,7 +18,7 @@ rustc --edition 2024 --test segmented/parts.rs -o "$T/frame-tests" && "$T/frame-
 rustc --edition 2024 segmented/fit.rs -o "$T/fit" && "$T/fit" "$T"
 ```
 
-On other platforms set KICAD_CLI and LIB to the equivalent local paths. Exports 1–5 are the key rows, 6 is the controller, 7 is the Seed3 carrier with all three recessed ports and 8 is rear protection. Review library warnings in e1–8.json and d1–8.json before relying on the pad audit. The programs expect KiCad 9 field names and formatting. The KiCad sources are authoritative.
+On other platforms set KICAD_CLI and LIB to the equivalent local paths. Exports 1–5 are the key rows, 6 is the controller, 7 is the Seed3 carrier with all three recessed ports and integrated protection. Review library warnings in e1–7.json and d1–7.json before relying on the pad audit. The programs expect KiCad 9 field names and formatting. The KiCad sources are authoritative.
 
 All five strips now come from this directory. The parts check also runs [frame.rs](frame.rs), verifies the M2 pattern and underside labels, and samples the interconnects. It emits the [underside map](mounts.svg), [cable metrics](ribbons.tsv) and [sampled paths](flex-paths.tsv). The fit check writes the [post locations](seats.tsv) from the six individual meshes and footprint centers. Inspect the full-size print against real hardware. This model omits posts below the seating face, thread engagement, cable spring forces and tool access.
 

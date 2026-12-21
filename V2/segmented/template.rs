@@ -159,19 +159,61 @@ pub fn corner(controller: &str) {
     std::fs::write("segmented/corner.svg", drawing).unwrap();
 }
 
-// Use the actual rounded edges, including both concave transitions on the tab.
+// Left-hand intersection at the service connector, in board coordinates.
+pub fn left_edge(pcb: &str, y: f64) -> f64 {
+    groups(pcb)
+        .into_iter()
+        .filter(|g| g.starts_with("(gr_line") && sub(g, "layer ").contains("Edge.Cuts"))
+        .filter_map(|g| {
+            let (x, a) = xy(g, "start ");
+            let (u, b) = xy(g, "end ");
+            ((a > y) != (b > y)).then(|| x + (y - a) * (u - x) / (b - a))
+        })
+        .reduce(f64::min)
+        .expect("open carrier outline")
+}
 pub fn seed(pcb: &str) {
+    let a1 = groups(pcb)
+        .into_iter()
+        .find(|g| g.starts_with("(footprint ") && prop(g, "Reference") == "A1")
+        .unwrap();
+    let at = nums(sub(a1, "at "));
+    assert_eq!(at, [27.88, 87.90, 90.]);
+    // Pin 1 to mating face of the fitted Rev5 STEP at 90 degrees.
+    let face = at[0] - 2.70875;
+    let y = at[1] - 7.66875;
+    let left = left_edge(pcb, y);
+    let overhang = left - face;
+    assert!((0.95..=1.10).contains(&overhang));
+    for k in -60..=60 {
+        assert!((left_edge(pcb, y + k as f64 / 10.) - left).abs() < 0.001);
+    }
+    if let Some(path) = std::env::var_os("SEED_STL") {
+        // Native KiCad STL, board plus A1 only, no origin override.
+        let stl = std::fs::read_to_string(path).unwrap();
+        let measured = stl
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix("vertex "))
+            .map(nums)
+            .filter(|p| p[2] > 2. && (p[1] + y).abs() < 6.)
+            .map(|p| p[0])
+            .reduce(f64::min)
+            .unwrap();
+        assert!((measured - face).abs() < 0.005, "Seed mouth at {measured}");
+    }
+    println!("Rev5 Seed service face {face:.5}, board edge {left:.5}, overhang {overhang:.5} mm");
     let mut drawing = String::from(
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="148mm" viewBox="0 0 210 148">
 <rect width="210" height="148" fill="white"/>
 <style>text{font-family:Helvetica,Arial,sans-serif;font-size:3.4px;fill:#173644}.h{font-size:5.2px;font-weight:bold}</style>
 <text x="20" y="15" class="h">Keyboard Keyboard   /   V2 Seed3</text>
 <text x="20" y="22">Two-layer unified carrier   •   1.2 mm FR-4   •   Component side up   •   Rear edge and USB at top</text>
-<text x="105" y="34" text-anchor="middle">176.000 mm</text>
+<text x="105" y="34" text-anchor="middle">143.000 mm</text>
 
 <g transform="translate(-15.47 -6.99)" fill="none" stroke="#18384a" stroke-width=".16">
-<rect x="64.77" y="63.46" width="51.4" height="18.64" fill="#d0ebe5" stroke="none"/>
-<rect x="65" y="86.35" width="51.4" height="7.8" fill="#e2e5ef" stroke="none"/>"##,
+<rect x="25.17125" y="75.76125" width="7" height="8.94" fill="#9bc9da"/>
+<rect x="26.05" y="70.96" width="51.4" height="18.64" fill="#d0ebe5" stroke="none"/>
+<rect x="26.28" y="90.95" width="51.4" height="4.64" fill="#e2e5ef" stroke="none"/>"##,
     );
     let mut edges = 0;
     let mut holes = 0;
@@ -224,7 +266,7 @@ pub fn seed(pcb: &str) {
     }
     assert_eq!((edges, holes), (8, 117));
     drawing += r##"</g>
-<text x="75" y="67" text-anchor="middle">Seed3</text><text x="75" y="96" text-anchor="middle">J31   /   To control deck</text>
+<text x="37" y="74" text-anchor="middle">Seed3</text><text x="37" y="96" text-anchor="middle">J31   /   To control deck</text>
 <text x="20" y="102">52.300 mm deep   •   J81 OUT, J60 USB-C and J80 IN from left to right when viewed from above</text>
 <text x="20" y="110">Print at 100% and check the scale line. Shaded areas are approximate. Dry fit only.</text>
 <path d="M20 120v6M20 123h100M120 120v6" stroke="#173644" fill="none" stroke-width=".2"/>

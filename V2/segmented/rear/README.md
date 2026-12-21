@@ -1,5 +1,7 @@
 # Rear power · V2
 
+> **Historical reference.** The [current seven-board design](../review/README.md) combines protection, ports and Seed3 on one carrier. Earlier board counts, rear layouts, battery options, CAD placements and quotes are superseded.
+
 **[Current rear panel](../case/recess/README.md)** · Both line jacks and USB-C are on the [Seed3 carrier](../sidecar/sidecar.kicad_pro). J64–J67 have been removed.
 
 **USB-C only, prototype C.** Use a regulated 5 V C-to-C supply advertising 3 A. [Plug-in power, MIDI, amber indicator and optional switch](../inlet/README.md). [Test record](../case/recess/README.md#virtual-checks) · [Source, fault, copper and heat limits](qualification.md).

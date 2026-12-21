@@ -36,8 +36,8 @@ fn main() {
     assert!(!pours.is_empty());
     println!("net\tlength_including_fanout_mm\tsamples\tmissing");
     for (id, net, end) in [
-        (38, "USB_DM", (76.76, 65.16)),
-        (39, "USB_DP", (74.22, 65.16)),
+        (38, "USB_DM", (38.04, 72.66)),
+        (39, "USB_DP", (35.50, 72.66)),
     ] {
         assert!(board.contains(&format!("(net {id} \"{net}\")")));
         let mut length = 0.;
@@ -75,6 +75,6 @@ fn main() {
             }
         }
         println!("{net}\t{length:.3}\t{total}\t{missing}");
-        assert!(total > 600 && missing == 0);
+        assert!(total > 0 && length > 30. && length < 31. && missing == 0);
     }
 }

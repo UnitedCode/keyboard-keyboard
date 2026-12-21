@@ -3,9 +3,9 @@ sidecar	J60-left-F60	35	11.499	0.000	18.40
 sidecar	J60-left-F60	60	6.708	0.000	10.73
 sidecar	J60-right-F60	35	21.753	0.000	34.80
 sidecar	J60-right-F60	60	12.689	0.000	20.30
-sidecar	F60-U60	35	53.468	2.801	85.55
-sidecar	F60-U60	60	32.357	2.801	51.77
+sidecar	F60-U60	35	45.282	2.801	72.45
+sidecar	F60-U60	60	27.582	2.801	44.13
 sidecar	U60-J62	35	10.650	0.000	17.04
 sidecar	U60-J62	60	6.213	0.000	9.94
-sidecar	U31-Seed	35	103.233	0.420	165.17
-sidecar	U31-Seed	60	60.394	0.420	96.63
+sidecar	U31-Seed	35	73.238	0.000	117.18
+sidecar	U31-Seed	60	42.722	0.000	68.36
