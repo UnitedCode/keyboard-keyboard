@@ -95,7 +95,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
             input::MIN_V,
             input::CABLE,
             4.85,
-            power::stress_branch(audio, false, true) + pack::LOGIC_A * 3.3 / 0.8,
+            power::play_branch(audio, pack::LOGIC_A),
             h,
             input::ETA_MIN,
         )

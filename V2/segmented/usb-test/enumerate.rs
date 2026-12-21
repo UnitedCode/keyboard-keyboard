@@ -344,7 +344,7 @@ fn concurrent_inputs_under_load() {
             input::MIN_V,
             input::CABLE,
             4.85,
-            power::stress_branch(watts, false, true) + pack::LOGIC_A * 3.3 / 0.8,
+            power::play_branch(watts, pack::LOGIC_A),
             h,
             input::ETA_MIN,
         )

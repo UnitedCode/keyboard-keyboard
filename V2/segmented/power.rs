@@ -109,9 +109,24 @@ pub fn legacy(branch: f64, cpu: f64) -> f64 {
     }
     j8
 }
+// J3 acceptance at 3.3 V, all pixels lit. The module vendor quotes ~20 mA,
+// so require a measured incoming limit rather than assuming a guaranteed maximum.
+pub const OLED_A: f64 = 0.040;
+pub const PANEL_A: f64 = 0.025; // pots, status, MIDI and panel allowance
+pub const UI_A: f64 = OLED_A + PANEL_A;
+pub fn play_branch(audio: f64, selector: f64) -> f64 {
+    panel_branch(audio, selector, UI_A)
+}
+pub fn panel_branch(audio: f64, selector: f64, panel: f64) -> f64 {
+    deck_load(audio, false, true, panel + selector)
+}
+// Historical simulations retain the original undivided peripheral allowance.
 pub fn stress_branch(audio: f64, click: bool, accessory: bool) -> f64 {
+    deck_load(audio, click, accessory, 0.135)
+}
+fn deck_load(audio: f64, click: bool, accessory: bool, peripherals: f64) -> f64 {
     let load = BANK
-        + 0.135
+        + peripherals
         + 0.005
         + 3. * 3.3 / 4700.
         + if click { 0.15 } else { 0. }
@@ -119,7 +134,9 @@ pub fn stress_branch(audio: f64, click: bool, accessory: bool) -> f64 {
     3.3 * load / 0.8 + 0.04 + audio / 0.8 + 0.05
 }
 pub fn calculate() -> String {
-    let mut out=String::from("case\tload\tambient_C\tcase_K_W\tsource_V\tfuse_leads_ohm\tU31_ohm\tboard_ohm\tdeck_loop_ohm\tU4_A\tpack_A\tJ32_V\tseed_V\tJ33_V\tJ8_V\tmargin_mV\tU32_A\tU31_loss_W\tU32_loss_W\tpack_loss_W\ttotal_heat_W\tinternal_C\tU31_C\tU32_C\tseed_proxy_C\tU4_C\tamp_C\tHall_C\thours_per_Wh\tgate\n");
+    let mut out = String::from(
+        "case\tload\tambient_C\tcase_K_W\tsource_V\tfuse_leads_ohm\tU31_ohm\tboard_ohm\tdeck_loop_ohm\tU4_A\tpack_A\tJ32_V\tseed_V\tJ33_V\tJ8_V\tmargin_mV\tU32_A\tU31_loss_W\tU32_loss_W\tpack_loss_W\ttotal_heat_W\tinternal_C\tU31_C\tU32_C\tseed_proxy_C\tU4_C\tamp_C\tHall_C\thours_per_Wh\tgate\n",
+    );
     let low = Feed {
         target: setpoint(-1.),
         ..LOW
@@ -256,9 +273,10 @@ mod tests {
     fn entire_sweep() {
         let out = calculate();
         assert_eq!(out.lines().count(), 361);
-        assert!(out
-            .lines()
-            .any(|s| s.starts_with("weak\tall\t25\t3\t") && s.ends_with("input")));
+        assert!(
+            out.lines()
+                .any(|s| s.starts_with("weak\tall\t25\t3\t") && s.ends_with("input"))
+        );
     }
     #[test]
     fn deck_headroom() {

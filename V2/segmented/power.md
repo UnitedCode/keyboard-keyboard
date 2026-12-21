@@ -15,15 +15,15 @@ The speaker, sensor rows, display and haptic logic have their own regulated supp
 
 ## DC and startup
 
-The [486 operating points](power.tsv) cross three source voltages, three cable resistances, three S13 efficiencies, three S13 output voltages, both U32 setpoint corners and 0, 1 or 10 simultaneously active zones. This is an instantaneous check with the speaker at 100 mW, all controls, 100 sensors, 50 mA accessory and full Seed load throughout. [The solver](rear/input.rs) checks each branch and balances power at the inlet. Use [the periodic thermal analysis](rear/qualification.md) for actual duty assumptions. The older 360-point pack solver in power.rs serves as a regression control only.
+The [486 operating points](power.tsv) cross three source voltages, three cable resistances, three S13 efficiencies, three S13 output voltages, both U32 setpoint corners and 0, 1 or 10 simultaneously active zones. This is an instantaneous check with the speaker at 100 mW, all controls, 100 sensors, 50 mA accessory and full Seed load throughout. Use the [qualified OLED and control budget](rear/qualification.md#display-and-control-current) and the 60 µm minimum finished carrier copper. Worst steady Seed voltage is 4.3666 V. [The solver](rear/input.rs) checks each branch and balances power at the inlet. Use [the periodic thermal analysis](rear/qualification.md) for actual duty assumptions. The older 360-point pack solver in power.rs serves as a regression control only.
 
-The [18 ramp trials](ramp.tsv) use the [TI ramp interval](https://www.ti.com/lit/ds/symlink/tpsm83100.pdf#page=5) with a high U32 setpoint, 4.75 V source, 150 mΩ cable and 83% haptic converter efficiency. All nine quiet starts pass, with at most 1.058 A and at least 4.344 V at the Seed. Six of nine deliberately premature full-load starts fall below 4.25 V. Keep haptics and speaker quiet through startup. Check brownouts, recovery and unplug. The calculation assumes linear charging. FAST_RAMP can charge faster. Measure the real inlet surge, converter startup and effective capacitors.
+The [18 ramp trials](ramp.tsv) use the [TI ramp interval](https://www.ti.com/lit/ds/symlink/tpsm83100.pdf#page=5) with a high U32 setpoint, 4.75 V source, 150 mΩ cable and 83% haptic converter efficiency. All nine quiet starts pass, with at most 0.9643 A and at least 4.4235 V at the Seed. All nine premature full-load starts stay above 4.25 V but reach as low as 4.2744 V, short of the new playback reserve. Keep haptics and speaker quiet through startup. Check brownouts, recovery and unplug. The calculation assumes linear charging. FAST_RAMP can charge faster. Measure the real inlet surge, converter startup and effective capacitors.
 
 ## Shared supply during ten simultaneous clicks
 
-[ngspice attack and release](rear/clicks.tsv) uses a short pulse to resolve both edges. Constant-power loads step between the idle and active DC solutions. It excludes converter switching, UVLO and hard clamps. Require the USB cable loop ≤500 nH, S13 input pair ≤300 nH and at least 10 µF effective each at C62/C63 and the U32 input. The S13 module's input capacitance is a sweep assumption. Verify on the module. The 36 in-range cases passed with a minimum Seed voltage of 4.2783 V, maximum U32 input 5.3465 V and peak 1.2435 A.
+[ngspice attack and release](rear/clicks.tsv) uses a short pulse to resolve both edges. Constant-power loads step between the idle and active DC solutions. It excludes converter switching, UVLO and hard clamps. Require the USB cable loop ≤500 nH, S13 input pair ≤300 nH and at least 10 µF effective each at C62/C63 and the U32 input. The S13 module's input capacitance is a sweep assumption. Verify on the module. The 36 in-range cases passed with a minimum Seed voltage of 4.3657 V, maximum U32 input 5.4000 V and peak 1.1456 A. Require at least 100 mV of Seed reserve above 4.25 V. U32 has only 100 mV to its 5.5 V input ceiling at the opposite corner. Verify both edges.
 
-The 1,500/800 nH controls at low voltage and 1 µF on the module showed six failures. One did not settle to within 2 mV by 395 µs. Five crossed the model's lower validity bound. Their extrema are suppressed. The same controls passed at 10 µF. Characterize ringing with the actual tightly paired leads. These cases do not establish the converter's stability.
+The 1,500/800 nH controls at low voltage and 1 µF on the module showed six failures. One missed settling, another pulled S13 below 3.54 V and four crossed the model's lower validity bound. Their extrema are suppressed. The same controls passed at 10 µF. Characterize ringing with the actual tightly paired leads. These cases do not establish the converter's stability.
 
 ## Fast load changes
 
@@ -41,9 +41,9 @@ The model steps deck current between 0.30 and 0.70 A in 2 µs. The upper step ex
 
 | Trial | Direct at 5 V | Regulated at 5 V | USB-C with accessory |
 |---|---:|---:|---:|
-| Standalone ARM capture | 4.8061 V | 5.1339 V | 5.0429 V |
-| Moving keys, AUX and DIN with fault | 4.8061 V | 5.1339 V | 5.0429 V |
-| USB software bus with DIN, AUX and all nine chord groups | — | — | 5.0429 V |
+| Standalone ARM capture | 4.8061 V | 5.1339 V | 5.0464 V |
+| Moving keys, AUX and DIN with fault | 4.8061 V | 5.1339 V | 5.0464 V |
+| USB software bus with DIN, AUX and all nine chord groups | — | — | 5.0463 V |
 
 Both ARM runs first sampled the ADC at 105.16 ms and triggered the first haptic pulse near 199 ms. The USB bench replayed the timed zone loads and a continuous accessory and peaked at 12.90 mW speaker power over a 48-frame window.
 
@@ -51,6 +51,6 @@ The orange (old sensors and direct feed) and green (XL40L and U32) curves use th
 
 [Row voltage estimates](row-power.tsv) include routed flex lengths and the [deck distribution](distribution.tsv). Row 3 has the lowest estimate, 3.1604 V with 13.86 mV return offset. Check flex gauge and pickup at the sensors with all converters switching.
 
-[Normal and fault simulations](monitor.txt) replay the captured stereo output and J11 edges from both ARM runs against the old and new supplies. The low-pack comparison also includes the accessory reserve. The [USB bench](usb-test/enumerate.rs) uses a software bus to combine the timestamped keyboard events with simultaneous USB and DIN input, stereo AUX, timed zone loads and accessory draw. See [reproduction steps](verify.md). The virtual Seed has no USB peripheral model. The power replay is one-way. It does not feed supply noise back into the CPU or emulate the real codec, limiter, cell pack, firmware reset thresholds or actuator.
+[Normal and fault simulations](monitor.txt) replay the captured stereo output and J11 edges from both ARM runs against the old and new supplies. The low-input comparison also includes the accessory reserve. The [USB bench](usb-test/enumerate.rs) uses a software bus to combine the timestamped keyboard events with simultaneous USB and DIN input, stereo AUX, timed zone loads and accessory draw. See [reproduction steps](verify.md). The virtual Seed has no USB peripheral model. The power replay is one-way. It does not feed supply noise back into the CPU or emulate the real codec, limiter, cell pack, firmware reset thresholds or actuator.
 
 **Hold fabrication.** Follow the [first article checks](bench.md). Verify the 5 V source stays within the design window, all rails remain in range through startup and unplug, U32 meets the response and efficiency targets, and no GPIO powers an unpowered domain. USB attached while the deck is off remains a separate backfeed risk.

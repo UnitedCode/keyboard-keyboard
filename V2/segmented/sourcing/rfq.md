@@ -4,6 +4,10 @@ Please quote the applicable lines below for a January 2027 purchase. Separate a 
 
 For each line please include manufacturer, exact part and revision, packing, MOQ, order increment, USD price, tooling, shipping terms, quote expiry and any cancellation restrictions. Distinguish stock available to allocate from shared inventory and factory forecasts. Give the quantity that can be held through our purchase date, reservation terms, earliest shipment, balance dates and repeat order lead time. Identify lifecycle notices and lot traceability. List proposed alternatives separately.
 
+## Bare boards
+
+Quote three pilot and 105 production sets. Each set uses five different 1 mm rows and one 1 mm control deck, all two layers with 35 µm finished copper. Quote the single 143 × 52.3 mm two-layer carrier separately at 1.2 mm total, 70 µm nominal copper both faces, ≥60 µm finished traces and ≥20 µm hole plating. Confirm 0.18 mm lines, 0.16 mm spacing, solder mask webs, USB pair impedance and provide a stack drawing and etched-width tolerance before release.
+
 ## Electronic components
 
 | Manufacturer and part | Pilot | Production incl. spares | Additional offer requested |
@@ -25,7 +29,7 @@ For each line please include manufacturer, exact part and revision, packing, MOQ
 | KGM32LR51E476MU | 3 | 105 | C37, 47 µF 25 V 1210 |
 | JST B2B-PH-SM4-TB | 3 | 105 | Carrier J33, include mating harness |
 | 2.54 mm 1×2 header and removable shunt | 3 sets | 105 sets | J32, 1 A minimum, ≤20 mΩ hot including contacts, installed height ≤10 mm |
-| 128 × 64 SSD1306 display | 3 | 105 | 3.3 V I²C, 0x3C |
+| ShillehTek 0.96 inch white 128 × 64 SSD1306 or qualified equivalent | 3 | 105 | 3.3 V I²C 0x3C, ≤40 mA all pixels on, provide pin order, pull-ups and mechanical drawing |
 | Pololu S13V20F5 #4085 | 3 | 105 | Haptic supply only |
 | Insulating silicone gap material | 3 sets | 105 sets | Budgetary quote for [two strips](../rear/qualification.md#internal-heat-paths), dimensions pending fixture tests |
 | DRV2605LDGSR and VG0825001U | 30 each | 1050 each | Ten channels per unit. Include lead and adhesive dimensions, static field and peak field change at 10 mm during start, rated drive and braking on all three axes. |

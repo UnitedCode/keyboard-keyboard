@@ -31,6 +31,27 @@ fn check_material() {
     assert!(1000. / (5. * 300. * 4.) + 1.33 <= 1.5);
 }
 fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut String) {
+    let panel = if pattern == "old_panel_control" {
+        0.135
+    } else {
+        power::UI_A
+    };
+    simulate(pattern, pulses, audio, panel, report);
+}
+struct Covered {
+    heat: f64,
+    air: f64,
+    seed: f64,
+    gate: &'static str,
+}
+fn simulate(
+    pattern: &str,
+    pulses: &[(u16, f64)],
+    audio: f64,
+    panel: f64,
+    report: &mut String,
+) -> Covered {
+    let mut covered = None;
     for (name, kit, ambient, external, cable, eta, rail_v, link_factor) in [
         (
             "blocked_100mohm",
@@ -138,9 +159,9 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
         ("no_links", Kit::Weak, 40., MIN_V, CABLE, ETA_MIN, 4.85, 0.),
         ("extra_hot", Kit::Weak, 45., MIN_V, CABLE, ETA_MIN, 4.85, 1.),
     ] {
-        let load = branch(audio, LOGIC_A);
+        let load = power::panel_branch(audio, LOGIC_A, panel);
         let mut w = [0.; N];
-        let logic = 3.3 * (power::BANK + 0.135 + 0.005 + 3. * 3.3 / 4700. + LOGIC_A + 0.05);
+        let logic = 3.3 * (power::BANK + panel + 0.005 + 3. * 3.3 / 4700. + LOGIC_A + 0.05);
         w[KEYS] = 3.3 * (power::BANK + 0.005);
         w[TRACO] = logic * (1. / 0.80 - 1.);
         w[DECK] = load - w[KEYS] - w[TRACO];
@@ -208,11 +229,18 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
         } else {
             "pass"
         };
+        if name == "covered_control" {
+            covered = Some(Covered {
+                heat,
+                air,
+                seed,
+                gate,
+            });
+        }
         if !pattern.ends_with("_control")
             && !matches!(
                 name,
                 "extra_hot"
-                    | "covered_control"
                     | "blocked_no_links"
                     | "blocked_no_seam"
                     | "blocked_no_carrier"
@@ -220,12 +248,45 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
             )
         {
             assert_eq!(gate, "pass", "{pattern} {name}");
+            assert!(seed >= SEED_PLAY_MIN, "{pattern} {name} {seed}");
         }
         if pattern == "ten_at_max_rate" && name == "blocked_both" {
             assert!(air < 49.25 && hottest < 80. && motor < 65.);
         }
         writeln!(report,"{pattern}\t{name}\t{ambient}\t{external}\t{eta}\t{rail_v}\t{amps:.4}\t{:.0}\t{out:.4}\t{low:.4}\t{:.4}\t{:.4}\t{hap:.4}\t{heat:.3}\t{air:.2}\t{rear:.2}\t{regulator:.2}\t{hottest:.2}\t{motor:.2}\t{gate}",1000.*(ILIM_MIN-amps),seed,j8).unwrap();
     }
+    covered.unwrap()
+}
+
+fn sensitivity() -> String {
+    // Powered idles between hits. Hold all other loads and the 24 ms retrigger period fixed.
+    let mut data = String::from("UI_mA\tpulse_ms\tmean_heat_W\tair_C\tmin_seed_V\tgate\n");
+    for width in [0, 12, 15, 16, 17, 18, 24] {
+        let duty = f64::from(width) / 24.;
+        let pulses: Vec<_> = [(0, 1. - duty), (1023, duty)]
+            .into_iter()
+            .filter(|(_, w)| *w > 0.)
+            .collect();
+        let mut last = 0.;
+        for ma in (25..=135).step_by(5) {
+            let p = simulate(
+                "sensitivity_control",
+                &pulses,
+                0.100,
+                ma as f64 * 1e-3,
+                &mut String::new(),
+            );
+            assert!(p.air > last);
+            last = p.air;
+            writeln!(
+                data,
+                "{ma}\t{width}\t{:.3}\t{:.3}\t{:.4}\t{}",
+                p.heat, p.air, p.seed, p.gate
+            )
+            .unwrap();
+        }
+    }
+    data
 }
 fn guards() {
     let mut text = String::from(
@@ -315,6 +376,7 @@ pub fn run() {
     let full: Vec<_> = (0..10).map(|z| (0, z)).collect();
 
     check_material();
+    fs::write("rear/sensitivity.tsv", sensitivity()).unwrap();
     guards();
     {
         let mut report = String::from(
@@ -322,6 +384,9 @@ pub fn run() {
         );
         for (name, pulses, audio) in [
             ("USB_DIN_AUX", cycle(&edges, 252_000_000, 15), peak),
+            // Same audio and electronics, with the haptic drivers still powered at idle.
+            ("quiet_haptics", vec![(0, 1.)], 0.100),
+            ("old_panel_control", cycle(&full, 24_000_000, 15), 0.100),
             ("chords", cycle(&edges, 252_000_000, 15), 0.100),
             ("ten_at_max_rate", cycle(&full, 24_000_000, 15), 0.100),
             ("ten_18ms_control", cycle(&full, 24_000_000, 18), 0.100),
@@ -419,8 +484,32 @@ mod tests {
         for absent in ["blocked_no_carrier", "blocked_no_seam", "blocked_no_links"] {
             let control = values(&report, absent);
             assert_eq!((new.0, new.1), (control.0, control.1));
-            assert!(control.2 > new.2 && !control.3);
+            assert!(control.2 > new.2);
+            assert_eq!(control.3, absent == "blocked_no_carrier");
         }
         assert!(!values(&report, "extra_hot").3);
+        let before = values(include_str!("play-35.tsv"), "covered_control");
+        let covered = values(&report, "covered_control");
+        assert!(!before.3 && covered.3 && covered.2 < 49.65);
+        assert!(before.1 - covered.1 > 0.40);
+    }
+    #[test]
+    fn copper_alone_is_insufficient_and_excessive_clicks_fail() {
+        let full = |ms: f64, a| {
+            simulate(
+                "trial_control",
+                &[(0, 1. - ms / 24.), (1023, ms / 24.)],
+                0.1,
+                a,
+                &mut String::new(),
+            )
+        };
+        let old = full(15., 0.135);
+        let rated = full(15., power::UI_A);
+        assert_eq!(old.gate, "hold_heat");
+        assert!(old.seed > 4.33 && rated.seed > 4.36);
+        assert_eq!(rated.gate, "pass");
+        assert_eq!(full(18., power::UI_A).gate, "hold_heat");
+        assert_eq!(sensitivity().lines().count(), 162);
     }
 }

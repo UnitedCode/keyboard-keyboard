@@ -85,7 +85,12 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         );
     }
     for board in boards {
-        items.insert(("bare PCB", board, ""), 1);
+        let stack = if board == "sidecar" {
+            "2 layers, 1.2 mm FR4, 70 um nominal both faces, 60 um min finished, 20 um min hole plating"
+        } else {
+            "2 layers, 1.0 mm FR4, 35 um Cu"
+        };
+        items.insert(("bare PCB", board, stack), 1);
     }
     items.insert(
         (
@@ -138,7 +143,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
             "seam pad",
             "TGP 5000, one continuous strip, HOLD fit and K/W",
         ),
-        ("accessory", "OLED", "SSD1306 128x64 3.3 V I2C 0x3C"),
+        ("accessory", "OLED", "ShillehTek 0.96 white SSD1306 128x64 3.3 V I2C 0x3C, <=40 mA all on, match J3 by function"),
         (
             "accessory",
             "rear speaker",
@@ -239,6 +244,8 @@ mod tests {
         assert!(qty.contains("VG0825001U wired, row mount HOLD\t10\t30\t1000\t50\t1050\t1080"));
         assert_eq!(qty.matches("DRV2605L").count(), 1);
         assert_eq!(qty.matches("bare PCB").count(), 7);
+        assert_eq!(qty.matches("60 um min finished").count(), 1);
+        assert!(qty.contains("<=40 mA all on"));
         assert!(!qty.contains("AlN") && !qty.contains("LM66100") && !qty.contains("PACK_5V"));
         assert_eq!(qty.matches("thermal\t").count(), 2);
         assert!(qty.contains("SEED_ISOLATE") && qty.contains("J32 Seed shunt"));

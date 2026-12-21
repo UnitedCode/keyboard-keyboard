@@ -76,16 +76,16 @@ PCB component	XL40L	Package_TO_SOT_SMD:SOT-23-3	100	300	10000	500	10500	10800
 Seed3 65MB	Seed3	Module:Electrosmith_Daisy_Seed	1	3	100	5	105	108
 accessory	J68 thermal cutout	normally closed with insulated leads, trip point HOLD	1	3	100	5	105	108
 accessory	J71 warning LED	amber, insulated leads, cathode to pin 1	1	3	100	5	105	108
-accessory	OLED	SSD1306 128x64 3.3 V I2C 0x3C	1	3	100	5	105	108
+accessory	OLED	ShillehTek 0.96 white SSD1306 128x64 3.3 V I2C 0x3C, <=40 mA all on, match J3 by function	1	3	100	5	105	108
 accessory	converter	Pololu S13V20F5 #4085	1	3	100	5	105	108
 accessory	rear speaker	SparkFun COM-09151 8 ohm 0.5 W, magnetic test pending	1	3	100	5	105	108
-bare PCB	controller		1	3	100	5	105	108
-bare PCB	row-1		1	3	100	5	105	108
-bare PCB	row-2		1	3	100	5	105	108
-bare PCB	row-3		1	3	100	5	105	108
-bare PCB	row-4		1	3	100	5	105	108
-bare PCB	row-5		1	3	100	5	105	108
-bare PCB	sidecar		1	3	100	5	105	108
+bare PCB	controller	2 layers, 1.0 mm FR4, 35 um Cu	1	3	100	5	105	108
+bare PCB	row-1	2 layers, 1.0 mm FR4, 35 um Cu	1	3	100	5	105	108
+bare PCB	row-2	2 layers, 1.0 mm FR4, 35 um Cu	1	3	100	5	105	108
+bare PCB	row-3	2 layers, 1.0 mm FR4, 35 um Cu	1	3	100	5	105	108
+bare PCB	row-4	2 layers, 1.0 mm FR4, 35 um Cu	1	3	100	5	105	108
+bare PCB	row-5	2 layers, 1.0 mm FR4, 35 um Cu	1	3	100	5	105	108
+bare PCB	sidecar	2 layers, 1.2 mm FR4, 70 um nominal both faces, 60 um min finished, 20 um min hole plating	1	3	100	5	105	108
 hardware	J32 Seed shunt	2.54 mm, >=1 A, <=20 mOhm hot incl contacts, fitted	1	3	100	5	105	108
 hardware	M2 screw and frame seat	deck and rows only	62	186	6200	310	6510	6696
 hardware	Seed3 SWD header	Samtec FTS-105-01-L-D, center 5 pairs, confirm fit	1	3	100	5	105	108

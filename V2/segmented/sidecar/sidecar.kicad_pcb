@@ -47,11 +47,11 @@
 			)
 			(layer "F.Cu"
 				(type "copper")
-				(thickness 0.035)
+				(thickness 0.07)
 			)
-			(layer "dielectric 1"(type "core")(thickness 1.11)(material "FR4")(epsilon_r 4.5)(loss_tangent 0.02))(layer "B.Cu"
+			(layer "dielectric 1"(type "core")(thickness 1.04)(material "FR4")(epsilon_r 4.5)(loss_tangent 0.02))(layer "B.Cu"
 				(type "copper")
-				(thickness 0.035)
+				(thickness 0.07)
 			)
 			(layer "B.Mask"
 				(type "Bottom Solder Mask")
@@ -2514,7 +2514,7 @@
 (segment(start 159.30000 58.60000)(end 160.20000 58.60000)(width 1.35)(layer "F.Cu")(net 54)(uuid "42e9a0cf-4462-4cbf-aa9d-0000000000b4"))
 (segment(start 155.67500 52.10000)(end 155.67500 49.00000)(width 0.95)(layer "F.Cu")(net 1)(uuid "42e9a0cf-4462-4cbf-aa9d-0000000000b5"))
 (segment(start 157.60000 60.60000)(end 157.60000 61.70000)(width 0.95)(layer "F.Cu")(net 1)(uuid "42e9a0cf-4462-4cbf-aa9d-0000000000b6"))
-(via (at 146.25000 60.60000) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 1) (uuid "852679dd-55cb-434e-b683-46b46ce1ac10"))
+(via (at 146.35000 60.60000) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 1) (uuid "852679dd-55cb-434e-b683-46b46ce1ac10"))
 (via (at 147.55000 60.60000) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 1) (uuid "852679dd-55cb-434e-b683-46b46ce1ac11"))
 (via (at 148.85000 60.60000) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 1) (uuid "852679dd-55cb-434e-b683-46b46ce1ac12"))
 (via (at 150.15000 60.60000) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 1) (uuid "852679dd-55cb-434e-b683-46b46ce1ac13"))

@@ -6,7 +6,7 @@ One exterior USB-C cable powers the instrument and carries USB MIDI in the facto
 
 **[Speaker fit](case/README.md#occupied-space)** · One wired SparkFun COM-09151 at the factory grille. Confirm basket clearance and Hall pickup before fabrication.
 
-**[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). Prototype a single row before populating all ten haptic channels.
+**[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). [Test one row with players](controller/player-trial.md) before committing to ten actuators. The [covered-case trial](rear/qualification.md#simultaneous-playback-and-heat) reaches 49.56 °C at 40 °C ambient with the specified OLED, heavier two-layer carrier copper and two insulating strips. Require physical confirmation before production.
 
 **Five flat key rows, a control deck and one combined Seed3 carrier.** All seven boards use two layers. No battery or separate rear board. The [split supply](rear/qualification.md) removes the ceramic heat spreaders. [Hear the engine](listen.wav) · [Carrier harness](sidecar/harness.tsv). V1 is unchanged.
 

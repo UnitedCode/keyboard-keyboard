@@ -5,16 +5,17 @@ pub const ILIM_MAX: f64 = 2.200 / 0.999;
 pub const INPUT_A: f64 = 0.008; // R73 up to 2.53 mA plus comparator, shunt, eFuse, dividers
 pub const RUN_A: f64 = 0.002; // LED
 pub const R_FUSE: f64 = 0.030;
-// VBUS and fused path to U60 on the two-layer carrier. Limits checked against routed copper.
-pub const PRE: f64 = R_FUSE + 0.024 + 0.055;
-pub const POST: f64 = 0.060 + 0.012 + 0.022; // U60, common copper and return to J62
-pub const SEED_R: f64 = 0.008 + 0.038 + 0.020 + 0.020; // traces, fitted shunt, return
-pub const DECK_R: f64 = 0.045 + 0.020;
+// 70 µm nominal carrier, ≥60 µm finished. VBUS and fused path to U60 on the two-layer carrier. Limits checked against routed copper.
+pub const PRE: f64 = R_FUSE + 0.014 + 0.030;
+pub const POST: f64 = 0.060 + 0.007 + 0.022; // U60, common copper and return to J62
+pub const SEED_R: f64 = 0.005 + 0.023 + 0.020 + 0.020; // traces, fitted shunt, return
+pub const DECK_R: f64 = 0.028 + 0.020;
 pub const PAIR: f64 = 0.040; // J62 to S13
 pub const CPU_W: f64 = 1.65;
 pub const CABLE: f64 = 0.150;
 pub const ETA_MIN: f64 = 0.85;
 pub const MIN_V: f64 = 4.75;
+pub const SEED_PLAY_MIN: f64 = 4.25 + 0.100; // added reserve for qualified playback
 pub const HAP_R: f64 = 0.50; // entire deck tree in series plus paired leads
 pub fn threshold(high: f64, level: f64, sign: f64) -> f64 {
     let top = high * (1. + 0.001 * sign);
@@ -165,11 +166,10 @@ pub fn sweep() -> String {
                     for target in [power::setpoint(-1.), power::setpoint(1.)] {
                         for n in [0, 1, 10] {
                             let h = n as f64 * pack::ACTIVE_W + (10 - n) as f64 * pack::IDLE_W;
-                            let deck =
-                                power::stress_branch(0.1, false, true) + pack::LOGIC_A * 3.3 / 0.8;
+                            let deck = power::play_branch(0.1, pack::LOGIC_A);
                             let p = at_target(v, cable, rail, deck, h, eta, target).unwrap();
                             assert!(
-                                p.passes(),
+                                p.passes() && p.seed >= SEED_PLAY_MIN,
                                 "{v} {cable} {eta} {rail} {target} {n} seed {} j8 {}",
                                 p.seed,
                                 p.j8
@@ -223,22 +223,28 @@ fn protection_values_match_fitted_board() {
             "{part}"
         );
     }
+    let board = include_str!("../sidecar/sidecar.kicad_pcb");
+    assert_eq!(board.matches("(thickness 0.07)").count(), 2);
+    assert_eq!(board.matches("(type \"copper\")").count(), 2);
+    let mut paths = std::collections::BTreeSet::new();
     for line in include_str!("../case/recess/routes.tsv").lines().skip(1) {
         let f: Vec<_> = line.split('\t').collect();
-        if f[2] != "35" {
+        if f[2] != "60" {
             continue;
         }
+        assert!(paths.insert(f[1]));
         let limit = match f[1] {
-            "F60-U60" => 55.,
-            "J62-J32" => 8.,
-            "J32-Seed" => 38.,
-            "J62-U32" => 45.,
-            "U60-J62" => 12.,
-            "J60-left-F60" | "J60-right-F60" => 24.,
+            "F60-U60" => 30.,
+            "J62-J32" => 5.,
+            "J32-Seed" => 23.,
+            "J62-U32" => 28.,
+            "U60-J62" => 7.,
+            "J60-left-F60" | "J60-right-F60" => 14.,
             _ => panic!(),
         };
         assert!(f[3].parse::<f64>().unwrap() <= limit, "{}", f[1]);
     }
+    assert_eq!(paths.len(), 7);
 }
 #[test]
 fn cc_and_delayed_undervoltage_release() {

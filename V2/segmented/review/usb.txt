@@ -1,5 +1,5 @@
 USB bench
-test concurrent_inputs_under_load ... USB + DIN + AUX + 90 panel notes, zone replay and accessory, 0.01290 W peak, 5.0429 V minimum J8, USB-C timed ten-zone peak 1.1963 A
+test concurrent_inputs_under_load ... USB + DIN + AUX + 90 panel notes, zone replay and accessory, 0.01290 W peak, 5.0463 V minimum J8, USB-C timed ten-zone peak 1.1002 A
 test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 Power and thermal
-test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

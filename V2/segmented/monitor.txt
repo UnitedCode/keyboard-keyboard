@@ -3,14 +3,14 @@ Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 f89a897
 Linear J9 reference 0.03346 W vs ngspice 0.03343 W
 34018 frames, 30 zone triggers. Historical 150 mA merged control vs 150 mW per active zone on protected supply, 15 ms windows.
 113 bins with actuator load and >0.1 mW audio. Peak window 11.38 mW into 8 ohms.
-USB-C 4.75 V source, 150 mΩ cable loop, 4.85 V haptic supply, peak 1.1960 A with timed zones and accessory. Historical 5 V control follows.
+USB-C 4.75 V source, 150 mΩ cable loop, 4.85 V haptic supply, peak 1.0999 A with timed zones and accessory. Historical 5 V control follows.
 5 V replay, prior J8 4.8061 V, regulated J8 5.1339 V, 383.9 mV margin, J32 762.4 mA peak.
-4.75 V USB-C source, low regulation corner, extra 50 mA on 3.3 V. J8 5.0429 V, 292.9 mV margin, Seed3 4.2955 V, USB 1196.0 mA peak.
+4.75 V USB-C source, low regulation corner, extra 50 mA on 3.3 V. J8 5.0464 V, 296.4 mV margin, Seed3 4.3808 V, USB 1099.9 mA peak.
 moving
 Virtual Daisy Rev4 proxy, Seed3 harness +60 pF, segmented ARM ELF SHA256 f89a897743b5a5d717e13b2b444132d7c5a420a67ab11750507cab3f42885455
 Linear J9 reference 0.03346 W vs ngspice 0.03343 W
 34018 frames, 30 zone triggers. Historical 150 mA merged control vs 150 mW per active zone on protected supply, 15 ms windows.
 145 bins with actuator load and >0.1 mW audio. Peak window 11.11 mW into 8 ohms.
-USB-C 4.75 V source, 150 mΩ cable loop, 4.85 V haptic supply, peak 1.1963 A with timed zones and accessory. Historical 5 V control follows.
+USB-C 4.75 V source, 150 mΩ cable loop, 4.85 V haptic supply, peak 1.1001 A with timed zones and accessory. Historical 5 V control follows.
 5 V replay, prior J8 4.8061 V, regulated J8 5.1339 V, 383.9 mV margin, J32 762.4 mA peak.
-4.75 V USB-C source, low regulation corner, extra 50 mA on 3.3 V. J8 5.0429 V, 292.9 mV margin, Seed3 4.2954 V, USB 1196.3 mA peak.
+4.75 V USB-C source, low regulation corner, extra 50 mA on 3.3 V. J8 5.0464 V, 296.4 mV margin, Seed3 4.3808 V, USB 1100.1 mA peak.

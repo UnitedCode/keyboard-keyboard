@@ -102,7 +102,7 @@ fn ramp(total: f64) -> Result<()> {
         for cap in [60e-6, total, 1.20 * total] {
             for ms in [6.42, 7.55, 8.68] {
                 let charging = cap * target * 1000. / ms;
-                let load = power::stress_branch(audio, false, true) + pack::LOGIC_A * 3.3 / 0.8;
+                let load = power::play_branch(audio, pack::LOGIC_A);
                 let h = 10. * if click { pack::ACTIVE_W } else { pack::IDLE_W };
                 let p = input::at_target(
                     input::MIN_V,
@@ -141,7 +141,7 @@ fn simultaneous_clicks(card: &Graph) -> Result<()> {
     for c in ["C62.1", "C63.1", "C32.1", "C33.1", "C35.1"] {
         card.connected(c, "J62.1")?;
     }
-    let branch = power::stress_branch(0.1, false, true) + pack::LOGIC_A * 3.3 / 0.8;
+    let branch = power::play_branch(0.1, pack::LOGIC_A);
     let mut rows = String::from(
         "source_V\tcable_nH\tS13_pair_nH\tS13_in_uF\tC62_C63_uF\tU32_in_uF\tedge_us\tseed_min_V\tseed_max_V\tU32_in_min_V\tU32_in_max_V\tS13_in_min_V\tpeak_A\tgate\n",
     );
@@ -233,7 +233,10 @@ Bmotor motor 0 I=v(watts)/max(v(motor),2)
                         && hmin >= 3.54
                         && peak < dc::ILIM_MIN;
                     if lc <= 500 && lp <= 300 {
-                        assert!(pass, "{v} V, {lc}/{lp} nH, {run} uF, {edge} us");
+                        assert!(
+                            pass && lo >= dc::SEED_PLAY_MIN,
+                            "{v} V, {lc}/{lp} nH, {run} uF, {edge} us"
+                        );
                     }
                     failed_control |= !pass && lp == 800 && cin == 1;
                     // No clamp/UVLO model. Suppress nonphysical extrema after collapse.

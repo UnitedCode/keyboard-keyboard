@@ -144,7 +144,7 @@ fn main() {
             len += l;
             min = min.min(w);
             max = max.max(w);
-            r += 0.022 * l / (w * 0.035);
+            r += 0.022 * l / (w * if b == "sidecar" { 0.060 } else { 0.035 });
             {
                 for (k, &p) in keys.iter().enumerate() {
                     pickup[k] += paired(p, a, c, i, 2, if back { 1.2 } else { -1.2 });
@@ -223,28 +223,29 @@ fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
     assert_eq!(t.lines().count(), 101);
     fs::write("case/recess/stray.tsv", t).unwrap();
     let mut e = String::from(
-        "source\tHz\tpeak_uT\tradius_mm\tR_mohm\tL_nH\tpeak_emf_mV\tpeak_mA\tmean_mW\taxis_at_5mm_uT\tskin_um\n",
+        "source\tHz\tpeak_uT\tradius_mm\tR_mohm\tL_nH\tpeak_emf_mV\tpeak_mA\tmean_mW\taxis_at_5mm_uT\tskin_um\tcopper_um\n",
     );
-    // One closed copper annulus of 1 mm radial width, 35 um thickness. Free-space inductance.
+    // One closed copper annulus of 1 mm radial width, across both stacks. Free-space inductance.
     let mu = 4e-7 * PI;
     let rho = 1.72e-8;
-    for (src, f, b) in [
-        ("haptic", 240., 200.),
-        ("audio", 20000., 10.),
-        ("PWM", 250000., 10.),
-        ("buck", 2e6, 10.),
-    ] {
-        for radius in [0.003f64, 0.005, 0.01] {
-            let area = 0.001 * 35e-6;
-            let r = rho * 2. * PI * radius / area;
-            let l = mu * radius * ((8. * radius / (area / PI).sqrt()).ln() - 2.);
-            let omega = 2. * PI * f;
-            let emf = omega * b * 1e-6 * PI * radius * radius;
-            let i = emf / r.hypot(omega * l);
-            let back = mu * i * radius.powi(2) / (2. * radius.hypot(0.005).powi(3));
-            writeln!(
+    for thickness in [35., 60., 70.] {
+        for (src, f, b) in [
+            ("haptic", 240., 200.),
+            ("audio", 20000., 10.),
+            ("PWM", 250000., 10.),
+            ("buck", 2e6, 10.),
+        ] {
+            for radius in [0.003f64, 0.005, 0.01] {
+                let area: f64 = 0.001 * thickness * 1e-6;
+                let r = rho * 2. * PI * radius / area;
+                let l = mu * radius * ((8. * radius / (area / PI).sqrt()).ln() - 2.);
+                let omega = 2. * PI * f;
+                let emf = omega * b * 1e-6 * PI * radius * radius;
+                let i = emf / r.hypot(omega * l);
+                let back = mu * i * radius.powi(2) / (2. * radius.hypot(0.005).powi(3));
+                writeln!(
                 e,
-                "{src}\t{f}\t{b}\t{}\t{:.3}\t{:.3}\t{:.5}\t{:.4}\t{:.6}\t{:.4}\t{:.1}",
+                "{src}\t{f}\t{b}\t{}\t{:.3}\t{:.3}\t{:.5}\t{:.4}\t{:.6}\t{:.4}\t{:.1}\t{thickness}",
                 radius * 1e3,
                 r * 1e3,
                 l * 1e9,
@@ -255,6 +256,7 @@ fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
                 1e6 * (2. * rho / (omega * mu)).sqrt()
             )
             .unwrap();
+            }
         }
     }
     fs::write("rear/eddy.tsv", e).unwrap();
