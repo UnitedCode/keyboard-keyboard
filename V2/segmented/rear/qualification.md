@@ -14,7 +14,26 @@ J60 is a 5 V sink. Supply a C-to-C adapter advertising 3 A with a cable loop at 
 
 ## Simultaneous playback and heat
 
-The [two-layer review](../review/README.md) covers the [concurrent test](../review/usb.txt), [heat sweep](play.tsv), [trace losses](../case/recess/routes.tsv), [Hall pickup](../case/recess/stray.tsv) and [eddy sensitivity](eddy.tsv). The [thermal model](usb_power.rs) uses the ARM timing and USB test output. Ten simultaneous 15 ms pulses every 24 ms with 100 mW speaker output and 50 mA accessory load leave just 0.05 °C air margin with blocked cooling at 40 °C. Poorer thermal links or converter efficiency exceed the limit. Qualify the revised support and thermal links before ordering.
+Use the [matched baseline](play-original.tsv) and [revised sweep](play.tsv). Both use identical loads, cable resistance, supply limits, heat generation and external surface coefficients. [The solver](usb_power.rs) distributes converter heat and coupling between air, floor and upper shell by eliminating the converter node. It checks conservation of electrical and thermal power. The steady-state estimate uses average dissipation and a full peak-current eFuse bound. It does not resolve hot spots on the plastic.
+
+| 40 °C ambient, ten simultaneous zones | Original air °C | Revised air °C | Hottest part °C |
+|---|---:|---:|---:|
+| Weak cooling | 48.38 | 48.08 | 65.82 |
+| Blocked floor | 49.95 | 48.77 | 66.45 |
+| Blocked and 10% higher link resistance | 50.11 | 48.91 | 66.93 |
+| Blocked and 83% converter efficiency | 50.24 | 48.98 | 67.27 |
+| Blocked with both penalties | 50.41 | 49.12 | 67.89 |
+
+The maximum-rate profile keeps all ten haptic zones active together for 15 ms every 24 ms, plus a 100 mW speaker, 50 mA accessory, Seed3, Hall bank, display and control electronics. With both penalties, predicted source peak is 1.509 A and total heat is 6.026 W. The smallest air margin among those five cases is 0.88 °C. Removing just the new converter top path gives 49.37 °C and removing the perimeter set gives 49.62 °C with both penalties. A separate 50% link-resistance penalty with 83% efficiency gives 49.60 °C. The same simultaneous penalties at 18 ms give 49.52 °C at 110% link resistance and 50.02 °C at 150%. Check actual duration and energy including braking. Continuous drive, no thermal kit and 45 °C ambient remain failure controls. These cases do not authorize physical overload testing.
+
+## Internal heat paths
+
+Keep the two-layer boards and the printed backplate. Use the [link cut list](bridges.tsv) and [updated quantities](../sourcing/quantities.tsv). The electrical input and external case remain unchanged. This design redistributes heat. It depends on effective coupling to both halves of the housing.
+
+- Use unmetalized [aluminum nitride](https://www.ceramtec-industrial.com/en/products-applications/substrates/aln-substrates) bars, modeled at 150 W/m·K. Specify cut-to-size, edge-finished insulating pieces. Use compliant [TGP 5000](https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-5000/112226IB.html) at 5 W/m·K. Pad thicknesses are total installed thickness along a path. Set stops for compression and isolate all leads. Confirm available thickness, tolerances, price and pad compression curves with the suppliers.
+- Increase the 1 mm sections to 2 mm. Couple the Seed hot area, five deck regions and two points per row to the upper shell. Split the carrier path into two parallel bars. Retain the 2 mm insulated floor pad under the S13 converter and add a separate 22 × 16 × 2 mm upper path. Use independent compliant retention, without loading the solder joints. Do not bridge across the service lane, pin tips, actuator tabs, key travel or ribbon lanes.
+- Add eight 30 × 20 × 2 mm bridges between shell halves, distributed along the internal perimeter in removable clips. Provide at least 120 mm² contact per end on side faces. Leave the rear openings, hinges, feet, fasteners and speaker grille clear. The assumed aggregate path including spreading is 1.99 K/W. Prove that resistance with the actual shell. Four 28 mm wide bridges gave 49.24 °C at the combined corner in a sizing trial. The eight-piece option retains more margin and distributes the contacts.
+- **Assembly hold.** The 27 ceramic pieces are a dimensioned thermal specification. The supplied lower-case reference cannot confirm upper shell contact locations, spreading resistance or clamping. Fit-check with nonconductive mockups before ordering ceramic. Do not force the case closed. Verify pad impressions, isolation, shell temperatures and the J68 cutoff. Instrument the [closed case](../bench.md#closed-case-qualification) through equilibrium. An air-model margin below 1 °C can disappear with assembly or measurement error.
 
 ## Reproduce
 

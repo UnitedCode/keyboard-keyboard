@@ -1877,7 +1877,7 @@
 		(embedded_fonts no)
 		(model "${SEED3_MODELS}/ES_Daisy_Seed3_Rev5.step"
 			(offset
-				(xyz 16.66875 1.42875 3.5)
+				(xyz 16.66875 1.42875 3.1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -3160,6 +3160,10 @@
 (via(at 145.40000 59.25000)(size 0.6)(drill 0.3)(layers "F.Cu" "B.Cu")(net 3)(uuid "42e9a0cf-4462-4cbf-aa9d-0000000000bb"))
 (via(at 148.20000 59.25000)(size 0.6)(drill 0.3)(layers "F.Cu" "B.Cu")(net 1)(uuid "42e9a0cf-4462-4cbf-aa9d-0000000000bc"))
 (via(at 157.60000 61.70000)(size 0.6)(drill 0.3)(layers "F.Cu" "B.Cu")(net 1)(uuid "42e9a0cf-4462-4cbf-aa9d-0000000000bd"))
+(gr_rect (start 33.926 73.691) (end 36.976 86.771) (stroke (width 0.12) (type solid)) (fill none) (layer "Dwgs.User") (uuid "f03f0ad3-a049-4614-af72-7bedc5ffd6c1"))
+(gr_rect (start 9.926 73.691) (end 33.926 86.771) (stroke (width 0.12) (type dash)) (fill none) (layer "Dwgs.User") (uuid "f03f0ad3-a049-4614-af72-7bedc5ffd6c2"))
+(gr_text "SWD   LIFT 3.5 THEN SLIDE LEFT"(at 19.8 71.6 0)(layer "Dwgs.User")(uuid "f03f0ad3-a049-4614-af72-7bedc5ffd6c3")(effects(font(size 0.86 0.86)(thickness 0.13))))
+(gr_text "A1   3.10 mm GAP   /   FTS-105-01-L-D"(at 52.8 80.231 0)(layer "Dwgs.User")(uuid "f03f0ad3-a049-4614-af72-7bedc5ffd6c4")(effects(font(size 0.8 0.8)(thickness 0.13))))
 (gr_text "U32"(at 144.20000 51.60000 0)(layer "F.SilkS")(uuid "42e9a0cf-4462-4cbf-aa9d-0000000000be")(effects(font(size 0.9 0.9)(thickness 0.15))))
 (gr_text "5.16V REG"(at 162.20000 50.60000 0)(layer "F.SilkS")(uuid "42e9a0cf-4462-4cbf-aa9d-0000000000bf")(effects(font(size 0.9 0.9)(thickness 0.15))))
 (segment(start 127.20000 58.60000)(end 136.20000 58.60000)(width 1.35)(layer "F.Cu")(net 53)(uuid "70623ae7-bbdd-463c-ab1a-bd76410000a0"))

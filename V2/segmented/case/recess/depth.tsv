@@ -2,4 +2,4 @@ part	x_mm	y_mm	z_mm	axis	datum_mm	protrusion_mm
 LINE IN	-98.65	89.7918	8.145	+Y	89.7918	0.0000
 LINE OUT	-135.35	89.7918	8.145	+Y	89.7918	0.0000
 USB-C power and MIDI	-117.00	89.7918	6.975	+Y	89.7918	0.0000
-Seed service USB-C	-142.0988	52.9887	12.026	-X	-141.1000	0.9988
+Seed service USB-C	-142.0988	52.9887	11.626	-X	-141.1000	0.9988

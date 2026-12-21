@@ -1,8 +1,8 @@
 # January 2027 purchase plan · 100 instruments
 
-> **Historical reference.** The [current seven-board design](../review/README.md) combines protection, ports and Seed3 on one carrier. Earlier board counts, rear layouts, battery options, CAD placements and quotes are superseded.
+> [Current quantities](quantities.tsv) include the low-profile debug header and [thermal parts](../rear/qualification.md#internal-heat-paths). The sourcing quotes and historical alternatives below require refresh. The current design is USB-C only.
 
-**Hold volume orders.** Get dated offers for the Hall sensors, Seed3 and battery first. Build a cable fixture before freezing lengths. January is the intended purchase month. No supplier has committed to a delivery date.
+**Hold volume orders.** Get dated offers for the Hall sensors, Seed3 and ceramic links first. Build a cable fixture before freezing lengths. January is the intended purchase month. No supplier has committed to a delivery date.
 
 [Quantity sheet](quantities.tsv) · [Cable fit calculations](cable-fit.tsv) · [Request for quotes](rfq.md) · [First article tests](../bench.md)
 

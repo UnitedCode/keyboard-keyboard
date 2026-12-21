@@ -17,7 +17,9 @@ A1 is rotated 90° at (27.88, 87.90) mm on the carrier. The Rev 5 Seed model's m
 
 Moving straight to the edge hit a shell rib. Shifting 7.5 mm toward the keys cleared it. The [mesh test](../case/programmer.rs) uses the supplied shell, Seed and deck exports. Its 22 × 12 × 7 mm plug envelope with 0.5 mm padding clears installation and 10 mm withdrawal. Verify the actual overmold, cable bend, headers and tolerances. For isolated Seed bench work disconnect external USB, J31, J32 and J33 before connecting service USB. Do not feed both ports.
 
-**[ST-Link removal fails](../case/recess/programmer.tsv).** There is 11.13 mm above the module. The seated plug clears by 3.11 mm and its ribbon by 4.10 mm. Lifting them 5 mm intersects the deck by 1.89 and 0.90 mm. Pre-connect the ribbon before fitting the deck and disconnect at the programmer end. A removable deck or a lower-profile lead needs physical confirmation. The shell/deck screen omits unavailable driver package models away from the gauge. The previous SolidCraft assembly is historical.
+**[ST-Link access passes the revised gauges](../case/recess/README.md).** Use a 3.10 mm board gap and the specified low-profile header. Open the lower shell with power off, lift the socket 3.50 mm and slide 24 mm left with the deck still installed. The [motion report](../case/recess/programmer.tsv) shows 1.261 mm deck clearance and 0.450 mm post clearance. Check actual pin fit, cable orientation and gripping room. Earlier SolidCraft scenes predate this change.
+
+![Seed service sequence](../case/recess/service.svg)
 
 ## Electrical checks
 
@@ -34,9 +36,9 @@ Moving straight to the edge hit a shell rib. Shifting 7.5 mm toward the keys cle
 
 [Seven netlists](../virtual.txt) covered 115 port/power pins, five ribbons, 100 Hall inputs, 12 pots, encoder, audio and fault injection. All 100 transitions paired in individual, chord and pickup trials with zero stray or stuck events. Deliberately crossed leads and weak strikes were rejected.
 
-The [normal](../arm.txt), [moving startup](../moving.txt), [bare](../controller/magnetic-arm.txt), [half field](../controller/half-field-arm.txt) and [shielded](../controller/shield-arm.txt) ARM runs used the haptic firmware on the Rev 4 proxy with the same active connections before final layout and pin naming edits. All paired 90 musical notes. The modeled shield cut peak pickup from 3.762 to 1.621 mV. [Travel sensitivity](../shield/playing.tsv) still warrants per-key calibration. The USB+haptic firmware built separately. The proxy lacks the USB peripheral, so [11 USB host tests and 15 power/heat tests](usb.txt) supplement the ARM runs. Concurrent USB, DIN, AUX, 90 panel notes, ten haptic zones and accessory drew a modeled peak of 1.418 A.
+The [normal](../arm.txt), [moving startup](../moving.txt), [bare](../controller/magnetic-arm.txt), [half field](../controller/half-field-arm.txt) and [shielded](../controller/shield-arm.txt) ARM runs used the haptic firmware on the Rev 4 proxy with the current seven netlists. All paired 90 musical notes. The modeled shield cut peak pickup from 3.762 to 1.621 mV. [Travel sensitivity](../shield/playing.tsv) still warrants per-key calibration. The USB+haptic firmware built separately. The proxy lacks the USB peripheral, so [11 USB host tests and 17 power/heat tests](usb.txt) supplement the ARM runs. Concurrent USB, DIN, AUX, 90 panel notes, ten haptic zones and accessory drew a modeled peak of 1.418 A.
 
-[Closed-case stress](../rear/play.tsv) at 40 °C ambient with a 100 mW speaker, 50 mA accessory and all ten zones pulsed together for 15 ms every 24 ms reached **1.468 A peak, 5.872 W, 48.38 °C air and 67.50 °C hottest part**. Blocked cooling reached 49.95 °C air against 50 °C. With blocked cooling and either 10% poorer thermal links or 83% converter efficiency, air exceeded the limit at 50.11 or 50.24 °C. With links removed the model reached 50.82 °C air and 85.31 °C on a part. Continuous drive is an overload control. Confirm the heat paths on the smaller carrier and soak a closed prototype before release.
+[Closed-case stress](../rear/play.tsv) at 40 °C with the [revised internal heat paths](../rear/qualification.md) used the same 100 mW speaker, 50 mA accessory and ten zones pulsed together for 15 ms every 24 ms. Weak cooling reached 48.08 °C air. With a blocked floor, 10% poorer links and 83% efficiency together, the [previous kit](../rear/play-original.tsv) reached 50.41 °C. The new kit reached **49.12 °C air, 67.89 °C hottest part, 56.63 °C motor and 1.509 A peak**. The resulting 0.88 °C air margin needs physical confirmation. Continuous haptics, absent links and 45 °C ambient still have failures. Confirm the fit and contact pressure of all 27 insulating bars before ordering or claiming thermal qualification.
 
 ## Repeat before ordering
 
@@ -49,4 +51,4 @@ rustc --edition 2024 -O sidecar/return.rs -o "$T/return"
 "$T/return" > review/usb-return.tsv
 ```
 
-For the access check, export ASCII STL with KiCad's native coordinates to T as controller.stl (deck with models), sidecar.stl (only A1 with the resolved Rev 5 model) and ref.stl (shell via case/import.rs). Compile case/programmer.rs with the same flags and run the binary with arguments `"$T" --kicad`. It intentionally returns failure after recording the blocked ST-Link motion. Check the real connector fit, ground drop and Hall/noise margins as part of the [bench plan](../bench.md).
+Run the [service sweep](../case/recess/README.md#reproduce-the-gauges) after any mechanical change. Check real connector fit, ground drop and Hall/noise margins using the [bench plan](../bench.md).

@@ -100,7 +100,27 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         mounts,
     );
     items.insert(("harness", "DIN wired tails", "J4 and J5, low profile"), 2);
+    // Labels retain a direct reference to the dimensioned thermal cut list.
+    for line in include_str!("../rear/bridges.tsv").lines().skip(1) {
+        let mut fields = line.split('\t');
+        let name = fields.next().unwrap();
+        let count = fields.next().unwrap().parse().unwrap();
+        items.insert(
+            ("AlN link", name, "rear/bridges.tsv, unmetalized, HOLD"),
+            count,
+        );
+    }
     for (kind, part, spec) in [
+        (
+            "hardware",
+            "Seed3 SWD header",
+            "Samtec FTS-105-01-L-D, center 5 pairs, confirm fit",
+        ),
+        (
+            "hardware",
+            "Seed3 mounting",
+            "3.10 mm board gap, solder in fixture",
+        ),
         (
             "harness",
             "power harness",
@@ -116,7 +136,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         (
             "hardware",
             "thermal interfaces",
-            "per rear/bridges.tsv and 2 mm converter pad, HOLD",
+            "TGP 5000 per rear/bridges.tsv plus converter floor pad, HOLD",
         ),
         ("accessory", "OLED", "SSD1306 128x64 3.3 V I2C 0x3C"),
         (
@@ -219,6 +239,8 @@ mod tests {
         assert!(qty.contains("VG0825001U wired, row mount HOLD\t10\t30\t1000\t50\t1050\t1080"));
         assert_eq!(qty.matches("DRV2605L").count(), 1);
         assert_eq!(qty.matches("bare PCB").count(), 7);
+        assert_eq!(qty.matches("AlN link").count(), 6);
+        assert_eq!(qty.matches("FTS-105-01-L-D").count(), 1);
         assert!(qty.contains("TPS259470LRPW") && qty.contains("S13V20F5"));
         assert!(!qty.contains("battery") && !qty.contains("SolderWire") && !qty.contains("DNP"));
         assert!(qty.contains("VSSOP-10_3x3mm_P0.5mm\t10\t30\t1000\t50\t1050\t1080"));

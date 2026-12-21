@@ -1,6 +1,8 @@
-gauge	deck_min_z	room_above_seed_mm	gauge_top_z	clearance_mm
-plug	21.474	11.128	18.360	3.114
-ribbon	21.897	11.551	17.800	4.097
-vertical_extraction_5mm	21.474	11.128	23.360	-1.886
-ribbon_extraction_5mm	21.897	11.551	22.800	-0.903
-side_approach	21.474	11.128	23.360	-1.886
+motion	lower_obstacle_z	bottom_z	top_z	deck_z	below_mm	above_mm
+plug_seated	10.346	11.216	16.296	21.057	0.870	4.761
+axial_stroke	10.346	11.216	19.796	21.057	0.870	1.261
+slide_24mm	14.266	14.716	19.796	21.057	0.450	1.261
+ribbon_sweep	13.206	14.516	19.796	21.855	1.310	2.059
+ribbon_inward	13.206	14.516	19.796	21.855	1.310	2.059
+tool_travel	13.206	13.716	19.796	20.877	0.510	1.081
+socket_tolerance	10.346	11.116	19.946	21.017	0.770	1.071

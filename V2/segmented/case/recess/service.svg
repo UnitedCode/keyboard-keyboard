@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 550" width="768" height="352">
+<title>Seed3 service motion, dimensioned side projection, in millimeters</title>
+<defs>
+ <pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path stroke="#70b6b0" stroke-width="3" d="M0 0V9"/></pattern>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 0 6" fill="#087d74"/></marker>
+</defs>
+<rect width="1200" height="550" fill="#f7fafc"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#183348">
+<text x="38" y="48" font-size="29" font-weight="bold">Seed3   /   ST-Link removal</text>
+<text font-size="17" x="1160" y="46" text-anchor="end">V2     ·     Side projection     ·     mm</text>
+<!-- X -131.819 at pixel 790, Z 0 at pixel 564. 20 pixels/mm. -->
+<rect x="38" y="105" width="1124" height="38" fill="#183348"/>
+<text x="58" y="131" fill="white" font-size="18">Controller stays installed</text>
+<text x="1142" y="131" fill="white" font-size="17" text-anchor="end">Lowest deck surface over plug   Z 21.057</text>
+<path d="M279.5 168.08H820.5V269.68H279.5Z" stroke="#087d74" stroke-dasharray="6 5" fill="#e2f3ef"/>
+<rect x="279.5" y="168.08" width="61" height="101.6" fill="url(#h)" stroke="#087d74" stroke-width="2"/>
+<rect x="759.5" y="168.08" width="61" height="101.6" fill="url(#h)" stroke="#087d74" stroke-width="2"/>
+<rect x="759.5" y="238.08" width="61" height="101.6" rx="2" fill="#2c5064" opacity=".83"/>
+<path d="M747 221H358" stroke="#087d74" marker-end="url(#arrow)" stroke-width="3"/>
+<text x="552" y="207" fill="#08685f" font-weight="bold" font-size="18" text-anchor="middle">2    Slide left 24.0</text>
+<path d="M844 337V267" stroke="#087d74" marker-end="url(#arrow)" stroke-width="3"/>
+<text x="861" y="306" font-size="18" font-weight="bold" fill="#08685f">1   Lift 3.50</text>
+<path d="M310 284V401" stroke="#087d74" marker-end="url(#arrow)" stroke-width="3"/>
+<text x="290" y="326" text-anchor="end" font-size="18" font-weight="bold" fill="#08685f">3   Withdraw</text>
+<text x="290" y="350" text-anchor="end" font-size="16">through open base</text>
+<path d="M777.3 362V278.68 M802.7 362V278.68" stroke="#e3ac42" stroke-width="8"/>
+<rect x="768.4" y="339.68" width="43.2" height="25.4" fill="#183348"/>
+<path d="M812 274L964 234H1147" stroke="#af6a0f" stroke-width="1.6" fill="none"/>
+<text x="1147" y="225" text-anchor="end" fill="#934f05" font-size="17">0.45 over pins</text>
+<path d="M822 155H1147" stroke="#087d74" fill="none"/>
+<text x="1147" y="179" text-anchor="end" fill="#08685f" font-size="17">1.26 over raised plug</text>
+<rect x="618" y="365.08" width="544" height="32.02" fill="#346451"/>
+<text x="1146" y="388" text-anchor="end" fill="white" font-size="17">Seed3</text>
+<rect x="584.4" y="299.88" width="149" height="65.2" rx="5" fill="#aec1cd" stroke="#54758a"/>
+<text x="659" y="326" text-anchor="middle" font-size="16">USB-C</text>
+<text x="659" y="347" text-anchor="middle" font-size="15">keep empty</text>
+<rect x="604.38" y="459.08" width="557.62" height="24" fill="#346451"/>
+<text x="1146" y="477" text-anchor="end" font-size="16" fill="white">Carrier</text>
+<path d="M780 398V458M770 398H790M770 458H790" stroke="#183348" stroke-width="1.5"/>
+<text x="798" y="434" font-size="17">3.10 board gap</text>
+<text x="38" y="523" font-size="16">Power off. Grip the socket body. Reverse the path to insert. Ribbon, tool and support details omitted.</text>
+</g></svg>

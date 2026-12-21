@@ -153,7 +153,7 @@ fn flush(pts: &[Point], scratch: &str, placement: &str) {
         .reduce(f64::min)
         .unwrap();
     assert!(
-        (edge - x - 0.99875).abs() < 0.01 && (y - 52.99).abs() < 0.01 && (z - 12.026).abs() < 0.01
+        (edge - x - 0.99875).abs() < 0.01 && (y - 52.99).abs() < 0.01 && (z - 11.626).abs() < 0.01
     );
     writeln!(
         report,

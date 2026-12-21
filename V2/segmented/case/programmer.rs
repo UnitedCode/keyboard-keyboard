@@ -89,8 +89,8 @@ fn main() {
             mouth,
             52.989 - 6.5,
             52.989 + 6.5,
-            12.026 - 4.,
-            12.026 + 4.,
+            11.626 - 4.,
+            11.626 + 4.,
         ];
         assert!(
             clip(&shell, &gauge, -100.).is_infinite(),
@@ -112,7 +112,7 @@ fn main() {
         for j in 0..2 {
             let x = -132.454 + 1.27 * j as f64;
             let y = 49.179 + 1.27 * i as f64;
-            for z in [8.745, 10.346] {
+            for z in [8.345, 9.946] {
                 let n = card
                     .iter()
                     .filter(|p| {
@@ -124,39 +124,117 @@ fn main() {
             }
         }
     }
-    let mut blocked = Vec::new();
+    // Unshrouded FTS-105-01-L-D on the middle five pairs and FFSD-07 (no strain relief). Use the
+    // catalog body, including end walls. Check both ribbon exits without reversing the plug.
+    let seed = 9.946;
+    let cx = -131.819;
+    let cy = 52.989;
+    let seat = seed + 1.27;
+    let post = 3.05;
+    let lift = 3.50;
+    let h = 5.08;
+    let width = 7. * 1.27 + 4.19;
+    let body = [cx - 1.525, cx + 1.525, cy - width / 2., cy + width / 2.];
+    let side = [body[0] - 24., body[1], body[2], body[3]];
+    let ribbon = [side[0] - 18., body[0], cy - 4.55, cy + 4.55];
+    let inverted: Vec<_> = card.iter().map(|&[x, y, z]| [x, y, -z]).collect();
+    let highest = |r: [f64; 4]| -clip(&inverted, &r, -100.);
+    let packages: Vec<_> = card
+        .chunks_exact(3)
+        .filter(|t| t.iter().all(|p| p[2] > 5.30))
+        .flatten()
+        .copied()
+        .collect();
+    let underside = clip(&packages, &[-141., -87., 43., 62.5], 5.30);
+    assert!(underside.is_finite());
+    // The carrier-only slab is under the Seed. Ignore header tails that
+    // intentionally enter plated holes when checking bottom-side packages.
+    let pcb_top = 5.246;
     let mut table =
-        String::from("gauge\tdeck_min_z\troom_above_seed_mm\tgauge_top_z\tclearance_mm\n");
-    for (name, r, top) in [
-        ("plug", [-134.319, -129.319, 47.489, 58.489], 18.36),
-        ("ribbon", [-129.319, -97.319, 48.544, 57.434], 17.8),
-        (
-            "vertical_extraction_5mm",
-            [-134.319, -129.319, 47.489, 58.489],
-            23.36,
-        ),
-        (
-            "ribbon_extraction_5mm",
-            [-129.319, -97.319, 48.544, 57.434],
-            22.8,
-        ),
-        ("side_approach", [-184.15, -134.319, 47.489, 58.489], 23.36),
-    ] {
+        String::from("motion\tlower_obstacle_z\tbottom_z\ttop_z\tdeck_z\tbelow_mm\tabove_mm\n");
+    let mut check = |name: &str, r: [f64; 4], floor: f64, bottom: f64, top: f64, min_gap: f64| {
         let z = ceiling(&deck, r);
         writeln!(
             table,
-            "{name}\t{z:.3}\t{:.3}\t{top:.3}\t{:.3}",
-            z - 10.346,
+            "{name}\t{floor:.3}\t{bottom:.3}\t{top:.3}\t{z:.3}\t{:.3}\t{:.3}",
+            bottom - floor,
             z - top
         )
         .unwrap();
-        if !z.is_finite() || z - top < 1.0 {
-            blocked.push(name);
-        }
-    }
-    print!("{table}");
+        assert!(
+            floor.is_finite() && z.is_finite() && bottom - floor >= min_gap && z - top >= 1.,
+            "{name} floor {floor}, bottom {bottom}, top {top}, ceiling {z}"
+        );
+    };
+    // Bounding unions cover every intermediate position in either direction.
+    check("plug_seated", body, highest(body), seat, seat + h, 0.70);
+    check(
+        "axial_stroke",
+        body,
+        highest(body),
+        seat,
+        seat + h + lift,
+        0.70,
+    );
+    check(
+        "slide_24mm",
+        side,
+        highest(side).max(seat + post),
+        seat + lift,
+        seat + lift + h,
+        0.40,
+    );
+    check(
+        "ribbon_sweep",
+        ribbon,
+        highest(ribbon),
+        seat + 3.3,
+        seat + lift + h,
+        0.60,
+    );
+    // Allow the cable to extend across the Seed in the other direction.
+    let inward = [body[1] - 24., body[1] + 32., cy - 4.55, cy + 4.55];
+    check(
+        "ribbon_inward",
+        inward,
+        highest(inward),
+        seat + 3.3,
+        seat + lift + h,
+        0.6,
+    );
+    // Nonconductive split tool grasps the end walls, above the Seed headers.
+    // Tool shoulders sit 2.5 mm above the socket face, below cable height.
+    let grip = [side[0] - 16., side[1] + 0.4, side[2] - 0.45, side[3] + 0.45];
+    check(
+        "tool_travel",
+        grip,
+        highest(grip),
+        seat + 2.5,
+        seat + lift + h,
+        0.4,
+    );
+    // Keep the ends of the tool clear of the socket and ribbon.
+    let entry = [body[0] - 0.4, body[1] + 0.4, body[2] - 0.1, body[3] + 0.1];
+    check(
+        "socket_tolerance",
+        entry,
+        highest(entry),
+        seat - 0.10,
+        seat + lift + h + 0.15,
+        0.50,
+    );
+    assert!(lift - 0.15 - (post + 0.10) > 0.15);
+    // With the lower shell removed, clear the Seed edge before dropping
+    // the cable. Check the entire vertical release column against the card.
+    let exit = [side[0], body[1] - 24., side[2], side[3]];
+    assert!(highest(exit) == f64::NEG_INFINITY && ceiling(&deck, exit) > seat + lift + h + 1.);
+    assert!(underside - pcb_top >= 1., "underside at {underside}");
+    assert!(ceiling(&deck, body) < 23.36, "old plug should hit deck");
+    println!(
+        "Under module {:.3} mm. Old 5 mm pull obstructed.\n{table}",
+        underside - pcb_top
+    );
     fs::write("case/recess/programmer.tsv", table).unwrap();
-    assert!(blocked.is_empty(),"ST-Link gauges with under 1 mm clearance {blocked:?}. Preconnect the programmer before installing the deck.");
 }
 
 #[test]
