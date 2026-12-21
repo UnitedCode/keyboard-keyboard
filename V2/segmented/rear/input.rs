@@ -5,9 +5,11 @@ pub const ILIM_MAX: f64 = 2.200 / 0.999;
 pub const INPUT_A: f64 = 0.008; // R73 up to 2.53 mA plus comparator, shunt, eFuse, dividers
 const RUN_A: f64 = 0.002; // LED
 pub const R_FUSE: f64 = 0.030;
-// Inlet VBUS, fuse tail, 260 mm paired feed including joints, rear BUS. F60 is ahead of the feed.
-pub const PRE: f64 = R_FUSE + 0.024 + 0.002 + 0.028 + 0.014;
+// VBUS and fused path to U60 on the two-layer carrier. Limits checked against routed copper.
+pub const PRE: f64 = R_FUSE + 0.024 + 0.055;
 pub const POST: f64 = 0.060 + 0.012 + 0.022 + 0.040; // U60, copper, return, pair
+                                                     // Bound all carrier distribution with the long VIN branch, including J32 input copper.
+pub const CARRIER_OHMS: f64 = 0.145;
 pub const CABLE: f64 = 0.150;
 pub const ETA_MIN: f64 = 0.85;
 pub const MIN_V: f64 = 4.75;
@@ -110,10 +112,7 @@ fn overload_and_disconnection() {
 
 #[test]
 fn protection_values_match_fitted_board() {
-    let parts = concat!(
-        include_str!("parts.tsv"),
-        include_str!("../sidecar/ports.tsv")
-    );
+    let parts = include_str!("../sidecar/ports.tsv");
     for (part, expected) in [
         ("U60", "TPS259470LRPW"),
         ("U61", "TLV1702ID"),
@@ -146,8 +145,8 @@ fn protection_values_match_fitted_board() {
             continue;
         }
         let limit = match f[1] {
-            "F60-J72" => 2.,
-            "J73-U60" => 14.,
+            "F60-U60" => 55.,
+            "U31-Seed" => 108.,
             "U60-J62" => 12.,
             "J60-left-F60" | "J60-right-F60" => 24.,
             _ => panic!(),

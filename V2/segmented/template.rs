@@ -166,8 +166,8 @@ pub fn seed(pcb: &str) {
 <rect width="210" height="148" fill="white"/>
 <style>text{font-family:Helvetica,Arial,sans-serif;font-size:3.4px;fill:#173644}.h{font-size:5.2px;font-weight:bold}</style>
 <text x="20" y="15" class="h">Keyboard Keyboard   /   V2 Seed3</text>
-<text x="20" y="22">Mod Mmm pocket   •   1.2 mm FR-4   •   Component side up   •   Rear edge and USB at top</text>
-<text x="105" y="34" text-anchor="middle">188.600 mm</text>
+<text x="20" y="22">Two-layer unified carrier   •   1.2 mm FR-4   •   Component side up   •   Rear edge and USB at top</text>
+<text x="105" y="34" text-anchor="middle">176.000 mm</text>
 
 <g transform="translate(-15.47 -6.99)" fill="none" stroke="#18384a" stroke-width=".16">
 <rect x="64.77" y="63.46" width="51.4" height="18.64" fill="#d0ebe5" stroke="none"/>
@@ -222,10 +222,10 @@ pub fn seed(pcb: &str) {
             holes += 1;
         }
     }
-    assert_eq!((edges, holes), (27, 115));
+    assert_eq!((edges, holes), (8, 117));
     drawing += r##"</g>
 <text x="75" y="67" text-anchor="middle">Seed3</text><text x="75" y="96" text-anchor="middle">J31   /   To control deck</text>
-<text x="20" y="102">54.803 mm deep   •   J81 OUT, J60 USB-C and J80 IN from left to right when viewed from above</text>
+<text x="20" y="102">52.300 mm deep   •   J81 OUT, J60 USB-C and J80 IN from left to right when viewed from above</text>
 <text x="20" y="110">Print at 100% and check the scale line. Shaded areas are approximate. Dry fit only.</text>
 <path d="M20 120v6M20 123h100M120 120v6" stroke="#173644" fill="none" stroke-width=".2"/>
 <text x="70" y="130" text-anchor="middle">100 mm</text></svg>

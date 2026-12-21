@@ -1,4 +1,4 @@
-//! Five strips, control deck, Seed carrier and rear power board.
+//! Five strips, control deck, unified carrier.
 use circuit_workbench::{Result, electrical::rc_pair, netlist::Graph};
 use std::{env, fmt::Write, fs};
 #[path = "firmware/src/constants.rs"]
@@ -196,12 +196,12 @@ impl Network {
 }
 fn main() -> Result<()> {
     let dir = env::args().nth(1).ok_or("missing export directory")?;
-    let boards = (1..=8)
+    let boards = (1..=7)
         .map(|i| Graph::xml(&fs::read_to_string(format!("{dir}/n{i}.xml"))?))
         .collect::<Result<Vec<_>>>()?;
     let cables = [0, 1, 2, 3, 4];
     let n = connect(&boards, cables, false)?;
-    let rear_report = rear::verify(&boards[7], &boards[5], &boards[6])?;
+    let rear_report = rear::verify(&boards[5], &boards[6])?;
     magnetic::check(&boards[5], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])?;
     magnetic::bus(&boards[5])?;
     assert!(magnetic::check(&boards[5], [1, 0, 2, 3, 4, 5, 6, 7, 8, 9]).is_err());

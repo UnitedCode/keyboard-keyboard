@@ -105,11 +105,9 @@ fn main() {
     let mut misses = 0;
     let mut drawing = template::start();
     frame::verify();
-    for i in [6, 1, 2, 3, 4, 5, 7, 8] {
+    for i in [6, 1, 2, 3, 4, 5, 7] {
         let root = "segmented";
-        let d = if i == 8 {
-            "rear".to_string()
-        } else if i == 7 {
+        let d = if i == 7 {
             "sidecar".to_string()
         } else if i == 6 {
             "controller".to_string()

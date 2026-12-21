@@ -38,22 +38,6 @@ fn midi(deck: &Graph, j: u8, source: u8, sink: u8) -> Result<()> {
     Ok(())
 }
 
-fn feed(inlet: &Graph, rear: &Graph, order: [&str; 4]) -> Result<()> {
-    for ((start, net), end) in [
-        ("J72.1", "BUS"),
-        ("J72.2", "GND"),
-        ("J74.1", "CC1"),
-        ("J74.2", "CC2"),
-    ]
-    .into_iter()
-    .zip(order)
-    {
-        pin(inlet, start, net)?;
-        pin(rear, end, net)?;
-    }
-    Ok(())
-}
-
 fn audit(rear: &Graph, table: &str) -> Result<usize> {
     let mut checked = 0;
     for row in table.lines().skip(1) {
@@ -78,47 +62,40 @@ fn audit(rear: &Graph, table: &str) -> Result<usize> {
     Ok(checked)
 }
 
-pub fn verify(rear: &Graph, deck: &Graph, carrier: &Graph) -> Result<String> {
-    let inlet = carrier;
-    let checked = audit(rear, include_str!("parts.tsv"))?
-        + audit(carrier, include_str!("../sidecar/ports.tsv"))?;
+pub fn verify(deck: &Graph, carrier: &Graph) -> Result<String> {
+    let rear = carrier;
+    let checked = audit(carrier, include_str!("../sidecar/ports.tsv"))?;
     for (g, removed) in [
         (deck, &["J1", "J2"][..]),
-        (carrier, &["J34", "J70", "J82", "J83"][..]),
+        (
+            carrier,
+            &["J34", "J70", "J82", "J83", "J72", "J73", "J74", "J75"][..],
+        ),
         (rear, &["J64", "J65", "J66", "J67"][..]),
     ] {
         for r in removed {
             assert!(!g.components.contains_key(*r), "{r} still present");
         }
     }
-    assert!(!rear.components.contains_key("J61") && !rear.components.contains_key("J60"));
-    let leads = ["J73.1", "J73.2", "J75.1", "J75.2"];
-    feed(inlet, rear, leads)?;
-    for a in 0..4 {
-        for b in 0..a {
-            let mut bad = leads;
-            bad.swap(a, b);
-            assert!(feed(inlet, rear, bad).is_err());
-        }
-    }
+    assert!(!carrier.components.contains_key("J61"));
     for (net, points) in [
         ("VBUS", "J60.A4 J60.B4 J60.A9 J60.B9 F60.1"),
-        ("BUS", "F60.2 J72.1"),
-        ("CC1", "J60.A5 D61.1 J74.1"),
-        ("CC2", "J60.B5 D63.1 J74.2"),
+        ("BUS", "F60.2 U60.5"),
+        ("CC1", "J60.A5 D61.1 R68.1"),
+        ("CC2", "J60.B5 D63.1 R69.1"),
         ("USB_DP", "J60.A6 J60.B6 A1.37 D65.2"),
         ("USB_DM", "J60.A7 J60.B7 A1.36 D65.1"),
-        ("GND", "J60.S1 D65.3 J72.2"),
+        ("GND", "J60.S1 D65.3 U60.8"),
     ] {
         for p in points.split_whitespace() {
-            pin(inlet, p, net)?;
+            pin(carrier, p, net)?;
         }
     }
     assert_eq!(rear.components["R74"], "0R_default");
     for (net, points) in [
-        ("BUS", "J73.1 U60.5 D60.1 J69.2 R74.2 U61.8"),
-        ("CC1", "J75.1 R68.1 U61.2"),
-        ("CC2", "J75.2 R69.1 U61.6"),
+        ("BUS", "F60.2 U60.5 D60.1 J69.2 R74.2 U61.8"),
+        ("CC1", "J60.A5 R68.1 U61.2"),
+        ("CC2", "J60.B5 R69.1 U61.6"),
         ("INHIBIT", "U61.1 U61.7 Q60.1"),
         ("EN", "Q60.3 R63.2 R64.1 U60.1"),
         ("OV", "R61.2 R62.1 U60.2"),
@@ -130,7 +107,7 @@ pub fn verify(rear: &Graph, deck: &Graph, carrier: &Graph) -> Result<String> {
         ("RUN", "U60.6 J62.1 C62.1 C63.1 Q61.1"),
         (
             "GND",
-            "J73.2 J62.2 U60.8 U61.4 Q60.2 R68.2 R69.2 Q61.2 J71.1",
+            "J60.S1 J62.2 U60.8 U61.4 Q60.2 R68.2 R69.2 Q61.2 J71.1",
         ),
     ] {
         for p in points.split_whitespace() {
@@ -145,7 +122,7 @@ pub fn verify(rear: &Graph, deck: &Graph, carrier: &Graph) -> Result<String> {
     pin(carrier, "J32.1", "PACK_5V")?;
     pin(carrier, "J32.2", "GND")?;
     for p in [
-        "U60.5", "J73.1", "J68.1", "U60.1", "J62.2", "J75.1", "J75.2",
+        "U60.5", "F60.2", "J68.1", "U60.1", "J62.2", "J60.A5", "J60.B5",
     ] {
         assert!(rear.connected("J62.1", p).is_err());
     }
@@ -162,6 +139,6 @@ pub fn verify(rear: &Graph, deck: &Graph, carrier: &Graph) -> Result<String> {
     pin(deck, "J5.3", "GND")?;
     assert!(deck.net("J4.3")?.starts_with("unconnected-"));
     Ok(format!(
-        "8 boards, {checked} power and port pins checked. Direct stereo and USB verified. Crossed power, CC, USB, audio and reversed DIN rejected.\n"
+        "7 boards, {checked} power and port pins checked. Direct stereo and USB verified. Power and CC pins verified on carrier. Crossed USB, audio and reversed DIN rejected.\n"
     ))
 }

@@ -343,6 +343,7 @@ fn concurrent_inputs_under_load() {
         let watts = window.iter().sum::<f64>() / window.len() as f64;
         let row_supply = power::Feed {
             supply: 4.85,
+            copper: input::CARRIER_OHMS,
             ..feed
         }
         .solve(

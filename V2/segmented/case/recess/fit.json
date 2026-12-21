@@ -20,31 +20,6 @@
     {
       "command": "component.create",
       "params": {
-        "name": "Power support",
-        "grounded": false
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "corner": [
-          82,
-          103.1,
-          4.2
-        ],
-        "length": 52,
-        "width": 0.8,
-        "height": 16.3,
-        "body_name": "LinePanel"
-      }
-    },
-    {
-      "command": "component.activate.parent",
-      "params": {}
-    },
-    {
-      "command": "component.create",
-      "params": {
         "name": "Upper rear wall reference",
         "grounded": false
       }
@@ -163,219 +138,6 @@
         "targets": [
           "MidiPanel"
         ]
-      }
-    },
-    {
-      "command": "component.activate.parent",
-      "params": {}
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "H60 support",
-        "grounded": false
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          87,
-          100,
-          4.3
-        ],
-        "diameter": 4.5,
-        "height": 3.7,
-        "body_name": "Post60"
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          87,
-          100,
-          4.1
-        ],
-        "diameter": 1.65,
-        "height": 4.2,
-        "operation": "cut",
-        "targets": [
-          "Post60"
-        ]
-      }
-    },
-    {
-      "command": "component.activate.parent",
-      "params": {}
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "H61 support",
-        "grounded": false
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          127,
-          99,
-          3.85
-        ],
-        "diameter": 4.5,
-        "height": 4.15,
-        "body_name": "Post61"
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          127,
-          99,
-          3.65
-        ],
-        "diameter": 1.65,
-        "height": 4.65,
-        "operation": "cut",
-        "targets": [
-          "Post61"
-        ]
-      }
-    },
-    {
-      "command": "component.activate.parent",
-      "params": {}
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "H62 support",
-        "grounded": false
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          127,
-          63,
-          0.05
-        ],
-        "diameter": 4.5,
-        "height": 7.95,
-        "body_name": "Post62"
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          127,
-          63,
-          -0.15000000000000002
-        ],
-        "diameter": 1.65,
-        "height": 8.45,
-        "operation": "cut",
-        "targets": [
-          "Post62"
-        ]
-      }
-    },
-    {
-      "command": "component.activate.parent",
-      "params": {}
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "H63 support",
-        "grounded": false
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          88,
-          56,
-          0.05
-        ],
-        "diameter": 4.5,
-        "height": 7.95,
-        "body_name": "Post63"
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "base": [
-          88,
-          56,
-          -0.15000000000000002
-        ],
-        "diameter": 1.65,
-        "height": 8.45,
-        "operation": "cut",
-        "targets": [
-          "Post63"
-        ]
-      }
-    },
-    {
-      "command": "component.activate.parent",
-      "params": {}
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "Rear AlN and interfaces",
-        "grounded": false
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "corner": [
-          99.5,
-          74.9,
-          5.4
-        ],
-        "length": 12,
-        "width": 28,
-        "height": 1,
-        "body_name": "AlN"
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "corner": [
-          99.5,
-          75,
-          6.4
-        ],
-        "length": 12,
-        "width": 10,
-        "height": 0.4,
-        "body_name": "InsulatingPad"
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "corner": [
-          99.5,
-          102.9,
-          6.1
-        ],
-        "length": 12,
-        "width": 0.2,
-        "height": 0.3,
-        "body_name": "PanelBond"
       }
     },
     {
@@ -702,8 +464,8 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          42.5,
-          53.23,
+          31.7,
+          52.63,
           -1.42
         ],
         "diameter": 6,
@@ -715,8 +477,8 @@
       "command": "solid.cylinder",
       "params": {
         "base": [
-          42.5,
-          53.23,
+          31.7,
+          52.63,
           -1.6
         ],
         "diameter": 2.5,

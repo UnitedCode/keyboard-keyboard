@@ -1,7 +1,5 @@
 // Run from V2/segmented. Trace the current USB-C revision and model paired returns.
 use std::{f64::consts::PI, fmt::Write, fs};
-#[path = "../case/recess/offsets.rs"]
-mod offsets;
 type P = [f64; 3];
 fn sub(a: P, b: P) -> P {
     std::array::from_fn(|i| a[i] - b[i])
@@ -64,9 +62,7 @@ fn keys() -> Vec<P> {
 fn place(b: &str, [x, y]: [f64; 2], back: bool) -> P {
     let dz = if back { -1.2 } else { 0. };
     match b {
-        "rear" => [84. + x, 103. - y, 8. + dz],
-        "inlet" => [-126.6 + x, 106.2 - y, 7.05 + dz],
-        "seed" => [x - 205.77, 132.42 - y, 1.5 + dz],
+        "sidecar" => [x - 167.27, 133.22 - y, 5.25 + dz],
         _ => {
             let (s, c) = 21.850889f64.to_radians().sin_cos();
             [
@@ -106,68 +102,27 @@ fn paired(p: P, a: P, b: P, i: f64, t: usize, gap: f64) -> f64 {
     ))
 }
 fn main() {
-    let pocket = std::env::args().any(|a| a == "--recess");
-    let place = |board: &str, pos, back| {
-        let mut p = place(board, pos, back);
-        if pocket {
-            if matches!(board, "seed" | "inlet") {
-                p = shifted(place("seed", pos, back));
-            }
-        }
-        p
-    };
-    let board_file = |b: &str| {
-        let d = match (pocket, b) {
-            (true, "inlet") => "sidecar",
-            (true, "seed") => "sidecar",
-            _ => b,
-        };
-        format!("{d}/{d}.kicad_pcb")
-    };
     let keys = keys();
     let mut pickup = [0.; 100];
     let mut bare = [0.; 100];
     let mut routes = String::from("design\tpath\tcopper_um\tmohm\tvia_mohm\tmV_at_1.6A\n");
     paths(
-        &fs::read_to_string(board_file("inlet")).unwrap(),
+        &fs::read_to_string("sidecar/sidecar.kicad_pcb").unwrap(),
         &mut routes,
-        "inlet",
+        "sidecar",
     );
-    paths(
-        &fs::read_to_string("rear/rear.kicad_pcb").unwrap(),
-        &mut routes,
-        "usb",
-    );
-    if pocket {
-        fs::write(
-            "case/recess/routes.tsv",
-            routes.replace("inlet\t", "sidecar\t"),
-        )
-        .unwrap();
-    } else {
-        fs::write("rear/routes.tsv", routes).unwrap();
-    }
+    fs::write("case/recess/routes.tsv", routes).unwrap();
     let mut table=String::from("design\tboard\tnet\tlength_mm\tmin_mm\tmax_mm\tvias\tall_series_mohm\tstress_A\tall_series_mV\tall_series_mW\n");
     for (b, n, name, i) in [
-        ("inlet", 2, "VBUS", 1.6),
-        ("inlet", 9, "BUS", 1.6),
-        ("rear", 1, "BUS", 1.6),
-        ("rear", 6, "RUN", 1.6),
-        ("seed", 53, "PACK_5V", 0.85),
-        ("seed", 3, "VIN", 0.85),
-        ("seed", 54, "DECK_REG", 0.45),
+        ("sidecar", 56, "VBUS", 1.6),
+        ("sidecar", 61, "BUS", 1.6),
+        ("sidecar", 66, "RUN", 1.6),
+        ("sidecar", 53, "PACK_5V", 0.85),
+        ("sidecar", 3, "VIN", 0.85),
+        ("sidecar", 54, "DECK_REG", 0.45),
         ("controller", 302, "HAP_5V", 0.46),
     ] {
-        let n = if pocket && b == "inlet" {
-            if n == 2 {
-                56
-            } else {
-                61
-            }
-        } else {
-            n
-        };
-        let file = board_file(b);
+        let file = format!("{b}/{b}.kicad_pcb");
         let s = fs::read_to_string(file).unwrap();
         assert!(s.contains(&format!("(net {n} \"{name}\")")));
         let selected = |seg: &&str| field(seg, "(net ") == n.to_string();
@@ -211,43 +166,20 @@ fn main() {
         let design = "usb";
         writeln!(table,"{design}\t{b}\t{name}\t{len:.2}\t{min:.2}\t{max:.2}\t{vias}\t{r:.2}\t{i:.2}\t{:.2}\t{:.2}",i*r,i*i*r).unwrap();
     }
-    if pocket {
-        fs::write(
-            "case/recess/traces.tsv",
-            table
-                .replace("\tinlet\t", "\tsidecar\t")
-                .replace("\tseed\t", "\tsidecar\t"),
-        )
-        .unwrap();
-    } else {
-        fs::write("rear/traces.tsv", table).unwrap();
-    }
-    fields(&keys, &pickup, &bare, pocket);
+    fs::write("case/recess/traces.tsv", table).unwrap();
+    fields(&keys, &pickup, &bare);
 }
-
-fn shifted(p: P) -> P {
-    std::array::from_fn(|i| p[i] + offsets::SHIFT[i])
-}
-fn fields(keys: &[P], pickup: &[f64], bare: &[f64], pocket: bool) {
+fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
     let mut t=String::from("key\tpaired_PCB_uT\tno_return_PCB_uT\tpaired_leads_uT\tloose_leads_uT\tconverter_uT\tadditional_counts\tcombined_counts\n");
     let old = fs::read_to_string("shield/combined.tsv").unwrap();
     // Coordinates of routing corridors, not measured harness paths. DC-DC magnetic moment is a test input.
-    let mut cables = [
-        ([-124.6, 91.8, 8.], [-102., 90., 11.], 1.6),
-        ([-102., 90., 11.], [76., 90., 11.], 1.6),
-        ([76., 90., 11.], [90., 91.3, 9.], 1.6),
-        ([97., 64., 9.], [102., 45., 6.], 1.6),
-        ([102., 45., 6.], [-35., 74., 4.], 0.85),
-        ([-2., 74., 4.], [25., 62., 17.], 0.45),
+    let cables = [
+        ([-36.27, 42.72, 5.25], [102., 45., 6.], 1.6),
+        ([102., 45., 6.], [-6.57, 73.62, 5.25], 0.85),
+        ([26.43, 73.62, 5.25], [25., 62., 17.], 0.45),
         ([102., 45., 6.], [-56., 75., 30.], 0.46),
     ];
-    let mut inductors = [[102., 45., 6.], [-14., 79., 3.]];
-    if pocket {
-        cables[0].0 = [-124.60, 74.8168, 5.25];
-        cables[4].1 = shifted(cables[4].1);
-        cables[5].0 = shifted(cables[5].0);
-        inductors[1] = shifted(inductors[1]);
-    }
+    let inductors = [[102., 45., 6.], [13.93, 80.42, 5.25]];
     for ((k, &p), line) in keys.iter().enumerate().zip(old.lines().skip(1)) {
         let prev: f64 = line.split_whitespace().last().unwrap().parse().unwrap();
         let harness = |gap| {
@@ -280,11 +212,7 @@ fn fields(keys: &[P], pickup: &[f64], bare: &[f64], pocket: bool) {
         .unwrap();
     }
     assert_eq!(t.lines().count(), 101);
-    if pocket {
-        fs::write("case/recess/stray.tsv", t).unwrap();
-        return;
-    }
-    fs::write("rear/stray.tsv", t).unwrap();
+    fs::write("case/recess/stray.tsv", t).unwrap();
     let mut e=String::from("source\tHz\tpeak_uT\tradius_mm\tR_mohm\tL_nH\tpeak_emf_mV\tpeak_mA\tmean_mW\taxis_at_5mm_uT\tskin_um\n");
     // One closed copper annulus of 1 mm radial width, 35 um thickness. Free-space inductance.
     let mu = 4e-7 * PI;
@@ -340,26 +268,14 @@ fn node(xy: [f64; 2], l: u8) -> Node {
 }
 fn paths(s: &str, out: &mut String, design: &str) {
     use std::collections::{BTreeMap, BTreeSet};
-    let mut paths = if design == "inlet" {
-        vec![
-            (2, "J60-left-F60", [7.2, 6.8], [5.2, 11.7]),
-            (2, "J60-right-F60", [12., 6.8], [5.2, 11.7]),
-            (9, "F60-J72", [2.4, 11.7], [2., 14.4]),
-        ]
-    } else {
-        vec![
-            (1, "J73-U60", [6., 11.7], [11.8, 22.9]),
-            (6, "U60-J62", [12.3, 25.1], [13., 39.]),
-        ]
-    };
+    let mut paths = [
+        (56, "J60-left-F60", [47.87, 50.8032], [45.87, 55.7032]),
+        (56, "J60-right-F60", [52.67, 50.8032], [45.87, 55.7032]),
+        (61, "F60-U60", [43.07, 55.7032], [129.8, 74.4]),
+        (66, "U60-J62", [130.3, 76.6], [131., 90.5]),
+        (3, "U31-Seed", [172.3125, 61.25], [69.14, 65.16]),
+    ];
     for (id, name, a, b) in &mut paths {
-        if design == "inlet" && s.contains("(net 56 \"VBUS\")") {
-            *id = if *id == 2 { 56 } else { 61 };
-            for p in [&mut *a, &mut *b] {
-                p[0] += 40.67;
-                p[1] += 44.0032;
-            }
-        }
         let mut points = BTreeSet::new();
         let mut traces = vec![];
         let mut holes = vec![];
@@ -386,6 +302,15 @@ fn paths(s: &str, out: &mut String, design: &str) {
             holes.push((barrel, 0.022 * 1.2 / (PI * d * 0.020)));
         }
         let mut edges = vec![];
+        if *id == 3 {
+            // J31 pin 39 is unwired but the plated through hole joins F and B.
+            edges.push((
+                node([69.14, 93.], 0),
+                node([69.14, 93.], 2),
+                0.,
+                0.022 * 1.2 / (PI * 1.0 * 0.020),
+            ));
+        }
         for (barrel, r) in holes {
             for i in 0..3 {
                 for j in 0..i {
@@ -432,7 +357,7 @@ fn paths(s: &str, out: &mut String, design: &str) {
                 }
             }
             let &(r, via) = best
-                .get(&node(*b, 0))
+                .get(&node(*b, if *id == 3 { 2 } else { 0 }))
                 .unwrap_or_else(|| panic!("missing path {name}"));
             writeln!(
                 out,

@@ -4,34 +4,6 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          -113,
-          70,
-          5.35
-        ],
-        "length": 4.1,
-        "width": 5,
-        "height": 4,
-        "body_name": "CCSpace"
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "corner": [
-          -126,
-          69,
-          5.35
-        ],
-        "length": 6,
-        "width": 5.6,
-        "height": 3.8,
-        "body_name": "FeedSpace"
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "corner": [
           -123,
           89.8418,
           3.475

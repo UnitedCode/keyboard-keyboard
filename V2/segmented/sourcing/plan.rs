@@ -31,13 +31,16 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
                 sockets.insert(format!("{board}/{name}"));
             }
         }
-        if footprint == "MountingHole:MountingHole_2.2mm_M2" && board != "seed" {
+        if footprint == "MountingHole:MountingHole_2.2mm_M2" && board != "sidecar" {
             mounts += n;
         }
         if footprint.starts_with("MountingHole:")
             || footprint.starts_with("KK2:Guide_")
             || footprint == "KK2:Haptic_WirePair"
-            || matches!(value, "5V WIRE" | "DIN WIRE" | "25 WIRE")
+            || footprint.starts_with("Connector_Wire:SolderWire")
+            || footprint == "Panel:M2_recess"
+            || value.starts_with("DNP")
+            || matches!(value, "5V WIRE" | "DIN WIRE" | "23 WIRE")
             || (value == "Electrosmith_Daisy_Seed_Rev4" && board == "controller")
         {
             continue;
@@ -49,7 +52,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
                 footprint.strip_prefix("HE60:MX-").unwrap(),
             )
         } else if value == SEED {
-            assert_eq!(board, "seed");
+            assert_eq!(board, "sidecar");
             ("Seed3 65MB", value)
         } else {
             ("PCB component", value)
@@ -65,7 +68,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
             "row-3",
             "row-4",
             "row-5",
-            "seed"
+            "sidecar"
         ])
     );
     assert_eq!(mounts, 62);
@@ -88,7 +91,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         (
             "harness",
             "J31 low profile wire loom",
-            "40 positions / 25 wired",
+            "40 positions / 23 wired",
         ),
         1,
     );
@@ -101,19 +104,19 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         (
             "harness",
             "power harness",
-            "22E PHR-3 mate to guard with NTC sense, PH at J32 1 positive, separate actuator feed",
+            "J62 to S13 input, separate outputs to J32 and J40, pin 1 positive",
         ),
         ("harness", "J33 to J8", "PH to soldered pair, 1 positive"),
         ("harness", "J9 to speaker", "PH, 8 ohm floating load"),
         (
             "accessory",
-            "protected battery",
-            "Enepower LIPB-103450-1S1P-22E RL802 PHR-3 10k NTC RFQ HOLD",
+            "J68 thermal cutout",
+            "normally closed with insulated leads, trip point HOLD",
         ),
         (
             "hardware",
-            "flat thermal interface",
-            "62 x 38 x 1.5 mm insulated spreader assembly, validate <=10 K/W",
+            "thermal interfaces",
+            "per rear/bridges.tsv and 2 mm converter pad, HOLD",
         ),
         ("accessory", "OLED", "SSD1306 128x64 3.3 V I2C 0x3C"),
         (
@@ -121,16 +124,16 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
             "rear speaker",
             "SparkFun COM-09151 8 ohm 0.5 W, magnetic test pending",
         ),
-        ("accessory", "boost", "Pololu U3V40F5 #4012"),
+        ("accessory", "converter", "Pololu S13V20F5 #4085"),
         (
             "accessory",
-            "guard assembly",
-            "TPS25947 input, fuse, thermal and UV latch, switch, HOLD",
+            "J71 warning LED",
+            "amber, insulated leads, cathode to pin 1",
         ),
         (
             "option",
-            "headphone stage",
-            "active stereo line-input module at J2",
+            "J69 power switch",
+            "future latching dry contact only with R74 removed",
         ),
     ] {
         items.insert((kind, part, spec), 1);
@@ -215,6 +218,9 @@ mod tests {
         assert_eq!(qty.matches("row cable HOLD").count(), 5);
         assert!(qty.contains("VG0825001U wired, row mount HOLD\t10\t30\t1000\t50\t1050\t1080"));
         assert_eq!(qty.matches("DRV2605L").count(), 1);
+        assert_eq!(qty.matches("bare PCB").count(), 7);
+        assert!(qty.contains("TPS259470LRPW") && qty.contains("S13V20F5"));
+        assert!(!qty.contains("battery") && !qty.contains("SolderWire") && !qty.contains("DNP"));
         assert!(qty.contains("VSSOP-10_3x3mm_P0.5mm\t10\t30\t1000\t50\t1050\t1080"));
         assert!(qty.contains("TCA9548APWR"));
         assert!(fit.contains("30\t+12.464\t+11.464\t+10.464"));

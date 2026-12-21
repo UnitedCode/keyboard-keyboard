@@ -8,16 +8,6 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
         ("desk", Kit::Stock, 25., 5., 0.10, 0.90, 5., 1.),
         ("hot", Kit::Weak, 40., MIN_V, CABLE, ETA_MIN, 4.85, 1.),
         (
-            "blocked_no_bridge",
-            Kit::Blocked,
-            40.,
-            MIN_V,
-            CABLE,
-            ETA_MIN,
-            4.85,
-            1.,
-        ),
-        (
             "blocked",
             Kit::Blocked,
             40.,
@@ -31,7 +21,11 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
         ("no_links", Kit::Weak, 40., MIN_V, CABLE, ETA_MIN, 4.85, 0.),
         ("extra_hot", Kit::Weak, 45., MIN_V, CABLE, ETA_MIN, 4.85, 1.),
     ] {
-        let feed = supply(rail_v);
+        // Upper bound for the entire shared feed using the longest Seed branch.
+        let feed = power::Feed {
+            copper: CARRIER_OHMS,
+            ..supply(rail_v)
+        };
         let rail = feed.solve(branch(audio, LOGIC_A), 1.65);
         let load = rail.pack * feed.supply;
         let mut w = budget(feed, audio, LOGIC_A, 0.05, power::BANK, 1.);
@@ -91,17 +85,10 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
         };
         let floor = 1. / (1. / 65. + pad);
         m.link(AIR, BASE, 100. + floor);
-        // Reduce the rear node to parallel paths into air and the upper shell.
-        // 12 x 28 x 1 mm AlN plus end contacts, board, panel and shell spreading.
-        let bridge = if link_factor > 0. && name != "blocked_no_bridge" {
-            150.
-        } else {
-            f64::INFINITY
-        };
-        let share = 85. / (85. + bridge);
-        m.link(AIR, TOP, 85. + bridge);
-        w[AIR] += q_boost * floor / (100. + floor) + q_rear * (1. - share);
-        w[TOP] += q_rear * share;
+        // Protection and regulators share the carrier and its thermal link.
+        // Retire the separate rear-board ceramic bridge.
+        w[AIR] += q_boost * floor / (100. + floor);
+        w[POWER] += q_rear;
         w[BASE] += q_boost * 100. / (100. + floor);
         let heat: f64 = w.iter().sum();
         assert!((heat - net).abs() < 1e-6);
@@ -110,8 +97,9 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
         let air = t[AIR];
         let motor = t[KEYS] + duties.into_iter().fold(0., f64::max) * 125. * 0.096;
         let regulator = (floor * air + 100. * t[BASE] + 100. * floor * q_boost) / (100. + floor);
-        // Pessimistically group input circuit, harness and eFuse loss at a single hotspot.
-        let rear = air + share * (t[TOP] - air) + q_rear * 85. * (1. - share);
+        // Local rise above the common board temperature. Bound the eFuse
+        // with the full source current and a provisional 85 K/W to board.
+        let rear = t[POWER] + amps.powi(2) * 0.060 * 85.;
         let hottest = peak(t).max(rear).max(regulator);
         assert!(heat.is_finite() && air.is_finite() && hottest.is_finite() && motor.is_finite());
         let gate = if !ok {
@@ -216,7 +204,7 @@ pub fn run() {
     let full: Vec<_> = (0..10).map(|z| (0, z)).collect();
 
     guards();
-    let mut report=String::from("pattern\tcase\tambient_C\tsource_V\teta\tstar_V\tpeak_USB_A\tmargin_mA\tpeak_star_A\tmin_input_V\tSeed_V\tJ8_V\tmin_haptic_V\tmean_heat_W\tair_C\trear_C\tconverter_C\thottest_C\tmotor_C\tgate\n");
+    let mut report=String::from("pattern\tcase\tambient_C\tsource_V\teta\tstar_V\tpeak_USB_A\tmargin_mA\tpeak_star_A\tmin_input_V\tSeed_V\tJ8_V\tmin_haptic_V\tmean_heat_W\tair_C\tefuse_C\tconverter_C\thottest_C\tmotor_C\tgate\n");
     for (name, pulses, audio) in [
         ("USB_DIN_AUX", cycle(&edges, 252_000_000, 15), peak),
         ("chords", cycle(&edges, 252_000_000, 15), 0.100),

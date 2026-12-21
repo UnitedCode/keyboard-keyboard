@@ -52,7 +52,6 @@ fn boards(tmp: &Path, parts: &Path) {
         "row-5",
         "controller",
         "sidecar",
-        "rear",
     ] {
         let mut pcb = fs::read_to_string(format!("{d}/{d}.kicad_pcb")).unwrap();
         if d == "sidecar" {
@@ -126,7 +125,7 @@ fn main() {
     assert!(parts.is_absolute() && !parts.to_str().unwrap().contains(['"', '\\', '\n']));
     fs::create_dir_all(&parts).unwrap();
     let marker = parts.join("rear-population.txt");
-    let population = "integrated audio and Seed3";
+    let population = "single two-layer carrier and power";
     if !args.iter().any(|a| a == "--reuse") {
         boards(tmp, &parts);
         fs::write(marker, population).unwrap();
@@ -227,7 +226,7 @@ fn parts_list(parts: &Path) -> Vec<Part> {
     }
     add(
         "sidecar",
-        "Seed3 with USB-C and stereo I-O",
+        "Unified Seed3 audio USB-C and power",
         [-205.77, 132.42, 1.5],
         0.,
         false,
@@ -235,15 +234,14 @@ fn parts_list(parts: &Path) -> Vec<Part> {
     for (name, pos, size) in [
         ("S13V20F5-envelope", [96., 40., 2.], [12.1, 8.9, 5.6]),
         ("J31-harness-space", [-91., 52., 2.7], [61., 12., 4.]),
-        ("J32-plug-space", [-39., 69., 2.7], [11., 11., 14.]),
-        ("J33-plug-space", [-6., 69., 2.7], [11., 11., 14.]),
+        ("J32-plug-space", [-49.8, 68.4, 2.7], [11., 11., 14.]),
+        ("J33-plug-space", [-16.8, 68.4, 2.7], [11., 11., 14.]),
     ] {
         save(parts, name, vec![block(size)]);
         add(name, name, pos, 0., false);
     }
     save(parts, "COM-09151", vec![speaker()]);
     add("COM-09151", "COM-09151 grille", [159., 60., 0.5], 0., false);
-    add("rear", "Protected power", [84., 103., 8.], 0., false);
     save(parts, "DIN-180", din());
     for (name, center) in MIDI_CENTERS.into_iter().rev() {
         add("DIN-180", name, center, -90., false);
@@ -289,7 +287,7 @@ fn parts_list(parts: &Path) -> Vec<Part> {
         save(parts, &key, vec![cable(&path)]);
         add(&key, &key, path[0], 0., true);
     }
-    assert_eq!(list.len(), 33);
+    assert_eq!(list.len(), 32);
     list
 }
 fn assemble(case: &Path, dest: &Path, parts: &Path, tmp: &Path) {
