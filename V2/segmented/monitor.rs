@@ -118,8 +118,17 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         seed = seed.min(point.seed);
         peak = peak.max(audio);
     }
-    let quiet = (0.01018 * RATE).ceil() as usize;
-    assert!(rising[0] > 10_180_000 && watts[..quiet].iter().all(|p| *p < 1e-9));
+    // Conservative sequential bound after U60 begins ramping: C61 +10%,
+    // slew -30%, 5.50 V plus the longest tested deck ramp. Replay time
+    // starts at processor reset, not plug insertion. Check both on the bench.
+    let quiet_ms = 5.5 * input::SLEW_PF * 1.10 / (2000. * 0.70) + 8.68;
+    let quiet = (quiet_ms * RATE / 1000.).ceil() as usize;
+    assert!(rising[0] as f64 > quiet_ms * 1e6 && watts[..quiet].iter().all(|p| *p < 1e-9));
+    writeln!(
+        report,
+        "Cold-start replay quiet for {quiet_ms:.2} ms, first J11 trigger at {:.3} ms.",
+        rising[0] as f64 * 1e-6
+    )?;
     if trace_name == "moving" {
         plot(&history, &rising)?;
     }
@@ -131,7 +140,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         minimum - original > 0.25
             && worst >= power::FLOOR + 0.25
             && max_input < input::ILIM_MIN
-            && seed >= 4.25
+            && seed >= input::SEED_PLAY_MIN
     );
     writeln!(
         report,

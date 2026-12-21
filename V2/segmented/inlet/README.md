@@ -2,20 +2,20 @@
 
 > **Historical reference.** The [current seven-board design](../review/README.md) combines protection, ports and Seed3 on one carrier. Earlier board counts, rear layouts, battery options, CAD placements and quotes are superseded.
 
-**[Current carrier](../case/recess/README.md)** integrates the inlet. J60, J72 and J74 retain their functions. Use the power wiring below.
+**[Current carrier](../case/recess/README.md)** integrates the inlet. Only J60 remains. Follow the [current power wiring](../standalone.md#usb-c-power).
 
-**Plug in to play.** J60 occupies the existing Model M cable recess. Rear legend target **USB MIDI · 5 V ⎓ 3 A**. Leave the Seed3's own socket inside, inaccessible in use. It is for servicing an isolated module only.
+**Plug in to play.** J60 occupies the existing Model M cable recess. Rear legend target **USB MIDI · 5 V ⎓ 1.5 A min**. Leave the Seed3's own socket inside, inaccessible in use. It is for servicing an isolated module only.
 
 | Connection at J60 | Expected behavior |
 |---|---|
-| 5 V source advertising 3 A, no host | Standalone sound and DIN MIDI |
-| 5 V host port advertising 3 A and a data cable | Same instrument plus USB MIDI with the USB-enabled firmware |
-| Default current or 1.5 A with 5 V present | Amber warning. No instrument power or USB enumeration. Try a powered hub whose downstream port supports both data and a 3 A advertisement. |
+| 5 V source advertising 1.5 A or 3 A, no host | Standalone sound and DIN MIDI |
+| 5 V host port advertising 1.5 A or 3 A and a data cable | Same instrument plus USB MIDI with the USB-enabled firmware |
+| Default current with 5 V present | Amber warning. No instrument power or USB enumeration. Try a powered hub whose downstream port supports both data and a 1.5 A or 3 A advertisement. Or power J60 from a compatible charger and use DIN MIDI. |
 | Unplugged or no usable VBUS | All dark |
 
 No battery or PD request. A power-only cable can run the synth with a suitable source, but the light cannot diagnose missing data. A charger rating alone does not establish what a USB port advertises.
 
-## Build
+## Superseded split-board wiring
 
 [Layout](../sidecar/sidecar.kicad_pcb) · [Schematic](../sidecar/sidecar.kicad_sch) · [Pin table](../sidecar/ports.tsv) · [Protection](../rear/README.md). Verify pad numbers before powering.
 

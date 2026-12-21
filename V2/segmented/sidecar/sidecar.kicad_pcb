@@ -2965,7 +2965,7 @@
 (fp_circle(center 0 0)(end 2.1 0)(stroke(width 0.05)(type default))(fill none)(layer "F.CrtYd"))
 (pad "" np_thru_hole circle(at 0 0)(size 2.2 2.2)(drill 2.2)(layers "*.Cu" "*.Mask"))
 )
-(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"(layer "F.Cu")(at 50.27000 47.10320 180) (property "Reference" "J60"(at 0 0)(layer "F.Fab")(effects(font(size 0.6 0.6)(thickness 0.1))))(property "Value" "USB-C_MIDI_5V_3A"(at 0 1)(layer "F.Fab")(hide yes))(path "/d06aebe0-574d-4cd0-92ac-000000000001")
+(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"(layer "F.Cu")(at 50.27000 47.10320 180) (property "Reference" "J60"(at 0 0)(layer "F.Fab")(effects(font(size 0.6 0.6)(thickness 0.1))))(property "Value" "USB-C_MIDI_5V_1A5_or_3A"(at 0 1)(layer "F.Fab")(hide yes))(path "/d06aebe0-574d-4cd0-92ac-000000000001")
 (attr smd)
 (fp_rect
 		(start -5.32 -4.76)
@@ -4156,7 +4156,7 @@
 		(roundrect_rratio 0.25)
 	 (net 1 "GND"))
 )
-(footprint "Package_TO_SOT_SMD:SOT-23"(layer "F.Cu")(at 111.00000 60.50000 0) (property "Reference" "D62"(at 0 0)(layer "F.Fab")(effects(font(size 0.6 0.6)(thickness 0.1))))(property "Value" "LM4040A12DBZ"(at 0 1)(layer "F.Fab")(hide yes))(path "/c06aebe0-574d-4cd0-92ac-00000000000d")
+(footprint "Package_TO_SOT_SMD:SOT-23"(layer "F.Cu")(at 111.00000 60.50000 0) (property "Reference" "D62"(at 0 0)(layer "F.Fab")(effects(font(size 0.6 0.6)(thickness 0.1))))(property "Value" "LM4041A12IDBZR"(at 0 1)(layer "F.Fab")(hide yes))(path "/c06aebe0-574d-4cd0-92ac-00000000000d")
 (attr smd)
 (fp_poly
 		(pts
@@ -4597,7 +4597,7 @@
 (pad "" smd roundrect(at 0.2500 0.6300)(size 0.28 1.06)(layers "F.Paste")(roundrect_rratio 0.178571))
 (pad "6" smd roundrect(at 0.2500 0.0000)(size 0.3 2.4)(layers "F.Cu" "F.Mask")(roundrect_rratio 0.166667) (net 66 "RUN"))
 )
-(footprint "Resistor_SMD:R_0603_1608Metric"(layer "F.Cu")(at 100.70000 74.00000 0) (property "Reference" "R60"(at 0 0)(layer "F.Fab")(effects(font(size 0.6 0.6)(thickness 0.1))))(property "Value" "1k65_0.1%"(at 0 1)(layer "F.Fab")(hide yes))(path "/c06aebe0-574d-4cd0-92ac-000000000011")
+(footprint "Resistor_SMD:R_0603_1608Metric"(layer "F.Cu")(at 100.70000 74.00000 0) (property "Reference" "R60"(at 0 0)(layer "F.Fab")(effects(font(size 0.6 0.6)(thickness 0.1))))(property "Value" "2k49_0.1%"(at 0 1)(layer "F.Fab")(hide yes))(path "/c06aebe0-574d-4cd0-92ac-000000000011")
 (attr smd)
 (fp_rect
 		(start -1.48 -0.73)
@@ -4643,7 +4643,7 @@
 		(roundrect_rratio 0.25)
 	 (net 1 "GND"))
 )
-(footprint "Capacitor_SMD:C_0603_1608Metric"(layer "F.Cu")(at 100.70000 76.90000 0) (property "Reference" "C61"(at 0 0)(layer "F.Fab")(effects(font(size 0.6 0.6)(thickness 0.1))))(property "Value" "4n7_50V"(at 0 1)(layer "F.Fab")(hide yes))(path "/c06aebe0-574d-4cd0-92ac-000000000012")
+(footprint "Capacitor_SMD:C_0603_1608Metric"(layer "F.Cu")(at 100.70000 76.90000 0) (property "Reference" "C61"(at 0 0)(layer "F.Fab")(effects(font(size 0.6 0.6)(thickness 0.1))))(property "Value" "15n_50V"(at 0 1)(layer "F.Fab")(hide yes))(path "/c06aebe0-574d-4cd0-92ac-000000000012")
 (attr smd)
 (fp_rect
 		(start -1.48 -0.73)
@@ -5571,7 +5571,7 @@
 		(roundrect_rratio 0.25)
 	 (net 72 "REF"))
 )
-(footprint "Resistor_SMD:R_0603_1608Metric"(layer "F.Cu")(at 111.00000 64.50000 0) (property "Reference" "R70"(at 0 0)(layer "F.Fab")(effects(font(size 0.6 0.6)(thickness 0.1))))(property "Value" "2k43_0.1%"(at 0 1)(layer "F.Fab")(hide yes))(path "/c06aebe0-574d-4cd0-92ac-000000000020")
+(footprint "Resistor_SMD:R_0603_1608Metric"(layer "F.Cu")(at 111.00000 64.50000 0) (property "Reference" "R70"(at 0 0)(layer "F.Fab")(effects(font(size 0.6 0.6)(thickness 0.1))))(property "Value" "86k6_0.1%"(at 0 1)(layer "F.Fab")(hide yes))(path "/c06aebe0-574d-4cd0-92ac-000000000020")
 (attr smd)
 (fp_rect
 		(start -1.48 -0.73)

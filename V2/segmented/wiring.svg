@@ -29,7 +29,7 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <rect x="38" y="503" width="220" height="69" rx="8"/>
 <rect x="38" y="586" width="220" height="69" rx="8"/>
 </g>
-<text x="54" y="130" class="b">J60 USB-C · MIDI</text><text x="54" y="158">5 V · 3 A source</text><text x="54" y="182" class="a">F60 → U60</text>
+<text x="54" y="130" class="b">J60 USB-C · MIDI</text><text x="54" y="158">5 V · 1.5 or 3 A</text><text x="54" y="182" class="a">F60 → U60</text>
 <text x="332" y="136" text-anchor="middle" class="a">RUN</text>
 <text x="332" y="175" text-anchor="middle" class="t">Protected</text>
 <rect x="396" y="96" width="390" height="122" rx="8" fill="#163643"/>

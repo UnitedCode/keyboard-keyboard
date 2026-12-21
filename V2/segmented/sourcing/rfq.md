@@ -22,6 +22,10 @@ Quote three pilot and 105 production sets. Each set uses five different 1 mm row
 | Alps EC11E18244AU | 3 | 105 | Confirm shaft and switch |
 | Lite-On 6N138 DIP-8 | 3 | 105 | Qualification sample |
 | Daisy Seed3 65 MB | 3 | 105 | Primary, confirm header configuration and hardware revision |
+| TI LM4041A12IDBZR | 3 | 105 | D62, fixed 1.225 V shunt, SOT-23 DBZ, no substitution |
+| TI TPS259470LRPWR and TLV1702ID | 3 each | 105 each | U60 and U61, confirm limit tolerance at 2.49 kΩ and 5 V |
+| 2.49 kΩ, 86.6 kΩ and 100 kΩ 0603 | 3 each | 105 each | R60, R70 and R71, 0.1%, ≤25 ppm/K, ≤0.3% total error |
+| 15 nF 50 V 0603 | 3 | 105 | C61, ±10% effective including bias and temperature |
 | TI TPSM83101SIUR | 3 | 105 | U32, active discharge, SIU0008A, no automatic substitution |
 | RT0402BRD0793K1L and RT0402BRD0710KL | 3 each | 105 each | R31 and R32, 0.1%, 25 ppm/K or better |
 | C2012X5R1A226M125AE | 6 | 210 | C33 and C35, 22 µF 10 V 0805 |

@@ -1,7 +1,14 @@
 //! Protected USB-C supply. Shared by the audio replay and the thermal sweep.
 //! All resistances are hot loop allowances in ohms. Voltages in V, power in W.
-pub const ILIM_MIN: f64 = 1.800 / 1.001;
-pub const ILIM_MAX: f64 = 2.200 / 0.999;
+// TPS259470L, TI eq. 7. Same protection for either Type-C advertisement.
+// ±10% for settings above 1 A, ±0.3% R60 including temperature.
+// Check actual production limits at 2.49 kΩ. Fast faults can overshoot.
+pub const ILIM_TYP: f64 = 3334. / 2490.;
+pub const ILIM_MIN: f64 = ILIM_TYP * 0.90 / 1.003;
+pub const ILIM_MAX: f64 = ILIM_TYP * 1.10 / 0.997;
+pub const SLEW_PF: f64 = 15000.;
+pub const CC_TRIP: f64 = 1.225 * 100. / (86.6 + 100.);
+pub const CC_ERROR: f64 = 0.025;
 pub const INPUT_A: f64 = 0.008; // R73 up to 2.53 mA plus comparator, shunt, eFuse, dividers
 pub const RUN_A: f64 = 0.002; // LED
 pub const R_FUSE: f64 = 0.030;
@@ -22,7 +29,7 @@ pub fn threshold(high: f64, level: f64, sign: f64) -> f64 {
     level * (1. + top / (10000. * (1. - 0.001 * sign))) + sign * top * 1e-7
 }
 pub fn allowed(cc: [f64; 2], v: f64, running: bool, closed: bool) -> bool {
-    let detect = 1.225 * 100. / 102.43;
+    let detect = CC_TRIP;
     closed
         && cc.into_iter().any(|x| x > detect)
         && v >= threshold(28000., if running { 1.09 } else { 1.20 }, 0.)
@@ -39,11 +46,11 @@ pub fn amber_ma(bus: f64, switch: bool, run: bool, vf: f64) -> f64 {
 
 #[test]
 fn warn_with_dead_processor_and_clear_on_recovery() {
-    for cc in [[0.61, 0.], [0., 1.16], [1.16, 0.], [0., 0.61]] {
+    for cc in [[0.61, 0.], [0., 0.61], [0.41, 0.], [0., 0.41]] {
         let run = allowed(cc, 4.75, true, true);
         assert!(amber_ma(4.75, true, run, 2.4) > 1.);
     }
-    for cc in [[1.31, 0.], [0., 1.31]] {
+    for cc in [[0.71, 0.], [0., 0.71], [1.31, 0.], [0., 1.31]] {
         assert_eq!(amber_ma(5., true, allowed(cc, 5., false, true), 2.), 0.);
         assert!(amber_ma(4., true, allowed(cc, 4., true, true), 2.) > 0.);
         assert!(amber_ma(5., true, allowed(cc, 5., true, false), 2.) > 0.);
@@ -188,33 +195,41 @@ pub fn sweep() -> String {
 fn overload_and_disconnection() {
     assert!(solve(4.75, 2., 4.85, 2., 1.5, 0.85).is_none());
     assert!(!solve(4.75, CABLE, 4.85, 5., 1.5, 0.85).unwrap().passes());
-    assert!(solve(4.75, CABLE, 4.85, 1.6, 1.5, 0.85).unwrap().passes());
+    let rated = super::power::play_branch(0.1, super::pack::LOGIC_A);
+    assert!(solve(4.75, CABLE, 4.85, rated, 1.5, 0.83).unwrap().passes());
+    assert!(
+        !solve(4.75, CABLE, 4.85, rated + 0.4, 1.5, 0.83)
+            .unwrap()
+            .passes()
+    );
     assert!(!allowed([1.7, 0.], 5., true, false));
     assert!(!allowed([0., 0.], 5., true, true));
-    assert!(ILIM_MAX < 3.);
+    assert!(ILIM_MAX + INPUT_A < 1.5);
 }
 
 #[test]
 fn protection_values_match_fitted_board() {
     let parts = include_str!("../sidecar/ports.tsv");
     for (part, expected) in [
+        ("J60", "USB-C_MIDI_5V_1A5_or_3A"),
         ("U60", "TPS259470LRPW"),
         ("U61", "TLV1702ID"),
         ("Q60", "2N7002"),
         ("Q61", "2N7002"),
         ("R73", "2k2"),
         ("D65", "TPD2E2U06DCKR"),
-        ("D62", "LM4040A12DBZ"),
-        ("R60", "1k65_0.1%"),
+        ("D62", "LM4041A12IDBZR"),
+        ("R60", "2k49_0.1%"),
         ("R61", "37k4_0.1%"),
         ("R62", "10k_0.1%"),
         ("R63", "28k0_0.1%"),
         ("R64", "10k_0.1%"),
         ("R68", "5k10"),
         ("R69", "5k10"),
-        ("R70", "2k43_0.1%"),
+        ("R67", "12k"),
+        ("R70", "86k6_0.1%"),
         ("R71", "100k_0.1%"),
-        ("C61", "4n7_50V"),
+        ("C61", "15n_50V"),
     ] {
         assert!(
             parts
@@ -250,7 +265,9 @@ fn protection_values_match_fitted_board() {
 fn cc_and_delayed_undervoltage_release() {
     for flip in [false, true] {
         let c = |a| if flip { [0., a] } else { [a, 0.] };
-        assert!(!allowed(c(1.16), 5., false, true));
+        assert!(!allowed(c(0.61), 5., true, true));
+        assert!(allowed(c(0.71), 4.75, false, true));
+        assert!(allowed(c(1.16), 5., false, true));
         assert!(allowed(c(1.31), 4.75, false, true));
         assert!(allowed(c(1.31), 4.35, true, true));
         assert!(!allowed(c(1.31), 4.35, false, true));

@@ -14,6 +14,7 @@ pub fn run(card: &Graph, deck: &Graph) -> Result<()> {
         deck.connected(cap, "J8.2")?;
     }
     assert!((out_nom - 141e-6).abs() < 1e-10 && (deck_nom - 57e-6).abs() < 1e-10);
+    type_c_indicator()?;
     simultaneous_clicks(card)?;
     ramp(out_nom + deck_nom)?;
     let mut results = String::from(
@@ -258,5 +259,86 @@ Bmotor motor 0 I=v(watts)/max(v(motor),2)
     }
     assert!(failed_control);
     fs::write("segmented/rear/clicks.tsv", rows)?;
+    Ok(())
+}
+
+// Behavioral detector only. Test the two open collectors, actual divider,
+// EN filter and shunt lamp together. RUN is a logic proxy here. Startup
+// current, loaded bus droop and thermal behavior have separate checks.
+fn type_c_indicator() -> Result<()> {
+    use super::monitor::input::{CC_ERROR, CC_TRIP};
+    let mut rows =
+        String::from("active_CC\terror_mV\tstate\tms\tCC_V\ttrip_V\tEN_V\tRUN_logic\tamber_mA\n");
+    for side in [1, 2] {
+        for err in [-CC_ERROR, 0., CC_ERROR] {
+            let ckt=format!("CC advertisement sequence, both comparators fitted
+Vbus bus 0 4.75
+Vref ref 0 1.225
+R67 bus ref 12k
+R70 ref sense 86.6k
+R71 sense 0 100k
+Voffset trip sense {err}
+Vsrc cc{side} 0 PWL(0 0.61 5m 0.61 5.01m 0.71 50m 0.71 50.01m 1.31 70m 1.31 70.01m 0.71 90m 0.71 90.01m 0.61 110m 0.61 110.01m 1.31 160m 1.31)
+R68 cc1 0 5100
+R69 cc2 0 5100
+S1 inhibit 0 cc1 trip oc
+S2 inhibit 0 cc2 trip oc
+.model oc sw(ron=50 roff=1e10 vt=0 vh=0.0001)
+R65 bus inhibit 10k
+R66 inhibit 0 20k
+Sq60 en 0 inhibit 0 fet
+.model fet sw(ron=5 roff=1e10 vt=2 vh=0.1)
+R63 bus en 28k
+R64 en 0 10k
+C64 en 0 1u
+Senable bus run en 0 uv
+.model uv sw(ron=0.06 roff=1e10 vt=1.145 vh=0.055)
+Rlogic run 0 100
+Sq61 warn 0 run 0 fet
+R73 bus warn 2200
+Damber warn 0 amber
+.model amber d(is=1e-20 n=2 rs=10)
+.end");
+            let sim = spice::solve(
+                &ckt,
+                "tran 10u 160m",
+                &[
+                    "time", "v(cc1)", "v(cc2)", "v(trip)", "v(en)", "v(run)", "v(warn)",
+                ],
+            )?;
+            let v = &sim.vectors;
+            for (name, t, on) in [
+                ("default", 4, false),
+                ("delay", 6, false),
+                ("1.5A", 48, true),
+                ("3A", 68, true),
+                ("3A_to_1.5A", 88, true),
+                ("default_again", 92, false),
+                ("3A_restart", 158, true),
+            ] {
+                let i = v["time"].partition_point(|x| *x < f64::from(t) * 1e-3);
+                let trip = v["v(trip)"][i];
+                let cc = v[if side == 1 { "v(cc1)" } else { "v(cc2)" }][i];
+                let en = v["v(en)"][i];
+                let run = v["v(run)"][i] > 4.;
+                let warn = v["v(warn)"][i];
+                let ma = if warn < 0.1 { 0. } else { (4.75 - warn) / 2.2 };
+                assert!((trip - CC_TRIP - err).abs() < 1e-5);
+                assert_eq!(run, on, "CC{side} {err} {name} EN={en}");
+                assert!(if on { ma == 0. } else { ma > 1. });
+                writeln!(
+                    rows,
+                    "CC{side}\t{:.0}\t{name}\t{t}\t{cc:.2}\t{trip:.5}\t{en:.4}\t{run}\t{ma:.3}",
+                    err * 1e3
+                )?;
+            }
+            for (t, run) in v["time"].iter().zip(&v["v(run)"]) {
+                if (0.048..0.090).contains(t) {
+                    assert!(*run > 4.);
+                }
+            }
+        }
+    }
+    fs::write("segmented/rear/indicator.tsv", rows)?;
     Ok(())
 }

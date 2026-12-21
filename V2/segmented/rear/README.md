@@ -4,7 +4,7 @@
 
 **[Current rear panel](../case/recess/README.md)** · Both line jacks and USB-C are on the [Seed3 carrier](../sidecar/sidecar.kicad_pro). J64–J67 have been removed.
 
-**USB-C only, prototype C.** Use a regulated 5 V C-to-C supply advertising 3 A. [Plug-in power, MIDI, amber indicator and optional switch](../inlet/README.md). [Test record](../case/recess/README.md#virtual-checks) · [Source, fault, copper and heat limits](qualification.md).
+**USB-C only, prototype C.** Use a regulated 5 V C-to-C supply advertising 1.5 A or 3 A. [Plug-in power, MIDI, amber indicator and optional switch](../inlet/README.md). [Test record](../case/recess/README.md#virtual-checks) · [Source, fault, copper and heat limits](qualification.md).
 
 **Engineering prototype. Hold fabrication and production.** [KiCad project](rear.kicad_pro) · [Schematic](rear.kicad_sch) · [Layout](rear.kicad_pcb) · [Component and pin table](parts.tsv) · [Native assembly](../case/solidcraft.md) · [Reproduce checks](../verify.md)
 
@@ -16,7 +16,7 @@ The two DIN sockets are above the seam. Facing the back, the recessed group runs
 | LINE OUT | J81 on carrier, stereo 3.5 mm TRS |
 | MIDI OUT | Wired 180° DIN-5 to deck J5 |
 | MIDI IN | Wired 180° DIN-5 to deck J4, optically isolated |
-| USB MIDI + POWER | J60 in the factory recess. 5 V, 3 A advertisement, USB MIDI 1.0 and UMP with the USB firmware |
+| USB MIDI + POWER | J60 in the factory recess. 5 V, 1.5 A or 3 A advertisement, USB MIDI 1.0 and UMP with the USB firmware |
 
 Keep deck J4 and J5 unpopulated. Use their pads for strain-relieved DIN leads.
 

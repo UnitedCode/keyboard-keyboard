@@ -1,0 +1,5 @@
+advertised_A	active_CC	low_CC_V	points	peak_A	min_Seed_V	min_J8_V	min_HAP_V	source_margin_mA	limit_margin_mA	gate
+1.5	CC1	0.71	486	1.1451	4.3666	5.0450	4.6901	354.9	56.4	pass
+1.5	CC2	0.71	486	1.1451	4.3666	5.0450	4.6901	354.9	56.4	pass
+3.0	CC1	1.31	486	1.1451	4.3666	5.0450	4.6901	1854.9	56.4	pass
+3.0	CC2	1.31	486	1.1451	4.3666	5.0450	4.6901	1854.9	56.4	pass

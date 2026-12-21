@@ -143,7 +143,11 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
             "seam pad",
             "TGP 5000, one continuous strip, HOLD fit and K/W",
         ),
-        ("accessory", "OLED", "ShillehTek 0.96 white SSD1306 128x64 3.3 V I2C 0x3C, <=40 mA all on, match J3 by function"),
+        (
+            "accessory",
+            "OLED",
+            "ShillehTek 0.96 white SSD1306 128x64 3.3 V I2C 0x3C, <=40 mA all on, match J3 by function",
+        ),
         (
             "accessory",
             "rear speaker",
@@ -251,6 +255,15 @@ mod tests {
         assert!(qty.contains("SEED_ISOLATE") && qty.contains("J32 Seed shunt"));
         assert_eq!(qty.matches("FTS-105-01-L-D").count(), 1);
         assert!(qty.contains("TPS259470LRPW") && qty.contains("S13V20F5"));
+        for value in [
+            "LM4041A12IDBZR",
+            "2k49_0.1%",
+            "86k6_0.1%",
+            "15n_50V",
+            "USB-C_MIDI_5V_1A5_or_3A",
+        ] {
+            assert!(qty.contains(value), "missing {value}");
+        }
         assert!(!qty.contains("battery") && !qty.contains("SolderWire") && !qty.contains("DNP"));
         assert!(qty.contains("VSSOP-10_3x3mm_P0.5mm\t10\t30\t1000\t50\t1050\t1080"));
         assert!(qty.contains("TCA9548APWR"));

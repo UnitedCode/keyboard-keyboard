@@ -92,11 +92,22 @@ pub fn verify(deck: &Graph, carrier: &Graph) -> Result<String> {
         }
     }
     assert_eq!(rear.components["R74"], "0R_default");
+    for (reference, value) in [
+        ("J60", "USB-C_MIDI_5V_1A5_or_3A"),
+        ("R60", "2k49_0.1%"),
+        ("C61", "15n_50V"),
+        ("R70", "86k6_0.1%"),
+        ("R71", "100k_0.1%"),
+    ] {
+        assert_eq!(rear.components[reference], value, "{reference}");
+    }
     for (net, points) in [
         ("BUS", "F60.2 U60.5 D60.1 J69.2 R74.2 U61.8"),
         ("CC1", "J60.A5 R68.1 U61.2"),
         ("CC2", "J60.B5 R69.1 U61.6"),
-        ("INHIBIT", "U61.1 U61.7 Q60.1"),
+        ("REF", "R67.2 D62.1 R70.1"),
+        ("SENSE", "R70.2 R71.1 U61.3 U61.5"),
+        ("INHIBIT", "U61.1 U61.7 Q60.1 R65.2 R66.1"),
         ("EN", "Q60.3 R63.2 R64.1 U60.1"),
         ("OV", "R61.2 R62.1 U60.2"),
         ("ILM", "R60.1 U60.9"),
@@ -107,7 +118,7 @@ pub fn verify(deck: &Graph, carrier: &Graph) -> Result<String> {
         ("RUN", "U60.6 J62.1 C62.1 C63.1 Q61.1"),
         (
             "GND",
-            "J60.S1 J62.2 U60.8 U61.4 Q60.2 R68.2 R69.2 Q61.2 J71.1",
+            "J60.S1 J62.2 U60.8 U61.4 Q60.2 R68.2 R69.2 Q61.2 J71.1 R60.2 C61.2 R71.2 D62.2",
         ),
     ] {
         for p in points.split_whitespace() {

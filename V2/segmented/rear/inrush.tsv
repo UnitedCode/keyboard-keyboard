@@ -1,5 +1,5 @@
 effective_uF	assumed_start_A	cap_peak_A	total_peak_A	gate
-100	0.8	0.061	0.861	pass
-470	0.8	0.289	1.089	pass
-1000	0.8	0.615	1.415	pass
-2200	0.8	1.352	2.152	hold
+100	0.965	0.019	0.984	pass
+470	0.965	0.091	1.056	pass
+1000	0.965	0.193	1.158	pass
+2200	0.965	0.424	1.389	hold

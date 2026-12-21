@@ -1,6 +1,6 @@
 # V2 power delivery
 
-**Current input design** · [Recessed USB-C, protected power and ten haptic drivers](rear/qualification.md). J60 supplies all loads. The old cell and boost studies below are historical controls. J40 draws from the regulated S13 output.
+**Current input design** · [Recessed USB-C, protected power and ten haptic drivers](rear/qualification.md). J60 supplies all loads on either a 1.5 A or 3 A Type-C advertisement. See the [source checks](rear/sources.tsv) and [indicator sequences](rear/indicator.tsv). The old cell and boost studies below are historical controls. J40 draws from the regulated S13 output.
 
 [Carrier PCB](sidecar/sidecar.kicad_pcb) · [Schematic](sidecar/sidecar.kicad_sch) · [Wiring](wiring.svg) · [Reproduce](verify.md) · [Bench checks](bench.md)
 
@@ -17,7 +17,7 @@ The speaker, sensor rows, display and haptic logic have their own regulated supp
 
 The [486 operating points](power.tsv) cross three source voltages, three cable resistances, three S13 efficiencies, three S13 output voltages, both U32 setpoint corners and 0, 1 or 10 simultaneously active zones. This is an instantaneous check with the speaker at 100 mW, all controls, 100 sensors, 50 mA accessory and full Seed load throughout. Use the [qualified OLED and control budget](rear/qualification.md#display-and-control-current) and the 60 µm minimum finished carrier copper. Worst steady Seed voltage is 4.3666 V. [The solver](rear/input.rs) checks each branch and balances power at the inlet. Use [the periodic thermal analysis](rear/qualification.md) for actual duty assumptions. The older 360-point pack solver in power.rs serves as a regression control only.
 
-The [18 ramp trials](ramp.tsv) use the [TI ramp interval](https://www.ti.com/lit/ds/symlink/tpsm83100.pdf#page=5) with a high U32 setpoint, 4.75 V source, 150 mΩ cable and 83% haptic converter efficiency. All nine quiet starts pass, with at most 0.9643 A and at least 4.4235 V at the Seed. All nine premature full-load starts stay above 4.25 V but reach as low as 4.2744 V, short of the new playback reserve. Keep haptics and speaker quiet through startup. Check brownouts, recovery and unplug. The calculation assumes linear charging. FAST_RAMP can charge faster. Measure the real inlet surge, converter startup and effective capacitors.
+The [18 ramp trials](ramp.tsv) use the [TI ramp interval](https://www.ti.com/lit/ds/symlink/tpsm83100.pdf#page=5) with a high U32 setpoint, 4.75 V source, 150 mΩ cable and 83% haptic converter efficiency. All nine quiet starts pass, with at most 0.9643 A and at least 4.4235 V at the Seed. Eight of nine premature full-load starts exceed the revised current limit at its low corner. The unrestricted calculation reaches 4.2744 V. After a limit trip the model cannot predict the rail. The [ARM replay](monitor.txt) checks 73.5 ms of quiet startup, combining the estimated slow RUN rise and longest deck ramp. First J11 triggers occur after 199 ms in both traces. Check timing from actual VBUS attachment and reset. Keep haptics and speaker quiet through startup. Check brownouts, recovery and unplug. The calculation assumes linear charging. FAST_RAMP can charge faster. Measure the real inlet surge, converter startup and effective capacitors.
 
 ## Shared supply during ten simultaneous clicks
 

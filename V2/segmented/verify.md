@@ -71,7 +71,7 @@ Regenerate the [production counts](sourcing/README.md) whenever the board audit 
 
 [Power design and limits](power.md) · [Steady states](power.tsv) · [Startup](ramp.tsv) · [ngspice steps](transient.tsv) · [Five row supplies](row-power.tsv)
 
-The no-ELF run writes 486 split-supply DC points and [60 simultaneous haptic edge cases](rear/clicks.tsv). Use the [thermal checks](rear/qualification.md#reproduce) to test the current input. The standalone power.rs tests below exercise the historic pack model only.
+The no-ELF run writes 486 split-supply DC points and [60 simultaneous haptic edge cases](rear/clicks.tsv). Check the [indicator transitions](rear/indicator.tsv) for each plug orientation. Run the [thermal checks](rear/qualification.md#reproduce) to screen those 486 points against [both current advertisements on both CC pins](rear/sources.tsv). The standalone power.rs tests below exercise the historic pack model only.
 
 ```sh
 rustc --edition 2021 --test segmented/power.rs -o "$T/power-checks"

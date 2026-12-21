@@ -100,7 +100,7 @@ sidecar	10k	Resistor_SMD:R_0402_1005Metric	F.Cu	1	R32
 sidecar	10k	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R65
 sidecar	10k_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	2	R62, R64
 sidecar	12k	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R67
-sidecar	1k65_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R60
+sidecar	15n_50V	Capacitor_SMD:C_0603_1608Metric	F.Cu	1	C61
 sidecar	1u	Capacitor_SMD:C_0805_2012Metric	F.Cu	1	C32
 sidecar	1u_16V	Capacitor_SMD:C_0603_1608Metric	F.Cu	1	C64
 sidecar	20k	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R66
@@ -110,7 +110,7 @@ sidecar	23 WIRE	KK3:Harness_2x20_Compact	F.Cu	1	J31
 sidecar	28k0_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R63
 sidecar	2N7002	Package_TO_SOT_SMD:SOT-23	F.Cu	2	Q60, Q61
 sidecar	2k2	Resistor_SMD:R_0603_1608Metric	F.Cu	2	R72, R73
-sidecar	2k43_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R70
+sidecar	2k49_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R60
 sidecar	2u2_35V	Capacitor_SMD:C_1206_3216Metric	F.Cu	1	C60
 sidecar	3.5mm	KK2:Guide_3.5mm	F.Cu	2	H1, H2
 sidecar	37k4_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R61
@@ -118,13 +118,13 @@ sidecar	3A_fast_32V	Fuse:Fuse_1206_3216Metric	F.Cu	1	F60
 sidecar	47u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C34, C36
 sidecar	47u	Capacitor_SMD:C_1210_3225Metric	F.Cu	1	C37
 sidecar	4mm	MountingHole:MountingHole_4mm	F.Cu	1	H4
-sidecar	4n7_50V	Capacitor_SMD:C_0603_1608Metric	F.Cu	1	C61
 sidecar	5k10	Resistor_SMD:R_0603_1608Metric	F.Cu	2	R68, R69
+sidecar	86k6_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R70
 sidecar	93.1k	Resistor_SMD:R_0402_1005Metric	F.Cu	1	R31
 sidecar	Amber_power_fault	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J71
 sidecar	Boost_thermal_NC	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J68
 sidecar	GREEN	LED_SMD:LED_0603_1608Metric	F.Cu	1	D64
-sidecar	LM4040A12DBZ	Package_TO_SOT_SMD:SOT-23	F.Cu	1	D62
+sidecar	LM4041A12IDBZR	Package_TO_SOT_SMD:SOT-23	F.Cu	1	D62
 sidecar	M2	Panel:M2_recess	F.Cu	4	H80, H81, H70, H71
 sidecar	PESD5V0S1BA	Diode_SMD:D_SOD-323	F.Cu	2	D61, D63
 sidecar	REG_TO_J8	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J33
@@ -139,4 +139,4 @@ sidecar	TLV1702ID	Package_SO:SOIC-8_3.9x4.9mm_P1.27mm	F.Cu	1	U61
 sidecar	TPD2E2U06DCKR	Package_TO_SOT_SMD:SOT-323_SC-70	F.Cu	1	D65
 sidecar	TPS259470LRPW	Panel:Texas_RPW0010A	F.Cu	1	U60
 sidecar	TPSM83101SIUR	KK3:SIU0008A	F.Cu	1	U32
-sidecar	USB-C_MIDI_5V_3A	Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal	F.Cu	1	J60
+sidecar	USB-C_MIDI_5V_1A5_or_3A	Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal	F.Cu	1	J60

@@ -222,12 +222,11 @@ fn simulate(
         let rear = t[POWER] + amps.powi(2) * 0.060 * 85.;
         let hottest = peak(t).max(rear).max(regulator);
         assert!(heat.is_finite() && air.is_finite() && hottest.is_finite() && motor.is_finite());
-        let gate = if !ok {
-            "hold_supply"
-        } else if air >= 50. || hottest >= 85. || motor >= 70. {
-            "hold_heat"
-        } else {
-            "pass"
+        let gate = match (ok, air < 50. && hottest < 85. && motor < 70.) {
+            (true, true) => "pass",
+            (false, true) => "hold_supply",
+            (true, false) => "hold_heat",
+            (false, false) => "hold_supply_and_heat",
         };
         if name == "covered_control" {
             covered = Some(Covered {
@@ -288,6 +287,74 @@ fn sensitivity() -> String {
     }
     data
 }
+// Check advertised current and both CC orientations at each board operating
+// point. The adapter can supply more on 3 A ports, but RUN never needs it.
+fn sources() -> String {
+    let dc = input::sweep();
+    assert_eq!(dc, fs::read_to_string("power.tsv").unwrap());
+    let mut table = String::from(
+        "advertised_A\tactive_CC\tlow_CC_V\tpoints\tpeak_A\tmin_Seed_V\tmin_J8_V\tmin_HAP_V\tsource_margin_mA\tlimit_margin_mA\tgate\n",
+    );
+    for (rating, cc) in [(1.5, 0.71), (3., 1.31)] {
+        for side in 0..2 {
+            let mut pins = [0.; 2];
+            pins[side] = cc;
+            let mut peaks = [0.0_f64, 6., 6., 6.];
+            let mut count = 0;
+            for row in dc.lines().skip(1) {
+                let cols: Vec<_> = row.split('\t').collect();
+                assert_eq!(cols[15], "pass");
+                let read = |i: usize| cols[i].parse::<f64>().unwrap();
+                let v = read(0);
+                let series = read(1) / 1000. + PRE;
+                let start = v - INPUT_A * series;
+                let bus = v - read(6) * series;
+                assert!(allowed(pins, start, false, true) && allowed(pins, bus, true, true));
+                assert!(start > threshold(28000., 1.223, 1.) && bus > threshold(28000., 1.116, 1.));
+                assert_eq!(amber_ma(bus, true, true, 2.), 0.);
+                assert!(read(6) < rating && read(6) < ILIM_MIN && read(7) >= SEED_PLAY_MIN);
+                peaks[0] = peaks[0].max(read(6));
+                for (k, i) in [7, 9, 10].into_iter().enumerate() {
+                    peaks[k + 1] = peaks[k + 1].min(read(i));
+                }
+                count += 1;
+            }
+            let [a, seed, j8, hap] = peaks;
+            assert_eq!(count, 486);
+            writeln!(table,"{rating:.1}\tCC{}\t{cc}\t{count}\t{a:.4}\t{seed:.4}\t{j8:.4}\t{hap:.4}\t{:.1}\t{:.1}\tpass",side+1,1000.*(rating-a),1000.*(ILIM_MIN-a)).unwrap();
+        }
+    }
+    table
+}
+
+#[test]
+fn detector_and_current_limit_corners() {
+    // Worst polarity of errors, not RSS. ±12 mV on D62 includes its
+    // ±9.2 mV temperature limit plus a bias allowance. Both U61 inputs
+    // load SENSE. Allow 5.5 mV offset, 20 nA/pin and 5 mV extra noise.
+    for reference in [1.213, 1.237] {
+        for top in [86600. * 0.997, 86600. * 1.003] {
+            for bot in [100000. * 0.997, 100000. * 1.003] {
+                let z = top * bot / (top + bot);
+                let sense = reference * bot / (top + bot);
+                let error = 0.0055 + 20e-9 * (2. * z + 5200.) + 0.005;
+                assert!((sense - CC_TRIP).abs() + error < CC_ERROR);
+                let bias = (4.25 - reference) / 12120. - reference / (top + bot) - 40e-9;
+                assert!(bias > 100e-6);
+            }
+        }
+    }
+    assert!(CC_TRIP - CC_ERROR > 0.61 && CC_TRIP + CC_ERROR < 0.71);
+    assert!(ILIM_MAX + INPUT_A < 1.5);
+    assert!(ILIM_MIN > 1.20);
+    // Negative controls. The old detector rejected 1.5 A, its eFuse
+    // allowed too much current and 4.7 nF was too fast at 1 mF.
+    assert!(1.225 * 100. / 102.43 > 1.16);
+    assert!(3334. / 1650. > 1.5);
+    assert!(0.965 + 2600. / (4700. * 0.90) > 1.5);
+    assert!(0.965 + 2600. / (SLEW_PF * 0.90) < ILIM_MIN);
+}
+
 fn guards() {
     let mut text = String::from(
         "case\tCC1_V\tCC2_V\tBUS_V\talready_on\tNC_closed\tR74_fitted\tJ69_closed\tgate\tamber_mA_Vf2\n",
@@ -295,8 +362,14 @@ fn guards() {
     for (name, a, b, v, run, closed, expected) in [
         ("unplug", 0., 0., 0., true, true, false),
         ("default", 0.61, 0., 5., false, true, false),
-        ("1.5A", 0., 1.16, 5., false, true, false),
-        ("downgrade", 1.16, 0., 5., true, true, false),
+        ("default_flip", 0., 0.61, 4.75, false, true, false),
+        ("1.5A", 0.71, 0., 4.75, false, true, true),
+        ("1.5A_flip", 0., 0.71, 4.75, false, true, true),
+        ("3A_to_1.5A", 1.16, 0., 5., true, true, true),
+        ("downgrade", 0.61, 0., 5., true, true, false),
+        ("downgrade_flip", 0., 0.61, 5., true, true, false),
+        ("1.5A_trip", 0.71, 0., 5., true, false, false),
+        ("1.5A_collapse", 0., 0.71, 4., true, true, false),
         ("3A", 1.31, 0., 4.75, false, true, true),
         ("flip", 0., 1.31, 5.50, false, true, true),
         ("droop", 0., 1.7, 4.35, true, true, true),
@@ -323,20 +396,28 @@ fn guards() {
         }
     }
     fs::write("rear/guards.tsv", text).unwrap();
-    let sense = 1.225 * 100. / 102.43;
-    assert!(sense - 0.025 > 1.16 && sense + 0.025 < 1.31);
+    assert!(CC_TRIP - CC_ERROR > 0.61 && CC_TRIP + CC_ERROR < 0.71);
     assert!(threshold(28000., 1.223, 1.) < 4.75 && threshold(28000., 1.116, 1.) < 4.35);
     assert!(threshold(37400., 1.183, -1.) > 5.5 && threshold(37400., 1.223, 1.) < 6.);
-    assert!(ILIM_MAX < 3. && ILIM_MIN > 1.6);
-    // TI Eq.4 plus 30% slew allowance, C61 -10%. Cold capacitive load only.
-    let fast = 2000. / (4700. * 0.90) * 1.30;
+    assert!(ILIM_MAX + INPUT_A < 1.5 && ILIM_MIN > 1.20);
+    // TI Eq.4 plus 30% slew allowance, C61 -10%. Conservative overlap
+    // of the fast RUN ramp and the heaviest quiet deck ramp.
+    let fast = 2000. / (SLEW_PF * 0.90) * 1.30;
+    let ramp = fs::read_to_string("ramp.tsv").unwrap();
+    let starts: Vec<_> = ramp
+        .lines()
+        .filter(|r| r.starts_with("boot\t"))
+        .map(|r| r.split('\t').collect::<Vec<_>>())
+        .collect();
+    assert_eq!(starts.len(), 9);
+    assert!(starts.iter().all(|r| r[8] == "pass"));
+    let load = starts
+        .iter()
+        .map(|r| r[5].parse::<f64>().unwrap())
+        .fold(0., f64::max);
+    let load = (load * 1000.).ceil() / 1000.;
     let mut rows = String::from("effective_uF\tassumed_start_A\tcap_peak_A\ttotal_peak_A\tgate\n");
-    for (uf, load, pass) in [
-        (100., 0.8, true),
-        (470., 0.8, true),
-        (1000., 0.8, true),
-        (2200., 0.8, false),
-    ] {
+    for (uf, pass) in [(100., true), (470., true), (1000., true), (2200., false)] {
         let cap = uf * fast * 0.001;
         assert_eq!(cap + load < ILIM_MIN, pass);
         writeln!(
@@ -378,6 +459,7 @@ pub fn run() {
     check_material();
     fs::write("rear/sensitivity.tsv", sensitivity()).unwrap();
     guards();
+    fs::write("rear/sources.tsv", sources()).unwrap();
     {
         let mut report = String::from(
             "pattern\tcase\tambient_C\tsource_V\teta\tS13_out_V\tpeak_USB_A\tmargin_mA\tpeak_S13_A\tmin_S13_in_V\tSeed_V\tJ8_V\tmin_haptic_V\tmean_heat_W\tair_C\tefuse_C\tconverter_C\thottest_C\tmotor_C\tgate\n",
@@ -506,7 +588,8 @@ mod tests {
         };
         let old = full(15., 0.135);
         let rated = full(15., power::UI_A);
-        assert_eq!(old.gate, "hold_heat");
+        assert_eq!(old.gate, "hold_supply_and_heat");
+        assert!(old.air >= 50.);
         assert!(old.seed > 4.33 && rated.seed > 4.36);
         assert_eq!(rated.gate, "pass");
         assert_eq!(full(18., power::UI_A).gate, "hold_heat");

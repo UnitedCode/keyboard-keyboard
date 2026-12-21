@@ -27,7 +27,7 @@ The [Rust synth](firmware/src/engine.rs) handles 12 simultaneous voices, velocit
 
 ## USB-C power
 
-Plug into J60 on the [combined carrier](sidecar/sidecar.kicad_pro) using a regulated 5 V source advertising 3 A through a C-to-C cable.
+Plug into J60 on the [combined carrier](sidecar/sidecar.kicad_pro) using a regulated 5 V source advertising 1.5 A or 3 A through a C-to-C cable. Use a data-capable port and cable for USB MIDI. If the computer only supplies default USB current, steady amber is expected. Use a compatible wall supply at J60 and DIN for MIDI, or a powered data hub that advertises at least 1.5 A downstream. The light indicates unavailable power, not missing data.
 
 ```text
 J60 → F60 → U60 → RUN ┬─ J32 shunt → Seed3 VIN
