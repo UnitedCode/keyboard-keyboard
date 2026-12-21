@@ -273,7 +273,7 @@ controller	R4_0	2	61.57	2	0.200	56.31
 controller	R5_2	2	135.68	6	0.200	128.06
 controller	R5_1	2	66.70	4	0.200	59.26
 controller	R5_0	2	39.85	4	0.200	34.71
-sidecar	GND	58	75.81	31	0.180	-
+sidecar	GND	53	58.86	31	0.180	-
 sidecar	led_1	2	4.10	0	0.200	4.10
 sidecar	SEL0	2	4.10	0	0.200	4.10
 sidecar	SEL1	2	4.10	0	0.200	4.10
@@ -292,11 +292,10 @@ sidecar	BANK1	2	22.93	0	0.200	21.88
 sidecar	BANK2	2	22.93	0	0.200	21.88
 sidecar	POT_ADC0	2	22.93	0	0.200	21.88
 sidecar	POT_ADC1	2	22.93	0	0.200	21.88
-sidecar	VIN	8	174.33	2	0.400	-
+sidecar	VIN	2	72.35	0	0.400	56.29
 sidecar	USB_DM	4	30.25	0	0.200	-
 sidecar	USB_DP	4	30.27	0	0.200	-
 sidecar	led_3	2	4.10	0	0.200	4.10
-sidecar	PACK_5V	3	12.67	0	0.450	-
 sidecar	DECK_REG	6	22.16	0	0.450	-
 sidecar	DECK_FB	3	2.57	0	0.200	-
 sidecar	VBUS	5	12.70	0	0.200	-
@@ -305,7 +304,7 @@ sidecar	CC2	4	94.45	2	0.180	-
 sidecar	ROW2	2	4.10	0	0.200	4.10
 sidecar	BUS	11	147.36	10	0.180	-
 sidecar	SWITCH	4	27.73	2	0.180	-
-sidecar	RUN	6	31.68	0	0.180	-
+sidecar	RUN	12	129.39	2	0.180	-
 sidecar	ROW1	2	4.10	0	0.200	4.10
 sidecar	SAFE	2	55.44	4	0.180	31.53
 sidecar	REF	3	9.91	0	0.180	-

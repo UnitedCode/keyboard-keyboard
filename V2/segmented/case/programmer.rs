@@ -1,5 +1,7 @@
 //! Vertical insertion envelope over the Seed3 PTH array. Run on native CAD mesh exports.
 use std::{env, fmt::Write, fs};
+#[path = "recess/contact.rs"]
+mod contact;
 type P = [f64; 3];
 fn vertices(file: &str, offset: f64) -> Vec<P> {
     fs::read_to_string(file)
@@ -56,7 +58,8 @@ fn clip(pts: &[P], r: &[f64], min_z: f64) -> f64 {
 }
 fn main() {
     let dir = env::args().nth(1).unwrap();
-    let native = env::args().nth(2).as_deref() == Some("--kicad");
+    let mode = env::args().nth(2);
+    let native = matches!(mode.as_deref(), Some("--kicad" | "--contact"));
     let offset = if native { 0. } else { 1001.615 };
     let (s, c) = 21.850889f64.to_radians().sin_cos();
     let deck: Vec<_> = vertices(&format!("{dir}/controller.stl"), offset)
@@ -69,6 +72,9 @@ fn main() {
             ]
         })
         .collect();
+    if mode.as_deref() == Some("--contact") {
+        return contact::check(&dir, &deck);
+    }
     let card: Vec<_> = vertices(&format!("{dir}/sidecar.stl"), offset)
         .into_iter()
         .map(|[x, y, z]| [x - 167.27, y + 133.22, z + 4.05])

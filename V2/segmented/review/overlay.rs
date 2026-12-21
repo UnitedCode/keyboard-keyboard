@@ -19,7 +19,7 @@ fn main() {
     );
     write!(
         svg,
-        r#"<g opacity=".8">{fab}</g><g transform="translate(-23.95 -42)" stroke-linecap="round">"#
+        r#"<g transform="translate(-23.95 -42)" stroke-linecap="round"><g opacity=".8">{fab}</g>"#
     )
     .unwrap();
     for seg in board
@@ -32,7 +32,7 @@ fn main() {
             38 | 39 => "#007064",
             56 | 61 => "#c84900",
             66 => "#b02a62",
-            3 | 53 => "#1651b9",
+            3 => "#1651b9",
             _ => continue,
         };
         let w = value(seg, "(width ").parse::<f32>().unwrap().max(0.28);
@@ -59,10 +59,11 @@ fn main() {
     for (x, y, lx, ly, txt, c) in [
         (50.27, 47.1, 57., 18.8, "USB-C   J60", "#c84900"),
         (97., 75.5, 102., 18.8, "eFuse   U60", "#b02a62"),
-        (130.2, 58.6, 142., 18.8, "5 V in   J32", "#1651b9"),
+        (148.2, 52.8, 152., 18.8, "Deck regulator   U32", "#1651b9"),
         (30.42, 72.66, 43., 85.6, "Seed VIN   A1.39", "#1651b9"),
         (52., 92., 73., 85.6, "To deck   J31", "#34485e"),
-        (98., 90.5, 115., 85.6, "To converter   J62", "#b02a62"),
+        (85.27, 89.9, 95., 85.6, "Shunt   J32", "#1651b9"),
+        (98., 90.5, 128., 85.6, "Haptic supply   J62", "#b02a62"),
     ] {
         let (px, py) = (x + 6.83, y - 18.95);
         let d = if ly < 20. { 1. } else { -1. };
@@ -72,11 +73,11 @@ fn main() {
         (10, "#c84900", "USB input and fused bus"),
         (53, "#007064", "USB data"),
         (88, "#b02a62", "Protected output"),
-        (127, "#1651b9", "5 V input and Seed supply"),
+        (127, "#1651b9", "Isolated Seed leg"),
     ] {
         write!(svg,r#"<rect x="{x}" y="92" width="5" height="1.6" fill="{c}"/><text x="{}" y="93.8" font-size="2.5">{txt}</text>"#,x+7).unwrap();
     }
-    svg.push_str(r##"<text x="10" y="100" font-size="2.2" fill="#476279">Selected copper only. The converter connects by wire between J62 and J32. Leave J31 pins 38 and 39 unwired. Use one USB source at a time.</text></g></svg>"##);
+    svg.push_str(r##"<text x="10" y="100" font-size="2.2" fill="#476279">Selected copper only. J60 powers the carrier. Fit J32 for play. J62 feeds the haptic converter only. Disconnect J60 before service.</text></g></svg>"##);
     fs::write(
         "review/carrier.svg",
         svg.lines()

@@ -6,10 +6,10 @@ use offsets::SHIFT;
 pub fn layout(list: &mut [Part]) {
     for p in list {
         match p.file.as_str() {
-            "sidecar" | "J32-plug-space" | "J33-plug-space" => {
+            "sidecar" | "J32-shunt-space" | "J33-plug-space" => {
                 p.at = std::array::from_fn(|i| p.at[i] + SHIFT[i])
             }
-            "J31-harness-space" => p.at = [-103., 37., 5.25],
+            "J31-harness-space" => p.at = [-142., 35.5, 5.25],
             _ => (),
         }
     }

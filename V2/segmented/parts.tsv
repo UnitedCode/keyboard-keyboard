@@ -101,7 +101,7 @@ sidecar	10k	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R65
 sidecar	10k_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	2	R62, R64
 sidecar	12k	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R67
 sidecar	1k65_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R60
-sidecar	1u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C31, C32
+sidecar	1u	Capacitor_SMD:C_0805_2012Metric	F.Cu	1	C32
 sidecar	1u_16V	Capacitor_SMD:C_0603_1608Metric	F.Cu	1	C64
 sidecar	20k	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R66
 sidecar	22u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C33, C35
@@ -125,13 +125,12 @@ sidecar	Amber_power_fault	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm
 sidecar	Boost_thermal_NC	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J68
 sidecar	GREEN	LED_SMD:LED_0603_1608Metric	F.Cu	1	D64
 sidecar	LM4040A12DBZ	Package_TO_SOT_SMD:SOT-23	F.Cu	1	D62
-sidecar	LM66100DCKR	Package_TO_SOT_SMD:SOT-363_SC-70-6	F.Cu	1	U31
 sidecar	M2	Panel:M2_recess	F.Cu	4	H80, H81, H70, H71
-sidecar	PACK_5V_IN	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J32
 sidecar	PESD5V0S1BA	Diode_SMD:D_SOD-323	F.Cu	2	D61, D63
 sidecar	REG_TO_J8	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J33
 sidecar	Remote_enable	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J69
 sidecar	S13_VIN	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J62
+sidecar	SEED_ISOLATE	Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical	F.Cu	1	J32
 sidecar	SMAJ12A	Diode_SMD:D_SMA	F.Cu	1	D60
 sidecar	Seed3	Module:Electrosmith_Daisy_Seed	F.Cu	1	A1
 sidecar	Stereo_IN	Panel:Jack_3.5mm_PJ320E_Horizontal	F.Cu	1	J80

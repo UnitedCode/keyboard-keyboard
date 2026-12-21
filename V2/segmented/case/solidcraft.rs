@@ -233,8 +233,8 @@ fn parts_list(parts: &Path) -> Vec<Part> {
     );
     for (name, pos, size) in [
         ("S13V20F5-envelope", [96., 40., 2.], [12.1, 8.9, 5.6]),
-        ("J31-harness-space", [-91., 52., 2.7], [61., 12., 4.]),
-        ("J32-plug-space", [-49.8, 68.4, 2.7], [11., 11., 14.]),
+        ("J31-harness-space", [-91., 52., 2.7], [54., 8., 4.]),
+        ("J32-shunt-space", [-120.5, 41.72, 2.7], [6., 3.2, 10.]),
         ("J33-plug-space", [-16.8, 68.4, 2.7], [11., 11., 14.]),
     ] {
         save(parts, name, vec![block(size)]);

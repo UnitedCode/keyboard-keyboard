@@ -27,23 +27,23 @@ The [Rust synth](firmware/src/engine.rs) handles 12 simultaneous voices, velocit
 
 ## USB-C power
 
-Plug into the [recessed inlet](inlet/README.md) with the [rear board](rear/README.md) and a regulated 5 V source advertising 3 A through a C-to-C cable.
+Plug into J60 on the [combined carrier](sidecar/sidecar.kicad_pro) using a regulated 5 V source advertising 3 A through a C-to-C cable.
 
 ```text
-J60 → F60 → U60 → J62 → S13V20F5 ┬─ J32 → U31 ┬─ Seed3 VIN
-                                 │             └─ U32 → J33 → J8 → deck and rows
-                                 └─ J40 → U40–49 → ten floating motor pairs
+J60 → F60 → U60 → RUN ┬─ J32 shunt → Seed3 VIN
+                      ├─ U32 → J33 → J8 → deck and rows
+                      └─ J62 → S13V20F5 → J40 → U40–49 → ten floating motor pairs
 J60 USB data → D65 → Seed3 USB1
 Seed3 I/O → J31 → 23-wire soldered loom → deck A1 holes
 ```
 
-Use J60 alone. The switch bypass R74 is installed by default. Keep the onboard Seed socket empty. Steady amber indicates that the protected rail is unavailable with input present. Check the source first. Confirm [Seed3 pin functions](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=6) and test for data-line backfeed with power inhibited. Never apply the wider module VIN range to J32.
+Use J60 alone. The switch bypass R74 is installed by default. Keep the onboard Seed socket empty. Steady amber indicates that the protected rail is unavailable with input present. Check the source first. Confirm [Seed3 pin functions](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=6) and test for data-line backfeed with power inhibited. Fit J32 for normal use. It has no ground pin. Never feed a supply into it.
 
 ### Power and thermal screen
 
 See the [current USB-C qualification limits](rear/qualification.md) and [bench sequence](bench.md#closed-case-qualification). Keep the bottom clear. The 40 °C blocked-base prediction is too close to the air limit for release.
 
-The [regulated deck design](power.md) adds a buck-boost converter between the protected input and J33. U32 targets 5.155 V. Verify J8 at U4 under load. The [360 steady cases](power.tsv), [60 load steps](transient.tsv), [row estimates](row-power.tsv) and [instrument replay](monitor.txt) cover the electrical limits. The USB host contributes no power in these budgets.
+U32 targets 5.155 V. Verify J8 at U4 under load. See the [full load sweep](rear/play.tsv), [startup](ramp.tsv), [deck steps](transient.tsv), [input surges from ten simultaneous clicks](rear/clicks.tsv), [row estimates](row-power.tsv) and [instrument replay](monitor.txt).
 
 ### SparkFun speaker
 

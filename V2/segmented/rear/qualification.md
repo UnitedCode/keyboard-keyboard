@@ -12,28 +12,46 @@ J60 is a 5 V sink. Supply a C-to-C adapter advertising 3 A with a cable loop at 
 - C61 4.7 nF gives about 0.426 V/ms typical by TI equation 4. [Cold start](inrush.tsv) adds 30% slew uncertainty, −10% C and 0.8 A assumed startup load. 1,000 µF passes, 2,200 µF exceeds the current budget. Measure effective capacitance, boot current, cable ringing and a hot reconnect. No transient eFuse silicon model is included.
 - The board uses the TI RPW0010A land drawing and split stencil apertures. Verify the local footprint, pin 1 and stencil with the assembler. The STEP uses a RUN 2 × 2 mm proxy for package volume only. The carrier now uses functional pins for the [TPS25947](https://www.ti.com/lit/ds/symlink/tps25947.pdf) and [TLV1702](https://www.ti.com/lit/ds/symlink/tlv1702.pdf). Confirm the ordered variants and pin 1 independently.
 
+## Protected supply branches
+
+[J60 → F60 → U60](../review/carrier.svg) remains the only instrument power inlet. The split is made in copper at the J62 pad. Put the J32 shunt in with power disconnected.
+
+| Path | Connection | Reason |
+|---|---|---|
+| Seed | RUN → J32.1 → removable 2.54 mm shunt → J32.2 → A1.39 | The [Seed3 VIN range](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=7) accommodates the protected bus. Keep 4.25 V as the project minimum. |
+| Deck | RUN → [U32](https://www.ti.com/product/TPSM83101) → J33 → J8 | Retain 5.155 V regulation for the deck and U4. Check 5.5 V input limit including plug transients. |
+| Haptic drivers | J62 → [S13V20F5](https://www.pololu.com/product/4085) → J40 | Only these loads use S13. The [DRV2605L](https://www.ti.com/lit/ds/symlink/drv2605l.pdf#page=6) has a 5.2 V operating ceiling. Verify overshoot on release. |
+
+**J32 has no ground pin.** The prior cable would short RUN to the return. Remove it from the build together with U31 and C31. Keep J31.38 and J31.39 unwired. For local service USB, remove the rear cable, shunt and deck connections first. Check for data-line backfeed. For [ST-Link](../case/recess/README.md), leave the shunt fitted and power from J60.
+
+The [solver](input.rs) iterates the shared source with three independent constant-power branches. Compare [routed 35 µm paths](../case/recess/routes.tsv) with resistor ceilings in the tests. The Seed budget includes 46 mΩ for traces, 20 mΩ for jumper contacts and 20 mΩ for return. U32 has 45 mΩ forward and 20 mΩ return. Use ≤40 mΩ round trip to S13. U32 efficiency stays at 90% and U4 at 80%. The converter loss floor uses the upper end of Pololu’s **typical** 10–20 mA idle draw times source voltage. Verify light-load and burst efficiency. External cable loss is excluded from internal heat.
+
 ## Simultaneous playback and heat
 
-Use the [matched baseline](play-original.tsv) and [revised sweep](play.tsv). Both use identical loads, cable resistance, supply limits, heat generation and external surface coefficients. [The solver](usb_power.rs) distributes converter heat and coupling between air, floor and upper shell by eliminating the converter node. It checks conservation of electrical and thermal power. The steady-state estimate uses average dissipation and a full peak-current eFuse bound. It does not resolve hot spots on the plastic.
+[Previous 27-piece build at d5c7526](play-27.tsv) · [Current sweep](play.tsv) · [Thermal solver](usb_power.rs)
 
-| 40 °C ambient, ten simultaneous zones | Original air °C | Revised air °C | Hottest part °C |
-|---|---:|---:|---:|
-| Weak cooling | 48.38 | 48.08 | 65.82 |
-| Blocked floor | 49.95 | 48.77 | 66.45 |
-| Blocked and 10% higher link resistance | 50.11 | 48.91 | 66.93 |
-| Blocked and 83% converter efficiency | 50.24 | 48.98 | 67.27 |
-| Blocked with both penalties | 50.41 | 49.12 | 67.89 |
+Ten zones fire together for 15 ms every 24 ms. The 100 mW speaker load, 50 mA accessory, 1.65 W Seed allowance, 100 sensors, display and control loads are unchanged. Maximum-rate playback is a synthetic stress pattern. The separate USB/DIN/AUX row uses the concurrent host audio peak and ARM trigger timing. All internal electrical input counts as heat. The solver checks power balance against the source and the outer surfaces.
 
-The maximum-rate profile keeps all ten haptic zones active together for 15 ms every 24 ms, plus a 100 mW speaker, 50 mA accessory, Seed3, Hall bank, display and control electronics. With both penalties, predicted source peak is 1.509 A and total heat is 6.026 W. The smallest air margin among those five cases is 0.88 °C. Removing just the new converter top path gives 49.37 °C and removing the perimeter set gives 49.62 °C with both penalties. A separate 50% link-resistance penalty with 83% efficiency gives 49.60 °C. The same simultaneous penalties at 18 ms give 49.52 °C at 110% link resistance and 50.02 °C at 150%. Check actual duration and energy including braking. Continuous drive, no thermal kit and 45 °C ambient remain failure controls. These cases do not authorize physical overload testing.
+| 40 °C ambient, maximum playing rate | Old W | New W | Old air °C | New air °C | New hottest °C |
+|---|---:|---:|---:|---:|---:|
+| Weak cooling | 5.872 | 4.918 | 48.08 | 47.81 | 73.24 |
+| Blocked floor | 5.872 | 4.918 | 48.77 | 48.92 | 74.67 |
+| Blocked, 10% poorer contact | 5.872 | 4.918 | 48.91 | 49.01 | 75.07 |
+| Blocked, S13 at 83% | 6.026 | 4.949 | 48.98 | 48.97 | 74.74 |
+| Blocked with both penalties | 6.026 | 4.949 | 49.12 | 49.07 | 75.14 |
+
+At the combined corner, generation drops by 1.077 W (17.9%). Less spreading raises the peak component estimate from 67.89 to 75.14 °C. The actuator estimate is 56.82 °C. Peak source current falls from 1.509 to 1.243 A. Seed minimum is 4.279 V, J8 5.042 V and the haptic rail 4.690 V. Verify the small Seed reserve against the 4.25 V design floor. Prefer a ≤100 mΩ USB cable loop, which gives 4.347 V in the same test. The primary sweep retains 150 mΩ. The air margin is only 0.93 °C. At 50% higher interface resistance air reaches 49.39 °C. Continuous drive reaches 50.34 °C at the combined corner and 45 °C ambient also fails at maximum playing rate. Measure real click duration, retrigger behavior and current. The model does not enforce pulse length in the driver.
 
 ## Internal heat paths
 
-Keep the two-layer boards and the printed backplate. Use the [link cut list](bridges.tsv) and [updated quantities](../sourcing/quantities.tsv). The electrical input and external case remain unchanged. This design redistributes heat. It depends on effective coupling to both halves of the housing.
+**No ceramic heat spreaders.** Two compliant electrically insulating strips are provisional. The following are effective resistance requirements including contacts and spreading, not verified material or housing properties.
 
-- Use unmetalized [aluminum nitride](https://www.ceramtec-industrial.com/en/products-applications/substrates/aln-substrates) bars, modeled at 150 W/m·K. Specify cut-to-size, edge-finished insulating pieces. Use compliant [TGP 5000](https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-5000/112226IB.html) at 5 W/m·K. Pad thicknesses are total installed thickness along a path. Set stops for compression and isolate all leads. Confirm available thickness, tolerances, price and pad compression curves with the suppliers.
-- Increase the 1 mm sections to 2 mm. Couple the Seed hot area, five deck regions and two points per row to the upper shell. Split the carrier path into two parallel bars. Retain the 2 mm insulated floor pad under the S13 converter and add a separate 22 × 16 × 2 mm upper path. Use independent compliant retention, without loading the solder joints. Do not bridge across the service lane, pin tips, actuator tabs, key travel or ribbon lanes.
-- Add eight 30 × 20 × 2 mm bridges between shell halves, distributed along the internal perimeter in removable clips. Provide at least 120 mm² contact per end on side faces. Leave the rear openings, hinges, feet, fasteners and speaker grille clear. The assumed aggregate path including spreading is 1.99 K/W. Prove that resistance with the actual shell. Four 28 mm wide bridges gave 49.24 °C at the combined corner in a sizing trial. The eight-piece option retains more margin and distributes the contacts.
-- **Assembly hold.** The 27 ceramic pieces are a dimensioned thermal specification. The supplied lower-case reference cannot confirm upper shell contact locations, spreading resistance or clamping. Fit-check with nonconductive mockups before ordering ceramic. Do not force the case closed. Verify pad impressions, isolation, shell temperatures and the J68 cutoff. Instrument the [closed case](../bench.md#closed-case-qualification) through equilibrium. An air-model margin below 1 °C can disappear with assembly or measurement error.
+- One patterned carrier-to-floor strip. Target ≤9 K/W from carrier and ≤30 K/W from U32 through the PCB to the same strip. The [printable gauge](../case/recess/contact.svg) places one shaped 1,675 mm² pad under the carrier with a notch around J71. The [lower-shell mesh](../case/recess/contact.tsv) predicts a minimum 5.666 mm gap in each region. [Henkel TGP 1300](https://datasheets.tdx.henkel.com/BERGQUIST-GAP-PAD-TGP-1300-en_GL.pdf) at 6.35 mm would compress 10.77% there. At 1.3 W/m·K and 85% contact, the 1,050 mm² carrier area and 625 mm² U32 area give about 4.88 and 8.20 K/W in the pad alone. Verify at least 85% contact, local pressure, relief around all solder tails, board bow and service clearance. The mesh check bounds maximum compression, not complete contact.
+- One continuous strip of [TGP 5000](https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-5000/112226IB.html) or equivalent on an **inside** overlapping shell lip. Target ≤1.5 K/W between shell halves. For example, 300 × 4 mm at 1 mm installed thickness gives 0.17 K/W in the bulk. The remaining 1.33 K/W includes both contacts and plastic spreading, which may dominate. Keep the mating datum clear. Do not shim the seam open.
+
+With the floor blocked and both penalties, omitting the seam strip gives 50.99 °C air, omitting the carrier strip gives about 50.00 °C (fails before rounding) and omitting both gives 51.53 °C. At 40 °C with weak cooling and an unobstructed floor the bare model gives 49.06 °C. A separate covered-case control combines blocked floor with 25% lower top heat transfer. It reaches 50.39 °C and fails. Keep the shell exposed and use a hard surface. No converter pad is credited. No four-layer benefit is assumed.
+
+**Hold fabrication and volume purchasing.** The lower shell reference cannot verify lid contact, pressure or manufacturing tolerances. Check the real seating area, isolation, pressure, worst-case local hot spots, J68 cutoff location and response on the [closed-case fixture](../bench.md#closed-case-qualification). Test the assembled black printed support, speaker and production harness. These steady-state nodes cannot predict local shell gradients, touch safety or airflow in a particular case.
 
 ## Reproduce
 

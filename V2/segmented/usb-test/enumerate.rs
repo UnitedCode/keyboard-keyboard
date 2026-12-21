@@ -8,7 +8,7 @@ mod usb;
 mod wire;
 use engine::{Event, USB};
 use std::sync::Mutex;
-use usb_device::{bus::PollResult, class_prelude::*, UsbDirection};
+use usb_device::{UsbDirection, bus::PollResult, class_prelude::*};
 mod midi {
     use super::*;
     pub static IN: Mutex<Vec<Event>> = Mutex::new(Vec::new());
@@ -227,12 +227,14 @@ fn discovery() {
     assert_eq!(fb.len(), 32);
     assert_eq!(&fb[..8], &[3, 128, 17, 240, 0, 0, 1, 0]);
     assert_eq!(fb[18], 0x12);
-    assert!(exchange(
-        &mut link,
-        false,
-        &[3, 1, 16, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-    )
-    .is_empty());
+    assert!(
+        exchange(
+            &mut link,
+            false,
+            &[3, 1, 16, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        )
+        .is_empty()
+    );
     let cfg = exchange(
         &mut link,
         false,
@@ -280,10 +282,6 @@ fn concurrent_inputs_under_load() {
     let mut worst = 6f64;
     let mut block = [0; 128];
     let mut output = Vec::new();
-    let feed = power::Feed {
-        target: power::setpoint(-1.),
-        ..power::LOW
-    };
     for b in 0..300 {
         // Hold both external notes across all nine ten-key groups.
         if b == 68 || b == 188 {
@@ -341,36 +339,26 @@ fn concurrent_inputs_under_load() {
         let count = pack::active_mask(&pulses, t, t + 1_000_000, 15).count_ones() as usize;
         max_active = max_active.max(count);
         let watts = window.iter().sum::<f64>() / window.len() as f64;
-        let row_supply = power::Feed {
-            supply: 4.85,
-            copper: input::CARRIER_OHMS,
-            ..feed
-        }
-        .solve(
-            power::stress_branch(watts, false, true) + pack::LOGIC_A * 3.3 / 0.8,
-            1.65,
-        );
-        assert!(row_supply.j8 >= 5. && row_supply.vin >= 4.25);
         let h = count as f64 * pack::ACTIVE_W + (10 - count) as f64 * pack::IDLE_W;
         let point = input::solve(
             input::MIN_V,
             input::CABLE,
             4.85,
-            4.85 * row_supply.pack,
+            power::stress_branch(watts, false, true) + pack::LOGIC_A * 3.3 / 0.8,
             h,
             input::ETA_MIN,
         )
         .unwrap();
         assert!(point.passes());
         peak_usb = peak_usb.max(point.source);
-        let rail = feed.solve(power::stress_branch(watts, true, true), 1.65);
-        assert!(rail.vin >= 4.25 && rail.pack <= 1.25 && rail.output <= 0.8);
         hottest = hottest.max(watts);
-        worst = worst.min(rail.j8);
+        worst = worst.min(point.j8);
     }
     assert!(hottest > 0.005 && hottest <= 0.10 && worst >= 5.);
     assert_eq!(max_active, 10);
-    println!("USB + DIN + AUX + {panel} panel notes, zone replay and accessory, {hottest:.5} W peak, {worst:.4} V minimum J8 control, USB-C timed ten-zone peak {peak_usb:.4} A");
+    println!(
+        "USB + DIN + AUX + {panel} panel notes, zone replay and accessory, {hottest:.5} W peak, {worst:.4} V minimum J8, USB-C timed ten-zone peak {peak_usb:.4} A"
+    );
 }
 #[path = "../speaker.rs"]
 mod speaker;

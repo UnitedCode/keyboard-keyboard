@@ -19,7 +19,7 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <path d="M266 149H520 M485 207V350 M288 149V315H365V340"/>
 </g>
 <g stroke="#167867" stroke-width="3" fill="none">
-<path d="M678 207V350 M774 149H856 M258 371H350 M258 454H350 M258 537H350 M258 620H350 M790 371H865 M790 432H865 M790 493H865 M790 554H865 M790 615H865"/>
+<path d="M678 207V350 M774 149H856 M258 371H307V300H390V218H413 M258 454H350 M258 537H350 M258 620H350 M790 371H865 M790 432H865 M790 493H865 M790 554H865 M790 615H865"/>
 </g>
 <g fill="#fff" stroke="#bbc9c7">
 <rect x="38" y="102" width="228" height="98" rx="8"/>
@@ -29,20 +29,20 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <rect x="38" y="503" width="220" height="69" rx="8"/>
 <rect x="38" y="586" width="220" height="69" rx="8"/>
 </g>
-<text x="54" y="130" class="b">J60 USB-C · MIDI</text><text x="54" y="158">5 V · 3 A source</text><text x="54" y="182" class="a">F60 → U60 → S13</text>
-<text x="332" y="136" text-anchor="middle" class="a">5 V star</text>
-<text x="332" y="175" text-anchor="middle" class="t">5 V to J32</text>
+<text x="54" y="130" class="b">J60 USB-C · MIDI</text><text x="54" y="158">5 V · 3 A source</text><text x="54" y="182" class="a">F60 → U60</text>
+<text x="332" y="136" text-anchor="middle" class="a">RUN</text>
+<text x="332" y="175" text-anchor="middle" class="t">Protected</text>
 <rect x="396" y="96" width="390" height="122" rx="8" fill="#163643"/>
 <text x="415" y="128" class="w b">Seed3 daughterboard</text>
-<text x="415" y="157" class="w">J32 → U31 → Seed3 VIN + U32 input</text>
-<text x="415" y="195" class="w">U32 → J33   ·   5.155 V</text><text x="622" y="195" class="w">J31   ·   signals</text>
+<text x="415" y="157" class="w">RUN → J32 shunt → Seed3 VIN</text>
+<text x="415" y="195" class="w">RUN → U32 → J33</text><text x="622" y="195" class="w">J31   ·   signals</text>
 <text x="875" y="131" class="b">J60 data pair</text>
-<text x="875" y="158">MIDI 1.0 / 2.0</text><text x="875" y="182" class="t">J70 → J34  ·  D+  D−  GND</text>
+<text x="875" y="158">MIDI 1.0 / 2.0</text><text x="875" y="182" class="t">D65 → Seed3 USB1</text>
 <path d="M786 149H860" stroke="#167867" stroke-width="3"/>
 <text x="467" y="260" class="a" text-anchor="end">PH → wire tails</text><text x="467" y="283" class="t" text-anchor="end">Pin 1 positive</text>
-<text x="696" y="260" class="k">25 conductors</text><text x="696" y="283" class="t">Insulate pins 38 and 39</text>
+<text x="696" y="260" class="k">23 conductors</text><text x="696" y="283" class="t">Insulate pins 38 and 39</text>
 <rect x="350" y="319" width="440" height="336" rx="9" fill="#00594f"/>
-<text x="274" y="260" text-anchor="end" class="a">Regulated 5 V</text><text x="274" y="283" text-anchor="end" class="t">to J40</text>
+<text x="274" y="260" text-anchor="end" class="a">J62 → S13</text><text x="274" y="283" text-anchor="end" class="t">5 V to J40</text>
 <text x="439" y="349" class="w">J8   ·   deck</text><text x="586" y="349" class="w">A1   ·   harness only</text>
 <text x="570" y="422" class="w head" text-anchor="middle">Control deck</text>
 <text x="570" y="462" class="w" text-anchor="middle">12 pots   /   push encoder</text>
@@ -50,12 +50,12 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="570" y="524" class="w" text-anchor="middle">U3   ·   mono speaker amplifier</text>
 <text x="570" y="562" class="w" text-anchor="middle">U40–49   ·   J41–50 to row motors</text>
 <text x="570" y="608" class="w" text-anchor="middle">J10 open mutes the speaker</text>
-<text x="54" y="364" class="b">Stereo line audio</text><text x="54" y="389" class="t">J1 input   /   J2 output</text>
+<text x="54" y="364" class="b">Stereo line audio</text><text x="54" y="389" class="t">J80 input   /   J81 output</text>
 <text x="54" y="447" class="b">5-pin DIN MIDI</text><text x="54" y="472" class="t">J4 input   /   J5 output</text>
 <text x="54" y="530" class="b">128 × 64 OLED</text><text x="54" y="555" class="t">J3 display bus</text>
 <text x="54" y="613" class="b">Rear speaker</text><text x="54" y="638" class="t">8 Ω   /   floating pair</text>
 <g text-anchor="middle">
-<rect x="263" y="350" width="82" height="30" fill="#f5f7f6"/><text x="304" y="371" class="k">J1 / J2</text>
+<rect x="263" y="350" width="82" height="30" fill="#f5f7f6"/><text x="304" y="371" class="k">carrier</text>
 <rect x="263" y="433" width="82" height="30" fill="#f5f7f6"/><text x="304" y="454" class="k">J4 / J5</text>
 <rect x="263" y="516" width="82" height="30" fill="#f5f7f6"/><text x="304" y="537" class="k">J3</text>
 <rect x="275" y="599" width="58" height="30" fill="#f5f7f6"/><text x="304" y="620" class="k">J9</text>
@@ -69,6 +69,6 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="882" y="499" class="k">J23 → Row 3   ·   18 keys</text>
 <text x="882" y="560" class="k">J24 → Row 4   ·   20 keys</text>
 <text x="882" y="621" class="k">J25 → Row 5   ·   19 keys</text>
-<text x="38" y="704" class="t">Regulated 5 V feeds J40 before boost. J41–50 are floating motor pairs. J11 carries logic only.</text>
+<text x="38" y="704" class="t">J32 fitted for play. S13 feeds J40 only. J41–50 are floating motor pairs. J11 carries logic only.</text>
 <text x="1102" y="704" text-anchor="end" class="t">Row J1 pin n → deck pin 13 − n</text>
 </svg>

@@ -264,7 +264,7 @@ pub fn seed(pcb: &str) {
             holes += 1;
         }
     }
-    assert_eq!((edges, holes), (8, 117));
+    assert_eq!((edges, holes), (8, 119));
     drawing += r##"</g>
 <text x="37" y="74" text-anchor="middle">Seed3</text><text x="37" y="96" text-anchor="middle">J31   /   To control deck</text>
 <text x="20" y="102">52.300 mm deep   •   J81 OUT, J60 USB-C and J80 IN from left to right when viewed from above</text>

@@ -15,8 +15,14 @@
 ## Ports and fit
 
 - Keep both DIN locations and the original USB opening. J60 handles power and MIDI. J80 and J81 require round holes only. Check the [flush datums](depth.tsv) before drilling.
-- The internal USB-C lip remains 0.999 mm beyond the left edge. Its center is 0.40 mm lower. The padded test plug clears the shell rib and deck. Disconnect the rear cable and isolate J31, J32 and J33 before bench use of the Seed USB.
-- Keep all thermal links, harnesses and clips outside the marked service lane including the space below the free end. Check H4 and the carrier support. Earlier SolidCraft scenes predate this placement. No new 3D assembly is implied.
+- The internal USB-C lip remains 0.999 mm beyond the left edge. Its center is 0.40 mm lower. The padded test plug clears the shell rib and deck. Disconnect the rear cable and isolate J31 and J33 and remove the J32 shunt before bench use of the Seed USB.
+- Keep both thermal strips, harnesses and clips outside the marked service lane including the space below the free end. Check H4 and the carrier support. Earlier SolidCraft scenes predate this placement. No new 3D assembly is implied.
+
+## Carrier pad and J32
+
+Print the [underside contact gauge](contact.svg) at actual size. Check the 100 mm line. The outline is shown through the board with USB at the top. The notch avoids the J71 wire tails. The carrier has no backside components. Allow for solder, slots and assembly tolerance. Check pad compression and support loads with the actual board before using the [thermal results](../../rear/qualification.md#internal-heat-paths). The second strip at the shell seam has no verified mating surface yet.
+
+The [contact check](contact.tsv) clips triangles over four adjacent rectangles forming a single cut part and tests clearance to 119 carrier openings. Minimum nominal hole-edge clearance is 1.79 mm. The 6 × 3.2 × 10 mm J32 shunt envelope has 3.915 mm to the modeled deck. It lies beyond the ST-Link sweep. Route the J31 wires toward the keys and keep them out of the shunt area. Confirm finger or tool clearance with a sample.
 
 ## Reproduce the gauges
 
@@ -31,5 +37,6 @@ rustc --edition 2024 case/import.rs -o "$T/import"
 sed 's|${SEED3_MODELS}|'"$SEED3_MODELS"'|g' sidecar/sidecar.kicad_pcb > "$T/resolved.kicad_pcb"
 "$KICAD_CLI" pcb export stl --component-filter A1 -o "$T/sidecar.stl" "$T/resolved.kicad_pcb"
 rustc --edition 2024 -O case/programmer.rs -o "$T/gauge"
+"$T/gauge" "$T" --contact
 "$T/gauge" "$T" --kicad
 ```

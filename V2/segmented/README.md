@@ -8,7 +8,7 @@ One exterior USB-C cable powers the instrument and carries USB MIDI in the facto
 
 **[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). Prototype a single row before populating all ten haptic channels.
 
-**Five flat key rows, a control deck and one combined Seed3 carrier.** All seven boards use two layers. No battery or separate rear board. [Hear the engine](listen.wav) · [Carrier harness](sidecar/harness.tsv). V1 is unchanged.
+**Five flat key rows, a control deck and one combined Seed3 carrier.** All seven boards use two layers. No battery or separate rear board. The [split supply](rear/qualification.md) removes the ceramic heat spreaders. [Hear the engine](listen.wav) · [Carrier harness](sidecar/harness.tsv). V1 is unchanged.
 
 ![Integrated carrier and port layout](sidecar/fit.svg)
 
@@ -124,7 +124,7 @@ The fault came after the note groups while the processor remained powered. CC123
 
 [Regulated power design](power.md) · [Power sweep](power.tsv) · [Hall estimates](hall.tsv) · [Split-supply model](power.rs) · [Haptic driver trial](standalone.md#haptic-option)
 
-Use the [Seed3 power path, monitoring limits and USB-C instructions](standalone.md). The instrument accepts only switched, fused 5 V at J32. J33 feeds J8. Do not power the deck or strips through the Seed.
+Use the [Seed3 power path, monitoring limits and USB-C instructions](standalone.md). Supply J60 only. Fit the two-pin shunt at J32 to connect the Seed to protected RUN. Never apply external power to J32. J33 feeds J8. Do not power the deck or strips through the Seed.
 
 **Partial power remains a release blocker.** AM15 X3 samples deck 3.3 V and row 1 ADC0 X7 samples ground. Boot requires valid references through calibration. A live failure latches scanning off, drops J11, flushes the pending queue and requests CC123 on every channel. Power-cycle with keys released to rearm. This detects some failures while the Seed is alive. It cannot guarantee shutdown on power loss, detect every missing ribbon, prevent GPIO backfeed or protect against excessive voltage. The [separate supervisor experiment](../../circuits/experiments/power-fault-guard/README.md) used different hardware. Check sequencing, return currents, GPIO and ADC limits, rail ripple and MIDI behavior with notes held. The [earlier thermal study](../analysis/README.md) applies to the single-board prototype.
 
@@ -137,7 +137,7 @@ The [installed field screen](case/field.tsv) places the wired speaker at the fac
 ## Bench sequence
 
 1. Check both print rulers, cut each outline separately and try all seats and cables in the actual case. Include the [carrier template](sidecar/fit.svg) for the remote A1. Confirm guide diameters and USB access.
-2. With power off check every harness and absence of rail shorts. Use the switched and externally fused J32 harness described above. Check that A1.38 is isolated from U4 output and verify J31.38 and J31.39 are insulated. Check U31 and U32 orientation and keep J33 output only. Leave the onboard Seed USB disconnected. Use J60 only.
+2. With power off check every harness and absence of rail shorts. Check the J32 shunt and the J62 → S13 → J40 branch. Check that A1.38 is isolated from U4 output and verify J31.38 and J31.39 are insulated. Check U60 and U32 orientation and keep J33 output only. Leave the onboard Seed USB disconnected. Use J60 only.
 3. Bring up the deck muted on a current-limited supply. Check rails, then add rows individually with power off between changes. Fit row 1 first for the low reference. Check firmware with all five connected and reboot with hands off. Record each sensor's rest and bottom counts, signed stroke, timing and releases. Check crossed ribbons only in simulation.
 4. Compare MIDI captures to the ARM traces. Sweep all controls and repeat rapid chords, held notes, panic, power cycles and warm starts. Measure audio differentially at J9. Log temperatures through equilibrium in the closed case. Repeat with speaker and haptics disabled, then individually and together. Follow the [bench trial](../two-row/bench/README.md) for measurement methods, using the V2 mapping here.
 

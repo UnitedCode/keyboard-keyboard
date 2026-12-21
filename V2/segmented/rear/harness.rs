@@ -119,8 +119,10 @@ pub fn verify(deck: &Graph, carrier: &Graph) -> Result<String> {
     for i in 40..50 {
         deck.connected("J40.1", &format!("U{i}.10"))?;
     }
-    pin(carrier, "J32.1", "PACK_5V")?;
-    pin(carrier, "J32.2", "GND")?;
+    carrier.connected("J32.1", "J62.1")?;
+    assert_eq!(carrier.nets["VIN"].len(), 2);
+    carrier.connected("J32.2", "A1.39")?;
+    assert!(carrier.connected("J32.1", "J32.2").is_err());
     for p in [
         "U60.5", "F60.2", "J68.1", "U60.1", "J62.2", "J60.A5", "J60.B5",
     ] {

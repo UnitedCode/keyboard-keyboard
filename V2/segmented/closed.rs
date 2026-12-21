@@ -20,8 +20,7 @@ const CELL: usize = 10;
 const SKIN: usize = 11;
 const LRA: usize = 12;
 const PATCH: usize = 13;
-const NAMES: &str =
-    "air\ttop\tbase\trows\tdeck\tSeed_hotspot\tcarrier\tU31\tU32\tU4\tpack_core\tpack_skin\thaptic\tpack_floor";
+const NAMES: &str = "air\ttop\tbase\trows\tdeck\tSeed_hotspot\tcarrier\tU31\tU32\tU4\tpack_core\tpack_skin\thaptic\tpack_floor";
 const MASS: State = [
     3., 530., 230., 140., 110., 4., 19., 0.08, 0.12, 4., 85., 15., 12., 52.,
 ];
@@ -34,6 +33,7 @@ enum Kit {
     PadOnly,
     Suspended,
     Blocked,
+    Covered,
     HotCore,
     WeakU4,
     Stagnant,
@@ -64,7 +64,10 @@ impl Model {
     }
     fn assembly(kit: Kit, discrete: bool, cell: bool) -> Self {
         let mut m = Self::default();
-        let weak = matches!(kit, Kit::Weak | Kit::Suspended | Kit::PadOnly);
+        let weak = matches!(
+            kit,
+            Kit::Weak | Kit::Suspended | Kit::PadOnly | Kit::Covered
+        );
         let scale = if weak { 0.75 } else { 1. };
         let base = 0.447 * 0.17;
         let top = base + 2. * (0.447 + 0.17) * 0.026;
@@ -73,7 +76,11 @@ impl Model {
         } else {
             0.0025 / 0.18
         };
-        let bottom = if kit == Kit::Blocked { 1. } else { 7. * scale };
+        let bottom = if matches!(kit, Kit::Blocked | Kit::Covered) {
+            1.
+        } else {
+            7. * scale
+        };
         m.reject(TOP, top / (abs + 1. / (9. * scale)));
         let floor = 0.008 / (if kit == Kit::PoorShell { 0.14 } else { 0.18 });
         let [w, d, _] = if !cell {
@@ -122,11 +129,7 @@ impl Model {
                     SKIN,
                     PATCH,
                     if discrete {
-                        if weak {
-                            10.
-                        } else {
-                            5.
-                        }
+                        if weak { 10. } else { 5. }
                     } else if kit == Kit::Weak {
                         12.
                     } else {
@@ -461,9 +464,9 @@ fn replay() {
 mod thermal_tests {
     use super::*;
     #[test]
-    fn correlation() {
+    fn historical_pack_correlation() {
         let w = watts(low(), 0.1, 0.15, 0.05);
-        let file = fs::read_to_string("power.tsv").unwrap();
+        let file = include_str!("rear/history/pack-power.tsv");
         let p: Vec<f64> = file
             .lines()
             .find(|s| s.starts_with("floor\tall\t25\t3\t"))

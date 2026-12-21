@@ -210,14 +210,15 @@ fn main() -> Result<()> {
     assert!(connect(&boards, [1, 0, 2, 3, 4], false).is_err());
     let card = &boards[6];
     assert_eq!(card.components["A1"], "Seed3");
-    assert_eq!(card.components["U31"], "LM66100DCKR");
-    for p in ["J32.1", "U31.1", "C31.1"] {
-        pin(card, p, "PACK_5V")?;
+    assert_eq!(card.components["J32"], "SEED_ISOLATE");
+    assert!(!card.components.contains_key("U31") && !card.components.contains_key("C31"));
+    for p in ["J32.2", "A1.39"] {
+        pin(card, p, "VIN")?;
     }
     for p in [
-        "U31.3", "U31.6", "C32.1", "A1.39", "U32.1", "U32.8", "C33.1", "C35.1",
+        "J32.1", "U60.6", "J62.1", "C32.1", "U32.1", "U32.8", "C33.1", "C35.1",
     ] {
-        pin(card, p, "VIN")?;
+        pin(card, p, "RUN")?;
     }
     for p in ["J33.1", "U32.4", "R31.2", "C34.2", "C36.2", "C37.1"] {
         pin(card, p, "DECK_REG")?;
@@ -239,8 +240,8 @@ fn main() -> Result<()> {
     }
     assert!((0.5 * (1. + card.value("R31")? / card.value("R32")?) - 5.155).abs() < 1e-6);
     for p in [
-        "J32.2", "J33.2", "U31.2", "U31.4", "U31.5", "C31.2", "C32.2", "U32.2", "U32.3", "U32.6",
-        "U32.7", "C33.2", "C35.2", "C34.1", "C36.1", "C37.2", "R32.1",
+        "J33.2", "C32.2", "U32.2", "U32.3", "U32.6", "U32.7", "C33.2", "C35.2", "C34.1", "C36.1",
+        "C37.2", "R32.1",
     ] {
         pin(card, p, "GND")?;
     }
@@ -463,7 +464,7 @@ fn bench(mut n: Network, g: &Graph, mut report: String) -> Result<()> {
     }
     writeln!(
         report,
-        "J32 via U31 to Seed3 VIN and U32 input. U32 regulates J33 to 5.155 V nominal for J8, U4 to external 3.3 V loads. J31 pins 38/39 excluded."
+        "U60 RUN to Seed3 via J32 shunt and directly to U32. J62 to S13 to J40 only. U32 regulates J33 to 5.155 V nominal for J8, U4 to external 3.3 V loads. J31 pins 38/39 excluded."
     )?;
     let mut encoder = corner::Encoder::default();
     let mut presses = 0;
@@ -580,7 +581,7 @@ Rsp pos neg {ohms}
             "J9 {mode}, 440 Hz, 1 Vrms per channel, {ohms} Ω differential load, {watts:.5} W"
         )?;
     }
-    fs::write("segmented/power.tsv", power::calculate())?;
+    fs::write("segmented/power.tsv", monitor::input::sweep())?;
     println!("{report}");
     fs::write("segmented/virtual.txt", report)?;
     Ok(())

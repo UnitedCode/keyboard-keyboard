@@ -71,14 +71,14 @@ Regenerate the [production counts](sourcing/README.md) whenever the board audit 
 
 [Power design and limits](power.md) · [Steady states](power.tsv) · [Startup](ramp.tsv) · [ngspice steps](transient.tsv) · [Five row supplies](row-power.tsv)
 
-The USB bench includes the power regression tests. To run only the steady solver checks from V2 use the following commands.
+The no-ELF run writes 486 split-supply DC points and [60 simultaneous haptic edge cases](rear/clicks.tsv). Use the [thermal checks](rear/qualification.md#reproduce) to test the current input. The standalone power.rs tests below exercise the historic pack model only.
 
 ```sh
 rustc --edition 2021 --test segmented/power.rs -o "$T/power-checks"
 "$T/power-checks"
 ```
 
-The circuit runner verifies all eight pins of U32, both ends of the feedback divider, the input and output capacitors, J33 and isolation from the separate Seed3 VIN net. It asserts the required electrical and thermal corners and requires the intentionally weak source to fail. The ngspice load-step circuit uses a delayed current source and two capacitive banks. The selected 12 steps must pass. The reduced-capacitance controls must include a brownout. The ARM image also logs the first ADC read and checks it against the 10.18 ms sum of the module enable and ramp maxima. Simulated reset time and real VIN application can differ. Confirm actual startup sequencing with a scope.
+The circuit runner verifies all eight pins of U32, both ends of the feedback divider, the input and output capacitors, J33 and isolation from the separate Seed3 VIN net. The integrated checks cover independent U32 and haptic setpoints. The rear solver separately checks overload and collapse. The ngspice load-step circuit uses a delayed current source and two capacitive banks. The selected 12 steps must pass. The reduced-capacitance controls must include a brownout. The ARM image also logs the first ADC read and checks it against the 10.18 ms sum of the module enable and ramp maxima. Simulated reset time and real VIN application can differ. Confirm actual startup sequencing with a scope.
 
 ## Closed case model
 

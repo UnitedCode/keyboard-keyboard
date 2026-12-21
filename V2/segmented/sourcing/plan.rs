@@ -100,16 +100,6 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         mounts,
     );
     items.insert(("harness", "DIN wired tails", "J4 and J5, low profile"), 2);
-    // Labels retain a direct reference to the dimensioned thermal cut list.
-    for line in include_str!("../rear/bridges.tsv").lines().skip(1) {
-        let mut fields = line.split('\t');
-        let name = fields.next().unwrap();
-        let count = fields.next().unwrap().parse().unwrap();
-        items.insert(
-            ("AlN link", name, "rear/bridges.tsv, unmetalized, HOLD"),
-            count,
-        );
-    }
     for (kind, part, spec) in [
         (
             "hardware",
@@ -124,7 +114,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         (
             "harness",
             "power harness",
-            "J62 to S13 input, separate outputs to J32 and J40, pin 1 positive",
+            "J62 to S13 input, S13 output to J40 only, pin 1 positive",
         ),
         ("harness", "J33 to J8", "PH to soldered pair, 1 positive"),
         ("harness", "J9 to speaker", "PH, 8 ohm floating load"),
@@ -135,8 +125,18 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         ),
         (
             "hardware",
-            "thermal interfaces",
-            "TGP 5000 per rear/bridges.tsv plus converter floor pad, HOLD",
+            "J32 Seed shunt",
+            "2.54 mm, >=1 A, <=20 mOhm hot incl contacts, fitted",
+        ),
+        (
+            "thermal",
+            "carrier pad",
+            "TGP 1300 6.35 mm, shaped 112x35 blank, HOLD fit and K/W",
+        ),
+        (
+            "thermal",
+            "seam pad",
+            "TGP 5000, one continuous strip, HOLD fit and K/W",
         ),
         ("accessory", "OLED", "SSD1306 128x64 3.3 V I2C 0x3C"),
         (
@@ -239,7 +239,9 @@ mod tests {
         assert!(qty.contains("VG0825001U wired, row mount HOLD\t10\t30\t1000\t50\t1050\t1080"));
         assert_eq!(qty.matches("DRV2605L").count(), 1);
         assert_eq!(qty.matches("bare PCB").count(), 7);
-        assert_eq!(qty.matches("AlN link").count(), 6);
+        assert!(!qty.contains("AlN") && !qty.contains("LM66100") && !qty.contains("PACK_5V"));
+        assert_eq!(qty.matches("thermal\t").count(), 2);
+        assert!(qty.contains("SEED_ISOLATE") && qty.contains("J32 Seed shunt"));
         assert_eq!(qty.matches("FTS-105-01-L-D").count(), 1);
         assert!(qty.contains("TPS259470LRPW") && qty.contains("S13V20F5"));
         assert!(!qty.contains("battery") && !qty.contains("SolderWire") && !qty.contains("DNP"));

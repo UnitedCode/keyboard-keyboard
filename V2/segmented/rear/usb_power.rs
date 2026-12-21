@@ -3,35 +3,6 @@ use super::*;
 #[path = "input.rs"]
 mod input;
 use input::*;
-// Aggregate series/spreading allowance after the identical parallel paths.
-// Dimensions in mm. Derate AlN to 150 W/mK and budget pad bulk at 5 W/mK.
-fn bridges(baseline: bool) -> [f64; 6] {
-    let table = if baseline {
-        include_str!("bridges-original.tsv")
-    } else {
-        include_str!("bridges.tsv")
-    };
-    let mut r = [f64::INFINITY; 6];
-    let mut lines = table.lines().skip(1);
-    for (i, key) in ["Seed", "deck", "carrier", "rows", "converter", "perimeter"]
-        .into_iter()
-        .enumerate()
-    {
-        if baseline && i >= 4 {
-            break;
-        }
-        let mut fields = lines.next().unwrap().split('\t');
-        assert_eq!(fields.next(), Some(key));
-        let [num, len, width, thickness, face, pad, interface] =
-            std::array::from_fn(|_| fields.next().unwrap().parse::<f64>().unwrap());
-        assert!(fields.next().is_none() && num >= 1. && face <= len * width && interface >= 0.);
-        r[i] = interface + 1000. / num * (len / (150. * width * thickness) + pad / (5. * face));
-        assert!(r[i].is_finite() && r[i] > 0.);
-    }
-    assert!(lines.next().is_none());
-    r
-}
-
 // Eliminate the converter node exactly, preserving heat balance and all
 // pairwise paths between case halves and air. Zero conductance = absent link.
 fn converter(m: &mut Model, w: &mut State, q: f64, g: [f64; 3]) {
@@ -46,9 +17,41 @@ fn converter(m: &mut Model, w: &mut State, q: f64, g: [f64; 3]) {
         }
     }
 }
-fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut String, baseline: bool) {
-    let links = bridges(baseline);
+// Confirm that the candidate areas can meet the resistance budgets in bulk.
+// Contacts, PCB and plastic spreading must fit in the balance on the bench.
+fn check_material() {
+    let mut area = [0.; 2];
+    for line in include_str!("../case/recess/contact.tsv").lines().skip(1) {
+        let f: Vec<f64> = line.split('\t').map(|s| s.parse().unwrap()).collect();
+        assert!((f[5] - 5.666).abs() < 0.05);
+        area[usize::from(f[3] <= 75.)] += f[4];
+    }
+    let bulk = |a: f64| 1000. * 5.666 / (1.3 * a * 0.85);
+    assert!(bulk(area[0]) + 4.0 <= 9.0 && bulk(area[1]) + 21.0 <= 30.);
+    assert!(1000. / (5. * 300. * 4.) + 1.33 <= 1.5);
+}
+fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut String) {
     for (name, kit, ambient, external, cable, eta, rail_v, link_factor) in [
+        (
+            "blocked_100mohm",
+            Kit::Blocked,
+            40.,
+            MIN_V,
+            0.100,
+            0.83,
+            4.85,
+            1.1,
+        ),
+        (
+            "covered_control",
+            Kit::Covered,
+            40.,
+            MIN_V,
+            CABLE,
+            0.83,
+            4.85,
+            1.1,
+        ),
         ("desk", Kit::Stock, 25., 5., 0.10, 0.90, 5., 1.),
         ("hot", Kit::Weak, 40., MIN_V, CABLE, ETA_MIN, 4.85, 1.),
         (
@@ -92,7 +95,7 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
             1.1,
         ),
         (
-            "blocked_no_perimeter",
+            "blocked_no_seam",
             Kit::Blocked,
             40.,
             MIN_V,
@@ -102,7 +105,7 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
             1.1,
         ),
         (
-            "blocked_no_converter_top",
+            "blocked_no_carrier",
             Kit::Blocked,
             40.,
             MIN_V,
@@ -110,6 +113,16 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
             0.83,
             4.85,
             1.1,
+        ),
+        (
+            "blocked_no_links",
+            Kit::Blocked,
+            40.,
+            MIN_V,
+            CABLE,
+            0.83,
+            4.85,
+            0.,
         ),
         (
             "blocked_links_150pct",
@@ -125,23 +138,19 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
         ("no_links", Kit::Weak, 40., MIN_V, CABLE, ETA_MIN, 4.85, 0.),
         ("extra_hot", Kit::Weak, 45., MIN_V, CABLE, ETA_MIN, 4.85, 1.),
     ] {
-        // Upper bound for the entire shared feed using the longest Seed branch.
-        let feed = power::Feed {
-            copper: CARRIER_OHMS,
-            ..supply(rail_v)
-        };
-        let rail = feed.solve(branch(audio, LOGIC_A), 1.65);
-        let load = rail.pack * feed.supply;
-        let mut w = budget(feed, audio, LOGIC_A, 0.05, power::BANK, 1.);
-        w[DECK] += w[LRA];
-        w[LRA] = 0.;
+        let load = branch(audio, LOGIC_A);
+        let mut w = [0.; N];
+        let logic = 3.3 * (power::BANK + 0.135 + 0.005 + 3. * 3.3 / 4700. + LOGIC_A + 0.05);
+        w[KEYS] = 3.3 * (power::BANK + 0.005);
+        w[TRACO] = logic * (1. / 0.80 - 1.);
+        w[DECK] = load - w[KEYS] - w[TRACO];
+        w[MCU] = CPU_W * 0.70;
+        w[POWER] = CPU_W * 0.30;
         let mut duties = [0.; 10];
-        let (mut q_boost, mut q_rear, mut net) = (0., 0., 0.);
-        let (mut amps, mut out, mut low, mut hap) = (0f64, 0f64, 10f64, 10f64);
-        let mut ok = rail.vin >= 4.25
-            && (5.0..=5.25).contains(&rail.j8)
-            && rail.pack <= 1.25
-            && rail.output <= 0.8;
+        let (mut q_boost, mut net) = (0., 0.);
+        let (mut amps, mut out, mut low, mut hap, mut seed, mut j8) =
+            (0f64, 0f64, 10f64, 10f64, 10f64, 10f64);
+        let mut ok = true;
         for &(mask, weight) in pulses {
             let n = mask.count_ones() as f64;
             for (i, t) in duties.iter_mut().enumerate() {
@@ -156,29 +165,29 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
             out = out.max(p.out);
             low = low.min(p.input);
             hap = hap.min(p.hap);
+            seed = seed.min(p.seed);
+            j8 = j8.min(p.j8);
             net += weight * p.source * (external - p.source * cable);
-            q_rear += weight * p.heat;
+            w[POWER] += weight * p.heat;
+            w[BUCK] += weight * p.buck_loss;
             q_boost += weight * p.converter;
             w[LRA] += weight * n * 0.096;
-            w[DECK] += weight * (rail_v * h / p.hap - n * 0.096);
+            w[DECK] += weight * (p.deck_loop + rail_v * p.out - n * 0.096);
         }
         let mut m = Model::assembly(kit, true, false);
-        let mut g = [0.01, 1. / 65., 0.];
+        let g = [0.01, 1. / 65., 0.];
         if link_factor > 0. {
-            for (node, r) in [MCU, DECK, POWER, KEYS].into_iter().zip(links) {
-                m.link(node, TOP, link_factor * r)
+            // One carrier strip. A separate seam strip couples the shell halves.
+            // Resistances are effective requirements including all contact and spreading.
+            if name != "blocked_no_carrier" {
+                m.link(POWER, BASE, 9. * link_factor);
+                m.link(BUCK, BASE, 30. * link_factor);
             }
-            // Retain the converter floor pad and add an independent upper path.
-            g[1] += 1. / (40. * link_factor);
-            if name != "blocked_no_converter_top" {
-                g[2] = 1. / (links[4] * link_factor);
-            }
-            if name != "blocked_no_perimeter" && links[5].is_finite() {
-                m.link(BASE, TOP, links[5] * link_factor);
+            if name != "blocked_no_seam" {
+                m.link(BASE, TOP, 1.5 * link_factor);
             }
         }
         converter(&mut m, &mut w, q_boost, g);
-        w[POWER] += q_rear;
         let heat: f64 = w.iter().sum();
         assert!((heat - net).abs() < 1e-6);
         let t = m.steady(w).map(|v| v + ambient);
@@ -199,34 +208,23 @@ fn exercise(pattern: &str, pulses: &[(u16, f64)], audio: f64, report: &mut Strin
         } else {
             "pass"
         };
-        if !baseline
-            && matches!(
+        if !pattern.ends_with("_control")
+            && !matches!(
                 name,
-                "desk"
-                    | "hot"
-                    | "high"
-                    | "blocked"
-                    | "blocked_both"
-                    | "blocked_eta_83pct"
-                    | "blocked_links_110pct"
-                    | "blocked_links_150pct"
-                    | "blocked_no_perimeter"
-                    | "blocked_no_converter_top"
+                "extra_hot"
+                    | "covered_control"
+                    | "blocked_no_links"
+                    | "blocked_no_seam"
+                    | "blocked_no_carrier"
+                    | "no_links"
             )
-            && !pattern.ends_with("_control")
         {
-            assert_eq!(gate, "pass", "{pattern} / {name}");
+            assert_eq!(gate, "pass", "{pattern} {name}");
         }
-        // A pass on the limit alone is insufficient at the simultaneous
-        // low-efficiency + poor-contact corner. Preserve an explicit reserve.
         if pattern == "ten_at_max_rate" && name == "blocked_both" {
-            if baseline {
-                assert_eq!(gate, "hold_heat");
-            } else {
-                assert!(air < 49.25 && hottest < 80. && motor < 65.);
-            }
+            assert!(air < 49.25 && hottest < 80. && motor < 65.);
         }
-        writeln!(report,"{pattern}\t{name}\t{ambient}\t{external}\t{eta}\t{rail_v}\t{amps:.4}\t{:.0}\t{out:.4}\t{low:.4}\t{:.4}\t{:.4}\t{hap:.4}\t{heat:.3}\t{air:.2}\t{rear:.2}\t{regulator:.2}\t{hottest:.2}\t{motor:.2}\t{gate}",1000.*(ILIM_MIN-amps),rail.vin,rail.j8).unwrap();
+        writeln!(report,"{pattern}\t{name}\t{ambient}\t{external}\t{eta}\t{rail_v}\t{amps:.4}\t{:.0}\t{out:.4}\t{low:.4}\t{:.4}\t{:.4}\t{hap:.4}\t{heat:.3}\t{air:.2}\t{rear:.2}\t{regulator:.2}\t{hottest:.2}\t{motor:.2}\t{gate}",1000.*(ILIM_MIN-amps),seed,j8).unwrap();
     }
 }
 fn guards() {
@@ -316,10 +314,11 @@ pub fn run() {
     let edges = performance("arm.txt");
     let full: Vec<_> = (0..10).map(|z| (0, z)).collect();
 
+    check_material();
     guards();
-    for baseline in [true, false] {
+    {
         let mut report = String::from(
-            "pattern\tcase\tambient_C\tsource_V\teta\tstar_V\tpeak_USB_A\tmargin_mA\tpeak_star_A\tmin_input_V\tSeed_V\tJ8_V\tmin_haptic_V\tmean_heat_W\tair_C\tefuse_C\tconverter_C\thottest_C\tmotor_C\tgate\n",
+            "pattern\tcase\tambient_C\tsource_V\teta\tS13_out_V\tpeak_USB_A\tmargin_mA\tpeak_S13_A\tmin_S13_in_V\tSeed_V\tJ8_V\tmin_haptic_V\tmean_heat_W\tair_C\tefuse_C\tconverter_C\thottest_C\tmotor_C\tgate\n",
         );
         for (name, pulses, audio) in [
             ("USB_DIN_AUX", cycle(&edges, 252_000_000, 15), peak),
@@ -328,17 +327,9 @@ pub fn run() {
             ("ten_18ms_control", cycle(&full, 24_000_000, 18), 0.100),
             ("ten_always_on_control", vec![(1023, 1.)], 0.100),
         ] {
-            exercise(name, &pulses, audio, &mut report, baseline);
+            exercise(name, &pulses, audio, &mut report);
         }
-        fs::write(
-            if baseline {
-                "rear/play-original.tsv"
-            } else {
-                "rear/play.tsv"
-            },
-            report,
-        )
-        .unwrap();
+        fs::write("rear/play.tsv", report).unwrap();
     }
 }
 
@@ -368,31 +359,68 @@ mod tests {
         }
     }
     #[test]
-    fn same_source_and_duty_recover_and_reject_controls() {
+    fn active_correlation() {
+        let dc = fs::read_to_string("power.tsv").unwrap();
+        assert_eq!(dc, input::sweep());
+        let watts = |n| {
+            dc.lines()
+                .skip(1)
+                .map(|s| s.split('\t').collect::<Vec<_>>())
+                .find(|f| f[0..6] == ["4.75", "150", "0.83", "4.85", "5.0605", n])
+                .unwrap()[14]
+                .parse::<f64>()
+                .unwrap()
+        };
+        let mut report = String::new();
+        exercise(
+            "ten_at_max_rate",
+            &[(0, 9. / 24.), (1023, 15. / 24.)],
+            0.1,
+            &mut report,
+        );
+        let mean = report
+            .lines()
+            .find(|s| s.contains("\tblocked_both\t"))
+            .unwrap()
+            .split('\t')
+            .nth(13)
+            .unwrap()
+            .parse::<f64>()
+            .unwrap();
+        assert!(((9. * watts("0") + 15. * watts("10")) / 24. - mean).abs() < 0.00056);
+    }
+    #[test]
+    fn matched_pulses_reduce_watts_without_contact_credit() {
         let full: Vec<_> = (0..10).map(|z| (0, z)).collect();
-        let pulses = cycle(&full, 24_000_000, 15);
-        let mut old = String::new();
-        let mut new = String::new();
-        exercise("ten_at_max_rate", &pulses, 0.1, &mut old, true);
-        exercise("ten_at_max_rate", &pulses, 0.1, &mut new, false);
-        assert_eq!(old.lines().count(), new.lines().count());
-        for (a, b) in old.lines().zip(new.lines()) {
-            let x: Vec<_> = a.split('\t').collect();
-            let y: Vec<_> = b.split('\t').collect();
-            assert_eq!(x[..14], y[..14]);
-            match x[1] {
-                "no_links" => {
-                    assert_eq!(a, b);
-                    assert_eq!(y[19], "hold_heat");
-                }
-                "blocked_both" | "blocked_links_110pct" | "blocked_eta_83pct" => {
-                    assert_eq!(x[19], "hold_heat");
-                    assert_eq!(y[19], "pass");
-                    assert!(x[14].parse::<f64>().unwrap() - y[14].parse::<f64>().unwrap() > 1.);
-                }
-                "extra_hot" => assert_eq!(y[19], "hold_heat"),
-                _ => {}
-            }
+        let mut report = String::new();
+        exercise(
+            "ten_at_max_rate",
+            &cycle(&full, 24_000_000, 15),
+            0.1,
+            &mut report,
+        );
+        let values = |s: &str, name: &str| -> (f64, f64, f64, bool) {
+            let fields: Vec<_> = s
+                .lines()
+                .find(|line| line.starts_with(&format!("ten_at_max_rate\t{name}\t")))
+                .unwrap()
+                .split('\t')
+                .collect();
+            (
+                fields[6].parse().unwrap(),
+                fields[13].parse().unwrap(),
+                fields[14].parse().unwrap(),
+                fields[19] == "pass",
+            )
+        };
+        let old = values(include_str!("play-27.tsv"), "blocked_both");
+        let new = values(&report, "blocked_both");
+        assert!(old.0 - new.0 > 0.25 && old.1 - new.1 > 1.0 && new.3);
+        for absent in ["blocked_no_carrier", "blocked_no_seam", "blocked_no_links"] {
+            let control = values(&report, absent);
+            assert_eq!((new.0, new.1), (control.0, control.1));
+            assert!(control.2 > new.2 && !control.3);
         }
+        assert!(!values(&report, "extra_hot").3);
     }
 }

@@ -1,5 +1,5 @@
 //! Feed the ARM codec capture and GPIO times through the linear output and DC supply models.
-use super::{power, Graph, Result};
+use super::{Graph, Result, power};
 use std::{
     f64::consts::{SQRT_2, TAU},
     fmt::Write,
@@ -7,9 +7,9 @@ use std::{
 };
 
 #[path = "rear/input.rs"]
-mod input;
+pub(super) mod input;
 use super::pack;
-use super::speaker::{speaker, RATE};
+use super::speaker::{RATE, speaker};
 pub fn replay(g: &Graph) -> Result<()> {
     let mut results = String::new();
     for (trace_name, wav_name) in [("arm", "standalone"), ("moving", "moving")] {
@@ -67,7 +67,12 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         trace.lines().next().unwrap(),
         spice_ref
     );
-    writeln!(report,"{} frames, {} zone triggers. Historical 150 mA merged control vs 150 mW per active zone on protected supply, 15 ms windows.",watts.len(),rising.len())?;
+    writeln!(
+        report,
+        "{} frames, {} zone triggers. Historical 150 mA merged control vs 150 mW per active zone on protected supply, 15 ms windows.",
+        watts.len(),
+        rising.len()
+    )?;
     let mut minimum = 6_f64;
     let mut original = 6_f64;
     let mut worst = 6_f64;
@@ -84,22 +89,13 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
             .any(|&edge| edge < t + 1_000_000 && edge + 15_000_000 > t);
         let audio = window.iter().sum::<f64>() / window.len() as f64;
         let motors = pack::active_mask(&events, t, t + 1_000_000, 15);
-        let current = power::Feed {
-            supply: 4.85,
-            target: power::setpoint(-1.),
-            ..power::STRESS
-        }
-        .solve(
-            power::stress_branch(audio, false, true) + pack::LOGIC_A * 3.3 / 0.8,
-            1.65,
-        );
         let n = motors.count_ones() as f64;
         let h = n * pack::ACTIVE_W + (10. - n) * pack::IDLE_W;
         let point = input::solve(
             input::MIN_V,
             input::CABLE,
             4.85,
-            4.85 * current.pack,
+            power::stress_branch(audio, false, true) + pack::LOGIC_A * 3.3 / 0.8,
             h,
             input::ETA_MIN,
         )
@@ -113,18 +109,13 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         let branch = power::stress_branch(audio, click, false);
         let base = power::legacy(power::previous(branch), cpu);
         let revised = power::STRESS.solve(branch, cpu);
-        let low = power::Feed {
-            target: power::setpoint(-1.),
-            ..power::LOW
-        }
-        .solve(power::stress_branch(audio, click, true), cpu);
-        history.push([base, revised.j8, low.j8, audio]);
+        history.push([base, revised.j8, point.j8, audio]);
         original = original.min(base);
         minimum = minimum.min(revised.j8);
         maximum = maximum.max(revised.pack);
-        worst = worst.min(low.j8);
-        max_input = max_input.max(low.pack);
-        seed = seed.min(low.vin);
+        worst = worst.min(point.j8);
+        max_input = max_input.max(point.source);
+        seed = seed.min(point.seed);
         peak = peak.max(audio);
     }
     let quiet = (0.01018 * RATE).ceil() as usize;
@@ -139,7 +130,7 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
     assert!(
         minimum - original > 0.25
             && worst >= power::FLOOR + 0.25
-            && max_input < 1.25
+            && max_input < input::ILIM_MIN
             && seed >= 4.25
     );
     writeln!(
@@ -148,9 +139,22 @@ fn trial(g: &Graph, trace_name: &str, wav_name: &str) -> Result<String> {
         peak * 1000.,
         super::speaker::OHMS
     )?;
-    writeln!(report,"USB-C 4.75 V source, 150 mΩ cable loop, 4.85 V converter, peak {usb_peak:.4} A with timed zones and accessory. Matched controls follow.")?;
-    writeln!(report,"5 V replay, prior J8 {original:.4} V, regulated J8 {minimum:.4} V, {:.1} mV margin, J32 {:.1} mA peak.",(minimum-power::FLOOR)*1000.,maximum*1000.)?;
-    writeln!(report,"4.75 V J32 source, low regulation corner, extra 50 mA on 3.3 V. J8 {worst:.4} V, {:.1} mV margin, Seed3 {seed:.4} V, J32 {:.1} mA peak.",(worst-power::FLOOR)*1000.,max_input*1000.)?;
+    writeln!(
+        report,
+        "USB-C 4.75 V source, 150 mΩ cable loop, 4.85 V haptic supply, peak {usb_peak:.4} A with timed zones and accessory. Historical 5 V control follows."
+    )?;
+    writeln!(
+        report,
+        "5 V replay, prior J8 {original:.4} V, regulated J8 {minimum:.4} V, {:.1} mV margin, J32 {:.1} mA peak.",
+        (minimum - power::FLOOR) * 1000.,
+        maximum * 1000.
+    )?;
+    writeln!(
+        report,
+        "4.75 V USB-C source, low regulation corner, extra 50 mA on 3.3 V. J8 {worst:.4} V, {:.1} mV margin, Seed3 {seed:.4} V, USB {:.1} mA peak.",
+        (worst - power::FLOOR) * 1000.,
+        max_input * 1000.
+    )?;
     Ok(report)
 }
 
@@ -192,9 +196,9 @@ fn plot(data: &[[f64; 4]], triggers: &[u64]) -> Result<()> {
 <text x="813" y="364">Speaker power</text>"##,
     );
     for (n, (label, color)) in [
-        ("Direct · 5 V pack", "#ffbd79"),
-        ("Regulated · 5 V pack", "#42debc"),
-        ("Low pack + accessory", "#9fc3ff"),
+        ("Old direct feed", "#ffbd79"),
+        ("Old regulated feed", "#42debc"),
+        ("USB-C + accessory", "#9fc3ff"),
         ("", "#bdb2ff"),
     ]
     .into_iter()

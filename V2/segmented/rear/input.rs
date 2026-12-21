@@ -3,13 +3,15 @@
 pub const ILIM_MIN: f64 = 1.800 / 1.001;
 pub const ILIM_MAX: f64 = 2.200 / 0.999;
 pub const INPUT_A: f64 = 0.008; // R73 up to 2.53 mA plus comparator, shunt, eFuse, dividers
-const RUN_A: f64 = 0.002; // LED
+pub const RUN_A: f64 = 0.002; // LED
 pub const R_FUSE: f64 = 0.030;
 // VBUS and fused path to U60 on the two-layer carrier. Limits checked against routed copper.
 pub const PRE: f64 = R_FUSE + 0.024 + 0.055;
-pub const POST: f64 = 0.060 + 0.012 + 0.022 + 0.040; // U60, copper, return, pair
-                                                     // Bound all carrier distribution with the long VIN branch, including J32 input copper.
-pub const CARRIER_OHMS: f64 = 0.145;
+pub const POST: f64 = 0.060 + 0.012 + 0.022; // U60, common copper and return to J62
+pub const SEED_R: f64 = 0.008 + 0.038 + 0.020 + 0.020; // traces, fitted shunt, return
+pub const DECK_R: f64 = 0.045 + 0.020;
+pub const PAIR: f64 = 0.040; // J62 to S13
+pub const CPU_W: f64 = 1.65;
 pub const CABLE: f64 = 0.150;
 pub const ETA_MIN: f64 = 0.85;
 pub const MIN_V: f64 = 4.75;
@@ -57,38 +59,82 @@ pub struct Point {
     pub hap: f64,
     pub heat: f64,
     pub converter: f64,
+    pub seed: f64,
+    pub deck_in: f64,
+    pub j8: f64,
+    pub deck_a: f64,
+    pub buck_loss: f64,
+    pub deck_loop: f64,
 }
-pub fn solve(v: f64, cable: f64, rail: f64, load: f64, h: f64, eta: f64) -> Option<Point> {
-    // Upper voltage root of P=V*(Vs-V)/R for the feed and each branch.
-    let root = |s: f64, r: f64, p: f64| 0.5 * (s + (s * s - 4. * r * p).sqrt());
+fn root(s: f64, r: f64, p: f64) -> f64 {
+    0.5 * (s + (s * s - 4. * r * p).sqrt())
+}
+
+pub fn solve(v: f64, cable: f64, rail: f64, branch: f64, h: f64, eta: f64) -> Option<Point> {
+    let target = super::power::setpoint(if rail < 5. { -1. } else { 1. });
+    at_target(v, cable, rail, branch, h, eta, target)
+}
+pub fn at_target(
+    v: f64,
+    cable: f64,
+    rail: f64,
+    branch: f64,
+    h: f64,
+    eta: f64,
+    target: f64,
+) -> Option<Point> {
+    let j8 = root(target, 0.060, branch);
+    let deck_a = branch / j8;
+    let deck_loop = deck_a.powi(2) * 0.060;
+    let deck = target * deck_a / 0.90;
+    let buck_loss = deck - target * deck_a;
     let hap = root(rail, HAP_R, h);
-    let out = load / rail + h / hap;
-    let p = out * rail / eta;
-    let upstream = cable + PRE;
-    let input = root(
-        v - upstream * (INPUT_A + RUN_A) - POST * RUN_A,
-        upstream + POST,
-        p,
-    );
-    let source = p / input + INPUT_A + RUN_A;
-    let bus = v - source * upstream;
-    if !input.is_finite() || input <= 0. || !out.is_finite() {
-        return None;
+    let out = h / hap;
+    // S13 typical idle draw is 10–20 mA. Floor its loss at 20 mA
+    // times source voltage rather than extrapolating efficiency to zero.
+    let motor = (rail * out / eta).max(rail * out + 0.020 * v);
+    let converter = motor - rail * out;
+    // Solve for the common protected node. Each downstream leg sees
+    // its own loss. Reject collapse or failure to converge.
+    let mut star = v;
+    for _ in 0..40 {
+        let seed = root(star, SEED_R, CPU_W);
+        let deck_in = root(star, DECK_R, deck);
+        let input = root(star, PAIR, motor);
+        let source = CPU_W / seed + deck / deck_in + motor / input + INPUT_A + RUN_A;
+        let bus = v - source * (cable + PRE);
+        let next = bus - (source - INPUT_A) * POST;
+        if !next.is_finite() || next <= 0. {
+            return None;
+        }
+        if (next - star).abs() < 1e-11 {
+            let heat = bus * INPUT_A
+                + star * RUN_A
+                + PRE * source.powi(2)
+                + POST * (source - INPUT_A).powi(2)
+                + SEED_R * (CPU_W / seed).powi(2)
+                + DECK_R * (deck / deck_in).powi(2)
+                + PAIR * (motor / input).powi(2);
+            assert!(((v - cable * source) * source - heat - CPU_W - deck - motor).abs() < 1e-8);
+            return Some(Point {
+                source,
+                bus,
+                input,
+                out,
+                hap,
+                heat,
+                converter,
+                seed,
+                deck_in,
+                j8,
+                deck_a,
+                buck_loss,
+                deck_loop,
+            });
+        }
+        star = next;
     }
-    let converter = p - out * rail;
-    // Both rails dissipate inside the shell. Cable heat is external.
-    let heat =
-        bus * INPUT_A + PRE * source.powi(2) + POST * (source - INPUT_A).powi(2) + input * RUN_A;
-    assert!(((v - cable * source) * source - heat - p).abs() < 1e-7);
-    Some(Point {
-        source,
-        bus,
-        input,
-        out,
-        hap,
-        heat,
-        converter,
-    })
+    None
 }
 impl Point {
     pub fn passes(&self) -> bool {
@@ -98,13 +144,51 @@ impl Point {
             && self.input >= 3.54
             && self.out <= 1.60
             && (2.0..=5.2).contains(&self.hap)
+            && self.seed >= 4.25
+            && (2.5..=5.5).contains(&self.deck_in)
+            && (5.0..=5.25).contains(&self.j8)
+            && self.deck_a <= 0.80
     }
+}
+/// Independently vary U32 setpoint and S13 tolerance at light and peak motor load.
+/// These are instantaneous loads. Use the duty-weighted replay for temperature.
+pub fn sweep() -> String {
+    use super::{pack, power};
+    use std::fmt::Write;
+    let mut rows = String::from(
+        "source_V\tcable_mohm\tS13_eta\tS13_V\tU32_V\tzones\tUSB_A\tSeed_V\tU32_in_V\tJ8_V\tHAP_V\tinput_losses_W\tS13_loss_W\tU32_loss_W\tinside_W\tgate\n",
+    );
+    for v in [MIN_V, 5., 5.50] {
+        for cable in [0., 0.100, CABLE] {
+            for eta in [0.83, ETA_MIN, 0.90] {
+                for rail in [4.85, 5., 5.15] {
+                    for target in [power::setpoint(-1.), power::setpoint(1.)] {
+                        for n in [0, 1, 10] {
+                            let h = n as f64 * pack::ACTIVE_W + (10 - n) as f64 * pack::IDLE_W;
+                            let deck =
+                                power::stress_branch(0.1, false, true) + pack::LOGIC_A * 3.3 / 0.8;
+                            let p = at_target(v, cable, rail, deck, h, eta, target).unwrap();
+                            assert!(
+                                p.passes(),
+                                "{v} {cable} {eta} {rail} {target} {n} seed {} j8 {}",
+                                p.seed,
+                                p.j8
+                            );
+                            writeln!(rows,"{v}\t{:.0}\t{eta}\t{rail}\t{target:.4}\t{n}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\tpass",1000.*cable,p.source,p.seed,p.deck_in,p.j8,p.hap,p.heat,p.converter,p.buck_loss,(v-cable*p.source)*p.source).unwrap();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(rows.lines().count(), 487);
+    rows
 }
 #[test]
 fn overload_and_disconnection() {
-    assert!(solve(4.75, 2., 4.85, 4., 1.5, 0.85).is_none());
-    assert!(!solve(4.75, CABLE, 4.85, 6., 1.5, 0.85).unwrap().passes());
-    assert!(solve(4.75, CABLE, 4.85, 4., 1.5, 0.85).unwrap().passes());
+    assert!(solve(4.75, 2., 4.85, 2., 1.5, 0.85).is_none());
+    assert!(!solve(4.75, CABLE, 4.85, 5., 1.5, 0.85).unwrap().passes());
+    assert!(solve(4.75, CABLE, 4.85, 1.6, 1.5, 0.85).unwrap().passes());
     assert!(!allowed([1.7, 0.], 5., true, false));
     assert!(!allowed([0., 0.], 5., true, true));
     assert!(ILIM_MAX < 3.);
@@ -146,7 +230,9 @@ fn protection_values_match_fitted_board() {
         }
         let limit = match f[1] {
             "F60-U60" => 55.,
-            "U31-Seed" => 108.,
+            "J62-J32" => 8.,
+            "J32-Seed" => 38.,
+            "J62-U32" => 45.,
             "U60-J62" => 12.,
             "J60-left-F60" | "J60-right-F60" => 24.,
             _ => panic!(),
