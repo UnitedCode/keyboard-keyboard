@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="800" viewBox="0 0 1160 800">
+<title>M3 underside row mount • nominal cross section</title>
+<rect width="1160" height="800" fill="#f5f6f4"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#182e39">
+<text x="48" y="50" font-size="30" font-weight="bold">Model M   /   Row mount</text>
+<text x="48" y="84" font-size="18" fill="#48626a">Section along the screw axis    •    Dimensions in mm</text>
+<text x="1090" y="53" text-anchor="end" font-size="18" font-weight="bold" fill="#226857">143 mm carrier   /   M3</text>
+<g stroke="#233d47" stroke-width="2" stroke-linejoin="round">
+<path d="M83 145H270V420H234V235H83Z M637 145H450V420H486V235H637Z" fill="#becad0"/>
+<path d="M83 420H264V480H83Z M637 420H456V480H637Z" fill="#5bb59c"/>
+<path d="M225 480H264V492H225Z M495 480H456V492H495Z" fill="#fac950"/>
+<path d="M225 492H270V192H450V492H495V672H225Z" fill="#668299"/>
+<path d="M360 117V696" stroke="#f5f6f4" stroke-dasharray="12 6"/>
+<g fill="none" stroke="#445d69" stroke-width="1.5">
+<path d="M225 684V716 M495 684V716 M225 708H495"/>
+<path d="M270 192H169 M225 492H169 M180 192V492"/>
+<path d="M450 145H538 M450 192H538 M526 145V192"/>
+</g>
+</g>
+<g font-size="18" text-anchor="middle" font-weight="bold">
+<text x="360" y="736">Ø4.50 head</text>
+<text x="159" y="350" transform="rotate(-90 159 350)">5.00</text>
+<text x="571" y="174">≥0.78</text>
+</g>
+<g fill="none" stroke="#264a57" stroke-width="1.8">
+<path d="M600 215H674L715 164H749 M468 332H653L715 275H749 M599 450H674L715 388H749 M475 486H688L715 505H749 M466 606H690L715 621H749"/>
+</g>
+<g fill="#264a57">
+<circle cx="600" cy="215" r="4"/><circle cx="468" cy="332" r="4"/><circle cx="599" cy="450" r="4"/><circle cx="475" cy="486" r="4"/><circle cx="466" cy="606" r="4"/>
+</g>
+<g font-size="22" font-weight="bold">
+<text x="768" y="171">Curved tray</text><text x="768" y="282">Ø4.20 threaded boss</text>
+<text x="768" y="395">Row PCB</text><text x="768" y="512">Insulating ring</text><text x="768" y="628">NBK SNS-M3-5-SD</text>
+</g>
+<g font-size="18" fill="#405762">
+<text x="768" y="200">The tip stays below the key surface.</text>
+<text x="768" y="311">Tap M3 × 0.5 from the underside.</text>
+<text x="768" y="337">3.80 nominal engagement</text>
+<text x="768" y="424">1.00 thick   /   Ø3.20 unplated</text>
+<text x="768" y="541">0.20 thick   /   Ø4.50 OD   /   Ø3.20 ID</text>
+<text x="768" y="657">3.00 head height   /   2.50 hex</text>
+<text x="768" y="683">Install before fitting the lower case.</text>
+</g>
+<text x="48" y="774" font-size="16" fill="#48626a">Fit study only. Local tray curvature, thread profile and hex socket omitted. Confirm strength and assembly tolerances on a sample.</text>
+</g></svg>

@@ -1,0 +1,14 @@
+{
+  "commands": [
+    {
+      "command": "inspect.interference",
+      "params": {
+        "bodies": [
+          "Curved tray"
+        ],
+        "against": "*",
+        "budget_s": 600
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # V2 · SolidCraft assembly
 
+[Optional M3 row mounts for the 143 mm carrier assembly](m3/README.md) include matched KiCad and tray generators and hardware checks.
+
 Open **Speaker/Keyboard-Keyboard-V2.sc** or **Fan/Keyboard-Keyboard-V2.sc**. Use **Deck.sc** to see the boards beneath the two upper parts or **Interior.sc** to reach the carrier and grille. Each variant includes the same frame and tray in all three views. Toggle them independently in the assembly browser. The seven custom PCBs are five row boards, one control deck and one rear carrier. The purchased Seed3 and Pololu module are additional parts. Both builds use the same two-layer boards from [the thermal pass](../review/thermal.md).
 
 Expand the imported assembly in SolidCraft and select an occurrence. Use Move and then Revert for trial placements. Moving a board carries its mounted parts. The flex cables, grille devices, DIN sockets, thermal pad and haptic envelopes are independent. They will not automatically follow the boards. The native files include the rear fit features. The portable STEP tree and Parts directory contain the input geometry before the native panel cuts and supports.
