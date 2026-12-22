@@ -380,7 +380,16 @@ fn parts_list(parts: &Path) -> Vec<Part> {
         save(parts, &key, vec![cable(&path)]);
         add(&key, &key, path[0], 0., true);
     }
-    assert_eq!(list.len(), if fan() { 31 } else { 30 });
+    // Take only the fitted solids from the earlier assembly. They already use
+    // the lower-shell datum and include the 0.07 mm tray adjustment.
+    let source = env::var("COVER_MODELS")
+        .expect("set COVER_MODELS to the cover-export.json output directory");
+    for (file, name) in [("Cover", "Upper frame"), ("Tray", "Curved tray")] {
+        let step = format!("{file}.step");
+        fs::copy(Path::new(&source).join(&step), parts.join(&step)).unwrap();
+        add(file, name, [0.; 3], 0., true);
+    }
+    assert_eq!(list.len(), if fan() { 33 } else { 32 });
     list
 }
 fn assemble(case: &Path, dest: &Path, parts: &Path, tmp: &Path) {
@@ -491,6 +500,15 @@ fn write_assembly(list: &[Part], dest: &Path, parts: &Path) {
                         "Requires the documented Part Studio 1 export"
                     );
                 }
+            } else if matches!(i.file.as_str(), "Cover" | "Tray") {
+                assert_eq!(src.matches("MANIFOLD_SOLID_BREP(").count(), 1);
+                assert!(
+                    src.contains(&format!("MANIFOLD_SOLID_BREP('{}',", i.label))
+                        && src.contains("#16=PRODUCT_DEFINITION(")
+                        && src.contains("#13=AXIS2_PLACEMENT_3D(")
+                        && src
+                            .contains(&format!("#18=SHAPE_REPRESENTATION('{}',(#13),#9);", i.file))
+                );
             } else if i.file == "S13V20F5" {
                 assert!(
                     src.contains("#31194 = ADVANCED_BREP_SHAPE_REPRESENTATION")
@@ -512,6 +530,7 @@ fn write_assembly(list: &[Part], dest: &Path, parts: &Path) {
             "Base" => (13322, 7766, 7787),
             "LeftLeg" => (13323, 7767, 8353),
             "RightLeg" => (13321, 7765, 7768),
+            "Upper frame" | "Curved tray" => (16, 18, 13),
             "Pololu S13V20F5" => (7404, 31194, 2762),
             _ => (5, 10, 11),
         };

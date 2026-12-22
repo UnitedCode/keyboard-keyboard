@@ -2,7 +2,7 @@
 
 > **Historical reference.** The [current seven-board design](../review/README.md) combines protection, ports and Seed3 on one carrier. Earlier board counts, rear layouts, battery options, CAD placements and quotes are superseded.
 
-**[Current nine-board SolidCraft assembly](solidcraft.md)** uses external USB-C power. The battery, its insulation and its lead no longer exist. The historical drawing and older bay study below are for comparison only.
+**[Current seven-board SolidCraft assembly with upper frame and curved tray](thermal-assembly.md)** uses external USB-C power. The battery, its insulation and its lead no longer exist. The historical drawing and older bay study below are for comparison only.
 
 [Export the movable SolidCraft STEP assembly and render it with KiCad](solidcraft.md)
 

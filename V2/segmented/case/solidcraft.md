@@ -1,6 +1,6 @@
 # Keyboard Keyboard V2 in SolidCraft
 
-Open **Speaker/Keyboard-Keyboard-V2.sc** for the [current seven-board assembly](thermal-assembly.md). **Interior.sc** exposes the carrier. The Fan folder has the alternative population. The [thermal layout](../review/thermal.md) and [service study](recess/README.md) describe the current PCBs.
+Open **Speaker/Keyboard-Keyboard-V2.sc** for the [current seven-board assembly](thermal-assembly.md). **Deck.sc** hides the upper frame and curved tray. **Interior.sc** also hides the key rows, controller and cables to expose the carrier. The Fan folder has the alternative population. The [thermal layout](../review/thermal.md) and [service study](recess/README.md) describe the current PCBs.
 
 ## Archive · earlier hardware
 

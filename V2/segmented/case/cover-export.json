@@ -1,0 +1,26 @@
+{
+  "commands": [
+    {
+      "command": "file.export",
+      "params": {
+        "bodies": [
+          "Upper frame"
+        ],
+        "path": "Cover.step",
+        "format": "step",
+        "hierarchy": false
+      }
+    },
+    {
+      "command": "file.export",
+      "params": {
+        "bodies": [
+          "Curved tray"
+        ],
+        "path": "Tray.step",
+        "format": "step",
+        "hierarchy": false
+      }
+    }
+  ]
+}

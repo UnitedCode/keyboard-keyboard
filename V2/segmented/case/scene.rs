@@ -26,12 +26,18 @@ fn main() {
     let placement = fs::read_to_string(Path::new(&output).join("Placement.tsv")).unwrap();
     let mut moves = Vec::new();
     let mut hide = Vec::new();
+    let mut cover = Vec::new();
     let mut log = String::from("part\toccurrence\tinterior_hidden\n");
     assert_eq!(ids.len(), placement.lines().count() - 1);
     for row in placement.lines().skip(1) {
         let name = row.split('\t').next().unwrap();
         let id = ids.remove(name).unwrap();
-        let upper = name.starts_with("row-") || name.starts_with("FFC-") || name == "controller";
+        let upper = name.starts_with("row-")
+            || name.starts_with("FFC-")
+            || matches!(name, "controller" | "Upper frame" | "Curved tray");
+        if matches!(name, "Upper frame" | "Curved tray") {
+            cover.push(format!("[2,{id}]"));
+        }
         if upper {
             hide.push(format!("[2,{id}]"));
         }
@@ -44,13 +50,20 @@ fn main() {
         }
     }
     assert!(ids.is_empty());
-    assert_eq!(hide.len(), 11);
+    assert_eq!(hide.len(), 13);
     moves.push(r#"{"command":"component.list","params":{"compact":true}}"#.into());
     fs::write(
         tmp.join("motion.json"),
         format!("{{\"commands\":[{}]}}", moves.join(",\n")),
     )
     .unwrap();
-    fs::write(tmp.join("interior.json"),format!(r#"{{"commands":[{{"command":"browser.visibility","params":{{"visible":false,"paths":[{}]}}}}]}}"#,hide.join(","))).unwrap();
+    assert_eq!(cover.len(), 2);
+    for (file, paths) in [("interior.json", hide), ("deck.json", cover)] {
+        let selection = paths.join(",");
+        let commands = format!(
+            r#"{{"commands":[{{"command":"browser.visibility","params":{{"visible":false,"paths":[{selection}]}}}}]}}"#
+        );
+        fs::write(tmp.join(file), commands).unwrap();
+    }
     fs::write(Path::new(&output).join("Occurrences.tsv"), log).unwrap();
 }

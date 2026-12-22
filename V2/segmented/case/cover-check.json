@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command":"inspect.interference","params":{"bodies":["Upper frame","Curved tray"],"against":"*","budget_s":480}},
+    {"command":"inspect.interference","params":{"bodies":["Upper frame","Curved tray"],"budget_s":120}}
+  ]
+}

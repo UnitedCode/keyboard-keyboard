@@ -1,0 +1,61 @@
+{
+  "commands": [
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "D1 window",
+        "base": [
+          149.13573,
+          51.95275271770697,
+          23.26430226917374
+        ],
+        "axis": [
+          0,
+          -0.37219235206395623,
+          0.9281556189912875
+        ],
+        "diameter": 3.8,
+        "height": 16,
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "D2 window",
+        "base": [
+          174.05072999999996,
+          51.966675051991814,
+          23.2698851544547
+        ],
+        "axis": [
+          0,
+          -0.37219235206395623,
+          0.9281556189912875
+        ],
+        "diameter": 3.8,
+        "height": 16,
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "D3 window",
+        "base": [
+          199.12573,
+          51.94347116151704,
+          23.260580345653096
+        ],
+        "axis": [
+          0,
+          -0.37219235206395623,
+          0.9281556189912875
+        ],
+        "diameter": 3.8,
+        "height": 16,
+        "operation": "cut"
+      }
+    }
+  ]
+}

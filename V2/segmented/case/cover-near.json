@@ -1,0 +1,31 @@
+{
+  "commands": [
+    {
+      "command": "inspect.interference",
+      "params": {
+        "bodies": [
+          "Curved tray"
+        ],
+        "against": [
+          "LED_D3.0mm",
+          "LED_D3.0mm (Keyboard-Keyboard-V2:1/controller/D2)",
+          "LED_D3.0mm (Keyboard-Keyboard-V2:1/controller/D3)"
+        ],
+        "budget_s": 180
+      }
+    },
+    {
+      "command": "inspect.interference",
+      "params": {
+        "bodies": [
+          "Upper frame"
+        ],
+        "against": [
+          "DIN-180 (2)",
+          "DIN-180 (2) (Keyboard-Keyboard-V2:1/MIDI OUT)"
+        ],
+        "budget_s": 180
+      }
+    }
+  ]
+}
