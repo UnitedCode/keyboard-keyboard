@@ -45,6 +45,10 @@ See the [current USB-C qualification limits](rear/qualification.md) and [bench s
 
 U32 targets 5.155 V. Verify J8 at U4 under load. See the [full load sweep](rear/play.tsv), [startup](ramp.tsv), [deck steps](transient.tsv), [input surges from ten simultaneous clicks](rear/clicks.tsv), [row estimates](row-power.tsv) and [instrument replay](monitor.txt).
 
+### Optional fan
+
+Only populate J90 with the [fan circuit](controller/fan.md) installed. Leave J10 open and J9 empty. Use J81 for line audio. J90 pin 1 is switched positive and pin 2 is ground. J9 carries differential audio only.
+
 ### SparkFun speaker
 
 Use one [COM-09151](https://www.sparkfun.com/speaker-0-5w-8-ohm.html) on the [factory grille](case/README.md#occupied-space). U3 on the deck already amplifies the mono mix. Leave the [BOB-11044](https://www.sparkfun.com/sparkfun-mono-audio-amp-breakout-tpa2005d1.html) out. Never feed it from J9 or join amplifier outputs. The breakout can deliver 1.4 W into 8 Ω, above the speaker’s 0.5 W rating.

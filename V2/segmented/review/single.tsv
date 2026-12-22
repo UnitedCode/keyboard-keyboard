@@ -44,6 +44,7 @@ controller	unconnected-(U54-NC-Pad1)	U54.1	0
 controller	unconnected-(A1-USB_D_+-Pad37)	A1.37	0
 controller	unconnected-(A1-USB_ID-Pad1)	A1.1	0
 controller	unconnected-(A1-3V3_D-Pad38)	A1.38	0
+controller	unconnected-(U91-FLAG-Pad3)	U91.3	0
 controller	unconnected-(J4-Pad1)	J4.1	0
 controller	unconnected-(J4-Pad3)	J4.3	0
 controller	unconnected-(J4-Pad5)	J4.5	0

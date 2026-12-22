@@ -4,7 +4,7 @@
 
 **Hold volume orders.** Get dated offers for the Hall sensors, Seed3 and insulating gap pads first. Build a cable fixture before freezing lengths. January is the intended purchase month. No supplier has committed to a delivery date.
 
-[Quantity sheet](quantities.tsv) · [Cable fit calculations](cable-fit.tsv) · [Request for quotes](rfq.md) · [First article tests](../bench.md)
+[Speaker build quantities](quantities.tsv) · [Fan option changes](fan-delta.tsv) · [Cable fit calculations](cable-fit.tsv) · [Request for quotes](rfq.md) · [First article tests](../bench.md)
 
 ## What to quote
 

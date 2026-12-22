@@ -4,7 +4,7 @@
 
 One exterior USB-C cable powers the instrument and carries USB MIDI in the factory recess. Use a 5 V source advertising 1.5 A or 3 A. Steady amber indicates the protected supply is down. LINE IN and LINE OUT use two round holes. Keep the existing DIN positions.
 
-**[Speaker fit](case/README.md#occupied-space)** · One wired SparkFun COM-09151 at the factory grille. Confirm basket clearance and Hall pickup before fabrication.
+**[Speaker fit](case/README.md#occupied-space)** · One wired SparkFun COM-09151 at the factory grille. Confirm basket clearance and Hall pickup before fabrication. The [optional thermostatic fan](controller/fan.md) uses the same grille and a separate J90 circuit. Leave the nine fan sites empty in speaker builds.
 
 **[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). [Test one row with players](controller/player-trial.md) before committing to ten actuators. The [covered-case trial](rear/qualification.md#simultaneous-playback-and-heat) reaches 49.56 °C at 40 °C ambient with the specified OLED, heavier two-layer carrier copper and two insulating strips. Require physical confirmation before production.
 

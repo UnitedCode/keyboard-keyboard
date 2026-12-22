@@ -1,5 +1,7 @@
 //! Steady periodic thermal solution and peak electrical screen of the USB-only assembly.
 use super::*;
+#[path = "fan.rs"]
+mod fan;
 #[path = "input.rs"]
 mod input;
 use input::*;
@@ -43,6 +45,11 @@ struct Covered {
     air: f64,
     seed: f64,
     gate: &'static str,
+    model: Model,
+    watts: State,
+    source: f64,
+    hottest: f64,
+    motor: f64,
 }
 fn simulate(
     pattern: &str,
@@ -50,6 +57,16 @@ fn simulate(
     audio: f64,
     panel: f64,
     report: &mut String,
+) -> Covered {
+    run_fit(pattern, pulses, audio, panel, report, None)
+}
+fn run_fit(
+    pattern: &str,
+    pulses: &[(u16, f64)],
+    audio: f64,
+    panel: f64,
+    report: &mut String,
+    alternate: Option<fan::Fit>,
 ) -> Covered {
     let mut covered = None;
     for (name, kit, ambient, external, cable, eta, rail_v, link_factor) in [
@@ -159,9 +176,20 @@ fn simulate(
         ("no_links", Kit::Weak, 40., MIN_V, CABLE, ETA_MIN, 4.85, 0.),
         ("extra_hot", Kit::Weak, 45., MIN_V, CABLE, ETA_MIN, 4.85, 1.),
     ] {
-        let load = power::panel_branch(audio, LOGIC_A, panel);
+        if alternate.is_some() && name != "covered_control" {
+            continue;
+        }
+        let load = alternate.map_or_else(
+            || power::panel_branch(audio, LOGIC_A, panel),
+            |f| power::fan_branch(LOGIC_A, panel, f.current, f.accessory),
+        );
+        let accessory = if alternate.is_some_and(|f| !f.accessory) {
+            0.
+        } else {
+            0.05
+        };
         let mut w = [0.; N];
-        let logic = 3.3 * (power::BANK + panel + 0.005 + 3. * 3.3 / 4700. + LOGIC_A + 0.05);
+        let logic = 3.3 * (power::BANK + panel + 0.005 + 3. * 3.3 / 4700. + LOGIC_A + accessory);
         w[KEYS] = 3.3 * (power::BANK + 0.005);
         w[TRACO] = logic * (1. / 0.80 - 1.);
         w[DECK] = load - w[KEYS] - w[TRACO];
@@ -209,6 +237,13 @@ fn simulate(
             }
         }
         converter(&mut m, &mut w, q_boost, g);
+        if let Some(f) = alternate {
+            // Effective external exchange only. Recirculation gets no credit.
+            m.reject(AIR, 0.536 * f.cfm);
+            let motor_w = f.current * 5.25;
+            w[DECK] -= motor_w;
+            w[AIR] += motor_w;
+        }
         let heat: f64 = w.iter().sum();
         assert!((heat - net).abs() < 1e-6);
         let t = m.steady(w).map(|v| v + ambient);
@@ -234,6 +269,11 @@ fn simulate(
                 air,
                 seed,
                 gate,
+                model: m,
+                watts: w,
+                source: amps,
+                hottest,
+                motor,
             });
         }
         if !pattern.ends_with("_control")
@@ -442,7 +482,7 @@ pub fn run() {
     );
     let peak: f64 = capture
         .lines()
-        .find(|s| s.contains("USB + DIN + AUX + 90 panel notes"))
+        .find(|s| s.contains("USB + DIN + AUX + 90 panel notes, zone replay"))
         .unwrap()
         .split_once("accessory, ")
         .unwrap()
@@ -457,6 +497,8 @@ pub fn run() {
     let full: Vec<_> = (0..10).map(|z| (0, z)).collect();
 
     check_material();
+    assert!(capture.contains("test concurrent_fan_under_load ..."));
+    fan::report(&cycle(&edges, 252_000_000, 15), peak);
     fs::write("rear/sensitivity.tsv", sensitivity()).unwrap();
     guards();
     fs::write("rear/sources.tsv", sources()).unwrap();

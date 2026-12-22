@@ -212,7 +212,24 @@ fn main() {
             }
             bom.entry((
                 d.clone(),
-                if tail {
+                if i == 6 && sub(f, "attr ").contains(" dnp") && !tail {
+                    assert!(
+                        matches!(
+                            r,
+                            "U90"
+                                | "U91"
+                                | "U92"
+                                | "R490"
+                                | "R491"
+                                | "C490"
+                                | "C491"
+                                | "C492"
+                                | "J90"
+                        ),
+                        "unexpected optional fit {r}"
+                    );
+                    format!("DNP - fan only ({val})")
+                } else if tail {
                     format!("DNP - wire pads ({val})")
                 } else {
                     val.to_string()

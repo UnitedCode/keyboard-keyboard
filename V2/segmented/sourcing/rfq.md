@@ -75,3 +75,7 @@ Quote 3 and 105 of each assembly. Include conductor size, contact resistance, st
 - Quote a close pair from J62 to S13 input, ≤40 mΩ hot and ≤300 nH loop. Use a separate pair from S13 output to J40 only. Pin 1 positive.
 - From J33 to J8, use JST PH to solder tails. Target at most 40 mΩ round trip. J33 moved 10 mm right. Keep complete loop inductance below 300 nH. Pin 1 is positive on J33 and J8. J32 is a shunt.
 - From J9 to one SparkFun COM-09151 (8 Ω, 0.5 W) per unit, use a separate floating twisted pair with JST PH at the board. Pin 1 is OUT− and pin 2 is OUT+. Keep this plug physically segregated from all power leads. No amplifier breakout. Obtain the basket and terminal drawing, polarity mark and magnetic leakage data before lot approval.
+
+## Alternate fan assembly only
+
+Keep [baseline quantities](quantities.tsv) for the speaker build. Apply [fan changes](fan-delta.tsv) only to units ordered as the alternate build. J90 takes a 1 mm SH plug. Keep the two J90 retention tabs electrically isolated. No J9, speaker lead, speaker or J10 shunt. Reserve the accessory allowance. Request startup current versus time, cold-start voltage, blocked-rotor behavior and force/airflow data for the installed grille before approving this [trial](../controller/fan.md). Do not substitute a higher-speed V1/V2 fan.

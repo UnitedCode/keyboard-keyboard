@@ -122,6 +122,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
             "J62 to S13 input, S13 output to J40 only, pin 1 positive",
         ),
         ("harness", "J33 to J8", "PH to soldered pair, 1 positive"),
+        ("hardware", "J10 speaker shunt", "2.54 mm, fit to enable U3"),
         ("harness", "J9 to speaker", "PH, 8 ohm floating load"),
         (
             "accessory",
@@ -224,7 +225,75 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
     (out, fit)
 }
 
+// Changes relative to the standard speaker build. Leave baseline orders alone.
+fn fan_delta(parts: &str) -> String {
+    let mut out = String::from(
+        "action\tref\tpart\tpackage_or_note\tper_unit\tpilot_3\tbuild_100\twith_5_spare\n",
+    );
+    let mut count = 0;
+    for line in parts.lines().skip(1) {
+        let [board, value, package, _, n, r]: [&str; 6] =
+            line.split('\t').collect::<Vec<_>>().try_into().unwrap();
+        if let Some(part) = value
+            .strip_prefix("DNP - fan only (")
+            .and_then(|x| x.strip_suffix(')'))
+        {
+            assert_eq!((board, n), ("controller", "1"));
+            let part = if r == "J90" { "BM02B-SRSS-TB" } else { part };
+            writeln!(
+                out,
+                "fit\t{r}\t{part}\t{package}\t1\t{PILOT}\t{BUILD}\t{}",
+                BUILD + SPARE
+            )
+            .unwrap();
+            count += 1;
+        }
+    }
+    assert_eq!(count, 9);
+    for (action, r, part, note) in [
+        ("omit", "J9", "EXT 8R BTL", "no speaker socket"),
+        ("omit", "J10 speaker shunt", "2.54 mm", "leave RUN open"),
+        ("omit", "J9 lead", "PH pair", "no speaker lead"),
+        (
+            "omit",
+            "speaker",
+            "COM-09151",
+            "install fan at factory grille instead",
+        ),
+        (
+            "fit",
+            "fan",
+            "MF25100V3-10000-A99",
+            "HOLD for spin-up and fit",
+        ),
+        (
+            "fit",
+            "J90 lead",
+            "SHR-02V-S assembly",
+            "2 conductors, verify crimps, 1 positive",
+        ),
+        (
+            "fit",
+            "adapter",
+            "fan-ring.stl",
+            "prototype, verify retention",
+        ),
+    ] {
+        writeln!(
+            out,
+            "{action}\t{r}\t{part}\t{note}\t1\t{PILOT}\t{BUILD}\t{}",
+            BUILD + SPARE
+        )
+        .unwrap();
+    }
+    out
+}
 fn main() {
+    fs::write(
+        "sourcing/fan-delta.tsv",
+        fan_delta(&fs::read_to_string("parts.tsv").unwrap()),
+    )
+    .unwrap();
     let (qty, fit) = tables(
         &fs::read_to_string("parts.tsv").unwrap(),
         &fs::read_to_string("ribbons.tsv").unwrap(),
@@ -240,10 +309,20 @@ mod tests {
     const ROUTES: &str = include_str!("../ribbons.tsv");
     #[test]
     fn production_and_pilot() {
+        let delta = fan_delta(PARTS);
+        assert_eq!(delta.lines().count(), 17);
+        assert!(delta.contains("omit\tJ10 speaker shunt"));
+        assert!(
+            delta.contains("MAX4785EXK+T")
+                && delta.contains("TLV803EA43DBZR")
+                && delta.contains("MAX6502UKP045+T")
+        );
         let (qty, fit) = tables(PARTS, ROUTES);
         assert!(qty.contains("SOT-23-3\t100\t300\t10000\t500\t10500\t10800\n"));
         assert!(qty.contains("MX-1U\t95\t285\t9500\t475\t9975\t10260"));
         assert!(qty.contains("1u\tCapacitor_SMD"));
+        assert!(qty.contains("J10 speaker shunt"));
+        assert!(!qty.contains("MAX4785") && !qty.contains("FAN_SH") && qty.contains("COM-09151"));
         assert_eq!(qty.matches("row cable HOLD").count(), 5);
         assert!(qty.contains("VG0825001U wired, row mount HOLD\t10\t30\t1000\t50\t1050\t1080"));
         assert_eq!(qty.matches("DRV2605L").count(), 1);

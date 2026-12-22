@@ -71,4 +71,5 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="882" y="621" class="k">J25 → Row 5   ·   19 keys</text>
 <text x="38" y="704" class="t">J32 fitted for play. S13 feeds J40 only. J41–50 are floating motor pairs. J11 carries logic only.</text>
 <text x="1102" y="704" text-anchor="end" class="t">Row J1 pin n → deck pin 13 − n</text>
+<text x="38" y="727" class="t">Fan build only   ·   Omit J9, leave J10 open, fit J90 and its control circuit. Pin 1 switched positive, pin 2 ground. Reserve the accessory budget.</text>
 </svg>

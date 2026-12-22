@@ -63,6 +63,32 @@ fn audit(rear: &Graph, table: &str) -> Result<usize> {
 }
 
 pub fn verify(deck: &Graph, carrier: &Graph) -> Result<String> {
+    // These lands are DNP in the speaker assembly. Audit the alternate fit
+    // from the same KiCad export before replaying either population.
+    for (part, value, pins) in [
+        ("U90", "MAX6502UKP045+T", "GND GND VIN VIN FAN_HOT"),
+        ("R490", "10k_1%", "FAN_EN FAN_HOT"),
+        ("R491", "100k_1%", "GND FAN_EN"),
+        ("U92", "TLV803EA43DBZR", "GND FAN_EN VIN"),
+        ("U91", "MAX4785EXK+T", "FAN_5V GND NC FAN_EN VIN"),
+        ("J90", "FAN_SH_5V", "FAN_5V GND"),
+        ("C490", "100n_16V_X7R", "VIN GND"),
+        ("C491", "2u2_16V_X7R", "VIN GND"),
+        ("C492", "100n_16V_X7R", "FAN_5V GND"),
+    ] {
+        assert_eq!(deck.components[part], value);
+        for (i, name) in pins.split_whitespace().enumerate() {
+            let actual = deck.net(&format!("{part}.{}", i + 1))?;
+            if name == "NC" {
+                assert!(actual.starts_with("unconnected-") && deck.nets[actual].len() == 1);
+            } else {
+                assert_eq!(name, actual);
+            }
+        }
+    }
+    for (net, count) in [("FAN_HOT", 2), ("FAN_EN", 4), ("FAN_5V", 3)] {
+        assert_eq!(deck.nets[net].len(), count);
+    }
     let rear = carrier;
     let checked = audit(carrier, include_str!("../sidecar/ports.tsv"))?;
     for (g, removed) in [

@@ -15,8 +15,11 @@ pub fn run(card: &Graph, deck: &Graph) -> Result<()> {
     }
     assert!((out_nom - 141e-6).abs() < 1e-10 && (deck_nom - 57e-6).abs() < 1e-10);
     type_c_indicator()?;
-    simultaneous_clicks(card)?;
-    ramp(out_nom + deck_nom)?;
+    fan_control()?;
+    simultaneous_clicks(card, false)?;
+    simultaneous_clicks(card, true)?;
+    ramp(out_nom + deck_nom, false)?;
+    ramp(out_nom + deck_nom + 2.4e-6, true)?;
     let mut results = String::from(
         "bank\tedge\tlag_us\tloop_nH\tloop_mohm\tU32_effective_uF\tdeck_effective_uF\tJ33_min_V\tJ33_max_V\tJ8_min_V\tJ8_max_V\tlow_margin_mV\thigh_margin_mV\tgate\n",
     );
@@ -93,7 +96,7 @@ Iload deck 0 PWL(0 {from} 5u {from} 7u {to})
 // At the end of a linear soft start, capacitor charging power is at its
 // maximum. Lump both banks at the far end with an upper bound on voltage.
 // Hold haptics idle until regulation. Also test concurrent boot + all ten as a fault.
-fn ramp(total: f64) -> Result<()> {
+fn ramp(total: f64, fan: bool) -> Result<()> {
     use super::{monitor::input, pack};
     let mut table = String::from(
         "load\tcap_uF\tramp_ms\tcharging_A\tU32_A\tUSB_A\tseed_V\tU60_headroom_mA\tgate\n",
@@ -103,7 +106,11 @@ fn ramp(total: f64) -> Result<()> {
         for cap in [60e-6, total, 1.20 * total] {
             for ms in [6.42, 7.55, 8.68] {
                 let charging = cap * target * 1000. / ms;
-                let load = power::play_branch(audio, pack::LOGIC_A);
+                let load = if fan {
+                    power::fan_branch(pack::LOGIC_A, power::UI_A, 0., false)
+                } else {
+                    power::play_branch(audio, pack::LOGIC_A)
+                };
                 let h = 10. * if click { pack::ACTIVE_W } else { pack::IDLE_W };
                 let p = input::at_target(
                     input::MIN_V,
@@ -131,18 +138,29 @@ fn ramp(total: f64) -> Result<()> {
             }
         }
     }
-    fs::write("segmented/ramp.tsv", table)?;
+    fs::write(
+        if fan {
+            "segmented/rear/fan-ramp.tsv"
+        } else {
+            "segmented/ramp.tsv"
+        },
+        table,
+    )?;
     Ok(())
 }
 // Shared input transient. Use the high-power constant-P approximation
 // after startup, with separate J62 wiring, hot copper and effective capacitance.
 // Excludes switching loops, regulator current limits and supply recovery.
-fn simultaneous_clicks(card: &Graph) -> Result<()> {
+fn simultaneous_clicks(card: &Graph, fan: bool) -> Result<()> {
     use super::{monitor::input as dc, pack};
     for c in ["C62.1", "C63.1", "C32.1", "C33.1", "C35.1"] {
         card.connected(c, "J62.1")?;
     }
-    let branch = power::play_branch(0.1, pack::LOGIC_A);
+    let branch = if fan {
+        power::fan_branch(pack::LOGIC_A, power::UI_A, power::FAN_START_A, false)
+    } else {
+        power::play_branch(0.1, pack::LOGIC_A)
+    };
     let mut rows = String::from(
         "source_V\tcable_nH\tS13_pair_nH\tS13_in_uF\tC62_C63_uF\tU32_in_uF\tedge_us\tseed_min_V\tseed_max_V\tU32_in_min_V\tU32_in_max_V\tS13_in_min_V\tpeak_A\tgate\n",
     );
@@ -258,7 +276,14 @@ Bmotor motor 0 I=v(watts)/max(v(motor),2)
         }
     }
     assert!(failed_control);
-    fs::write("segmented/rear/clicks.tsv", rows)?;
+    fs::write(
+        if fan {
+            "segmented/rear/fan-clicks.tsv"
+        } else {
+            "segmented/rear/clicks.tsv"
+        },
+        rows,
+    )?;
     Ok(())
 }
 
@@ -340,5 +365,76 @@ Damber warn 0 amber
         }
     }
     fs::write("segmented/rear/indicator.tsv", rows)?;
+    Ok(())
+}
+
+// Exercise the assembled control divider and open drain reset. U90 is an
+// ideal hysteretic thermostat, U92 reset timing is imposed. Resistive motor
+// proxy tests enable polarity, NOT rotor acceleration or current limiting.
+fn fan_control() -> Result<()> {
+    let mut table = String::from("delay_ms\ttrip_C\tstep\tms\tboard_C\tenable_V\tfan_V\ton\n");
+    for delay in [130, 200, 270] {
+        for trip in [41, 45, 49] {
+            let release = delay + 630;
+            let model = format!(
+                "Optional J90 thermostat, preheated at plug-in
+Vrail vin 0 PWL(0 5.05 600m 5.05 601m 4.0 629m 4.0 630m 5.05)
+Vtemp temp 0 PWL(0 55 310m 55 330m {} 375m {} 390m 25 440m 25 460m 55 950m 55)
+S90 vin hot temp 0 ts on
+.model ts sw(ron=50 roff=1e11 vt={} vh=5)
+Rlow hot 0 100k
+R490 hot en 10k
+R491 en 0 100k
+Vhold hold 0 PWL(0 5 {delay}m 5 {}m 0 600m 0 601m 5 {release}m 5 {}m 0)
+S92 en 0 hold 0 rst
+.model rst sw(ron=100 roff=1e10 vt=2.5 vh=0.1)
+S91 vin fan en 0 enabled
+.model enabled sw(ron=1.3 roff=1e10 vt=1.4 vh=0.6)
+C490 vin 0 100n
+C491 vin 0 2.2u
+C492 fan 0 100n
+Rmotor fan 0 125
+.end",
+                trip - 5,
+                trip - 5,
+                trip - 5,
+                delay + 1,
+                release + 1
+            );
+            let sim = spice::solve(
+                &model,
+                "tran 50u 950m",
+                &["time", "v(temp)", "v(en)", "v(fan)"],
+            )?;
+            let v = &sim.vectors;
+            for (name, ms, expected) in [
+                ("hot_start", 85, false),
+                ("before_release", delay - 1, false),
+                ("ready", delay + 3, true),
+                ("hysteresis", 360, true),
+                ("cooled", 425, false),
+                ("reheat", 490, true),
+                ("sag", 620, false),
+                ("restart_delay", release - 1, false),
+                ("restart", release + 3, true),
+            ] {
+                let i = v["time"].partition_point(|t| *t < ms as f64 * 0.001);
+                let (en, fan, board) = (v["v(en)"][i], v["v(fan)"][i], v["v(temp)"][i]);
+                assert!(
+                    if expected {
+                        en > 2.0 && fan > 4.9
+                    } else {
+                        en < 0.5 && fan < 0.05
+                    },
+                    "{name} {en} {fan}"
+                );
+                writeln!(
+                    table,
+                    "{delay}\t{trip}\t{name}\t{ms}\t{board:.1}\t{en:.4}\t{fan:.4}\t{expected}"
+                )?;
+            }
+        }
+    }
+    fs::write("segmented/rear/fan-control.tsv", table)?;
     Ok(())
 }

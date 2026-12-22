@@ -59,13 +59,23 @@ Run the ARM simulator with the haptic feature as above. It checks ten isolated s
 ```sh
 rustc --edition 2021 --test segmented/listen.rs -o "$T/listen-tests" && "$T/listen-tests"
 rustc --edition 2021 segmented/listen.rs -o "$T/listen" && (cd segmented && "$T/listen")
-cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir ../tools/circuit-lab/target --target "$HOST" --release -- --nocapture --test-threads=1
+cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir ../tools/circuit-lab/target --target "$HOST" --release -- --nocapture --test-threads=1 > "$T/usb.log" 2>&1 || { cat "$T/usb.log"; exit 1; }
+cat "$T/usb.log"
 (cd segmented/firmware && CARGO_TARGET_DIR="$PWD/../../../keyboard_keyboard/code/target" CARGO_INCREMENTAL=0 cargo build --locked --release --features usb,haptic)
 ```
 
 The host test places the real USB class on a simulated bus. It checks bus-powered configuration and the 500 mA descriptor field, then requests the configuration and Group Terminal Block, changes alternate settings, checks endpoint and function block discovery with split requests, checks a fixed packet and plays a USB note. It replays both UART captures in legacy and UMP format through OUT and IN, checks the decoded events and checks for final silence. The round trip ignores original timing. A separate host test schedules panel messages by timestamp at audio-block boundaries, adds USB and DIN notes with AUX during all nine chords, and runs the mixed waveform through the USB-C supply model with the ARM motor timing and a continuous accessory load. The physical product does not loop DIN to USB. Host tests do not validate a physical cable, real OS compatibility, HID, USB signal integrity or concurrent USB interrupt load. Disable the haptic feature until the driver is qualified for the installed actuator.
 
 Regenerate the [production counts](sourcing/README.md) whenever the board audit changes. To see the Seed3 model set SEED3_MODELS as described in the [carrier notes](seed/README.md).
+
+## Speaker and fan
+
+Use the fresh USB log above for [both builds](controller/fan.md). The second concurrent test replays the same music and haptic timing with the amplifier muted, line output retained, fan starting and the accessory budget reserved. Run [the rear replay](rear/qualification.md#reproduce) to regenerate the fan tables, including the intentional overload cases. From V2/segmented, after the board audit and case depth table are available, regenerate the adapter and sourcing delta with the same scratch directory.
+
+```sh
+rustc --edition 2024 case/fan-ring.rs -o "$T/ring" && "$T/ring"
+rustc --edition 2024 sourcing/plan.rs -o "$T/plan" && "$T/plan"
+```
 
 ## Regulated power checks
 

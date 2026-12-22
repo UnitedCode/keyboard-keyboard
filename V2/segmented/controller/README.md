@@ -8,6 +8,8 @@
 
 ## Assembly
 
+[Speaker or temperature-controlled fan](fan.md) · Speaker builds leave J90, U90–92, R490–491 and C490–492 empty. Reserve the accessory budget and leave J9 and the J10 shunt out for the fan build.
+
 The pad with the white index mark is pin 1. Use the actual pad numbers in KiCad to check polarity. The zone labels refer to the player's left and right. **J40 is the supply. J41–J50 are ten separate bridge outputs.** Never ground or common either motor lead. Twist each pair, keep it away from Hall ICs and analog lines, anchor it to the support and leave slack for assembly. The present fit model does not route the leads or check the lid.
 
 | Row | Left driver / pads | Right driver / pads | Bus port and decoder output |

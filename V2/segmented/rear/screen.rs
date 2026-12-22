@@ -175,6 +175,93 @@ fn main() {
     }
     fs::write("case/recess/traces.tsv", table).unwrap();
     fields(&keys, &pickup, &bare);
+    fan(&keys);
+}
+// Evaluate the optional fan separately so its field never contaminates the
+// default speaker report. Field strength at 10 mm is an input, not a rating.
+fn fan(keys: &[P]) {
+    let depth = fs::read_to_string("case/basket.tsv").unwrap();
+    let r = (12.5_f64.hypot(12.5)).ceil() as usize;
+    let available = depth
+        .lines()
+        .nth(r)
+        .unwrap()
+        .split_once('\t')
+        .unwrap()
+        .1
+        .parse::<f64>()
+        .unwrap();
+    assert!(available >= 10. + 1.6 + 0.3 + 2.); // fan + seating allowance + inlet gauge
+    let board = fs::read_to_string("controller/controller.kicad_pcb").unwrap();
+    let jack = records(&board, "(footprint ")
+        .find(|s| s.contains("\"Reference\" \"J90\""))
+        .unwrap();
+    let plug = place("controller", xy(jack, "(at "), false);
+    let center = [159., 60., 7.4];
+    let mut rows = String::from(
+        "key\tdistance_mm\tlead_uT\tdeck_uT\tadded_counts_at_0.2mT\tadded_counts_at_1mT\tcombined_counts_at_1mT\n",
+    );
+    let stray = fs::read_to_string("case/recess/stray.tsv").unwrap();
+    let orig = fs::read_to_string("shield/combined.tsv").unwrap();
+    let nets = ["VIN", "FAN_5V"].map(|name| {
+        records(&board, "(net ")
+            .filter_map(|n| field(n, "(net ").split_once(' '))
+            .find_map(|(id, label)| (label.trim_matches('"') == name).then_some(id))
+            .unwrap_or_else(|| panic!("missing fan power net {name}"))
+    });
+    let tracks: Vec<_> = records(&board, "(segment")
+        .filter(|g| nets.contains(&field(g, "(net ")))
+        .map(|g| {
+            ["(start ", "(end "]
+                .map(|k| place("controller", xy(g, k), field(g, "(layer ") == "\"B.Cu\""))
+        })
+        .collect();
+    for (i, &p) in keys.iter().enumerate() {
+        let distance = norm(sub(p, center));
+        let lead = (0..3)
+            .flat_map(|axis| [-1.5, 1.5].map(move |gap| paired(p, plug, center, 0.080, axis, gap)))
+            .fold(0., f64::max);
+        // Pessimistic series sum on the entire VIN tree, no cancellation credit.
+        let deck = tracks
+            .iter()
+            .map(|&[a, b]| norm(wire(p, a, b, 0.081)))
+            .sum::<f64>();
+        let key = format!("HE{}\t", i + 1);
+        for table in [&stray, &orig] {
+            assert!(table.lines().nth(i + 1).unwrap().starts_with(&key));
+        }
+        let prev: f64 = stray
+            .lines()
+            .nth(i + 1)
+            .unwrap()
+            .split_whitespace()
+            .last()
+            .unwrap()
+            .parse()
+            .unwrap();
+        let speaker: f64 = orig
+            .lines()
+            .nth(i + 1)
+            .unwrap()
+            .split_whitespace()
+            .nth(1)
+            .unwrap()
+            .parse()
+            .unwrap();
+        let added =
+            |ut: f64| (lead + deck + ut * (10. / distance).powi(3)) * 0.02225 * 4095. / 3300.;
+        writeln!(
+            rows,
+            "HE{}\t{distance:.2}\t{lead:.4}\t{deck:.4}\t{:.4}\t{:.4}\t{:.4}",
+            i + 1,
+            added(200.),
+            added(1000.),
+            prev - speaker + added(1000.)
+        )
+        .unwrap();
+    }
+    assert_eq!(rows.lines().count(), 101);
+    fs::write("rear/fan-field.tsv", rows).unwrap();
 }
 fn fields(keys: &[P], pickup: &[f64], bare: &[f64]) {
     let mut t = String::from(

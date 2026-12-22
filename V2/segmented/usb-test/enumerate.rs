@@ -254,6 +254,13 @@ mod power;
 // measured strobes with assumed 15 ms pulses and accessory. No STM32 USB timing model.
 #[test]
 fn concurrent_inputs_under_load() {
+    play_assembly(false);
+}
+#[test]
+fn concurrent_fan_under_load() {
+    play_assembly(true);
+}
+fn play_assembly(fan: bool) {
     let _guard = SERIAL.lock().unwrap();
     let mut link = usb::connect(Box::leak(Box::new(UsbBusAllocator::new(Bus::default()))));
     *link.0.bus().event.lock().unwrap() = Some(PollResult::Reset);
@@ -334,6 +341,7 @@ fn concurrent_inputs_under_load() {
     let mut peak_usb = 0_f64;
     let pulses = pack::events(include_str!("../arm.txt"));
     let mut max_active = 0;
+    let mut start_peak = 0_f64;
     for (i, window) in speaker::speaker(output.into_iter()).chunks(48).enumerate() {
         let t = i as u64 * 48 * 1_000_000_000 / 48014;
         let count = pack::active_mask(&pulses, t, t + 1_000_000, 15).count_ones() as usize;
@@ -344,18 +352,43 @@ fn concurrent_inputs_under_load() {
             input::MIN_V,
             input::CABLE,
             4.85,
-            power::play_branch(watts, pack::LOGIC_A),
+            if fan {
+                // Bench stress keeps the accessory at steady fan speed.
+                power::fan_branch(pack::LOGIC_A, power::UI_A, power::FAN_RUN_A, true)
+            } else {
+                power::play_branch(watts, pack::LOGIC_A)
+            },
             h,
             input::ETA_MIN,
         )
         .unwrap();
         assert!(point.passes());
         peak_usb = peak_usb.max(point.source);
+        if fan {
+            // Slide the spin-up window over every recorded haptic combination.
+            let starting = input::solve(
+                input::MIN_V,
+                input::CABLE,
+                4.85,
+                power::fan_branch(pack::LOGIC_A, power::UI_A, power::FAN_START_A, false),
+                h,
+                0.83,
+            )
+            .unwrap();
+            assert!(starting.passes() && starting.seed >= input::SEED_PLAY_MIN);
+            start_peak = start_peak.max(starting.source);
+        }
         hottest = hottest.max(watts);
         worst = worst.min(point.j8);
     }
     assert!(hottest > 0.005 && hottest <= 0.10 && worst >= 5.);
     assert_eq!(max_active, 10);
+    if fan {
+        println!(
+            "USB + DIN + AUX + {panel} panel notes, line mix active, J10 open, fan + accessory {peak_usb:.4} A, spin-up without accessory {start_peak:.4} A"
+        );
+        return;
+    }
     println!(
         "USB + DIN + AUX + {panel} panel notes, zone replay and accessory, {hottest:.5} W peak, {worst:.4} V minimum J8, USB-C timed ten-zone peak {peak_usb:.4} A"
     );

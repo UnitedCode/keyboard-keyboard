@@ -1,5 +1,6 @@
 USB bench
+test concurrent_fan_under_load ... USB + DIN + AUX + 90 panel notes, line mix active, J10 open, fan + accessory 1.1593 A, spin-up without accessory 1.1714 A
 test concurrent_inputs_under_load ... USB + DIN + AUX + 90 panel notes, zone replay and accessory, 0.01290 W peak, 5.0463 V minimum J8, USB-C timed ten-zone peak 1.1002 A
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 Power and thermal
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s

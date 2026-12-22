@@ -120,6 +120,14 @@ pub fn play_branch(audio: f64, selector: f64) -> f64 {
 pub fn panel_branch(audio: f64, selector: f64, panel: f64) -> f64 {
     deck_load(audio, false, true, panel + selector)
 }
+// J10 open in the alternate build. Keep the 40 mW amplifier allowance
+// even when muted. Bound fan power with the highest deck voltage.
+pub const FAN_RUN_A: f64 = 0.040;
+pub const FAN_START_A: f64 = 0.080;
+pub const FAN_CONTROL_A: f64 = 0.001;
+pub fn fan_branch(selector: f64, panel: f64, fan_a: f64, accessory: bool) -> f64 {
+    deck_load(0., false, accessory, panel + selector) + 5.25 * (fan_a + FAN_CONTROL_A)
+}
 // Historical simulations retain the original undivided peripheral allowance.
 pub fn stress_branch(audio: f64, click: bool, accessory: bool) -> f64 {
     deck_load(audio, click, accessory, 0.135)

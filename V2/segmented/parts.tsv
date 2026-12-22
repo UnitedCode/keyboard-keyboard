@@ -37,6 +37,15 @@ controller	5V WIRE	Connector_Molex:Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_V
 controller	5V+	KK2:Haptic_WirePair	B.Cu	1	J40
 controller	6N138	Package_DIP:DIP-8_W7.62mm	F.Cu	1	U2
 controller	74HC238PW	Package_SO:TSSOP-16_4.4x5mm_P0.65mm	B.Cu	2	U52, U53
+controller	DNP - fan only (100k_1%)	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R491
+controller	DNP - fan only (100n_16V_X7R)	Capacitor_SMD:C_0402_1005Metric	F.Cu	1	C492
+controller	DNP - fan only (100n_16V_X7R)	Capacitor_SMD:C_0603_1608Metric	F.Cu	1	C490
+controller	DNP - fan only (10k_1%)	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R490
+controller	DNP - fan only (2u2_16V_X7R)	Capacitor_SMD:C_0603_1608Metric	F.Cu	1	C491
+controller	DNP - fan only (FAN_SH_5V)	Connector_JST:JST_SH_BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical	F.Cu	1	J90
+controller	DNP - fan only (MAX4785EXK+T)	Package_TO_SOT_SMD:SOT-353_SC-70-5	F.Cu	1	U91
+controller	DNP - fan only (MAX6502UKP045+T)	Package_TO_SOT_SMD:SOT-23-5	F.Cu	1	U90
+controller	DNP - fan only (TLV803EA43DBZR)	Package_TO_SOT_SMD:SOT-23	F.Cu	1	U92
 controller	DNP - wire pads (DIN WIRE)	Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical	B.Cu	2	J4, J5
 controller	DNP - wire pads (Electrosmith_Daisy_Seed_Rev4)	Module:Electrosmith_Daisy_Seed	B.Cu	1	A1
 controller	DRV2605LDGSR	Package_SO:VSSOP-10_3x3mm_P0.5mm	B.Cu	10	U40, U41, U42, U43, U44, U45, U46, U47, U48, U49

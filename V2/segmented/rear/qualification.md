@@ -2,6 +2,8 @@
 
 **Prototype only.** [Wiring and rear openings](../case/recess/README.md) · [KiCad results](../case/recess/kicad.tsv) · [Pin map](../sidecar/ports.tsv) · [Source model](input.rs) · [Combined trials](play.tsv)
 
+The figures below describe the default speaker build. See the [alternate fan population](../controller/fan.md) and [matched cases](fan-heat.tsv) before substituting the fan. Its 80 mA start envelope uses the reserved accessory budget. The 120 mA fault case can exceed the input protection margin on either source.
+
 ## Power protection
 
 J60 accepts 5 V USB-C sources advertising **1.5 A or 3 A** on either CC pin. Use a C-to-C cable with ≤150 mΩ loop resistance. Both offers run the same complete instrument. Default current leaves RUN off and J71 amber with VBUS present and the switch closed. For insufficient computer power use a suitable charger plus DIN, or a powered data hub advertising ≥1.5 A on its downstream port. No battery or PD request. The USB descriptor remains at 500 mA for USB 2.0. The independent [Type-C current advertisement](https://www.usb.org/sites/default/files/D1T1-2%20-%20USB%20Type-C%20System%20Overview.pdf#page=17) is required before the processor can boot.
