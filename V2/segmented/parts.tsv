@@ -48,7 +48,7 @@ controller	DNP - fan only (MAX6502UKP045+T)	Package_TO_SOT_SMD:SOT-23-5	F.Cu	1	U
 controller	DNP - fan only (TLV803EA43DBZR)	Package_TO_SOT_SMD:SOT-23	F.Cu	1	U92
 controller	DRV2605LDGSR	Package_SO:VSSOP-10_3x3mm_P0.5mm	B.Cu	10	U40, U41, U42, U43, U44, U45, U46, U47, U48, U49
 controller	EC11E18244AU	Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm	F.Cu	1	SW1
-controller	EXT 8R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	F.Cu	1	J9
+controller	EXT 8R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	B.Cu	1	J9
 controller	FH12-12S-0.5SH	Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	B.Cu	5	J21, J22, J23, J24, J25
 controller	FH12-30S-0.5SH(55)	Connector_FFC-FPC:Hirose_FH12-30S-0.5SH_1x30-1MP_P0.50mm_Horizontal	B.Cu	1	J12
 controller	HAPTIC LOGIC	KK2:Haptic_WirePair	F.Cu	1	J11

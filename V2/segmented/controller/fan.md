@@ -8,7 +8,7 @@ The optional fan circuit sits near the MIDI tails. Keep its leads clear of the J
 
 | Connection | Standard | Fan trial |
 |---|---|---|
-| J9, PH 2 mm | Floating 8 Ω COM-09151, pin 1 OUT−, pin 2 OUT+ | Empty, omit connector for new assemblies |
+| J9, PH 2 mm, back face | Floating 8 Ω COM-09151, pin 1 OUT−, pin 2 OUT+ | Empty, omit connector for new assemblies |
 | J10 | Fit RUN shunt for speaker, remove to mute | Leave open. R11 holds U3 muted |
 | J90, SH 1 mm | All nine fan locations unpopulated | Pin 1 switched positive, pin 2 GND |
 | Line output | J81 | J81 stays active |

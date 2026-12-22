@@ -50,10 +50,6 @@
 <rect transform="translate(0 0) rotate(0)" x="-0.51" y="-0.51" width="1.02" height="1.02" rx="0.51"/>
 <rect transform="translate(3 0) rotate(0)" x="-0.51" y="-0.51" width="1.02" height="1.02" rx="0.51"/>
 </g>
-<g transform="translate(314 -184) rotate(-0)">
-<rect transform="translate(0 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-<rect transform="translate(2 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-</g>
 <g transform="translate(333.64 -170.89) rotate(-0)">
 <rect transform="translate(0 0) rotate(0)" x="-0.35" y="-0.35" width="0.7" height="0.7" rx="0.35"/>
 <rect transform="translate(7.62 0) rotate(0)" x="-0.35" y="-0.35" width="0.7" height="0.7" rx="0.35"/>
@@ -326,6 +322,10 @@
 <g transform="translate(89.5 -154.5) rotate(90)">
 </g>
 <g transform="translate(194.5 -154.5) rotate(90)">
+</g>
+<g transform="translate(312 -190) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
+<rect transform="translate(2 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
 </g>
 <g transform="translate(256 -157.25) rotate(-180)">
 <rect x="-5.8" y="-4.6" width="11.6" height="7.4" stroke="#764083" stroke-dasharray=".75 .45"/>

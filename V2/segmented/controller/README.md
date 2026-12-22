@@ -2,7 +2,7 @@
 
 [Open PCB](controller.kicad_pcb) · [Schematic](controller.kicad_sch) · [Parts](../parts.tsv) · [Reproduce](../verify.md)
 
-**Prototype only.** The ten drivers fit on the underside of the two-layer controller. The five sensor strips, Seed3 carrier, board outlines, mount holes and row ribbons are unchanged. No separate driver board. Use two removable motor tabs per row support and leave the speaker on its own floating J9 pair.
+**Prototype only.** The ten drivers fit on the underside of the two-layer controller. The five sensor strips, Seed3 carrier, board outlines, mount holes and row ribbons are unchanged. No separate driver board. Use two removable motor tabs per row support and connect the speaker to the floating J9 pair on the back of the controller.
 
 ![Underside viewed from the rear edge. Reading from the left, the right bank appears first.](drivers.png)
 
