@@ -7,9 +7,11 @@ use std::fmt::Write;
 // KiCad represents interior holes by a zero-width cut to an outer edge.
 fn clear(b: &str, i: usize) -> String {
     let radius = match i {
-        4 => 1.86,
+        _ if TOP => 1.60,
+        4 => 2.03,
+        1 => 1.94,
         5 => 2.05,
-        _ => 1.94,
+        _ => 2.00,
     };
     let cuts: Vec<Vec<_>> = seats()
         .iter()

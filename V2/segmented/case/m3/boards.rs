@@ -1,4 +1,7 @@
 #[allow(dead_code)]
+mod hardware;
+use hardware::*;
+#[allow(dead_code)]
 mod layout {
     include!("axes.rs");
 }
@@ -55,7 +58,7 @@ fn main() {
         fs::write(format!("{out}/{dir}/sym-lib-table"), symbols).unwrap();
         fs::write(format!("{out}/{dir}/fp-lib-table"),r#"(fp_lib_table (version 7)
  (lib (name "HE60")(type "KiCad")(uri "${KIPRJMOD}/../HE60.pretty")(options "")(descr ""))
- (lib (name "RowMount")(type "KiCad")(uri "${KIPRJMOD}/../RowMount.pretty")(options "")(descr "Underside M3 row mount")))"#).unwrap();
+ (lib (name "RowMount")(type "KiCad")(uri "${KIPRJMOD}/../RowMount.pretty")(options "")(descr "Row mount")))"#).unwrap();
         for ext in ["kicad_pro", "kicad_sch"] {
             let f = format!("{dir}/{dir}.{ext}");
             fs::copy(&f, format!("{out}/{f}")).unwrap();
@@ -74,15 +77,15 @@ fn main() {
                 .replacen(sub(g, "at "), &format!("(at {x} {y})"), 1)
                 .replace(
                     "MountingHole:MountingHole_2.2mm_M2",
-                    "RowMount:M3_insulated_4.5",
+                    &format!("RowMount:{FOOTPRINT}"),
                 )
-                .replace("2.2mm M2", "3.2mm M3")
-                .replace("(end 2.2 0)", "(end 2.25 0)")
-                .replace("(size 2.2 2.2)", "(size 3.2 3.2)")
-                .replace("(drill 2.2)", "(drill 3.2)");
+                .replace("2.2mm M2", &format!("{DRILL}mm {THREAD}"))
+                .replace("(end 2.2 0)", &format!("(end {} 0)", RING / 2.))
+                .replace("(size 2.2 2.2)", &format!("(size {DRILL} {DRILL})"))
+                .replace("(drill 2.2)", &format!("(drill {DRILL})"));
             if i == 1 && count == 0 {
-                let mut footprint = String::from(
-                    "(footprint \"M3_insulated_4.5\" (version 20241229) (generator \"pcbnew\")\n",
+                let mut footprint = format!(
+                    "(footprint \"{FOOTPRINT}\" (version 20241229) (generator \"pcbnew\")\n",
                 );
                 for part in groups(&modified) {
                     if !part.starts_with("(uuid ") && !part.starts_with("(at ") {
@@ -92,9 +95,9 @@ fn main() {
                     }
                 }
                 footprint.push(')');
-                fs::write(format!("{library}/M3_insulated_4.5.kicad_mod"), footprint).unwrap();
+                fs::write(format!("{library}/{FOOTPRINT}.kicad_mod"), footprint).unwrap();
             }
-            assert!(modified.contains("(drill 3.2)"));
+            assert!(modified.contains(&format!("(drill {DRILL})")));
             board = board.replacen(g, &modified, 1);
             count += 1;
         }

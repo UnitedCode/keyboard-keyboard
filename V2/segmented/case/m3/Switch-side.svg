@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="800" viewBox="0 0 1160 800">
+<title>Switch-side brass row screw and captive sleeve</title>
+<rect width="1160" height="800" fill="#f5f6f4"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#182e39">
+<text x="48" y="50" font-size="30" font-weight="bold">Model M   /   Switch-side row mount</text>
+<text x="48" y="82" font-size="18" fill="#48626a">Section along the screw axis    •    Nominal dimensions in mm</text>
+<text x="1100" y="53" text-anchor="end" font-size="18" font-weight="bold" fill="#226857">143 mm carrier   /   M1.6</text>
+<g stroke="#233d47" stroke-width="2" stroke-linejoin="round">
+<path d="M85 126H258V200H300V400.7H234V226H85Z M635 126H462V200H420V400.7H486V226H635Z" fill="#becad0"/>
+<path d="M85 400.7H300V460.7H85Z M635 400.7H420V460.7H635Z" fill="#5bb59c"/>
+<path d="M240 460.7H312V700.7H240Z M480 460.7H408V700.7H480Z" fill="#a5bded"/>
+<path d="M270 140H345V167H375V140H450V200H408V680H312V200H270Z" fill="#ffb844"/>
+<path d="M360 104V720" stroke="#fff" stroke-dasharray="10 6"/>
+</g>
+<g fill="none" stroke="#435c67" stroke-width="1.5">
+<path d="M171 200H248 M171 680H309 M182 200V680 M172 200H192 M172 680H192"/>
+<path d="M240 711V730 M480 711V730 M240 723H480"/>
+<path d="M425 163H696 M574 199H648L689 253H716 M459 322H716 M593 431H716 M451 546H716 M387 660H716"/>
+</g>
+<g fill="#233d47">
+<circle cx="425" cy="163" r="4"/><circle cx="574" cy="199" r="4"/><circle cx="459" cy="322" r="4"/>
+<circle cx="593" cy="431" r="4"/><circle cx="451" cy="546" r="4"/><circle cx="387" cy="660" r="4"/>
+</g>
+<g font-size="18" font-weight="bold" text-anchor="middle">
+<rect x="150" y="423" width="64" height="32" fill="#f5f6f4"/>
+<text x="182" y="445">8.00</text><text x="360" y="749">Ø4.00</text></g>
+<g font-size="22" font-weight="bold">
+<text x="735" y="155">Slotted brass screw</text>
+<text x="735" y="245">Curved tray</text>
+<text x="735" y="320">Ø4.20 boss</text>
+<text x="735" y="425">Row PCB</text>
+<text x="735" y="535">Bonded insulating sleeve</text>
+<text x="735" y="648">M1.6 × 0.35 thread</text>
+</g>
+<g font-size="18" fill="#405762">
+<text x="735" y="183">Ø3.00 × 1.00 head, recessed ≥0.235</text>
+<text x="735" y="273">Ø3.40 flat-bottom pocket</text>
+<text x="735" y="348">Ø2.00 through, unthreaded</text>
+<text x="735" y="453">1.00 thick, Ø2.00 unplated hole</text>
+<text x="735" y="563">4.00 long, tapped through</text>
+<text x="735" y="591">Fix to PCB before assembly.</text>
+<text x="735" y="676">3.655 nominal overlap</text>
+<text x="735" y="704">Tip ends 0.345 inside sleeve.</text>
+</g>
+<text x="48" y="782" font-size="16" fill="#48626a">Fit prototype. Local curvature, thread forms and adhesive thickness omitted. Test removal with the switches installed.</text>
+</g></svg>

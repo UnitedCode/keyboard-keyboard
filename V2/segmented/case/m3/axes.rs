@@ -41,14 +41,18 @@ fn rows() -> Vec<Row> {
         .collect()
 }
 pub fn seats() -> Vec<(usize, String, f64, f64, f64, f64)> {
-    include_str!("seats.txt")
-        .lines()
-        .map(|l| {
-            let mut a = l.split_whitespace();
-            let i = a.next().unwrap().parse().unwrap();
-            let name = a.next().unwrap().to_string();
-            let mut f = || a.next().unwrap().parse().unwrap();
-            (i, name, f(), f(), f(), f())
-        })
-        .collect()
+    (if cfg!(feature = "switch-side") {
+        include_str!("top-seats.txt")
+    } else {
+        include_str!("seats.txt")
+    })
+    .lines()
+    .map(|l| {
+        let mut a = l.split_whitespace();
+        let i = a.next().unwrap().parse().unwrap();
+        let name = a.next().unwrap().to_string();
+        let mut f = || a.next().unwrap().parse().unwrap();
+        (i, name, f(), f(), f(), f())
+    })
+    .collect()
 }

@@ -5,6 +5,9 @@ mod layout {
     include!("axes.rs");
 }
 use layout::seats;
+#[allow(dead_code)]
+mod hardware;
+use hardware::{PART, TRAY};
 use std::{
     collections::{BTreeMap, BTreeSet},
     fmt::Write,
@@ -29,7 +32,7 @@ fn main() {
     let mut kit = String::new();
     let mut tray = 0;
     for (j, f) in [
-        "pcb1", "pcb2", "pcb3", "pcb4", "pcb5", "Tray-M3", "bolts", "washers",
+        "pcb1", "pcb2", "pcb3", "pcb4", "pcb5", TRAY, "bolts", "washers",
     ]
     .iter()
     .enumerate()
@@ -73,7 +76,7 @@ fn main() {
                 );
             } else {
                 let (i, h, ..) = seats()[n].clone();
-                let tag = if j == 6 { "SNS-M3-5-SD" } else { "insulator" };
+                let tag = if j == 6 { PART } else { hardware::NUT };
                 write!(kit, ",#{}", base + id).unwrap();
                 writeln!(
                     more,

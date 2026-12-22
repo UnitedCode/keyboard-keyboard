@@ -25,3 +25,7 @@ path="measure.rs"
 [[bin]]
 name="verify"
 path="verify.rs"
+
+[features]
+m2 = []
+switch-side = ["m2"]
