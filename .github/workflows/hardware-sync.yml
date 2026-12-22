@@ -1,0 +1,44 @@
+name: Hardware sync
+on:
+  push:
+    branches: [main]
+    paths: ['V2/segmented/**', '.github/workflows/hardware-sync.yml']
+  pull_request:
+    paths: ['V2/segmented/**', '.github/workflows/hardware-sync.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify versioned board inputs
+        working-directory: V2/segmented
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --check --strict release/inputs.sha256
+          version=$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' release/Cargo.toml)
+          test -n "$version"
+          for suffix in sc step; do
+            grep -Fx "Keyboard-Keyboard-v$version.$suffix" <(cut -c67- release/artifacts.sha256)
+          done
+          for board in controller sidecar row-{1..5}; do
+            for suffix in pcb sch pro; do
+              grep -Fx "$board/$board.kicad_$suffix" <(cut -c67- release/inputs.sha256)
+            done
+          done
+          if git cat-file -e HEAD^:V2/segmented/release/inputs.sha256 2>/dev/null &&
+             ! git diff --quiet HEAD^ HEAD -- release/inputs.sha256 release/artifacts.sha256; then
+            previous=$(git show HEAD^:V2/segmented/release/Cargo.toml | sed -n 's/^version *= *"\([^"]*\)".*/\1/p')
+            if [[ "$version" == "$previous" ]]; then
+              echo "Update the hardware version and verify the matching SolidCraft and STEP exports."
+              exit 1
+            fi
+          fi
