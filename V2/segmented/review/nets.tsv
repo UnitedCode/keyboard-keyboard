@@ -276,7 +276,7 @@ controller	R4_0	2	61.57	2	0.200	56.31
 controller	R5_2	2	135.68	6	0.200	128.06
 controller	R5_1	2	66.70	4	0.200	59.26
 controller	R5_0	2	39.85	4	0.200	34.71
-sidecar	GND	53	58.86	32	0.180	-
+sidecar	GND	53	58.86	43	0.180	-
 sidecar	led_1	2	4.10	0	0.200	4.10
 sidecar	SEL0	2	4.10	0	0.200	4.10
 sidecar	SEL1	2	4.10	0	0.200	4.10
@@ -305,9 +305,9 @@ sidecar	VBUS	5	12.70	0	0.200	-
 sidecar	CC1	4	80.25	2	0.180	-
 sidecar	CC2	4	94.45	2	0.180	-
 sidecar	ROW2	2	4.10	0	0.200	4.10
-sidecar	BUS	11	147.36	10	0.180	-
+sidecar	BUS	11	147.36	13	0.180	-
 sidecar	SWITCH	4	27.73	2	0.180	-
-sidecar	RUN	12	129.39	2	0.180	-
+sidecar	RUN	12	129.39	7	0.180	-
 sidecar	ROW1	2	4.10	0	0.200	4.10
 sidecar	SAFE	2	55.44	4	0.180	31.53
 sidecar	REF	3	9.91	0	0.180	-

@@ -7,10 +7,45 @@ const VENTS: usize = 18;
 const DIAMETER: f64 = 5.6;
 const KEY_AREA: f64 = 900.; // qualification requirement in mm^2, measure assembled
 
-// Preserve converter reduction and contact penalties. Replace only the two
-// external film conductances with those in the existing shell model.
-fn condition(mut c: Covered, kit: Kit, exchange: f64) -> Covered {
+// Sensitivity bound. Take the largest peak across mesh pitches and keep
+// the existing 10% contact penalty. No electrical credit for added pours.
+#[derive(Clone, Copy)]
+struct Spread {
+    efuse: f64,
+    buck: f64,
+}
+const BUDGET: Spread = Spread {
+    efuse: 85.,
+    buck: 30. * 1.1,
+};
+fn spreading(revised: bool) -> Spread {
+    let peak = |part: &str| {
+        let mut values = vec![];
+        for line in include_str!("../review/spreading.tsv").lines().skip(1) {
+            let f: Vec<_> = line.split_whitespace().collect();
+            if f[0] == part {
+                assert!((f[7].parse::<f64>().unwrap() - 1.).abs() < 1e-5);
+                assert!((f[8].parse::<f64>().unwrap() - 1.).abs() < 1e-5);
+                values.push(f[if revised { 5 } else { 4 }].parse::<f64>().unwrap());
+            }
+        }
+        assert_eq!(values.len(), 3);
+        1.1 * values.into_iter().fold(0., f64::max)
+    };
+    Spread {
+        efuse: BUDGET.efuse.max(peak("U60")),
+        buck: BUDGET.buck.max(peak("U32")),
+    }
+}
+fn condition(spread: Spread, mut c: Covered, kit: Kit, exchange: f64) -> Covered {
     let m = &mut c.model;
+    // Replace the original BUCK to BASE conductance in both the steady
+    // and transient systems. Keep its separate path to internal air.
+    let delta = 1. / spread.buck - 1. / BUDGET.buck;
+    for (i, j) in [(BUCK, BASE), (BASE, BUCK)] {
+        m.g[i][i] += delta;
+        m.g[i][j] -= delta;
+    }
     let reference = Model::assembly(kit, true, false);
     for k in [BASE, TOP] {
         m.reject(k, reference.outside[k] - m.outside[k]);
@@ -24,28 +59,35 @@ fn condition(mut c: Covered, kit: Kit, exchange: f64) -> Covered {
     c.motor = t[KEYS] + c.drive_rise;
     let converter = (c.boost_w + 0.01 * t[AIR] + t[BASE] / 65.) / (0.01 + 1. / 65.);
     c.hottest = peak(t)
-        .max(t[POWER] + c.source.powi(2) * 0.060 * 85.)
+        .max(t[POWER] + c.source.powi(2) * 0.060 * spread.efuse)
         .max(converter);
     assert!(c.source < ILIM_MIN && c.seed >= SEED_PLAY_MIN);
     c
 }
-fn load(pulses: &[(u16, f64)], audio: f64, fan: bool, kit: Kit, cfm: f64) -> Covered {
+fn load(
+    spread: Spread,
+    pulses: &[(u16, f64)],
+    audio: f64,
+    fan: bool,
+    kit: Kit,
+    cfm: f64,
+) -> Covered {
     let base = if fan {
         fit(pulses, FAN_RUN_A, false, 0.)
     } else {
         simulate("speaker_control", pulses, audio, UI_A, &mut String::new())
     };
-    condition(base, kit, cfm)
+    condition(spread, base, kit, cfm)
 }
 fn pass(c: &Covered) -> bool {
     c.air < 50. && c.hottest < 85. && c.motor < 70.
 }
-fn needed(pulses: &[(u16, f64)], audio: f64, fan: bool, kit: Kit) -> f64 {
+fn needed(spread: Spread, pulses: &[(u16, f64)], audio: f64, fan: bool, kit: Kit) -> f64 {
     let (mut lo, mut hi) = (0, 150);
-    assert!(pass(&load(pulses, audio, fan, kit, 1.5)));
+    assert!(pass(&load(spread, pulses, audio, fan, kit, 1.5)));
     while lo < hi {
         let i = (lo + hi) / 2;
-        if pass(&load(pulses, audio, fan, kit, i as f64 / 100.)) {
+        if pass(&load(spread, pulses, audio, fan, kit, i as f64 / 100.)) {
             hi = i;
         } else {
             lo = i + 1;
@@ -134,8 +176,13 @@ fn inserts() {
 
 pub(super) fn report(edges: &[(u16, f64)], peak: f64) {
     inserts();
+    sweep(edges, peak, BUDGET, "rear/hot-budget-45.tsv");
+    sweep(edges, peak, spreading(false), "rear/hot-before-45.tsv");
+    sweep(edges, peak, spreading(true), "rear/hot-45.tsv");
+}
+fn sweep(edges: &[(u16, f64)], peak: f64, spread: Spread, file: &str) {
     let mut rows = String::from(
-        "stimulus\tbuild\tsurface\ttrip_C\texchange_CFM\tfirst_pass_CFM_0p01_step\tpath_Pa_est\tW\tinlet_A_running\tfirst_on_s\tpeak_air_2h_C\tsteady_air_C\tmax_part_C\tmax_actuator_C\tgate\n",
+        "stimulus\tbuild\tsurface\ttrip_C\texchange_CFM\tfirst_pass_CFM_0p01_step\tpath_Pa_est\tW\tinlet_A_running\tfirst_on_s\tpeak_air_2h_C\tsteady_air_C\tmax_part_C\tmax_actuator_C\tU60_screen_C\tU32_node_C\tgate\n",
     );
     for (trial, pulses, audio) in [("ten", TEN, 0.1), ("USB_DIN_AUX", edges, peak)] {
         for (name, kit) in [
@@ -144,10 +191,13 @@ pub(super) fn report(edges: &[(u16, f64)], peak: f64) {
             ("covered", Kit::Covered),
         ] {
             for fan in [false, true] {
-                let limit = needed(pulses, audio, fan, kit);
-                let off = condition(fit(pulses, 0., false, 0.), kit, 0.);
+                let limit = needed(spread, pulses, audio, fan, kit);
+                let off = condition(spread, fit(pulses, 0., false, 0.), kit, 0.);
                 for cfm in [0., 0.1, 0.25, 0.4, 0.5, 0.75, 0.9] {
-                    let run = load(pulses, audio, fan, kit, cfm);
+                    let run = load(spread, pulses, audio, fan, kit, cfm);
+                    let steady = run.model.steady(run.watts);
+                    let efuse = AMBIENT + steady[POWER] + run.source.powi(2) * 0.060 * spread.efuse;
+                    let buck = AMBIENT + steady[BUCK];
                     let build = if fan { "fan" } else { "speaker" };
                     for trip in if fan { &[41., 45., 49.][..] } else { &[0.][..] } {
                         let mut rise = [0.; N];
@@ -166,7 +216,7 @@ pub(super) fn report(edges: &[(u16, f64)], peak: f64) {
                         let ok = pass(&run) && air < 50. && (!fan || on);
                         let gate = if ok { "pass" } else { "hold" };
                         let time = first.map_or_else(|| "-".to_string(), |n| n.to_string());
-                        writeln!(rows,"{trial}\t{build}\t{name}\t{trip}\t{cfm}\t{limit:.2}\t{:.3}\t{:.3}\t{:.4}\t{time}\t{air:.3}\t{:.3}\t{:.2}\t{:.2}\t{gate}",pressure(fan,cfm),run.heat,run.source,run.air,run.hottest,run.motor).unwrap();
+                        writeln!(rows,"{trial}\t{build}\t{name}\t{trip}\t{cfm}\t{limit:.2}\t{:.3}\t{:.3}\t{:.4}\t{time}\t{air:.3}\t{:.3}\t{:.2}\t{:.2}\t{efuse:.3}\t{buck:.3}\t{gate}",pressure(fan,cfm),run.heat,run.source,run.air,run.hottest,run.motor).unwrap();
                         if name == "desk" && cfm >= 0.4 || cfm >= 0.75 {
                             assert!(ok, "{trial} {build} {name} {trip} {cfm} {air}");
                         }
@@ -175,17 +225,22 @@ pub(super) fn report(edges: &[(u16, f64)], peak: f64) {
             }
         }
     }
-    fs::write("rear/hot-45.tsv", rows).unwrap();
+    fs::write(file, rows).unwrap();
 }
 #[test]
 fn thermal_thresholds_are_conditional() {
+    let spread = spreading(true);
+    let before = spreading(false);
+    assert!(spread.efuse < before.efuse && spread.buck < before.buck);
     for fan in [false, true] {
-        let c = |kit, q| load(TEN, 0.1, fan, kit, q);
+        let c = |kit, q| load(spread, TEN, 0.1, fan, kit, q);
         assert!(!pass(&c(Kit::Stock, 0.)));
         assert!(!pass(&c(Kit::Covered, 0.5)));
         assert!(pass(&c(Kit::Stock, 0.4)));
         assert!(pass(&c(Kit::Covered, 0.75)));
-        assert!(needed(TEN, 0.1, fan, Kit::Covered) > needed(TEN, 0.1, fan, Kit::Stock));
+        assert!(
+            needed(spread, TEN, 0.1, fan, Kit::Covered) > needed(spread, TEN, 0.1, fan, Kit::Stock)
+        );
         assert!(pressure(fan, 0.5) > pressure(fan, 0.25));
     }
 }

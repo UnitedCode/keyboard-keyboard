@@ -59,7 +59,9 @@ fn plated(s: &str, new_stitches: bool) -> (Vec<P>, Vec<P>) {
     (g, rest)
 }
 fn polygons(s: &str, layer: &str) -> Vec<Vec<P>> {
-    records(s, "(filled_polygon")
+    records(s, "(zone(")
+        .filter(|z| field(z, "(net_name ") == "\"GND\"")
+        .flat_map(|z| records(z, "(filled_polygon"))
         .filter(|p| field(p, "(layer ").trim_matches('"') == layer)
         .map(|p| records(p, "(xy ").map(|pt| xy(pt, "(xy ")).collect())
         .collect()

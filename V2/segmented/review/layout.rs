@@ -126,7 +126,10 @@ fn main() {
             });
         }
         let mut vias = Map::new();
-        for via in records(&s, "(via(").chain(records(&s, "(via\n")) {
+        for via in records(&s, "(via(")
+            .chain(records(&s, "(via\n"))
+            .chain(records(&s, "(via "))
+        {
             *vias.entry(field(via, "(net ")).or_insert(0usize) += 1;
         }
         for (id, net) in nets {

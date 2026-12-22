@@ -53,16 +53,16 @@ Worst covered-case baseline at 40 °C ambient, ten haptic pulses together for 15
 
 ## 45 °C ambient
 
-The [168 cases](../rear/hot-45.tsv) cover ten simultaneous pulses and a USB/DIN/AUX replay. Each uses the same 50 °C air, 85 °C electronics and 70 °C actuator limits, a two-hour transient and equilibrium. The fan sweep includes 41, 45 and 49 °C switching. Here are equilibrium temperatures for the ten-pulse workload. Flow is **effective room air exchange** after recirculation, measured in CFM.
+This sweep uses the [revised carrier heat paths](../review/thermal.md). The separate 40 °C table above uses the earlier contact targets. The [168 cases](../rear/hot-45.tsv) cover ten simultaneous pulses and a USB/DIN/AUX replay. Each uses the same 50 °C air, 85 °C electronics and 70 °C actuator limits, a two-hour transient and equilibrium. The fan sweep includes 41, 45 and 49 °C switching. Here are equilibrium temperatures for the ten-pulse workload. Flow is **effective room air exchange** after recirculation, measured in CFM.
 
 | Closed case | Flow | Speaker | Running fan |
 |---|---:|---:|---:|
-| Desk, no exchange | 0 | 51.28 °C | 51.27 °C |
-| Desk | 0.40 | 49.35 °C | 49.34 °C |
-| Weak exterior cooling | 0.40 | 49.89 °C | 49.86 °C |
-| Covered | 0.40 | 51.03 °C | 50.96 °C |
-| Covered | 0.75 | 49.56 °C | 49.50 °C |
+| Desk, no exchange | 0 | 51.303 °C | 51.290 °C |
+| Desk | 0.40 | 49.364 °C | 49.355 °C |
+| Weak exterior cooling | 0.40 | 49.903 °C | 49.874 °C |
+| Covered | 0.40 | 51.042 °C | 50.971 °C |
+| Covered | 0.75 | 49.567 °C | 49.512 °C |
 
-**Neither build qualifies unconditionally.** 105 cases pass and 63 miss a limit. On the desk the first passing steady points at 0.01 CFM resolution are 0.24 for speaker and 0.23 for fan. The covered case needs 0.63 and 0.61. Treat 0.40 on a desk and 0.75 covered as test targets. The speaker has no blower. Do not assume these flows in still air.
+**Neither build qualifies unconditionally.** 105 cases pass and 63 miss a limit. On the desk the first passing steady points at 0.01 CFM resolution are 0.24 for both builds. The covered case needs 0.63 for the speaker and 0.62 for the fan. Treat 0.40 on a desk and 0.75 covered as test targets. The speaker has no blower. Do not assume these flows in still air.
 
 The [trial gauges](../case/vent-trial.svg) align six 5.6 mm holes per replaceable knob insert with the actual RV centers. Use sacrificial inserts only, keeping the shell intact. Verify the provisional 75.8 × 19.05 mm openings, knob skirts, nuts, support ribs and a clear path around the deck. The pressure screen assumes 443 mm² of vents, 900 mm² at the keys, 80% mixing, discharge coefficient 0.60 and 250 and 240 mm² restrictions for the fan. At 0.40 effective CFM it needs about 0.54 Pa across the passive path or 2.89 Pa with the fan. A 25 mm buoyancy head at 5 °C rise gives only about 0.004 Pa. Fan free-air flow cannot establish installed flow. Verify actual exchange, fan pressure curve and temperatures before assigning a 45 °C rating.

@@ -73,6 +73,10 @@ The old panel also exceeds the revised low eFuse estimate. Its temperatures desc
 
 **Only 0.44 °C air margin remains.** The [161-point sensitivity sweep](sensitivity.tsv) finds 105 mA combined UI still passes at 15 ms and 110 mA fails. At 65 mA, 17 ms passes and 18 ms fails. Continuous excitation and unconditional operation at 45 °C ambient remain outside qualification. See the [45 °C airflow sweep](../controller/fan.md#45-c-ambient). The [driver profile](../firmware/src/clunk.rs) selects an effect. Its duration, braking and energy require measurement. The retrigger interval alone cannot guarantee pulse width. Keep haptics off on units that fail these gates.
 
+## Thermal vias and the 45 °C screen
+
+The [local conduction study](../review/thermal.md) uses the actual saved KiCad pours. It finds a weaker U32 path than the original 30 K/W target below. Retain that figure as a design goal and as a control for the 40 °C tests. Use the [updated 45 °C model](hot-45.tsv) for the higher ambient screen. The peak land calculation includes neither package internals nor a measured shell contact.
+
 ## Internal heat paths
 
 **No ceramic heat spreaders.** Two compliant electrically insulating strips are provisional. The following are effective resistance requirements including contacts and spreading, not verified material or housing properties.
@@ -91,6 +95,9 @@ Run [the netlist, ARM and USB tests](../verify.md) first. Save the single-thread
 ```sh
 rustc --edition 2024 -O rear/screen.rs -o "$T/screen"
 "$T/screen" --recess
+git show 3311271:V2/segmented/sidecar/sidecar.kicad_pcb > "$T/before.pcb"
+rustc --edition 2024 -O review/spreading.rs -o "$T/spread"
+"$T/spread" "$T/before.pcb" "$T/spreading.svg"
 rustc --edition 2024 -O --test closed.rs -o "$T/thermal-tests"
 "$T/thermal-tests"
 rustc --edition 2024 -O closed.rs -o "$T/thermal"
