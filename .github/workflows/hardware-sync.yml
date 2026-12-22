@@ -24,12 +24,16 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum --check --strict release/inputs.sha256
+          cargo run --locked --quiet --manifest-path release/Cargo.toml -- interfaces .
+          for input in io/Interface.csv io/J90-plug.step sidecar/J90-socket.step sidecar/harness.tsv; do
+            grep -Fx "$input" <(cut -c67- release/inputs.sha256)
+          done
           version=$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' release/Cargo.toml)
           test -n "$version"
           for suffix in sc step; do
             grep -Fx "Keyboard-Keyboard-v$version.$suffix" <(cut -c67- release/artifacts.sha256)
           done
-          for board in controller sidecar row-{1..5}; do
+          for board in controller sidecar io row-{1..5}; do
             for suffix in pcb sch pro; do
               grep -Fx "$board/$board.kicad_$suffix" <(cut -c67- release/inputs.sha256)
             done

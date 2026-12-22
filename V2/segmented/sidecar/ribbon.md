@@ -4,7 +4,7 @@ Fit a [Hirose FH12-30S-0.5SH(55)](https://www.hirose.com/en/product/p/CL0586-052
 
 - J31 is at (148.00, 92.00) mm at 180° in KiCad. Its mouth points toward the open area inside the carrier outline.
 - J12 is at (169.034, −182.102) mm at 0° on the deck back face, across from J31. Seat both stiffeners fully and close both latches. The ribbon carries 21 signals and nine signal returns. Supply the deck through J33–J8 and the haptic board through J62–S13–J40.
-- Screen a nominal 105 mm cable measured from tip to tip. Store the slack in a single rounded return fold between the boards, clear of the nearby components. Confirm the vendor's termination length, overall length tolerance and bend radius using the first article.
+- Screen a nominal 105 mm cable measured from tip to tip. The v2.1.0 model uses three smooth returns of nominal 2.75 mm radius, keeping the cable ahead of the MIDI jack. Confirm the vendor's termination length, overall length tolerance and bend radius using the first article.
 
 ## Closed-case fit screen
 

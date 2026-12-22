@@ -1,23 +1,41 @@
-# Keyboard Keyboard v2.0.0
+# Keyboard Keyboard v2.1.0
 
-This version pins the integrated Seed3 speaker build with five rows, one deck and one carrier. The board holders are above the PCBs. J9, U4 and J12 sit underneath the deck. J31 and J12 are the ends of the 105 mm cable. The two-board J90 design is a separate development path.
+Five key rows, one controller deck, a 143 mm Daisy Seed3 carrier and a detachable USB-C and stereo I/O board. The plastic holders stay above the row PCBs. The deck keeps its backside components and the separate 105 mm J31–J12 signal ribbon.
 
-Use the versioned SolidCraft project for the assembly. Use KiCad for component and hole placement. Keep board filenames stable for KiCad project links. Give the enclosing package, native file, STEP and release tag one version. The release bundle carries the native assembly and manufacturing reference files. Git tracks the board sources, release checks and SHA-256 baseline.
+## Fit and assembly
 
-## Verify a downloaded package
+1. With the deck out, slide the carrier tongue under the Model M catch and lower its two slots onto the locating pegs. The finished board is 1.20 mm thick. Confirm retention and solder-tail clearance on the donor case. The modeled header tails end at Z −0.87 mm.
+2. Install the I/O board on four 3 mm M2 spacers. Align the carrier J90 DF40HC(3.0)-30DS-0.4V(51) with the underside J90 DF40C-30DP-0.4V(51). Press evenly. The ten BUS contacts share the fused input. Twelve are ground. The remaining eight carry USB D+/D−, CC1/CC2 and four audio signals. Controller J90 is a separate fan option.
+3. For debugging, plug the ST-Link lead onto the Seed before installing the deck. The seated gauge has 1.22 mm above it. Lift the deck before unplugging. The modeled upward removal path is obstructed.
+4. Connect J31 to J12 with a same-face 30-contact 0.5 mm pitch cable. The model uses three smooth returns ahead of the MIDI jack. Check the cable supplier's bend limits, the latches and actual plug shells on a prototype.
 
-From its root, run `cargo run --locked --manifest-path Tools/Cargo.toml -- verify`. The manifest hashes include KiCad, SolidCraft, STEP, the mesh companions, BOM and reports. Use an unmodified archive as the reference.
+This is an engineering prototype. Hold fabrication pending a donor fit, electrical qualification and the existing power and thermal reviews. The base model includes revised audio openings. Use the supplied v2.1.0 KiCad outlines for fit tests. Earlier printed templates describe other layouts.
 
-## Check new work
+## Verify the design
 
-Run the checker in an empty build directory. Set KICAD_CLI and SOLIDCRAFT_CLI to the executable paths if necessary. Supply the absolute path of the source tree as SEGMENTED and the native assembly as MODEL.
+From V2/segmented, run the following commands.
+
+```sh
+shasum -a 256 -c release/inputs.sha256
+cargo run --locked --manifest-path release/Cargo.toml -- interfaces .
+```
+
+CI pins the KiCad files, cable schedules and J90 models. It checks both J90 pad maps and orientations, mounting and guide coordinates, and each J31–J12 net. Native SolidCraft and STEP files remain in the versioned package. CI checks their versioned hash entries. A local CAD comparison is required for a release.
+
+Run the full checker in an empty working directory with absolute paths. Set KICAD_CLI and SOLIDCRAFT_CLI when the executables are outside PATH.
 
 ```sh
 cargo run --locked --manifest-path "$SEGMENTED/release/Cargo.toml" -- "$MODEL" "$SEGMENTED" "$SEGMENTED/sidecar/harness.tsv"
 ```
 
-The bundle includes the same checker at Tools/Cargo.toml. The harness schedule maps opposing contacts. The checker runs KiCad ERC, DRC and schematic parity, generates seven substrate exports and reopens the assembly. It checks board mass properties and face types, mapped component positions and rotations, and all ribbon nets. A missing, renumbered or substituted occurrence needs review. Generate interference results separately with SolidCraft CLI using interference.json and the same assembly. Document all hits and mesh limitations.
+It runs ERC, DRC and schematic parity at error severity on eight projects. It compares fresh board exports with the reopened assembly, including the placement of the connector pair. Run SolidCraft with interference.json and the same assembly. Export stack.obj in millimetres without moving any bodies. Compile check.rs, surfaces.rs and mesh.rs with rustc --edition 2021 -O for the service sweep, mesh crossings and STL companions. Pass the output directory to mesh. Review any new contacts manually.
 
-From V2/segmented in the source tree run `shasum -a 256 -c release/inputs.sha256` before reusing an existing baseline. Compare the native and exchange files against release/artifacts.sha256 from the bundle root. Any change requires a new reviewed baseline. For an approved version, run the checker with `seal VERSION COMMIT PARENT_SHA256` inside a clean package, then verify the new manifest. Do not reuse an old clearance report or overwrite a previous version.
+## Release policy
 
-Use v2.0.1 for compatible fixes, v2.1.0 for a major revision and v3.0.0 for a new generation. Mark unresolved revisions with -draft.N. Keep the seven board projects and revision checks in the same commit.
+Keep KiCad filenames stable. Use v2.1.1 for compatible fixes, v2.2.0 for the next design revision and v3.0.0 for a new generation. Use -draft.N while work is unresolved. Keep all eight projects and checks in one commit.
+
+From the unmodified package root use `shasum -a 256 -c Tools/artifacts.sha256` and `cargo run --locked --manifest-path Tools/Cargo.toml -- verify`. For a new reviewed package, update the version, run all checks, refresh both checksum files, then run the release tool with `seal VERSION COMMIT PARENT_SHA256` before verification. Keep earlier versions intact.
+
+## v2.1.0 review findings
+
+The complete solid scan found the COM-09151 speaker overlapping the controller PCB, AM18, an LED and an axial resistor. Some haptic bodies intersect switch envelopes. Their placements carry over from the previous model. Resolve these before making hardware. The carrier and I/O groups had internal vendor-model contacts but no solid overlap with other groups. The FFC mesh crosses the two FH12 bodies and locks at the terminations. Verify the connector slots and cable seating on actual parts.

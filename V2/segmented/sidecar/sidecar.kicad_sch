@@ -1,4 +1,9 @@
-(kicad_sch(version 20250114)(generator "eeschema")(uuid "19df237b-8244-4ad5-983c-000000000005")(paper "A0")(lib_symbols
+(kicad_sch
+(version 20250114)
+(generator "eeschema")
+(uuid "19df237b-8244-4ad5-983c-000000000005")
+(paper "A0")
+(lib_symbols
 
  (symbol "Ports:J81"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -5.08 0)(effects(font(size 1 1))))(property "Value" "Stereo_OUT"(at 0 -2.54 0)(effects(font(size 1 1))))(property "Footprint" "Panel:Jack_3.5mm_PJ320E_Horizontal"(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "J81_0_1"(rectangle(start -8.89 1.27)(end 8.89 -8.89)(stroke(width 0.254)(type default))(fill(type background))))(symbol "J81_1_1"
 (pin passive line(at -12.7 -0.00 0)(length 3.81)(name "T"(effects(font(size 1 1))))(number "T"(effects(font(size 1 1)))))
@@ -2528,7 +2533,6 @@
 (global_label "led_2"(shape bidirectional)(at 104.1400 113.0300 0)(effects(font(size 1.0 1.0))(justify left))(uuid "19df237b-8244-4ad5-983c-000000000055"))
 (global_label "led_1"(shape bidirectional)(at 104.1400 115.5700 0)(effects(font(size 1.0 1.0))(justify left))(uuid "19df237b-8244-4ad5-983c-000000000057"))
 (symbol(lib_id "KK3:Seed3")(at 78.7400 90.1700 0)(unit 1)(in_bom yes)(on_board yes)(dnp no)(uuid "19df237b-8244-4ad5-983c-000000000008")(property "Reference" "A1"(at 78.74 45.17 0)(effects(font(size 1.2 1.2)(bold yes))))(property "Value" "Seed3"(at 78.74 47.370000000000005 0)(effects(font(size 0.94 0.94))))(property "Footprint" "Module:Electrosmith_Daisy_Seed"(at 78.7400 90.1700 0)(effects(font(size 1 1))(hide yes)))(pin "16"(uuid "19df237b-8244-4ad5-983c-00000000000a"))(pin "17"(uuid "19df237b-8244-4ad5-983c-00000000000c"))(pin "18"(uuid "19df237b-8244-4ad5-983c-00000000000e"))(pin "19"(uuid "19df237b-8244-4ad5-983c-000000000010"))(pin "22"(uuid "19df237b-8244-4ad5-983c-000000000012"))(pin "23"(uuid "19df237b-8244-4ad5-983c-000000000014"))(pin "24"(uuid "19df237b-8244-4ad5-983c-000000000016"))(pin "25"(uuid "19df237b-8244-4ad5-983c-000000000018"))(pin "26"(uuid "19df237b-8244-4ad5-983c-00000000001a"))(pin "27"(uuid "19df237b-8244-4ad5-983c-00000000001c"))(pin "28"(uuid "19df237b-8244-4ad5-983c-00000000001e"))(pin "29"(uuid "19df237b-8244-4ad5-983c-000000000020"))(pin "30"(uuid "19df237b-8244-4ad5-983c-000000000022"))(pin "31"(uuid "19df237b-8244-4ad5-983c-000000000024"))(pin "32"(uuid "19df237b-8244-4ad5-983c-000000000026"))(pin "33"(uuid "19df237b-8244-4ad5-983c-000000000028"))(pin "34"(uuid "19df237b-8244-4ad5-983c-00000000002a"))(pin "35"(uuid "19df237b-8244-4ad5-983c-00000000002c"))(pin "39"(uuid "19df237b-8244-4ad5-983c-00000000002e"))(pin "40"(uuid "19df237b-8244-4ad5-983c-000000000030"))(pin "38"(uuid "19df237b-8244-4ad5-983c-000000000032"))(pin "21"(uuid "19df237b-8244-4ad5-983c-000000000034"))(pin "20"(uuid "19df237b-8244-4ad5-983c-000000000036"))(pin "1"(uuid "19df237b-8244-4ad5-983c-000000000038"))(pin "36"(uuid "19df237b-8244-4ad5-983c-00000000003a"))(pin "37"(uuid "19df237b-8244-4ad5-983c-00000000003c"))(pin "14"(uuid "19df237b-8244-4ad5-983c-00000000003e"))(pin "15"(uuid "19df237b-8244-4ad5-983c-000000000040"))(pin "12"(uuid "19df237b-8244-4ad5-983c-000000000042"))(pin "13"(uuid "19df237b-8244-4ad5-983c-000000000044"))(pin "8"(uuid "19df237b-8244-4ad5-983c-000000000046"))(pin "9"(uuid "19df237b-8244-4ad5-983c-000000000048"))(pin "10"(uuid "19df237b-8244-4ad5-983c-00000000004a"))(pin "11"(uuid "19df237b-8244-4ad5-983c-00000000004c"))(pin "5"(uuid "19df237b-8244-4ad5-983c-00000000004e"))(pin "4"(uuid "19df237b-8244-4ad5-983c-000000000050"))(pin "3"(uuid "19df237b-8244-4ad5-983c-000000000052"))(pin "2"(uuid "19df237b-8244-4ad5-983c-000000000054"))(pin "6"(uuid "19df237b-8244-4ad5-983c-000000000056"))(pin "7"(uuid "19df237b-8244-4ad5-983c-000000000058"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "A1")(unit 1)))))
-
 (symbol(lib_id "Mechanical:MountingHole")(at 30.4800 151.1300 0)(unit 1)(in_bom no)(on_board yes)(dnp no)(uuid "19df237b-8244-4ad5-983c-0000000000ea")(property "Reference" "H1"(at 30.48 154.63 0)(effects(font(size 1.2 1.2)(bold yes))))(property "Value" "3.5mm"(at 30.48 156.82999999999998 0)(effects(font(size 1.12 1.12))))(property "Footprint" "KK2:Guide_3.5mm"(at 30.4800 151.1300 0)(effects(font(size 1 1))(hide yes)))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "H1")(unit 1)))))
 (symbol(lib_id "Mechanical:MountingHole")(at 67.3100 151.1300 0)(unit 1)(in_bom no)(on_board yes)(dnp no)(uuid "19df237b-8244-4ad5-983c-0000000000ec")(property "Reference" "H2"(at 67.31 154.63 0)(effects(font(size 1.2 1.2)(bold yes))))(property "Value" "3.5mm"(at 67.31 156.82999999999998 0)(effects(font(size 1.12 1.12))))(property "Footprint" "KK2:Guide_3.5mm"(at 67.3100 151.1300 0)(effects(font(size 1 1))(hide yes)))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "H2")(unit 1)))))
 (symbol(lib_id "Mechanical:MountingHole")(at 140.9700 151.1300 0)(unit 1)(in_bom no)(on_board yes)(dnp no)(uuid "19df237b-8244-4ad5-983c-0000000000f0")(property "Reference" "H4"(at 140.97 154.63 0)(effects(font(size 1.2 1.2)(bold yes))))(property "Value" "4mm"(at 140.97 156.82999999999998 0)(effects(font(size 1.12 1.12))))(property "Footprint" "MountingHole:MountingHole_4mm"(at 140.9700 151.1300 0)(effects(font(size 1 1))(hide yes)))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "H4")(unit 1)))))
@@ -2553,7 +2557,8 @@
 (symbol(lib_id "KK3:PH_2")(at 237.49 173.99 0)(unit 1)(in_bom yes)(on_board yes)(dnp no)(uuid "70623ae7-bbdd-463c-ab1a-bd7641000073")
    (property "Reference" "J33"(at 237.49 167.64000000000001 0)(effects(font(size 1.2 1.2))))
    (property "Value" "REG_TO_J8"(at 237.49 170.18 0)(effects(font(size 1.1 1.1))))
-   (property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"(at 237.49 173.99 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "70623ae7-bbdd-463c-ab1a-bd7641000074"))(pin "2"(uuid "70623ae7-bbdd-463c-ab1a-bd7641000076"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "J33")(unit 1)))))(global_label "RUN"(shape bidirectional)(at 127.000 222.250 180)(effects(font(size 1 1))(justify right))(uuid "42e9a0cf-4462-4cbf-aa9d-000000000010"))
+   (property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"(at 237.49 173.99 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "70623ae7-bbdd-463c-ab1a-bd7641000074"))(pin "2"(uuid "70623ae7-bbdd-463c-ab1a-bd7641000076"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "J33")(unit 1)))))
+(global_label "RUN"(shape bidirectional)(at 127.000 222.250 180)(effects(font(size 1 1))(justify right))(uuid "42e9a0cf-4462-4cbf-aa9d-000000000010"))
 (global_label "GND"(shape bidirectional)(at 127.000 224.790 180)(effects(font(size 1 1))(justify right))(uuid "42e9a0cf-4462-4cbf-aa9d-000000000011"))
 (global_label "GND"(shape bidirectional)(at 127.000 227.330 180)(effects(font(size 1 1))(justify right))(uuid "42e9a0cf-4462-4cbf-aa9d-000000000012"))
 (global_label "DECK_REG"(shape bidirectional)(at 127.000 229.870 180)(effects(font(size 1 1))(justify right))(uuid "42e9a0cf-4462-4cbf-aa9d-000000000013"))
@@ -2616,47 +2621,6 @@
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric"(at 237.49 243.84 0)(effects(font(size 1 1))(hide yes)))
 (pin "1"(uuid "42e9a0cf-4462-4cbf-aa9d-000000000087"))(pin "2"(uuid "42e9a0cf-4462-4cbf-aa9d-000000000088"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "R32")(unit 1)))))
 (text "DECK REGULATOR    /    5.155 V nominal    •    0.1% divider    •    J33 feeds deck J8 only    •    No VIN contact on J31"(exclude_from_sim no)(at 16 202 0)(effects(font(size 1.5 1.5)(bold yes))(justify left))(uuid "42e9a0cf-4462-4cbf-aa9d-000000000089"))
-(global_label "GND"(shape bidirectional)(at 38.10000 304.80000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002710"))
-(global_label "VBUS"(shape bidirectional)(at 38.10000 307.34000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002711"))
-(global_label "CC1"(shape bidirectional)(at 38.10000 309.88000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002712"))
-(global_label "USB_DP"(shape bidirectional)(at 38.10000 312.42000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002713"))
-(global_label "USB_DM"(shape bidirectional)(at 38.10000 314.96000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002714"))
-(no_connect(at 38.10000 317.50000)(uuid "d06aebe0-574d-4cd0-92ac-000000002715"))
-(global_label "VBUS"(shape bidirectional)(at 38.10000 320.04000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002716"))
-(global_label "GND"(shape bidirectional)(at 38.10000 322.58000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002717"))
-(global_label "GND"(shape bidirectional)(at 38.10000 325.12000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002718"))
-(global_label "VBUS"(shape bidirectional)(at 38.10000 327.66000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002719"))
-(global_label "CC2"(shape bidirectional)(at 38.10000 330.20000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000271a"))
-(global_label "USB_DP"(shape bidirectional)(at 38.10000 332.74000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000271b"))
-(global_label "USB_DM"(shape bidirectional)(at 38.10000 335.28000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000271c"))
-(no_connect(at 38.10000 337.82000)(uuid "d06aebe0-574d-4cd0-92ac-00000000271d"))
-(global_label "VBUS"(shape bidirectional)(at 38.10000 340.36000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000271e"))
-(global_label "GND"(shape bidirectional)(at 38.10000 342.90000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000271f"))
-(global_label "GND"(shape bidirectional)(at 38.10000 345.44000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002720"))
-(symbol(lib_id "Ports:J60")(at 50.80000 304.80000 0)(unit 1)(in_bom yes)(on_board yes)(uuid "d06aebe0-574d-4cd0-92ac-000000000001")(property "Reference" "J60"(at 50.80000 299.72000 0)(effects(font(size 1 1))))(property "Value" "USB-C_MIDI_5V_1A5_or_3A"(at 50.80000 302.26000 0)(effects(font(size 1 1))))(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"(at 50.80000 304.80000 0)(effects(font(size 1 1))(hide yes)))(pin "A1"(uuid "d06aebe0-574d-4cd0-92ac-0000000003e8"))(pin "A4"(uuid "d06aebe0-574d-4cd0-92ac-0000000003e9"))(pin "A5"(uuid "d06aebe0-574d-4cd0-92ac-0000000003ea"))(pin "A6"(uuid "d06aebe0-574d-4cd0-92ac-0000000003eb"))(pin "A7"(uuid "d06aebe0-574d-4cd0-92ac-0000000003ec"))(pin "A8"(uuid "d06aebe0-574d-4cd0-92ac-0000000003ed"))(pin "A9"(uuid "d06aebe0-574d-4cd0-92ac-0000000003ee"))(pin "A12"(uuid "d06aebe0-574d-4cd0-92ac-0000000003ef"))(pin "B1"(uuid "d06aebe0-574d-4cd0-92ac-0000000003f0"))(pin "B4"(uuid "d06aebe0-574d-4cd0-92ac-0000000003f1"))(pin "B5"(uuid "d06aebe0-574d-4cd0-92ac-0000000003f2"))(pin "B6"(uuid "d06aebe0-574d-4cd0-92ac-0000000003f3"))(pin "B7"(uuid "d06aebe0-574d-4cd0-92ac-0000000003f4"))(pin "B8"(uuid "d06aebe0-574d-4cd0-92ac-0000000003f5"))(pin "B9"(uuid "d06aebe0-574d-4cd0-92ac-0000000003f6"))(pin "B12"(uuid "d06aebe0-574d-4cd0-92ac-0000000003f7"))(pin "S1"(uuid "d06aebe0-574d-4cd0-92ac-0000000003f8"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "J60")(unit 1)))))
-(global_label "VBUS"(shape bidirectional)(at 114.30000 304.80000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002774"))
-(global_label "BUS"(shape bidirectional)(at 114.30000 307.34000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-000000002775"))
-(symbol(lib_id "Ports:F60")(at 127.00000 304.80000 0)(unit 1)(in_bom yes)(on_board yes)(uuid "d06aebe0-574d-4cd0-92ac-000000000002")(property "Reference" "F60"(at 127.00000 299.72000 0)(effects(font(size 1 1))))(property "Value" "3A_fast_32V"(at 127.00000 302.26000 0)(effects(font(size 1 1))))(property "Footprint" "Fuse:Fuse_1206_3216Metric"(at 127.00000 304.80000 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "d06aebe0-574d-4cd0-92ac-00000000044c"))(pin "2"(uuid "d06aebe0-574d-4cd0-92ac-00000000044d"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "F60")(unit 1)))))
-(global_label "CC1"(shape bidirectional)(at 190.50000 304.80000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-0000000027d8"))
-(global_label "GND"(shape bidirectional)(at 190.50000 307.34000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-0000000027d9"))
-(symbol(lib_id "Ports:D61")(at 203.20000 304.80000 0)(unit 1)(in_bom yes)(on_board yes)(uuid "d06aebe0-574d-4cd0-92ac-000000000003")(property "Reference" "D61"(at 203.20000 299.72000 0)(effects(font(size 1 1))))(property "Value" "PESD5V0S1BA"(at 203.20000 302.26000 0)(effects(font(size 1 1))))(property "Footprint" "Diode_SMD:D_SOD-323"(at 203.20000 304.80000 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "d06aebe0-574d-4cd0-92ac-0000000004b0"))(pin "2"(uuid "d06aebe0-574d-4cd0-92ac-0000000004b1"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "D61")(unit 1)))))
-(global_label "CC2"(shape bidirectional)(at 266.70000 304.80000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000283c"))
-(global_label "GND"(shape bidirectional)(at 266.70000 307.34000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000283d"))
-(symbol(lib_id "Ports:D63")(at 279.40000 304.80000 0)(unit 1)(in_bom yes)(on_board yes)(uuid "d06aebe0-574d-4cd0-92ac-000000000004")(property "Reference" "D63"(at 279.40000 299.72000 0)(effects(font(size 1 1))))(property "Value" "PESD5V0S1BA"(at 279.40000 302.26000 0)(effects(font(size 1 1))))(property "Footprint" "Diode_SMD:D_SOD-323"(at 279.40000 304.80000 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "d06aebe0-574d-4cd0-92ac-000000000514"))(pin "2"(uuid "d06aebe0-574d-4cd0-92ac-000000000515"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "D63")(unit 1)))))
-(global_label "USB_DM"(shape bidirectional)(at 342.90000 304.80000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-0000000028a0"))
-(global_label "USB_DP"(shape bidirectional)(at 342.90000 307.34000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-0000000028a1"))
-(global_label "GND"(shape bidirectional)(at 342.90000 309.88000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-0000000028a2"))
-(symbol(lib_id "Ports:D65")(at 355.60000 304.80000 0)(unit 1)(in_bom yes)(on_board yes)(uuid "d06aebe0-574d-4cd0-92ac-000000000005")(property "Reference" "D65"(at 355.60000 299.72000 0)(effects(font(size 1 1))))(property "Value" "TPD2E2U06DCKR"(at 355.60000 302.26000 0)(effects(font(size 1 1))))(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"(at 355.60000 304.80000 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "d06aebe0-574d-4cd0-92ac-000000000578"))(pin "2"(uuid "d06aebe0-574d-4cd0-92ac-000000000579"))(pin "3"(uuid "d06aebe0-574d-4cd0-92ac-00000000057a"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "D65")(unit 1)))))
-(global_label "Audio_in_1"(shape bidirectional)(at 139.70000 381.00000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000c352"))
-(global_label "Audio_in_2"(shape bidirectional)(at 139.70000 383.54000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000c354"))
-(global_label "GND"(shape bidirectional)(at 139.70000 386.08000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000c356"))
-(global_label "GND"(shape bidirectional)(at 139.70000 388.62000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000c358"))
-(symbol(lib_id "Ports:J80")(at 152.40000 381.00000 0)(unit 1)(in_bom yes)(on_board yes)(uuid "d06aebe0-574d-4cd0-92ac-00000000c351")(property "Reference" "J80"(at 152.40000 375.92000 0)(effects(font(size 1 1))))(property "Value" "Stereo_IN"(at 152.40000 378.46000 0)(effects(font(size 1 1))))(property "Footprint" "Panel:Jack_3.5mm_PJ320E_Horizontal"(at 152.40000 381.00000 0)(effects(font(size 1 1))(hide yes)))(pin "T"(uuid "d06aebe0-574d-4cd0-92ac-00000000c353"))(pin "R1"(uuid "d06aebe0-574d-4cd0-92ac-00000000c355"))(pin "R2"(uuid "d06aebe0-574d-4cd0-92ac-00000000c357"))(pin "S"(uuid "d06aebe0-574d-4cd0-92ac-00000000c359"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "J80")(unit 1)))))
-(global_label "Audio_out_1"(shape bidirectional)(at 139.70000 421.64000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000c363"))
-(global_label "Audio_out_2"(shape bidirectional)(at 139.70000 424.18000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000c365"))
-(global_label "GND"(shape bidirectional)(at 139.70000 426.72000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000c367"))
-(global_label "GND"(shape bidirectional)(at 139.70000 429.26000 180)(effects(font(size 1 1))(justify right))(uuid "d06aebe0-574d-4cd0-92ac-00000000c369"))
-(symbol(lib_id "Ports:J81")(at 152.40000 421.64000 0)(unit 1)(in_bom yes)(on_board yes)(uuid "d06aebe0-574d-4cd0-92ac-00000000c362")(property "Reference" "J81"(at 152.40000 416.56000 0)(effects(font(size 1 1))))(property "Value" "Stereo_OUT"(at 152.40000 419.10000 0)(effects(font(size 1 1))))(property "Footprint" "Panel:Jack_3.5mm_PJ320E_Horizontal"(at 152.40000 421.64000 0)(effects(font(size 1 1))(hide yes)))(pin "T"(uuid "d06aebe0-574d-4cd0-92ac-00000000c364"))(pin "R1"(uuid "d06aebe0-574d-4cd0-92ac-00000000c366"))(pin "R2"(uuid "d06aebe0-574d-4cd0-92ac-00000000c368"))(pin "S"(uuid "d06aebe0-574d-4cd0-92ac-00000000c36a"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "J81")(unit 1)))))
 (global_label "SWITCH"(shape bidirectional)(at 800.10000 25.40000 180)(effects(font(size 1 1))(justify right))(uuid "c06aebe0-574d-4cd0-92ac-0000000027d8"))
 (global_label "BUS"(shape bidirectional)(at 800.10000 27.94000 180)(effects(font(size 1 1))(justify right))(uuid "c06aebe0-574d-4cd0-92ac-0000000027d9"))
 (symbol(lib_id "Rear:R74")(at 812.80000 25.40000 0)(unit 1)(in_bom yes)(on_board yes)(uuid "c06aebe0-574d-4cd0-92ac-000000000003")(property "Reference" "R74"(at 812.80000 20.32000 0)(effects(font(size 1 1))))(property "Value" "0R_default"(at 812.80000 22.86000 0)(effects(font(size 1 1))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric"(at 812.80000 25.40000 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "c06aebe0-574d-4cd0-92ac-0000000004b0"))(pin "2"(uuid "c06aebe0-574d-4cd0-92ac-0000000004b1"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "R74")(unit 1)))))
@@ -2772,151 +2736,66 @@
 (symbol(lib_id "Rear:J71")(at 812.80000 330.20000 0)(unit 1)(in_bom yes)(on_board yes)(uuid "c06aebe0-574d-4cd0-92ac-000000000026")(property "Reference" "J71"(at 812.80000 325.12000 0)(effects(font(size 1 1))))(property "Value" "Amber_power_fault"(at 812.80000 327.66000 0)(effects(font(size 1 1))))(property "Footprint" "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm"(at 812.80000 330.20000 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "c06aebe0-574d-4cd0-92ac-00000000125c"))(pin "2"(uuid "c06aebe0-574d-4cd0-92ac-00000000125d"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "J71")(unit 1)))))
 (global_label "BUS"(shape bidirectional)(at 270.5100 151.1300 0)(effects(font(size 1.0 1.0))(justify left))(uuid "5bdd59c0-3ba3-4bb5-9c2d-0000000000f6"))
 (symbol(lib_id "power:PWR_FLAG")(at 270.5100 151.1300 0)(unit 1)(in_bom no)(on_board yes)(dnp no)(uuid "5bdd59c0-3ba3-4bb5-9c2d-0000000000f5")(property "Reference" "#FLG03"(at 270.51 137.13 0)(effects(font(size 1.2 1.2)(bold yes))(hide yes)))(property "Value" "PWR_FLAG"(at 270.51 139.32999999999998 0)(effects(font(size 1.12 1.12))(hide yes)))(property "Footprint" ""(at 270.5100 151.1300 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "5bdd59c0-3ba3-4bb5-9c2d-0000000000f7"))(instances(project "sidecar"(path "/19df237b-8244-4ad5-983c-000000000005"(reference "#FLG03")(unit 1)))))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 (wire (pts (xy 191.77 66.04) (xy 204.47 66.04)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-0000000003ec"))
-
 (global_label "GND" (shape bidirectional) (at 191.77 66.04 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-0000000003ed"))
-
 (wire (pts (xy 191.77 68.58) (xy 204.47 68.58)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-0000000003ef"))
-
 (global_label "Audio_out_2" (shape bidirectional) (at 191.77 68.58 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-0000000003f0"))
-
 (wire (pts (xy 191.77 71.12) (xy 204.47 71.12)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-0000000003f2"))
-
 (global_label "GND" (shape bidirectional) (at 191.77 71.12 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-0000000003f3"))
-
 (wire (pts (xy 191.77 73.66) (xy 204.47 73.66)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-0000000003f5"))
-
 (global_label "Audio_out_1" (shape bidirectional) (at 191.77 73.66 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-0000000003f6"))
-
 (wire (pts (xy 191.77 76.20) (xy 204.47 76.20)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-0000000003f8"))
-
 (global_label "GND" (shape bidirectional) (at 191.77 76.20 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-0000000003f9"))
-
 (wire (pts (xy 191.77 78.74) (xy 204.47 78.74)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-0000000003fb"))
-
 (global_label "POT_ADC1" (shape bidirectional) (at 191.77 78.74 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-0000000003fc"))
-
 (wire (pts (xy 191.77 81.28) (xy 204.47 81.28)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-0000000003fe"))
-
 (global_label "GND" (shape bidirectional) (at 191.77 81.28 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-0000000003ff"))
-
 (wire (pts (xy 191.77 83.82) (xy 204.47 83.82)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000401"))
-
 (global_label "POT_ADC0" (shape bidirectional) (at 191.77 83.82 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000402"))
-
 (wire (pts (xy 191.77 86.36) (xy 204.47 86.36)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000404"))
-
 (global_label "GND" (shape bidirectional) (at 191.77 86.36 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000405"))
-
 (wire (pts (xy 191.77 88.90) (xy 204.47 88.90)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000407"))
-
 (global_label "BANK2" (shape bidirectional) (at 191.77 88.90 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000408"))
-
 (wire (pts (xy 191.77 91.44) (xy 204.47 91.44)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-00000000040a"))
-
 (global_label "BANK1" (shape bidirectional) (at 191.77 91.44 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-00000000040b"))
-
 (wire (pts (xy 191.77 93.98) (xy 204.47 93.98)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-00000000040d"))
-
 (global_label "BANK0" (shape bidirectional) (at 191.77 93.98 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-00000000040e"))
-
 (wire (pts (xy 191.77 96.52) (xy 204.47 96.52)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000410"))
-
 (global_label "GND" (shape bidirectional) (at 191.77 96.52 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000411"))
-
 (wire (pts (xy 191.77 99.06) (xy 204.47 99.06)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000413"))
-
 (global_label "MIDI_in_device" (shape bidirectional) (at 191.77 99.06 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000414"))
-
 (wire (pts (xy 191.77 101.60) (xy 204.47 101.60)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000416"))
-
 (global_label "MIDI_out_device" (shape bidirectional) (at 191.77 101.60 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000417"))
-
 (wire (pts (xy 191.77 104.14) (xy 204.47 104.14)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000419"))
-
 (global_label "SDA" (shape bidirectional) (at 191.77 104.14 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-00000000041a"))
-
 (wire (pts (xy 191.77 106.68) (xy 204.47 106.68)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-00000000041c"))
-
 (global_label "SCL" (shape bidirectional) (at 191.77 106.68 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-00000000041d"))
-
 (wire (pts (xy 191.77 109.22) (xy 204.47 109.22)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-00000000041f"))
-
 (global_label "GND" (shape bidirectional) (at 191.77 109.22 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000420"))
-
 (wire (pts (xy 191.77 111.76) (xy 204.47 111.76)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000422"))
-
 (global_label "HAPTIC_GPIO" (shape bidirectional) (at 191.77 111.76 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000423"))
-
 (wire (pts (xy 191.77 114.30) (xy 204.47 114.30)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000425"))
-
 (global_label "SEL2" (shape bidirectional) (at 191.77 114.30 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000426"))
-
 (wire (pts (xy 191.77 116.84) (xy 204.47 116.84)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000428"))
-
 (global_label "SEL1" (shape bidirectional) (at 191.77 116.84 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000429"))
-
 (wire (pts (xy 191.77 119.38) (xy 204.47 119.38)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-00000000042b"))
-
 (global_label "SEL0" (shape bidirectional) (at 191.77 119.38 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-00000000042c"))
-
 (wire (pts (xy 191.77 121.92) (xy 204.47 121.92)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-00000000042e"))
-
 (global_label "GND" (shape bidirectional) (at 191.77 121.92 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-00000000042f"))
-
 (wire (pts (xy 191.77 124.46) (xy 204.47 124.46)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000431"))
-
 (global_label "led_1" (shape bidirectional) (at 191.77 124.46 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000432"))
-
 (wire (pts (xy 191.77 127.00) (xy 204.47 127.00)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000434"))
-
 (global_label "led_2" (shape bidirectional) (at 191.77 127.00 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000435"))
-
 (wire (pts (xy 191.77 129.54) (xy 204.47 129.54)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000437"))
-
 (global_label "ROW0" (shape bidirectional) (at 191.77 129.54 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000438"))
-
 (wire (pts (xy 191.77 132.08) (xy 204.47 132.08)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-00000000043a"))
-
 (global_label "ROW1" (shape bidirectional) (at 191.77 132.08 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-00000000043b"))
-
 (wire (pts (xy 191.77 134.62) (xy 204.47 134.62)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-00000000043d"))
-
 (global_label "ROW2" (shape bidirectional) (at 191.77 134.62 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-00000000043e"))
-
 (wire (pts (xy 191.77 137.16) (xy 204.47 137.16)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000440"))
-
 (global_label "led_3" (shape bidirectional) (at 191.77 137.16 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000441"))
-
 (wire (pts (xy 191.77 139.70) (xy 204.47 139.70)) (stroke (width 0) (type default)) (uuid "e64dc63d-d0f2-4998-9052-000000000443"))
-
 (global_label "GND" (shape bidirectional) (at 191.77 139.70 180) (effects (font (size 1 1)) (justify right)) (uuid "e64dc63d-d0f2-4998-9052-000000000444"))
-
 (symbol (lib_id "Connector_Generic:Conn_01x30") (at 209.55 101.60 0) (unit 1)
   (in_bom yes) (on_board yes) (dnp no) (uuid "d5d45aa5-9821-46d4-8924-000000000062")
   (property "Reference" "J31" (at 209.55 58.42 0) (effects (font (size 1.27 1.27))))
@@ -2952,4 +2831,69 @@
   (pin "29" (uuid "e64dc63d-d0f2-4998-9052-00000000043f"))
   (pin "30" (uuid "e64dc63d-d0f2-4998-9052-000000000442"))
   (instances (project "sidecar" (path "/19df237b-8244-4ad5-983c-000000000005" (reference "J31") (unit 1)))))
+(symbol (lib_id "Connector_Generic:Conn_01x30") (at 500.38 101.60 0) (unit 1)
+  (in_bom yes) (on_board yes) (dnp no) (uuid "51d14211-a4a0-4ab3-96de-000000000062")
+  (property "Reference" "J90" (at 500.38 58.42 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "DF40HC(3.0)-30DS-0.4V(51)" (at 500.38 60.96 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Connector_Hirose_DF40:Hirose_DF40HC(3.0)-30DS-0.4V_2x15_P0.4mm" (at 500.38 101.60 0) (effects (font (size 1 1)) (hide yes)))  (pin "1" (uuid "51d14211-d0f2-4998-9052-0000000003eb"))
+  (pin "2" (uuid "51d14211-d0f2-4998-9052-0000000003ee"))
+  (pin "3" (uuid "51d14211-d0f2-4998-9052-0000000003f1"))
+  (pin "4" (uuid "51d14211-d0f2-4998-9052-0000000003f4"))
+  (pin "5" (uuid "51d14211-d0f2-4998-9052-0000000003f7"))
+  (pin "6" (uuid "51d14211-d0f2-4998-9052-0000000003fa"))
+  (pin "7" (uuid "51d14211-d0f2-4998-9052-0000000003fd"))
+  (pin "8" (uuid "51d14211-d0f2-4998-9052-000000000400"))
+  (pin "9" (uuid "51d14211-d0f2-4998-9052-000000000403"))
+  (pin "10" (uuid "51d14211-d0f2-4998-9052-000000000406"))
+  (pin "11" (uuid "51d14211-d0f2-4998-9052-000000000409"))
+  (pin "12" (uuid "51d14211-d0f2-4998-9052-00000000040c"))
+  (pin "13" (uuid "51d14211-d0f2-4998-9052-00000000040f"))
+  (pin "14" (uuid "51d14211-d0f2-4998-9052-000000000412"))
+  (pin "15" (uuid "51d14211-d0f2-4998-9052-000000000415"))
+  (pin "16" (uuid "51d14211-d0f2-4998-9052-000000000418"))
+  (pin "17" (uuid "51d14211-d0f2-4998-9052-00000000041b"))
+  (pin "18" (uuid "51d14211-d0f2-4998-9052-00000000041e"))
+  (pin "19" (uuid "51d14211-d0f2-4998-9052-000000000421"))
+  (pin "20" (uuid "51d14211-d0f2-4998-9052-000000000424"))
+  (pin "21" (uuid "51d14211-d0f2-4998-9052-000000000427"))
+  (pin "22" (uuid "51d14211-d0f2-4998-9052-00000000042a"))
+  (pin "23" (uuid "51d14211-d0f2-4998-9052-00000000042d"))
+  (pin "24" (uuid "51d14211-d0f2-4998-9052-000000000430"))
+  (pin "25" (uuid "51d14211-d0f2-4998-9052-000000000433"))
+  (pin "26" (uuid "51d14211-d0f2-4998-9052-000000000436"))
+  (pin "27" (uuid "51d14211-d0f2-4998-9052-000000000439"))
+  (pin "28" (uuid "51d14211-d0f2-4998-9052-00000000043c"))
+  (pin "29" (uuid "51d14211-d0f2-4998-9052-00000000043f"))
+  (pin "30" (uuid "51d14211-d0f2-4998-9052-000000000442"))
+  (instances (project "sidecar" (path "/19df237b-8244-4ad5-983c-000000000005" (reference "J90") (unit 1)))))(global_label "Audio_out_1" (shape bidirectional)(at 495.30 66.04 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000000"))
+(global_label "GND" (shape bidirectional)(at 495.30 68.58 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000001"))
+(global_label "Audio_out_2" (shape bidirectional)(at 495.30 71.12 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000002"))
+(global_label "GND" (shape bidirectional)(at 495.30 73.66 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000003"))
+(global_label "Audio_in_1" (shape bidirectional)(at 495.30 76.20 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000004"))
+(global_label "GND" (shape bidirectional)(at 495.30 78.74 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000005"))
+(global_label "Audio_in_2" (shape bidirectional)(at 495.30 81.28 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000006"))
+(global_label "GND" (shape bidirectional)(at 495.30 83.82 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000007"))
+(global_label "GND" (shape bidirectional)(at 495.30 86.36 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000008"))
+(global_label "GND" (shape bidirectional)(at 495.30 88.90 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000009"))
+(global_label "USB_DP" (shape bidirectional)(at 495.30 91.44 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000010"))
+(global_label "GND" (shape bidirectional)(at 495.30 93.98 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000011"))
+(global_label "USB_DM" (shape bidirectional)(at 495.30 96.52 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000012"))
+(global_label "GND" (shape bidirectional)(at 495.30 99.06 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000013"))
+(global_label "GND" (shape bidirectional)(at 495.30 101.60 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000014"))
+(global_label "GND" (shape bidirectional)(at 495.30 104.14 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000015"))
+(global_label "CC1" (shape bidirectional)(at 495.30 106.68 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000016"))
+(global_label "GND" (shape bidirectional)(at 495.30 109.22 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000017"))
+(global_label "CC2" (shape bidirectional)(at 495.30 111.76 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000018"))
+(global_label "GND" (shape bidirectional)(at 495.30 114.30 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000019"))
+(global_label "BUS" (shape bidirectional)(at 495.30 116.84 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000020"))
+(global_label "BUS" (shape bidirectional)(at 495.30 119.38 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000021"))
+(global_label "BUS" (shape bidirectional)(at 495.30 121.92 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000022"))
+(global_label "BUS" (shape bidirectional)(at 495.30 124.46 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000023"))
+(global_label "BUS" (shape bidirectional)(at 495.30 127.00 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000024"))
+(global_label "BUS" (shape bidirectional)(at 495.30 129.54 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000025"))
+(global_label "BUS" (shape bidirectional)(at 495.30 132.08 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000026"))
+(global_label "BUS" (shape bidirectional)(at 495.30 134.62 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000027"))
+(global_label "BUS" (shape bidirectional)(at 495.30 137.16 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000028"))
+(global_label "BUS" (shape bidirectional)(at 495.30 139.70 180)(effects(font(size 1 1))(justify right))(uuid "51d14211-ab55-4c11-a510-000000000029"))
+
 )

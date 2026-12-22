@@ -1,6 +1,6 @@
 # Keyboard Keyboard V2 · segmented instrument
 
-**[v2.0.0 design baseline and sync checks](release/README.md)** · The integrated seven-board ribbon assembly supersedes earlier case placement previews.
+**[v2.1.0 and sync checks](release/README.md)** · The [lowered carrier](sidecar/sidecar.kicad_pro) connects to the [USB and stereo I/O board](io/io.kicad_pro) on J90. The deck still uses the J31–J12 ribbon.
 
 **[Two-layer PCB review and open issues](review/README.md)** · [Seed3 carrier](sidecar/sidecar.kicad_pro) · [Service access](case/recess/README.md) · [Thermal and electrical limits](rear/qualification.md). Hold fabrication.
 
@@ -10,9 +10,9 @@ One exterior USB-C cable powers the instrument and carries USB MIDI in the facto
 
 **[Printed backplate and shield trial](shield/README.md)** · [Factory grille position](case/README.md#occupied-space) · [Openings](shield/windows.svg). [Test one row with players](controller/player-trial.md) before committing to ten actuators. The [covered-case trial](rear/qualification.md#simultaneous-playback-and-heat) reaches 49.56 °C at 40 °C ambient with the specified OLED, heavier two-layer carrier copper and two insulating strips. Require physical confirmation before production.
 
-**Five flat key rows, a control deck and one combined Seed3 carrier.** All seven boards use two layers. No battery or separate rear board. The [split supply](rear/qualification.md) removes the ceramic heat spreaders. [Hear the engine](listen.wav) · [Carrier harness](sidecar/harness.tsv). V1 is unchanged.
+**Five flat key rows, a control deck, a Seed3 carrier and a removable I/O board.** All eight boards use two layers. The [split supply](rear/qualification.md) removes the ceramic heat spreaders. [Hear the engine](listen.wav) · [Carrier harness](sidecar/harness.tsv). V1 is unchanged.
 
-![Integrated carrier and port layout](sidecar/fit.svg)
+[J90 contact map](io/Interface.csv) · [Assembly sequence and limits](release/README.md) · Install the ST-Link cable before the deck.
 
 **[Ten onboard haptic drivers and Hall testing](controller/README.md)** · [PCB](controller/controller.kicad_pcb) · [Schematic](controller/controller.kicad_sch) · [Interference map](controller/hall-map.svg). [Shifting the ten actuator tabs](case/placement.md) reduced peak modeled pickup by 32% with the same key assignments. HE48 limits the unshielded motor budget. The actuator's actual field is unknown. Test light touches as well as full presses.
 
@@ -53,7 +53,7 @@ Use a black 3D-printed nonmagnetic polymer backplate with **nine M2 seats per st
 
 ![Mounting points and matching cable labels viewed from underneath](mounts.svg)
 
-The [seat coordinates](seats.tsv) include local dimensions measured right and forward from each board's rear left bounding corner, looking from the keys. The frame columns use KiCad X, Y toward the rear and Z toward the keys. The central neutral tangent at Y = 121.231855 has Z = 0. Each seat touches the underside at the given Y and Z. Tilt the entire seat and screw axis with its board. The arc is a provisional key layout reference. No steel sheet is required. The separate Seed carrier retains its Mod Mmm pocket holes.
+The [seat coordinates](seats.tsv) include local dimensions measured right and forward from each board's rear left bounding corner, looking from the keys. The frame columns use KiCad X, Y toward the rear and Z toward the keys. The central neutral tangent at Y = 121.231855 has Z = 0. Each seat touches the underside at the given Y and Z. Tilt the entire seat and screw axis with its board. The arc is a provisional key layout reference. No steel sheet is required. Use the v2.1.0 carrier slots and tongue for the Model M hooks. Legacy templates and seat tables predate this change.
 
 The [mechanical check](frame.rs) measures the installed holes against 14 mm square switch bases, via and pad locations, straight traces, board edges and component outlines. Maximum horizontal spacing is 67.40 mm on the strips and 63.90 mm on the deck. Each strip has a post within 5 mm of each end. Minimum modeled clearance from a centered 4 mm head to a switch or component is 0.439 mm. Confirm hardware tolerances, upper switch housings and driver access. Support the switch plate separately and measure deflection at midspan. This is a clearance model. Frame stiffness and load capacity are unverified.
 
@@ -116,7 +116,7 @@ Each run captured 34,018 stereo frames and ended with 400 silent frames. With AU
 
 The fault came after the note groups while the processor remained powered. CC123 requests All Notes Off and can leave sustained notes sounding. Test a real receiver with sustain held. The rail test does not simulate physically switching off the supply.
 
-- [KiCad 9 checks](case/recess/kicad.tsv) show no ERC or DRC errors, opens or parity issues on all seven boards. Review 150 footprint differences and one symbol warning. The [geometry audit](pads.tsv) checked 2,250 pad and hole entries across 703 footprints. Confirm pin functions, stencil, mask, plating, assembly tolerances and manufacturer drawings before release.
+- Historical v2.0.0 [KiCad 9 checks](case/recess/kicad.tsv) show no ERC or DRC errors, opens or parity issues on all seven boards. Review 150 footprint differences and one symbol warning. The [geometry audit](pads.tsv) checked 2,250 pad and hole entries across 703 footprints. Confirm pin functions, stencil, mask, plating, assembly tolerances and manufacturer drawings before release.
 - [The network runner](instrument.rs) checks five actual ribbons in the schematic model, rejects reversed wiring and a row swap, exercises all 100 Hall channels individually and in ten-key groups, and drives the 12 wipers through low, mid and high. Rest is 2.18 V at zero field. A 359.676 mV drop over 6 ms models a strike, with 6 ms hold and 6 ms return. Both nominal and ±16 mV common pickup tests yielded 100 matched transitions with zero strays or stuck keys. A 90 mV stroke triggered none. These tests count all sensors including controls.
 - The RC approximation uses a recovered source at each visit, 1 kΩ source resistance, 51 pF filter, two 100 Ω switches, previous bank voltage, and 70–110 pF lumped load. The remote test adds 60 pF. It excludes charge injection, nonlinear sensor recovery, PCB extraction and radiation. The EC11 test uses 4.8 kΩ and 125 pF plus the harness load. It also checks bounce, reversal, an illegal quadrature jump and a held push. The host test uses 10 µs settling and the firmware's filters, calibration tables and transition code.
 - [Virtual Daisy](arm.rs) uses the Rev4 profile as a processor and audio proxy. It checks netlist-driven ADC samples, all 90 musical keys, controls, J11 pulses, DRV2605L register writes and SSD1306 traffic. USB runs separately on a host bus fixture. Hardware timing, codec behavior, battery, speaker, actuator and magnetic measurements remain open.
@@ -138,7 +138,7 @@ The [installed field screen](case/field.tsv) places the wired speaker at the fac
 
 ## Bench sequence
 
-1. Check both print rulers, cut each outline separately and try all seats and cables in the actual case. Include the [carrier template](sidecar/fit.svg) for the remote A1. Confirm guide diameters and USB access.
+1. Check both print rulers, cut each outline separately and try all seats and cables in the actual case. Use the two v2.1.0 KiCad board outlines for the remote A1. Confirm guide diameters and USB access.
 2. With power off check every harness and absence of rail shorts. Check the J32 shunt and the J62 → S13 → J40 branch. Check that A1.38 is isolated from U4 output and verify that J31 has no contacts 38 or 39. Check U60 and U32 orientation and keep J33 output only. Leave the onboard Seed USB disconnected. Use J60 only.
 3. Bring up the deck muted on a current-limited supply. Check rails, then add rows individually with power off between changes. Fit row 1 first for the low reference. Check firmware with all five connected and reboot with hands off. Record each sensor's rest and bottom counts, signed stroke, timing and releases. Check crossed ribbons only in simulation.
 4. Compare MIDI captures to the ARM traces. Sweep all controls and repeat rapid chords, held notes, panic, power cycles and warm starts. Measure audio differentially at J9. Log temperatures through equilibrium in the closed case. Repeat with speaker and haptics disabled, then individually and together. Follow the [bench trial](../two-row/bench/README.md) for measurement methods, using the V2 mapping here.

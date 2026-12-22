@@ -123,7 +123,7 @@ sidecar	2k49_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R60
 sidecar	2u2_35V	Capacitor_SMD:C_1206_3216Metric	F.Cu	1	C60
 sidecar	3.5mm	KK2:Guide_3.5mm	F.Cu	2	H1, H2
 sidecar	37k4_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R61
-sidecar	3A_fast_32V	Fuse:Fuse_1206_3216Metric	F.Cu	1	F60
+io	3A_fast_32V	Fuse:Fuse_1206_3216Metric	F.Cu	1	F60
 sidecar	47u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C34, C36
 sidecar	47u	Capacitor_SMD:C_1210_3225Metric	F.Cu	1	C37
 sidecar	4mm	MountingHole:MountingHole_4mm	F.Cu	1	H4
@@ -135,18 +135,23 @@ sidecar	Boost_thermal_NC	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_
 sidecar	FH12-30S-0.5SH(55)	Connector_FFC-FPC:Hirose_FH12-30S-0.5SH_1x30-1MP_P0.50mm_Horizontal	F.Cu	1	J31
 sidecar	GREEN	LED_SMD:LED_0603_1608Metric	F.Cu	1	D64
 sidecar	LM4041A12IDBZR	Package_TO_SOT_SMD:SOT-23	F.Cu	1	D62
-sidecar	M2	Panel:M2_recess	F.Cu	4	H81, H71, H80, H70
-sidecar	PESD5V0S1BA	Diode_SMD:D_SOD-323	F.Cu	2	D63, D61
+io	M2	Panel:M2_recess	F.Cu	4	H81, H71, H80, H70
+io	PESD5V0S1BA	Diode_SMD:D_SOD-323	F.Cu	2	D63, D61
 sidecar	REG_TO_J8	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J33
 sidecar	Remote_enable	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J69
 sidecar	S13_VIN	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J62
 sidecar	SEED_ISOLATE	Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical	F.Cu	1	J32
 sidecar	SMAJ12A	Diode_SMD:D_SMA	F.Cu	1	D60
 sidecar	Seed3	Module:Electrosmith_Daisy_Seed	F.Cu	1	A1
-sidecar	Stereo_IN	Panel:Jack_3.5mm_PJ320E_Horizontal	F.Cu	1	J80
-sidecar	Stereo_OUT	Panel:Jack_3.5mm_PJ320E_Horizontal	F.Cu	1	J81
+io	Stereo_IN	Panel:Jack_3.5mm_PJ320E_Horizontal	F.Cu	1	J80
+io	Stereo_OUT	Panel:Jack_3.5mm_PJ320E_Horizontal	F.Cu	1	J81
 sidecar	TLV1702ID	Package_SO:SOIC-8_3.9x4.9mm_P1.27mm	F.Cu	1	U61
-sidecar	TPD2E2U06DCKR	Package_TO_SOT_SMD:SOT-323_SC-70	F.Cu	1	D65
+io	TPD2E2U06DCKR	Package_TO_SOT_SMD:SOT-323_SC-70	F.Cu	1	D65
 sidecar	TPS259470LRPW	Panel:Texas_RPW0010A	F.Cu	1	U60
 sidecar	TPSM83101SIUR	KK3:SIU0008A	F.Cu	1	U32
-sidecar	USB-C_MIDI_5V_1A5_or_3A	Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal	F.Cu	1	J60
+io	USB-C_MIDI_5V_1A5_or_3A	Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal	F.Cu	1	J60
+io	DF40C-30DP-0.4V(51)	Connector_Hirose_DF40:Hirose_DF40C-30DP-0.4V_2x15-1MP_P0.4mm	B.Cu	1	J90
+sidecar	DF40HC(3.0)-30DS-0.4V(51)	Connector_Hirose_DF40:Hirose_DF40HC(3.0)-30DS-0.4V_2x15_P0.4mm	F.Cu	1	J90
+sidecar	M2 x 3 mm spacer	ModelM:Spacer	F.Cu	4	S70, S71, S80, S81
+sidecar	Guide slot	ModelM:Guide	F.Cu	2	G38, G62
+io	Guide hole	ModelM:Guide	F.Cu	2	G38, G62
