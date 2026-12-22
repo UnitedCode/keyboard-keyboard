@@ -10,11 +10,13 @@ fn audio(card: &Graph, deck: &Graph, pins: [usize; 4]) -> Result<()> {
         card.connected(&seed, port)?;
         if i < 2 {
             assert_eq!(card.nets[card.net(port)?].len(), 2);
-            assert!(card.net(&format!("J31.{}", 16 + i)).is_err());
             assert!(!deck.components.contains_key("A1"));
         } else {
-            card.connected(port, &format!("J31.{}", pins[i]))?;
-            deck.connected(&format!("J13.{}", pins[i] - 17), &format!("R{}.1", 7 + i))?;
+            card.connected(port, &format!("J31.{}", [4, 2][i - 2]))?;
+            deck.connected(
+                &format!("J12.{}", [27, 29][i - 2]),
+                &format!("R{}.1", 7 + i),
+            )?;
         }
     }
     for pad in ["J80.R2", "J80.S", "J81.R2", "J81.S"] {

@@ -152,9 +152,7 @@ fn boards(tmp: &Path, parts: &Path) {
                 );
             }
             assert!(!pcb.contains("(property \"Reference\" \"A1\""));
-            for group in ["Control", "Analog", "Audio"] {
-                assert!(pcb.contains(&format!("KK2:Loom_{group}")));
-            }
+            assert!(pcb.contains("Hirose_FH12-30S-0.5SH_1x30-1MP_P0.50mm_Horizontal"));
         }
         let path = tmp.join(format!("{d}.kicad_pcb"));
         fs::write(&path, pcb).unwrap();

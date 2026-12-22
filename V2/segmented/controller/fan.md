@@ -4,7 +4,7 @@
 
 ![KiCad 9 render of the optional controller components at J90](fan-option.png)
 
-The optional fan circuit sits between J12 and J14. Dress the loom clear of the latch. The Seed3 sits on the carrier. The image omits leads and case. [Board](controller.kicad_pcb) · [Schematic](controller.kicad_sch) · [Optional parts and omissions](../sourcing/fan-delta.tsv) · [Bench checks](../bench.md#fan-option)
+The optional fan circuit sits near the MIDI tails. Keep its leads clear of the J12 ribbon and latch. The Seed3 sits on the carrier. The image omits leads and case. [Board](controller.kicad_pcb) · [Schematic](controller.kicad_sch) · [Optional parts and omissions](../sourcing/fan-delta.tsv) · [Bench checks](../bench.md#fan-option)
 
 | Connection | Standard | Fan trial |
 |---|---|---|

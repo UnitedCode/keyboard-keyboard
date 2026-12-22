@@ -56,9 +56,9 @@ fn connect(boards: &[Graph], cables: [usize; 5], reverse: bool) -> Result<Networ
     let mut n = Network::default();
     let c = &boards[5];
     for i in 0..3 {
-        pin(c, format!("J12.{}", 4 - i), &format!("ROW{i}"))?;
-        pin(c, format!("J12.{}", 7 + i), &format!("SEL{i}"))?;
-        pin(c, format!("J14.{}", 1 + i), &format!("BANK{i}"))?;
+        pin(c, format!("J12.{}", 5 - i), &format!("ROW{i}"))?;
+        pin(c, format!("J12.{}", 9 + i), &format!("SEL{i}"))?;
+        pin(c, format!("J12.{}", 19 + i), &format!("BANK{i}"))?;
         mux(c, 16 + i, "ROW", &format!("BANK{i}"), 311 + i)?;
         for p in &X[5..] {
             pin(c, format!("AM{}.{p}", 16 + i), "GND")?;
@@ -116,7 +116,7 @@ fn connect(boards: &[Graph], cables: [usize; 5], reverse: bool) -> Result<Networ
     }
     for b in 0..2 {
         mux(c, 14 + b, "SEL", &format!("POT_ADC{b}"), 150 + b)?;
-        pin(c, format!("J14.{}", 4 + b), &format!("POT_ADC{b}"))?;
+        pin(c, format!("J12.{}", [23, 25][b]), &format!("POT_ADC{b}"))?;
         for (ch, p) in X.iter().enumerate() {
             let net = c.net(&format!("AM{}.{p}", 14 + b))?;
             if net == "GND" {
@@ -247,7 +247,6 @@ fn main() -> Result<()> {
     }
     // The controller retains its local VIN name. Only the J33 harness feeds that rail.
     pin(&boards[5], "J8.1", "VIN")?;
-    assert!(card.net("J31.39").is_err());
     let map = harness(&boards[5], &boards[6], false)?;
     assert!(harness(&boards[5], &boards[6], true).is_err());
     fs::write("segmented/sidecar/harness.tsv", map)?;
@@ -399,18 +398,18 @@ fn bench(mut n: Network, g: &Graph, mut report: String) -> Result<()> {
         "All 12 pot routes within 1 mV at high, low and center."
     )?;
     for (a, b) in [
-        ("J12.10", "R12.2"),
+        ("J12.12", "R12.2"),
         ("R12.1", "J11.1"),
         ("R13.2", "J11.1"),
         ("R13.1", "J11.2"),
-        ("J11.2", "J14.6"),
-        ("R9.1", "J13.1"),
-        ("R10.1", "J13.2"),
+        ("J11.2", "J12.26"),
+        ("R9.1", "J12.27"),
+        ("R10.1", "J12.29"),
         ("R9.2", "R10.2"),
         ("R9.2", "C304.1"),
         ("C304.2", "U3.3"),
         ("C305.2", "U3.4"),
-        ("C305.1", "J14.6"),
+        ("C305.1", "J12.26"),
         ("U3.8", "J9.1"),
         ("U3.5", "J9.2"),
         ("U3.6", "J8.1"),
@@ -419,20 +418,20 @@ fn bench(mut n: Network, g: &Graph, mut report: String) -> Result<()> {
         ("J10.2", "R11.2"),
         ("R11.1", "J8.2"),
         ("J10.1", "J8.1"),
-        ("J8.2", "J14.6"),
-        ("J3.4", "J12.11"),
-        ("J3.3", "J12.12"),
-        ("J12.13", "R8.1"),
+        ("J8.2", "J12.26"),
+        ("J3.4", "J12.14"),
+        ("J3.3", "J12.15"),
+        ("J12.16", "R8.1"),
         ("J5.4", "R8.2"),
         ("R7.2", "J5.2"),
         ("R7.1", "U4.3"),
         ("J4.2", "R4.1"),
         ("R4.2", "U2.2"),
         ("J4.4", "U2.3"),
-        ("U2.6", "J12.14"),
+        ("U2.6", "J12.17"),
         ("U2.8", "J8.1"),
         ("U2.5", "J8.2"),
-        ("R5.1", "J12.14"),
+        ("R5.1", "J12.17"),
         ("R5.2", "U4.3"),
     ] {
         g.connected(a, b)?;
@@ -445,7 +444,7 @@ fn bench(mut n: Network, g: &Graph, mut report: String) -> Result<()> {
         ("C315.1", "+3V3"),
         ("C314.2", "GND"),
         ("C315.2", "GND"),
-        ("J14.6", "GND"),
+        ("J12.26", "GND"),
         ("J8.1", "VIN"),
         ("J9.1", "BTL_N"),
         ("J9.2", "BTL_P"),
@@ -584,40 +583,71 @@ Rsp pos neg {ohms}
     Ok(())
 }
 
-// The J31 pad numbers follow Seed pins. Deck wire groups are numbered locally.
+// The diagonal fold maps carrier pin n to deck pin 31 - n.
 fn harness(deck: &Graph, carrier: &Graph, reverse: bool) -> Result<String> {
+    let signal_pins = [
+        None,
+        Some(2),
+        Some(3),
+        Some(4),
+        Some(5),
+        Some(6),
+        Some(7),
+        None,
+        Some(8),
+        Some(9),
+        Some(10),
+        Some(11),
+        None,
+        Some(12),
+        Some(13),
+        Some(14),
+        Some(15),
+        None,
+        Some(22),
+        Some(23),
+        Some(24),
+        None,
+        Some(25),
+        None,
+        Some(26),
+        None,
+        Some(18),
+        None,
+        Some(19),
+        None,
+    ];
     let mut map = String::from("J31\tdeck_contact\tseed_pin\tnet\n");
-    let mut wires = 0;
-    for i in 1..=40 {
-        let a = format!("A1.{i}");
-        let b = format!("J31.{i}");
-        let contact = match i {
-            2..=15 => format!("J12.{}", i - 1),
-            18..=20 => format!("J13.{}", i - 17),
-            22..=26 => format!("J14.{}", i - 21),
-            40 => "J14.6".into(),
-            _ => {
-                assert!(carrier.net(&b).is_err(), "unused wire {b}");
-                match i {
-                    16 | 17 => carrier.connected(&a, if i == 16 { "J80.T" } else { "J80.R1" })?,
-                    36 | 37 => carrier.connected(&a, if i == 36 { "J60.A7" } else { "J60.A6" })?,
-                    39 => carrier.connected(&a, "J32.2")?,
-                    _ => {
-                        assert!(carrier.net(&a)?.starts_with("unconnected-"));
-                        assert_eq!(carrier.nets[carrier.net(&a)?].len(), 1);
-                    }
-                }
-                continue;
-            }
+    for (index, seed) in signal_pins.into_iter().enumerate() {
+        let deck_pin = index + 1;
+        let carrier_pin = if reverse { deck_pin } else { 31 - deck_pin };
+        let contact = format!("J12.{deck_pin}");
+        let signal = match seed {
+            Some(pin) => carrier.net(&format!("A1.{pin}"))?,
+            None => "GND",
         };
-        let signal = deck.net(&contact)?;
-        assert!(!signal.starts_with("unconnected-"));
-        pin(carrier, &a, signal)?;
-        let dest = if reverse { 41 - i } else { i };
-        carrier.connected(&a, &format!("J31.{dest}"))?;
-        writeln!(map, "{i}\t{contact}\t{i}\t{signal}")?;
-        wires += 1;
+        pin(deck, &contact, signal)?;
+        pin(carrier, format!("J31.{carrier_pin}"), signal)?;
+        let seed = seed.map_or_else(|| "-".to_string(), |pin| pin.to_string());
+        writeln!(map, "{carrier_pin}\t{contact}\t{seed}\t{signal}")?;
     }
-    assert_eq!(wires, 23);
+    for (pad, local) in [
+        ("A1.16", "J80.T"),
+        ("A1.17", "J80.R1"),
+        ("A1.36", "J60.A7"),
+        ("A1.37", "J60.A6"),
+        ("A1.39", "J32.2"),
+    ] {
+        carrier.connected(pad, local)?;
+    }
+    for n in [1, 21, 27, 28, 29, 30, 31, 32, 33, 34, 35, 38] {
+        let pad = format!("A1.{n}");
+        let signal = carrier.net(&pad)?;
+        assert!(signal.starts_with("unconnected-"));
+        assert_eq!(carrier.nets[signal].len(), 1);
+    }
+    for pad in ["A1.20", "A1.40"] {
+        pin(carrier, pad, "GND")?;
+    }
     Ok(map)
 }

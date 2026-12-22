@@ -50,11 +50,9 @@ controller	DRV2605LDGSR	Package_SO:VSSOP-10_3x3mm_P0.5mm	B.Cu	10	U40, U41, U42, 
 controller	EC11E18244AU	Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm	F.Cu	1	SW1
 controller	EXT 8R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	F.Cu	1	J9
 controller	FH12-12S-0.5SH	Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	B.Cu	5	J21, J22, J23, J24, J25
+controller	FH12-30S-0.5SH(55)	Connector_FFC-FPC:Hirose_FH12-30S-0.5SH_1x30-1MP_P0.50mm_Horizontal	B.Cu	1	J12
 controller	HAPTIC LOGIC	KK2:Haptic_WirePair	F.Cu	1	J11
 controller	LED	LED_THT:LED_D3.0mm	F.Cu	3	D1, D2, D3
-controller	Loom_Analog	KK2:Loom_Analog	F.Cu	1	J14
-controller	Loom_Audio	KK2:Loom_Audio	F.Cu	1	J13
-controller	Loom_Control	KK2:Loom_Control	F.Cu	1	J12
 controller	Loom_DinIn	KK2:Loom_DinIn	F.Cu	1	J4
 controller	Loom_DinOut	KK2:Loom_DinOut	F.Cu	1	J5
 controller	MountingHole	MountingHole:MountingHole_2.2mm_M2	F.Cu	17	H1, H2, H3, H4, H5, H6, H7, H8, H9, H10, H11, H12, H13, H14, H15, H16, H17
@@ -134,11 +132,11 @@ sidecar	86k6_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R70
 sidecar	93.1k	Resistor_SMD:R_0402_1005Metric	F.Cu	1	R31
 sidecar	Amber_power_fault	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J71
 sidecar	Boost_thermal_NC	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J68
+sidecar	FH12-30S-0.5SH(55)	Connector_FFC-FPC:Hirose_FH12-30S-0.5SH_1x30-1MP_P0.50mm_Horizontal	F.Cu	1	J31
 sidecar	GREEN	LED_SMD:LED_0603_1608Metric	F.Cu	1	D64
 sidecar	LM4041A12IDBZR	Package_TO_SOT_SMD:SOT-23	F.Cu	1	D62
-sidecar	Loom_Deck	KK3:Loom_Deck	F.Cu	1	J31
-sidecar	M2	Panel:M2_recess	F.Cu	4	H80, H81, H70, H71
-sidecar	PESD5V0S1BA	Diode_SMD:D_SOD-323	F.Cu	2	D61, D63
+sidecar	M2	Panel:M2_recess	F.Cu	4	H81, H71, H80, H70
+sidecar	PESD5V0S1BA	Diode_SMD:D_SOD-323	F.Cu	2	D63, D61
 sidecar	REG_TO_J8	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J33
 sidecar	Remote_enable	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J69
 sidecar	S13_VIN	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J62

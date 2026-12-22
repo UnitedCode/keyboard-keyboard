@@ -210,7 +210,7 @@ fn surfaces(mut check: impl FnMut(&str, P)) {
             // Full-width underside allowance, separate flex and seats checked below.
             for i in -895..=895 {
                 let x = i as f64 / SCALE;
-                // The outside rear corners are bare above the legs. Route deck J12–J14 wires on top.
+                // The outside rear corners are bare above the legs.
                 let z = if r[0] != "controller" {
                     -2.5
                 } else if x.abs() > 207. && u > 12. {

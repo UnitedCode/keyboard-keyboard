@@ -213,7 +213,7 @@ pub fn seed(pcb: &str) {
 <g transform="translate(-15.47 -6.99)" fill="none" stroke="#18384a" stroke-width=".16">
 <rect x="25.17125" y="75.76125" width="7" height="8.94" fill="#9bc9da"/>
 <rect x="26.05" y="70.96" width="51.4" height="18.64" fill="#d0ebe5" stroke="none"/>
-<rect x="26.28" y="90.95" width="51.4" height="4.64" fill="#e2e5ef" stroke="none"/>"##,
+<rect x="138.45" y="87.60" width="19.1" height="6.4" fill="#e2e5ef" stroke="none"/>"##,
     );
     let mut edges = 0;
     let mut holes = 0;
@@ -264,9 +264,9 @@ pub fn seed(pcb: &str) {
             holes += 1;
         }
     }
-    assert_eq!((edges, holes), (8, 102));
+    assert_eq!((edges, holes), (8, 79));
     drawing += r##"</g>
-<text x="37" y="74" text-anchor="middle">Seed3</text><text x="37" y="96" text-anchor="middle">J31   /   To control deck</text>
+<text x="37" y="74" text-anchor="middle">Seed3</text><text x="132.53" y="96" text-anchor="middle">J31   /   30-contact deck ribbon</text>
 <text x="20" y="102">52.300 mm deep   •   J81 OUT, J60 USB-C and J80 IN from left to right when viewed from above</text>
 <text x="20" y="110">Print at 100% and check the scale line. Shaded areas are approximate. Dry fit only.</text>
 <path d="M20 120v6M20 123h100M120 120v6" stroke="#173644" fill="none" stroke-width=".2"/>

@@ -8,15 +8,9 @@
 
 [KiCad views of both faces](views/index.html) · [Ground polygons and new vias](views/ground.svg) · [Return distance by board](planes.tsv)
 
-The deck inherited a complete Seed footprint for the cable to the carrier. That left an obsolete module outline, unused plated holes and two redundant power stubs. There is now one Seed footprint, A1 on the carrier. Its 23 active connections go to these solder pads.
+The carrier and deck connect through two locking FH12 connectors and a 30-contact signal ribbon. The carrier latch at J31 opens toward the board interior and the deck latch at J12 opens along the deck. See the [fit and assembly notes](../sidecar/ribbon.md) and [contact schedule](../sidecar/harness.tsv). J4 and J5 retain their panel MIDI tails. Leave J90 and the optional fan parts empty on the speaker build.
 
-| Deck | Use | Carrier J31 |
-|---|---|---|
-| J12.1–14 | LEDs, mux selects, haptic trigger, I²C and MIDI | 2–15 |
-| J13.1–3 | Speaker mix inputs L, R and return | 18–20 |
-| J14.1–6 | Three row ADCs, two control ADCs and return | 22–26, 40 |
-
-The panel MIDI sockets keep their physical locations. J4 has pads 2 and 4. J5 has 2, 3 and 4. The changes remove 17 holes at each loom end and five at the MIDI tails, plus 79.73 mm of track from the deck. J90 and its switching parts are optional. Leave them empty on the speaker build.
+The following ground-plane history predates the locking ribbon.
 
 KiCad 9 regenerated both GND pours on all seven PCBs. The first pass exposed three narrow connections on the back of the deck, one at J22. Increasing that zone's minimum fill width to 0.30 mm cleared all three without relaxing the 0.20 mm clearance. Other ground pours retain 0.20 mm minimum fill. The seven power pours use 0.22 mm. Solid pad connections remain. Check solderability of hand-wired ground pads on a sample.
 
@@ -30,7 +24,7 @@ These are straight-line distances. Copper slots can still force a detour. The vo
 
 - [All seven boards](boards.tsv) use front and back copper only. The rows and deck use 35 µm copper. Specify the carrier at 70 µm nominal and 60 µm minimum finished on each face. The heavier copper needs a separate quote and impedance review. Five rigid 1 mm rows were four layers. The 1 mm control deck was six. The 1.2 mm carrier combines Seed3, protected power, USB and stereo I/O. Keep the five ribbons, mounting pattern on the six full-width boards and the original DIN positions. Do not populate the old rear, inlet or standalone Seed PCBs.
 - Relative to revision `0fecdda`, the carrier shrank from 176 to 143 mm at the same 52.3 mm depth. H4 moved 33 mm to (165.97, 80.59) mm. Update its support before assembly. Vias per set fell from 1,553 to 1,390 using the revised count. The previous 1,371 omitted seven existing ground vias. The thermal pass adds twelve. Rectangular board area for 100 sets fell from 7.892 to 7.719 m² before panel waste. Request a fresh panel quote for the long strips. Area alone cannot establish the cheapest panelization.
-- Use the [new J31 schedule](../sidecar/harness.tsv) for the compact 2.54 mm row spacing. Fit only the 23 specified connections. Pins 16/17, 38/39 are among the omissions. J32 isolates A1.39 for service. Fit the shunt for normal use. The unused 3V3 branch is gone. All [49 single-pad nets](single.tsv) have zero traces. See [net statistics](nets.tsv).
+- J32 isolates A1.39 for service. Fit the shunt for normal use. J33 feeds J8 over a separate regulated supply pair.
 - J60 is the sole exterior USB-C for power and MIDI. Use a 5 V source advertising 1.5 A or 3 A. R74 enables automatic power-up. Leave J69 vacant unless replacing R74 with a switch. J71 serves the low-power indicator. No battery. See [port pins](../sidecar/ports.tsv) and [protection checks](../rear/qualification.md).
 
 - The [optional fan circuit](../controller/fan.md) uses nine normally vacant sites on the deck. Fit the speaker by default. Only the alternate assembly uses J90. Removing the VIN stub also removed one 3.748 mm parallel run beside ground. The board outlines remain unchanged.

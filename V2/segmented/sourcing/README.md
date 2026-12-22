@@ -54,7 +54,7 @@ Length residual = cut length − curved path between mouths − both seated dept
 
 **Power.** Use the [protected USB-C carrier](../rear/qualification.md), one J32 shunt set and a haptic-only Pololu #4085. Request [TGP 1300](https://datasheets.tdx.henkel.com/BERGQUIST-GAP-PAD-TGP-1300-en_GL.pdf) 6.35 mm samples for the [floor gauge](../case/recess/contact.svg). Verify thickness and contact before quoting cut parts.
 
-**Seed3 carrier.** Quote the [65 MB Seed3](https://daisy.audio/products/seed3), listed at $33.99 at 100 ($3,399). The December snapshot showed a possible late-January replenishment. Confirm allocation and revision directly. J12–J14 on the deck are solder pads. Verify the [module](https://docs.daisy.audio/hardware/Seed3/) height, codec and USB-C clearance before release.
+**Seed3 carrier.** Quote the [65 MB Seed3](https://daisy.audio/products/seed3), listed at $33.99 at 100 ($3,399). The December snapshot showed a possible late-January replenishment. Confirm allocation and revision directly. Use the locking [J31–J12 signal ribbon](../sidecar/ribbon.md). Verify the [module](https://docs.daisy.audio/hardware/Seed3/) height, codec and USB-C clearance before release.
 
 | Other items to quote | Indexed inventory | Production need incl. spares | USD each at indicated quantity | Factory lead |
 |---|---:|---:|---:|---:|

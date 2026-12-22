@@ -5,6 +5,7 @@ Capacitor_SMD:C_0805_2012Metric	9	18
 Capacitor_SMD:C_1206_3216Metric	7	14
 Capacitor_SMD:C_1210_3225Metric	2	4
 Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	10	140
+Connector_FFC-FPC:Hirose_FH12-30S-0.5SH_1x30-1MP_P0.50mm_Horizontal	2	64
 Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	1	2
 Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	1	4
 Connector_JST:JST_SH_BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical	1	4
@@ -22,12 +23,8 @@ HE60:MX-1.5U	5	10
 HE60:MX-1U	95	190
 KK2:Guide_3.5mm	2	2
 KK2:Haptic_WirePair	12	24
-KK2:Loom_Analog	1	6
-KK2:Loom_Audio	1	3
-KK2:Loom_Control	1	14
 KK2:Loom_DinIn	1	2
 KK2:Loom_DinOut	1	3
-KK3:Loom_Deck	1	23
 KK3:SIU0008A	1	8
 LED_SMD:LED_0603_1608Metric	1	2
 LED_THT:LED_D3.0mm	3	6

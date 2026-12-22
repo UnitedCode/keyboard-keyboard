@@ -37,7 +37,7 @@ The [separately regulated deck supply](power.md) raised the minimum modeled volt
 | [Row 4](row-4/row-4.kicad_pro) | 20 | 19.20 | −8.746° | J24 | [Channels](row-4/channels.tsv) |
 | [Row 5](row-5/row-5.kicad_pro) | 19 | 28.900 | −13.076° | J25 | [Channels](row-5/channels.tsv) |
 
-Use all five strip projects in this directory. The historical two-row fixture has a different mount pattern. Open each project separately. References are local to each PCB. The [parts table](parts.tsv) lists all footprints including mounting holes. Fit one Seed3 on the carrier. Use the [23-wire loom](sidecar/harness.tsv) to J12–J14 on the deck. See the [KiCad gallery](review/views/index.html) and [ground pours](review/views/ground.svg). J11 monitors the trigger. J40 takes its own regulated 5 V pair from the S13V20F5 output and J41–50 go to the actuators. Keep the repository intact for shared symbols, models and firmware modules.
+Use all five strip projects in this directory. The historical two-row fixture has a different mount pattern. Open each project separately. References are local to each PCB. The [parts table](parts.tsv) lists all footprints including mounting holes. Fit one Seed3 on the carrier. Lock the [30-contact signal ribbon](sidecar/ribbon.md) into carrier J31 and deck J12. See the [KiCad gallery](review/views/index.html) and [ground pours](review/views/ground.svg). J11 monitors the trigger. J40 takes its own regulated 5 V pair from the S13V20F5 output and J41–50 go to the actuators. Keep the repository intact for shared symbols, models and firmware modules.
 
 ![Rigid tangents, mounting holes and ribbon paths](assembly.svg)
 

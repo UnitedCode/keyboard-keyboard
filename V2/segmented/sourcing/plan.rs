@@ -40,7 +40,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
             || footprint.starts_with("Connector_Wire:SolderWire")
             || footprint == "Panel:M2_recess"
             || value.starts_with("DNP")
-            || matches!(value, "5V WIRE" | "DIN WIRE" | "23 WIRE")
+            || matches!(value, "5V WIRE" | "DIN WIRE")
             || value.starts_with("Loom_")
         {
             continue;
@@ -95,8 +95,8 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
     items.insert(
         (
             "harness",
-            "J31 low profile wire loom",
-            "23 contacts to J12, J13 and J14",
+            "J31 signal ribbon",
+            "30 contacts to J12, same-face 0.50 mm, 270 mm fit sample",
         ),
         1,
     );
