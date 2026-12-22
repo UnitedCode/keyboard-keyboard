@@ -59,7 +59,7 @@ impl Doc {
 }
 pub struct Solid {
     pub points: Vec<P>,
-    tint: Option<P>,
+    pub tint: Option<P>,
     pub faces: Vec<Vec<usize>>,
 }
 fn delta(a: P, b: P) -> P {

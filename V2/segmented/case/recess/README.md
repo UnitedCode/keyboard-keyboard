@@ -16,7 +16,7 @@
 
 - Keep both DIN locations and the original USB opening. J60 handles power and MIDI. J80 and J81 require round holes only. Check the [flush datums](depth.tsv) before drilling.
 - The internal USB-C lip remains 0.999 mm beyond the left edge. Its center is 0.40 mm lower. The padded test plug clears the shell rib and deck. Disconnect the rear cable and isolate J31 and J33 and remove the J32 shunt before bench use of the Seed USB.
-- Keep both thermal strips, harnesses and clips outside the marked service lane including the space below the free end. Check H4 and the carrier support. Earlier SolidCraft scenes predate this placement. No new 3D assembly is implied.
+- Keep both thermal strips, harnesses and clips outside the marked service lane including the space below the free end. Check H4 and the carrier support. The [seven-board SolidCraft assembly](../thermal-assembly.md) registers the header to this seating plane. The older cable gauges use different placements.
 
 ## Carrier pad and J32
 

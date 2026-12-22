@@ -5,12 +5,10 @@ use offsets::SHIFT;
 
 pub fn layout(list: &mut [Part]) {
     for p in list {
-        match p.file.as_str() {
-            "sidecar" | "J32-shunt-space" | "J33-plug-space" => {
-                p.at = std::array::from_fn(|i| p.at[i] + SHIFT[i])
-            }
-            "J31-harness-space" => p.at = [-142., 35.5, 5.25],
-            _ => (),
+        if p.file == "sidecar" {
+            p.at = std::array::from_fn(|i| p.at[i] + SHIFT[i]);
+            // KiCad STEP places A1 at 1.16 mm. Match the programmer study datum.
+            p.at[2] = 5.245 - 1.16;
         }
     }
 }

@@ -3,8 +3,36 @@ mod recess;
 mod solids;
 use solids::*;
 use std::{env, fs, path::Path, process::Command};
+#[allow(dead_code)]
+#[path = "../review/layout.rs"]
+mod layout;
+mod population;
 #[path = "../../analysis/stack.rs"]
 mod stack;
+use population::{fan, grille};
+const POLOLU: &str = "5v-2a-step-up-step-down-voltage-regulator-s13v20f5.step";
+fn component(
+    pcb: &mut String,
+    needle: &str,
+    path: &Path,
+    offset: &str,
+    angles: &str,
+    count: usize,
+) {
+    assert!(path.is_file(), "missing {}", path.display());
+    let records: Vec<_> = layout::records(pcb, "(model ")
+        .filter(|m| m.contains(needle))
+        .map(str::to_owned)
+        .collect();
+    assert_eq!(records.len(), count, "{needle}");
+    for m in records {
+        let replacement = format!(
+            r#"(model "{}" (offset (xyz {offset})) (scale (xyz 1 1 1)) (rotate (xyz {angles})))"#,
+            path.display()
+        );
+        *pcb = pcb.replacen(&m, &replacement, 1);
+    }
+}
 fn boards(tmp: &Path, parts: &Path) {
     let models = env::var("SEED3_MODELS").unwrap();
     assert!(
@@ -15,9 +43,6 @@ fn boards(tmp: &Path, parts: &Path) {
     let local = [
         ("../../", "switch-envelope", "../switch-envelope.wrl"),
         ("../../", "pot-envelope", "../pot-envelope.wrl"),
-        ("../../", "jack-envelope", "../jack-envelope.wrl"),
-        ("../../segmented/", "encoder", "encoder.wrl"),
-        ("../seed/", "PH2", "seed/PH2.wrl"),
         ("../seed/", "SIU0008A", "seed/SIU0008A.wrl"),
     ];
     for (_, name, f) in local {
@@ -33,7 +58,37 @@ fn boards(tmp: &Path, parts: &Path) {
         "sidecar",
     ] {
         let mut pcb = fs::read_to_string(format!("{d}/{d}.kicad_pcb")).unwrap();
+        let vendor = Path::new(&models);
         if d == "sidecar" {
+            save(parts, "A1-posts", population::pins());
+            let module = layout::records(&pcb, "(model ")
+                .find(|m| m.contains("ES_Daisy_Seed3_Rev5.step"))
+                .unwrap();
+            pcb = pcb.replace(
+                module,
+                &format!(
+                    r#"{module}
+(model "{}/A1-posts.step" (offset (xyz 0 0 0))(scale (xyz 1 1 1))(rotate (xyz 0 0 0)))"#,
+                    parts.display()
+                ),
+            );
+
+            component(
+                &mut pcb,
+                "Texas_RUN0010A_WQFN-10_2x2mm_P0.5mm.step",
+                &vendor.join("C3662793.stp"),
+                "0 0 0.05",
+                "0 0 0",
+                1,
+            );
+            component(
+                &mut pcb,
+                "PH2.wrl",
+                &vendor.join("C160352.stp"),
+                "0 1.5 0",
+                "0 0 0",
+                1,
+            );
             pcb = pcb.replace(
                 "${KIPRJMOD}/../ports/PJ320E.step",
                 fs::canonicalize("ports/PJ320E.step")
@@ -50,9 +105,52 @@ fn boards(tmp: &Path, parts: &Path) {
         }
         // Only the sidecar carries the module.
         if d == "controller" {
-            // Use only for the CAD envelope. This KiCad install lacks the VSSOP body.
-            assert_eq!(pcb.matches("VSSOP-10_3x3mm_P0.5mm.step").count(), 10);
-            pcb = pcb.replace("VSSOP-10_3x3mm_P0.5mm.step", "MSOP-10_3x3mm_P0.5mm.step");
+            component(
+                &mut pcb,
+                "VSSOP-10_3x3mm_P0.5mm.step",
+                &vendor.join("C527464.stp"),
+                "0 0 0.149084",
+                "0 0 0",
+                10,
+            );
+            component(
+                &mut pcb,
+                "encoder.wrl",
+                &vendor.join("EC11E-05SW.STEP"),
+                "7.500071 -2.289924 -11.991621",
+                "0 0 90",
+                1,
+            );
+            if fan() {
+                // Refuse unrelated population changes in future board revisions.
+                let mut options: Vec<_> = layout::records(&pcb, "(footprint \"")
+                    .filter(|p| p.contains("(attr smd dnp)"))
+                    .map(|p| {
+                        p.split_once("\"Reference\" \"")
+                            .unwrap()
+                            .1
+                            .split('"')
+                            .next()
+                            .unwrap()
+                    })
+                    .collect();
+                options.sort_unstable();
+                assert_eq!(
+                    options,
+                    [
+                        "C490", "C491", "C492", "J90", "R490", "R491", "U90", "U91", "U92"
+                    ]
+                );
+                pcb = pcb.replace("(attr smd dnp)", "(attr smd)");
+                let j9 = layout::records(&pcb, "(footprint \"")
+                    .find(|f| f.contains("\"Reference\" \"J9\""))
+                    .unwrap();
+                assert!(j9.contains("(attr through_hole)"));
+                pcb = pcb.replace(
+                    j9,
+                    &j9.replace("(attr through_hole)", "(attr through_hole dnp)"),
+                );
+            }
             assert!(!pcb.contains("(property \"Reference\" \"A1\""));
             for group in ["Control", "Analog", "Audio"] {
                 assert!(pcb.contains(&format!("KK2:Loom_{group}")));
@@ -62,7 +160,15 @@ fn boards(tmp: &Path, parts: &Path) {
         fs::write(&path, pcb).unwrap();
         let out = parts.join(format!("{d}.step"));
         let log = Command::new(env::var("KICAD_CLI").unwrap())
-            .args(["pcb", "export", "step", "--force", "--no-dnp", "-o"])
+            .args([
+                "pcb",
+                "export",
+                "step",
+                "--force",
+                "--no-dnp",
+                "--cut-vias-in-body",
+                "-o",
+            ])
             .arg(&out)
             .arg(&path)
             .output()
@@ -93,8 +199,8 @@ fn main() {
         args.len() >= 4
             && args[4..]
                 .iter()
-                .all(|a| matches!(a.as_str(), "--reuse" | "--recess")),
-        "solidcraft shell.step scratch-directory delivery-directory [--reuse] [--recess]"
+                .all(|a| matches!(a.as_str(), "--reuse" | "--recess" | "--fan")),
+        "solidcraft shell.step scratch-directory delivery-directory [--reuse] [--recess] [--fan]"
     );
     let tmp = Path::new(&args[2]);
     assert!(tmp.is_absolute() && tmp.is_dir());
@@ -103,7 +209,11 @@ fn main() {
     assert!(parts.is_absolute() && !parts.to_str().unwrap().contains(['"', '\\', '\n']));
     fs::create_dir_all(&parts).unwrap();
     let marker = parts.join("rear-population.txt");
-    let population = "single two-layer carrier and power";
+    let population = if fan() {
+        "thermal V2 fan"
+    } else {
+        "thermal V2 speaker"
+    };
     if !args.iter().any(|a| a == "--reuse") {
         boards(tmp, &parts);
         fs::write(marker, population).unwrap();
@@ -209,34 +319,39 @@ fn parts_list(parts: &Path) -> Vec<Part> {
         0.,
         false,
     );
-    for (name, pos, size) in [
-        ("S13V20F5-envelope", [96., 40., 2.], [12.1, 8.9, 5.6]),
-        ("J31-harness-space", [-91., 52., 2.7], [54., 8., 4.]),
-        ("J32-shunt-space", [-120.5, 41.72, 2.7], [6., 3.2, 10.]),
-        ("J33-plug-space", [-16.8, 68.4, 2.7], [11., 11., 14.]),
-    ] {
-        save(parts, name, vec![block(size)]);
-        add(name, name, pos, 0., false);
-    }
-    save(parts, "COM-09151", vec![speaker()]);
-    add("COM-09151", "COM-09151 grille", [159., 60., 0.5], 0., false);
+    fs::copy(
+        Path::new(&env::var("SEED3_MODELS").unwrap()).join(POLOLU),
+        parts.join("S13V20F5.step"),
+    )
+    .unwrap();
+    add(
+        "S13V20F5",
+        "Pololu S13V20F5",
+        [108.065, 40., 3.35],
+        0.,
+        false,
+    );
+    grille(parts, &mut add);
     save(parts, "DIN-180", din());
     for (name, center) in MIDI_CENTERS.into_iter().rev() {
         add("DIN-180", name, center, -90., false);
     }
-    let mut motor = block([9., 9., 2.8]);
-    for p in &mut motor.points {
-        p[0] -= 4.5;
-        p[1] -= 4.5;
-    }
-    save(parts, "Haptic", vec![motor]);
-    let mounts = rows("case/mounts.tsv");
+    save(parts, "Carrier-pad", vec![population::pad()]);
+    add(
+        "Carrier-pad",
+        "Carrier floor pad",
+        [-123.27, 48.22, -1.62],
+        0.,
+        false,
+    );
+    save(parts, "Haptic", vec![population::shield()]);
+    let mounts = rows("shield/windows.tsv");
     assert_eq!(mounts.len(), 10);
     for r in mounts {
         add(
             "Haptic",
             &format!("Haptic {}", r[0]),
-            [n(&r[4]), n(&r[5]), n(&r[6])],
+            [n(&r[1]), n(&r[2]), n(&r[3])],
             0.,
             false,
         );
@@ -265,7 +380,7 @@ fn parts_list(parts: &Path) -> Vec<Part> {
         save(parts, &key, vec![cable(&path)]);
         add(&key, &key, path[0], 0., true);
     }
-    assert_eq!(list.len(), 32);
+    assert_eq!(list.len(), if fan() { 31 } else { 30 });
     list
 }
 fn assemble(case: &Path, dest: &Path, parts: &Path, tmp: &Path) {
@@ -351,18 +466,20 @@ fn write_assembly(list: &[Part], dest: &Path, parts: &Path) {
     let mut body = String::new();
     let mut offset = 1000;
     let mut doc = Doc::new("Keyboard Keyboard V2");
-    let mut manifest =
-        String::from("occurrence\tpart\tx_mm\ty_mm\tz_mm\trotate_x_deg\trotate_y_deg\n");
+    let mut manifest = String::from(
+        "occurrence\tpart\tx_mm\ty_mm\tz_mm\trotate_x_deg\trotate_y_deg\trotate_z_deg\n",
+    );
     for (id, i) in list.iter().enumerate() {
         let [x, y, z] = i.at;
         let inverted = i.file == "ports";
         writeln!(
             manifest,
-            "{}\t{}.step\t{x:.6}\t{y:.6}\t{z:.6}\t{:.6}\t{}",
+            "{}\t{}.step\t{x:.6}\t{y:.6}\t{z:.6}\t{:.6}\t{}\t{}",
             i.label,
             i.file,
             i.tilt,
-            if inverted { 180 } else { 0 }
+            if inverted { 180 } else { 0 },
+            if i.file == "S13V20F5" { 90 } else { 0 }
         )
         .unwrap();
         if !defs.contains_key(&i.file) {
@@ -374,6 +491,11 @@ fn write_assembly(list: &[Part], dest: &Path, parts: &Path) {
                         "Requires the documented Part Studio 1 export"
                     );
                 }
+            } else if i.file == "S13V20F5" {
+                assert!(
+                    src.contains("#31194 = ADVANCED_BREP_SHAPE_REPRESENTATION")
+                        && src.contains("#7404 = PRODUCT_DEFINITION")
+                );
             } else {
                 assert!(
                     src.contains("MANIFOLD_SOLID_BREP")
@@ -390,12 +512,18 @@ fn write_assembly(list: &[Part], dest: &Path, parts: &Path) {
             "Base" => (13322, 7766, 7787),
             "LeftLeg" => (13323, 7767, 8353),
             "RightLeg" => (13321, 7765, 7768),
+            "Pololu S13V20F5" => (7404, 31194, 2762),
             _ => (5, 10, 11),
         };
         let base = defs[&i.file];
         let (s, c) = i.tilt.to_radians().sin_cos();
         let origin = doc.push(format!("CARTESIAN_POINT('',({x:.10},{y:.10},{z:.10}))"));
-        let (normal, ref_x) = if inverted {
+        let (normal, ref_x) = if i.file == "S13V20F5" {
+            (
+                doc.push("DIRECTION('',(0.,0.,1.))".into()),
+                doc.push("DIRECTION('',(0.,1.,0.))".into()),
+            )
+        } else if inverted {
             assert_eq!(i.tilt, 0.);
             (
                 doc.push("DIRECTION('',(0.,0.,-1.))".into()),
@@ -468,7 +596,7 @@ fn fixtures(list: &[Part], parts: &Path, tmp: &Path) {
                 .unwrap();
                 break;
             }
-            writeln!(models,r#"(model "{}" (offset (xyz {x} {y} {z}))(scale (xyz 1 1 1))(rotate (xyz {} {} 0)))"#,path.display(),-i.tilt,if i.file=="ports"{180}else{0}).unwrap();
+            writeln!(models,r#"(model "{}" (offset (xyz {x} {y} {z}))(scale (xyz 1 1 1))(rotate (xyz {} {} {})))"#,path.display(),-i.tilt,if i.file=="ports"{180}else{0},if i.file=="S13V20F5"{-90}else{0}).unwrap();
         }
         let txt = format!(
             r#"(kicad_pcb (version 20241229)(generator "pcbnew")(general(thickness 1))
@@ -486,6 +614,51 @@ fn fixtures(list: &[Part], parts: &Path, tmp: &Path) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn carrier_posts_follow_current_holes() {
+        let pcb = include_str!("../sidecar/sidecar.kicad_pcb");
+        let script = include_str!("recess/fit.json")
+            .split_whitespace()
+            .collect::<String>();
+        for i in [1, 2, 4] {
+            let marker = format!("\"Reference\" \"H{i}\"");
+            let fp = layout::records(pcb, "(footprint \"")
+                .find(|fp| fp.contains(&marker))
+                .unwrap();
+            let [u, v] = layout::xy(fp, "(at ");
+            let x = u - 167.27;
+            let y = 133.22 - v;
+            let loc = format!(
+                "{},{}",
+                (x * 100.).round() / 100.,
+                (y * 100.).round() / 100.
+            );
+            assert!(
+                script.contains(&format!("[{loc},-1.42]"))
+                    && script.contains(&format!("[{loc},-1.6]")),
+                "H{i}: {loc}"
+            );
+        }
+    }
+    #[test]
+    fn debug_and_thermal_geometry() {
+        let pins = population::pins();
+        assert_eq!(pins.len(), 21);
+        let top = pins
+            .iter()
+            .flat_map(|part| &part.points)
+            .map(|p| p[2] + 5.245)
+            .fold(f64::NEG_INFINITY, f64::max);
+        assert!((top - 14.266).abs() < 1e-6);
+        let pad = population::pad();
+        let face = &pad.points[..10];
+        let area: f64 = face
+            .iter()
+            .zip(face.iter().cycle().skip(1))
+            .map(|(a, b)| a[0] * b[1] - b[0] * a[1])
+            .sum();
+        assert_eq!(area / 2., 1675.);
+    }
     #[test]
     fn midi_mounts_follow_donor_photo_above_seam() {
         let [(out, left), (input, right)] = MIDI_CENTERS;
