@@ -1,0 +1,4 @@
+(footprint "Loom_DinIn"(version 20241229)(generator "pcbnew")(layer "F.Cu")(attr through_hole exclude_from_pos_files)
+(pad "2" thru_hole oval(at 2.000 0.000)(size 1.2 1.75)(drill 0.75)(layers "*.Cu" "*.Mask")(remove_unused_layers no))
+(pad "4" thru_hole oval(at -2.000 0.000)(size 1.2 1.75)(drill 0.75)(layers "*.Cu" "*.Mask")(remove_unused_layers no))
+)

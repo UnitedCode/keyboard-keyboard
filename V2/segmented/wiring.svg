@@ -43,7 +43,7 @@ text {font-family:Arial,sans-serif;fill:#102e38;font-size:16px}
 <text x="696" y="260" class="k">23 conductors</text><text x="696" y="283" class="t">Insulate pins 38 and 39</text>
 <rect x="350" y="319" width="440" height="336" rx="9" fill="#00594f"/>
 <text x="274" y="260" text-anchor="end" class="a">J62 → S13</text><text x="274" y="283" text-anchor="end" class="t">5 V to J40</text>
-<text x="439" y="349" class="w">J8   ·   deck</text><text x="586" y="349" class="w">A1   ·   harness only</text>
+<text x="439" y="349" class="w">J8   ·   deck</text><text x="586" y="349" class="w">J12–14   ·   loom</text>
 <text x="570" y="422" class="w head" text-anchor="middle">Control deck</text>
 <text x="570" y="462" class="w" text-anchor="middle">12 pots   /   push encoder</text>
 <text x="570" y="493" class="w" text-anchor="middle">U4   ·   3.3 V to rows and display</text>

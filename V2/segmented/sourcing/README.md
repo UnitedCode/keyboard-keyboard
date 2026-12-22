@@ -25,7 +25,7 @@ The plan uses five separate flat strips, the deck and the remote Seed carrier. B
 | J32 shunt set, Pololu #4085 and two-pad set, each | 3 | 100 | 105 |
 | DRV2605L and VG0825001U, each | 30 | 1000 | 1050 |
 
-The [footprint audit](../parts.tsv) includes two A1 sites. Fit one module on the carrier. Retain the deck holes for the harness. Group passives by package **and** value. Key sites describe cap widths. Each instrument needs 95 singles and five 1.5U positions. The sheet excludes guide and wire holes and the solder pads at J11 and J40–50.
+The [footprint audit](../parts.tsv) includes one A1 site on the carrier. The loom pads require no headers. Group passives by package **and** value. Key sites describe cap widths. Each instrument needs 95 singles and five 1.5U positions. The sheet excludes guide and wire holes and the solder pads at J11 and J40–50.
 
 ## Buy samples before choosing lengths
 
@@ -54,7 +54,7 @@ Length residual = cut length − curved path between mouths − both seated dept
 
 **Power.** Use the [protected USB-C carrier](../rear/qualification.md), one J32 shunt set and a haptic-only Pololu #4085. Request [TGP 1300](https://datasheets.tdx.henkel.com/BERGQUIST-GAP-PAD-TGP-1300-en_GL.pdf) 6.35 mm samples for the [floor gauge](../case/recess/contact.svg). Verify thickness and contact before quoting cut parts.
 
-**Seed3 carrier.** Quote the [65 MB Seed3](https://daisy.audio/products/seed3), listed at $33.99 at 100 ($3,399). The December snapshot showed a possible late-January replenishment. Confirm allocation and revision directly. The deck A1 is a harness landing only. Verify the [module](https://docs.daisy.audio/hardware/Seed3/) height, codec and USB-C clearance before release.
+**Seed3 carrier.** Quote the [65 MB Seed3](https://daisy.audio/products/seed3), listed at $33.99 at 100 ($3,399). The December snapshot showed a possible late-January replenishment. Confirm allocation and revision directly. J12–J14 on the deck are solder pads. Verify the [module](https://docs.daisy.audio/hardware/Seed3/) height, codec and USB-C clearance before release.
 
 | Other items to quote | Indexed inventory | Production need incl. spares | USD each at indicated quantity | Factory lead |
 |---|---:|---:|---:|---:|
@@ -64,7 +64,7 @@ Length residual = cut length − curved path between mouths − both seated dept
 | [Alps EC11E18244AU](https://www.mouser.com/en/c/passive-components/encoders/?series=EC11) | 810 | 105 | 2.82 at 100 | confirm |
 | [Lite-On 6N138 candidate](https://www.digikey.com/en/products/detail/lite-on-inc/6N138/1969179) | 4,146 | 105 | 0.85920 at 100 | 24 wk |
 
-**Open before release.** Select the switch and magnet, pot shaft, LED, jacks, passives including voltage ratings, and exact mating harness parts. Price case, frame, carrier hardware, keycaps, knobs, 128 × 64 display, panel MIDI wiring, J32 jumper, J9 wired [SparkFun COM-09151](https://www.sparkfun.com/speaker-0-5w-8-ohm.html) (8 Ω, 0.5 W), J10 shunt and the ten wired actuators and mounting tabs. The [J31 breakout](../sidecar/harness.tsv) uses 40 positions and 23 wired conductors. Omit 38 and 39. Include J62 to S13, S13 to J40 and J33 to J8 harnesses. Include assembly, test fixture, programming, rework, packaging and freight. The tables are a partial cost screen.
+**Open before release.** Select the switch and magnet, pot shaft, LED, jacks, passives including voltage ratings, and exact mating harness parts. Price case, frame, carrier hardware, keycaps, knobs, 128 × 64 display, panel MIDI wiring, J32 jumper, J9 wired [SparkFun COM-09151](https://www.sparkfun.com/speaker-0-5w-8-ohm.html) (8 Ω, 0.5 W), J10 shunt and the ten wired actuators and mounting tabs. The [J31 breakout](../sidecar/harness.tsv) uses 23 pads and 23 conductors with sparse Seed numbering. Include J62 to S13, S13 to J40 and J33 to J8 harnesses. Include assembly, test fixture, programming, rework, packaging and freight. The tables are a partial cost screen.
 
 Before committing in January, refresh inventory and prices against the exact manufacturing revisions. Require written, non-overlapping allocated quantities and delivery windows for all critical lines. If one line is short, split the run into complete kits or wait for an approved equivalent. Run the [bench plan](../bench.md) on the pilots including the [partial-power and heat checks](../README.md#power-heat-sound-and-feedback). Hold volume fabrication until the fit, electrical and test issues close.
 

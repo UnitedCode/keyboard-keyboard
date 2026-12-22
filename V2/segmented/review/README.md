@@ -4,14 +4,36 @@
 
 ![KiCad carrier drawing with routed copper and side plug gauge](carrier.png)
 
+## Ground planes and deck cleanup
+
+[KiCad views of both faces](views/index.html) · [Ground polygons and new vias](views/ground.svg) · [Return distance by board](planes.tsv)
+
+The deck inherited a complete Seed footprint for the cable to the carrier. That left an obsolete module outline, unused plated holes and two redundant power stubs. There is now one Seed footprint, A1 on the carrier. Its 23 active connections go to these solder pads.
+
+| Deck | Use | Carrier J31 |
+|---|---|---|
+| J12.1–14 | LEDs, mux selects, haptic trigger, I²C and MIDI | 2–15 |
+| J13.1–3 | Speaker mix inputs L, R and return | 18–20 |
+| J14.1–6 | Three row ADCs, two control ADCs and return | 22–26, 40 |
+
+The panel MIDI sockets keep their physical locations. J4 has pads 2 and 4. J5 has 2, 3 and 4. The changes remove 17 holes at each loom end and five at the MIDI tails, plus 79.73 mm of track from the deck. J90 and its switching parts are optional. Leave them empty on the speaker build.
+
+KiCad 9 regenerated both GND pours on all seven PCBs. The first pass exposed three narrow connections on the back of the deck, one at J22. Increasing that zone's minimum fill width to 0.30 mm cleared all three without relaxing the 0.20 mm clearance. All other zones retain 0.20 mm minimum fill. Solid pad connections remain. Check solderability of hand-wired ground pads on a sample.
+
+The 54 new 0.60/0.30 mm ground vias sit where copper overlaps on both faces. The [geometry check](planes.rs) tests each center and four points at radius 0.28 mm on each face. It compares distance from each of 825 non-ground vias to the nearest GND via or plated ground pad with and without the added stitches. The 7 mm screen is a layout objective. The count above it dropped from 124 to 2. The largest distance dropped from 21.25 to 9.15 mm. Inspect ENC_PUSH at (99.25, −158.894) and R5_2 at (326.5, −170.519) on the deck. The latter carries a sensor return signal. Check ADC settling and noise during haptic pulses. No USB samples missed their ground reference.
+
+These are straight-line distances. Copper slots can still force a detour. The voltage screen below uses routed tracks alone and gives the same result before and after stitching. No gain in supply voltage, heat or immunity is credited. Check populated prototypes for ground offset, eye margin, settling, audio pickup and Hall errors. The field screen does not solve distributed current or eddy currents in the pours.
+
+![KiCad ground pours with added vias](views/ground.png)
+
 ## Board changes
 
 - [All seven boards](boards.tsv) use front and back copper only. The rows and deck use 35 µm copper. Specify the carrier at 70 µm nominal and 60 µm minimum finished on each face. The heavier copper needs a separate quote and impedance review. Five rigid 1 mm rows were four layers. The 1 mm control deck was six. The 1.2 mm carrier combines Seed3, protected power, USB and stereo I/O. Keep the five ribbons, mounting pattern on the six full-width boards and the original DIN positions. Do not populate the old rear, inlet or standalone Seed PCBs.
-- Relative to revision `0fecdda`, the carrier shrank from 176 to 143 mm at the same 52.3 mm depth. H4 moved 33 mm to (165.97, 80.59) mm. Update its support before assembly. Vias per set fell from 1,553 to 1,317. Rectangular board area for 100 sets fell from 7.892 to 7.719 m² before panel waste. Request a fresh panel quote for the long strips. Area alone cannot establish the cheapest panelization.
-- Use the [new J31 schedule](../sidecar/harness.tsv) for the compact 2.54 mm row spacing. Fit only the 23 specified connections. Pins 16/17, 38/39 are among the omissions. J32 isolates A1.39 for service. Fit the shunt for normal use. The unused 3V3 branch is gone. All [87 single-pad nets](single.tsv) have zero traces. See [net statistics](nets.tsv).
+- Relative to revision `0fecdda`, the carrier shrank from 176 to 143 mm at the same 52.3 mm depth. H4 moved 33 mm to (165.97, 80.59) mm. Update its support before assembly. Vias per set fell from 1,553 to 1,371. Rectangular board area for 100 sets fell from 7.892 to 7.719 m² before panel waste. Request a fresh panel quote for the long strips. Area alone cannot establish the cheapest panelization.
+- Use the [new J31 schedule](../sidecar/harness.tsv) for the compact 2.54 mm row spacing. Fit only the 23 specified connections. Pins 16/17, 38/39 are among the omissions. J32 isolates A1.39 for service. Fit the shunt for normal use. The unused 3V3 branch is gone. All [49 single-pad nets](single.tsv) have zero traces. See [net statistics](nets.tsv).
 - J60 is the sole exterior USB-C for power and MIDI. Use a 5 V source advertising 1.5 A or 3 A. R74 enables automatic power-up. Leave J69 vacant unless replacing R74 with a switch. J71 serves the low-power indicator. No battery. See [port pins](../sidecar/ports.tsv) and [protection checks](../rear/qualification.md).
 
-- The [optional fan circuit](../controller/fan.md) uses nine normally vacant sites on the deck. Fit the speaker by default. Only the alternate assembly uses J90. The extra screened parallel run is GND beside VIN. No changes to the carrier, rows or board outlines.
+- The [optional fan circuit](../controller/fan.md) uses nine normally vacant sites on the deck. Fit the speaker by default. Only the alternate assembly uses J90. Removing the VIN stub also removed one 3.748 mm parallel run beside ground. The board outlines remain unchanged.
 
 ## Service access
 
@@ -27,7 +49,7 @@ Moving straight to the edge hit a shell rib. Shifting 7.5 mm toward the keys cle
 
 | Check | Result and boundary |
 |---|---|
-| [KiCad 9.0.8](../case/recess/kicad.tsv) | Zero ERC and DRC errors, opens or schematic mismatches. Review 151 footprint differences and one symbol warning. [Library geometry](../pads.tsv) covers 2,267 pad and hole entries on 710 footprints. |
+| [KiCad 9.0.8](../case/recess/kicad.tsv) | Zero ERC and DRC errors, opens or schematic mismatches. Review 151 footprint differences and one symbol warning. [Library geometry](../pads.tsv) covers 2,228 pad and hole entries on 712 footprints. |
 | [Hot row paths](../row-power.tsv) | Lowest 3.1604 V and largest ground lift 13.86 mV against 3.10 V and 16 mV limits. [Shared deck and row traces](../distribution.tsv) include row currents, omit parallel pour assistance and exclude other loads on the return. |
 | [Carrier paths](../case/recess/routes.tsv) | Longer J60–F60–U60–J62 positive path drops 74.37 mV at 1.60 A using the finished copper floor, down from 124.29 mV. Excludes devices, return and cables. Scope the complete loop at startup and at peak load. |
 | [USB data](usb-return.tsv) | D− and D+ total 30.252 and 30.275 mm including fanout. No vias. All 1,174 interior samples over back ground, excluding 1.2 mm endpoint regions. Confirm stackup impedance, return continuity and eye on a coupon or board. |
@@ -46,9 +68,11 @@ Use the [carrier gauge](../case/recess/contact.svg) before cutting a pad. Scope 
 
 ## Repeat before ordering
 
-Run the [instrument checks](../verify.md) and [thermal replay](../rear/qualification.md#reproduce). Saved GND fills use a conservative grid. Refill with B in native KiCad, inspect isolated copper and stitching, then repeat DRC and these checks from V2/segmented with T set to a temporary directory.
+Run the [instrument checks](../verify.md) and [thermal replay](../rear/qualification.md#reproduce). The saved GND fills came from the KiCad 9 PCB Editor. After changes, refill with B in KiCad, inspect isolated copper and stitching, then repeat DRC and these checks from V2/segmented with T set to a temporary directory.
 
 ```sh
+rustc --edition 2024 -O review/planes.rs -o "$T/planes-audit"
+"$T/planes-audit"
 rustc --edition 2024 -O review/layout.rs -o "$T/layout"
 "$T/layout"
 rustc --edition 2024 -O sidecar/return.rs -o "$T/return"

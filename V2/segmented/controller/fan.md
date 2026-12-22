@@ -4,7 +4,7 @@
 
 ![KiCad 9 render of the optional controller components at J90](fan-option.png)
 
-The render shows the alternate fit between the former A1 header rows. The Seed3 is on the separate carrier. Route the A1 wire tails away from the J90 mating and latch area. The render omits leads and case. [Board](controller.kicad_pcb) · [Schematic](controller.kicad_sch) · [Optional parts and omissions](../sourcing/fan-delta.tsv) · [Bench checks](../bench.md#fan-option)
+The optional fan circuit sits between J12 and J14. Dress the loom clear of the latch. The Seed3 sits on the carrier. The image omits leads and case. [Board](controller.kicad_pcb) · [Schematic](controller.kicad_sch) · [Optional parts and omissions](../sourcing/fan-delta.tsv) · [Bench checks](../bench.md#fan-option)
 
 | Connection | Standard | Fan trial |
 |---|---|---|
@@ -22,7 +22,7 @@ J8 VIN feeds the thermostat and the fan branch on the deck. U91 is independent o
 
 - **U90** uses a [MAX6502UKP045](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX6501-MAX6504.pdf#page=4) with HYST tied high. Nominal switching is 45 °C on and 35 °C off at the sensor die. Threshold error can reach ±4 °C. Board temperature is a proxy. This does not enforce the 50 °C air target.
 - **R490 and R491** form a 10 kΩ series drive and 100 kΩ pull-down. The [TLV803EA43DBZR](https://www.ti.com/product/TLV803E/part-details/TLV803EA43DBZR) at U92 can pull enable low during undervoltage and power-up. The nominal falling threshold is 4.38 V. [Release delay](https://www.ti.com/lit/ds/symlink/tlv803e.pdf#page=9) spans 130–270 ms after recovery.
-- **U91** uses the five-pin [MAX4785EXK+T](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX4785-MAX4788.pdf#page=2). Active-high enable, current limit 50–120 mA, latch-off after 14–60 ms in limit. It replaces a continuous limiter that could heat under a persistent short. A temperature cycle or power cycle can clear the latch. FLAG is unconnected, so no stall indication or speed feedback is available. The J71 amber indicator monitors instrument power only.
+- **U91** uses the five-pin [MAX4787EXK+T](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX4785-MAX4788.pdf#page=2). Active-high enable, current limit 100–240 mA, latch-off after 14–60 ms in limit. It replaces a continuous limiter that could heat under a persistent short. A temperature cycle or power cycle can clear the latch. FLAG is unconnected, so no stall indication or speed feedback is available. The J71 amber indicator monitors instrument power only.
 - C490 and C492 are 100 nF. C491 is 2.2 µF. Verify effective capacitance at bias. No PWM or firmware changes. Keep J90 wires short and twisted, clear of the sensor rows and audio leads.
 
 ## Factory grille
@@ -33,7 +33,7 @@ The [printable locating ring](../case/fan-ring.stl) is a fit piece. Its [Rust so
 
 ## Whole instrument results
 
-Both populations use the same musical firmware. Five ARM replays exercise the common core and all ten zones. The USB peripheral is tested separately with the host harness. The final U91 substitution changed its value and the name of its unused flag only. All seven firmware-facing pin graphs were compared after that substitution. The [concurrent host runs](../review/usb.txt) exercise USB and DIN MIDI, AUX, 90 notes, line mix and recorded haptic timing. The [netlist audit](../rear/harness.rs) verifies each fan part and connection. The haptic ARM model does not emulate fan airflow or rotor motion.
+Both populations use the same musical firmware. Five ARM replays exercise the common core and all ten zones. The USB peripheral is tested separately with the host harness. KiCad exported identical netlists before and after the final ground pours. Five ARM runs use a Rev4 proxy for the common firmware. The [concurrent host runs](../review/usb.txt) exercise USB and DIN MIDI, AUX, 90 notes, line mix and recorded haptic timing. The [netlist audit](../rear/harness.rs) verifies each fan part and connection. The haptic ARM model does not emulate fan airflow or rotor motion.
 
 Worst covered-case baseline at 40 °C ambient, ten haptic pulses together for 15 ms every 24 ms and the qualified panel. The assumed effective CFM is air exchanged with the room after grille losses. Zero exchange represents an obstructed grille while the fan still draws rated current.
 
@@ -46,7 +46,23 @@ Worst covered-case baseline at 40 °C ambient, ten haptic pulses together for 15
 | Fan running, accessory absent | 0.50 | 1.1128 A | 45.39 °C | 71.73 °C |
 
 - [Steady loads](../rear/fan-heat.tsv) and [96 two-hour thermal trials](../rear/fan-soak.tsv) use the shared heat network. Air exchange adds 0.536 W/K per effective CFM. The nominal full-rate test at 25 °C stayed fan-off. At 40 °C, the deck reached 45 °C after 892 modeled seconds. All 72 runs through 40 °C ambient met the air target. At 45 °C ambient, 21 of 24 runs exceeded it, including full load at 0.25 CFM. Do not extrapolate the model to touch safety.
-- [Power sweep](../rear/fan-dc.tsv) includes both plug orientations and both advertisements. At 80 mA modeled start the inlet reaches 1.1714 A with 30 mA to the low eFuse estimate. A concurrent 50 mA accessory or 120 mA fan fault fails 18 of 486 points each. The eFuse remains the same on 3 A sources. The fan-terminal estimate allows 2.5 Ω series loss outside limiting. Actual contact and branch losses need measurement.
-- [Startup](../rear/fan-ramp.tsv), [81 control observations](../rear/fan-control.tsv) and [click edges](../rear/fan-clicks.tsv) use the ramp model and behavioral ngspice circuits. All 36 in-envelope click trials passed, with 4.3574 V minimum Seed supply. The 800 nH fault harness can fail. Reset timings are imposed. A resistive load verifies control polarity only.
-- [Fault screen](../rear/fan-faults.tsv) checks current clamp and blanking corners. All six short and six locked-load proxies latch off. Two slow-start proxies also latch. A motor that draws too much for too long may never start. The model omits short-circuit overshoot, thermal impedance over milliseconds and fault energy in wiring. **Hold the fan option until it reliably starts under the actual limiter.**
-- [100 Hall channels](../rear/fan-field.tsv) include a lead pair, deck feed and assumed dipole centered in the grille. At 1 mT at 10 mm the largest modeled addition was 0.388 ADC counts at HE81. The armature field, commutation noise and audio pickup are unmeasured. The existing haptic-only risks still apply.
+- [Power sweep](../rear/fan-dc.tsv) covers 1.5 A and 3 A advertisements and both orientations. The 90 mA spin-up trial passes 486 corners per combination, reaching 1.1862 A, 15.3 mA below the low eFuse estimate. Minimum fan estimate is 4.8183 V with up to 2.5 Ω series loss. A simultaneous 50 mA accessory fails 30 of 486 points. A 120 mA start fails 18 and the 240 mA limit corner fails 108. Both sources share the same protection.
+- All 36 in-envelope [click transients](../rear/fan-clicks.tsv) pass at 4.3528 V minimum Seed and 1.1867 A peak. See also [ramp](../rear/fan-ramp.tsv), [thermostat](../rear/fan-control.tsv) and [fan field](../rear/fan-field.tsv). At 1 mT at 10 mm the largest modeled fan contribution is 0.388 ADC counts at HE81. Real startup, commutation, actuator fields and acoustic pickup need measurement.
+- The old MAX4785 tripped in two of six slow-start trials. The new U91 passes all six slow and six fast [resistive starts](../rear/fan-faults.tsv). [Capacitor charging](../rear/fan-start.tsv) stays below 5.27 ms in 144 cases up to 10.12 µF and 90 mA load, versus 14 ms minimum blanking. The 47.12 µF control includes failures. The charge model checks branch timing alone. Short capacitor inrush above 90 mA can still overload the upstream eFuse. Measure it at J60 and J90.
+- **Stall risk remains.** All six shorts and six 10 Ω trials latch off. Only four of six 25 Ω trials do. The upper limit can leave about 200 mA flowing continuously. Require verified motor stall protection and supervised fault and hot-start tests before approving the fan. Do not rely on the thermostat to detect rotation.
+
+## 45 °C ambient
+
+The [168 cases](../rear/hot-45.tsv) cover ten simultaneous pulses and a USB/DIN/AUX replay. Each uses the same 50 °C air, 85 °C electronics and 70 °C actuator limits, a two-hour transient and equilibrium. The fan sweep includes 41, 45 and 49 °C switching. Here are equilibrium temperatures for the ten-pulse workload. Flow is **effective room air exchange** after recirculation, measured in CFM.
+
+| Closed case | Flow | Speaker | Running fan |
+|---|---:|---:|---:|
+| Desk, no exchange | 0 | 51.28 °C | 51.27 °C |
+| Desk | 0.40 | 49.35 °C | 49.34 °C |
+| Weak exterior cooling | 0.40 | 49.89 °C | 49.86 °C |
+| Covered | 0.40 | 51.03 °C | 50.96 °C |
+| Covered | 0.75 | 49.56 °C | 49.50 °C |
+
+**Neither build qualifies unconditionally.** 105 cases pass and 63 miss a limit. On the desk the first passing steady points at 0.01 CFM resolution are 0.24 for speaker and 0.23 for fan. The covered case needs 0.63 and 0.61. Treat 0.40 on a desk and 0.75 covered as test targets. The speaker has no blower. Do not assume these flows in still air.
+
+The [trial gauges](../case/vent-trial.svg) align six 5.6 mm holes per replaceable knob insert with the actual RV centers. Use sacrificial inserts only, keeping the shell intact. Verify the provisional 75.8 × 19.05 mm openings, knob skirts, nuts, support ribs and a clear path around the deck. The pressure screen assumes 443 mm² of vents, 900 mm² at the keys, 80% mixing, discharge coefficient 0.60 and 250 and 240 mm² restrictions for the fan. At 0.40 effective CFM it needs about 0.54 Pa across the passive path or 2.89 Pa with the fan. A 25 mm buoyancy head at 5 °C rise gives only about 0.004 Pa. Fan free-air flow cannot establish installed flow. Verify actual exchange, fan pressure curve and temperatures before assigning a 45 °C rating.

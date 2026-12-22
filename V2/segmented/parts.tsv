@@ -43,17 +43,20 @@ controller	DNP - fan only (100n_16V_X7R)	Capacitor_SMD:C_0603_1608Metric	F.Cu	1	
 controller	DNP - fan only (10k_1%)	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R490
 controller	DNP - fan only (2u2_16V_X7R)	Capacitor_SMD:C_0603_1608Metric	F.Cu	1	C491
 controller	DNP - fan only (FAN_SH_5V)	Connector_JST:JST_SH_BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical	F.Cu	1	J90
-controller	DNP - fan only (MAX4785EXK+T)	Package_TO_SOT_SMD:SOT-353_SC-70-5	F.Cu	1	U91
+controller	DNP - fan only (MAX4787EXK+T)	Package_TO_SOT_SMD:SOT-353_SC-70-5	F.Cu	1	U91
 controller	DNP - fan only (MAX6502UKP045+T)	Package_TO_SOT_SMD:SOT-23-5	F.Cu	1	U90
 controller	DNP - fan only (TLV803EA43DBZR)	Package_TO_SOT_SMD:SOT-23	F.Cu	1	U92
-controller	DNP - wire pads (DIN WIRE)	Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical	B.Cu	2	J4, J5
-controller	DNP - wire pads (Electrosmith_Daisy_Seed_Rev4)	Module:Electrosmith_Daisy_Seed	B.Cu	1	A1
 controller	DRV2605LDGSR	Package_SO:VSSOP-10_3x3mm_P0.5mm	B.Cu	10	U40, U41, U42, U43, U44, U45, U46, U47, U48, U49
 controller	EC11E18244AU	Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm	F.Cu	1	SW1
 controller	EXT 8R BTL	Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	F.Cu	1	J9
 controller	FH12-12S-0.5SH	Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	B.Cu	5	J21, J22, J23, J24, J25
 controller	HAPTIC LOGIC	KK2:Haptic_WirePair	F.Cu	1	J11
 controller	LED	LED_THT:LED_D3.0mm	F.Cu	3	D1, D2, D3
+controller	Loom_Analog	KK2:Loom_Analog	F.Cu	1	J14
+controller	Loom_Audio	KK2:Loom_Audio	F.Cu	1	J13
+controller	Loom_Control	KK2:Loom_Control	F.Cu	1	J12
+controller	Loom_DinIn	KK2:Loom_DinIn	F.Cu	1	J4
+controller	Loom_DinOut	KK2:Loom_DinOut	F.Cu	1	J5
 controller	MountingHole	MountingHole:MountingHole_2.2mm_M2	F.Cu	17	H1, H2, H3, H4, H5, H6, H7, H8, H9, H10, H11, H12, H13, H14, H15, H16, H17
 controller	PAM8302AADCR	Package_SO:SOIC-8_3.9x4.9mm_P1.27mm	F.Cu	1	U3
 controller	RUN	Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical	F.Cu	1	J10
@@ -115,7 +118,6 @@ sidecar	1u_16V	Capacitor_SMD:C_0603_1608Metric	F.Cu	1	C64
 sidecar	20k	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R66
 sidecar	22u	Capacitor_SMD:C_0805_2012Metric	F.Cu	2	C33, C35
 sidecar	22u_16V	Capacitor_SMD:C_1206_3216Metric	F.Cu	2	C62, C63
-sidecar	23 WIRE	KK3:Harness_2x20_Compact	F.Cu	1	J31
 sidecar	28k0_0.1%	Resistor_SMD:R_0603_1608Metric	F.Cu	1	R63
 sidecar	2N7002	Package_TO_SOT_SMD:SOT-23	F.Cu	2	Q60, Q61
 sidecar	2k2	Resistor_SMD:R_0603_1608Metric	F.Cu	2	R72, R73
@@ -134,6 +136,7 @@ sidecar	Amber_power_fault	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm
 sidecar	Boost_thermal_NC	Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm	F.Cu	1	J68
 sidecar	GREEN	LED_SMD:LED_0603_1608Metric	F.Cu	1	D64
 sidecar	LM4041A12IDBZR	Package_TO_SOT_SMD:SOT-23	F.Cu	1	D62
+sidecar	Loom_Deck	KK3:Loom_Deck	F.Cu	1	J31
 sidecar	M2	Panel:M2_recess	F.Cu	4	H80, H81, H70, H71
 sidecar	PESD5V0S1BA	Diode_SMD:D_SOD-323	F.Cu	2	D61, D63
 sidecar	REG_TO_J8	Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	F.Cu	1	J33

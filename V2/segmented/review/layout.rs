@@ -1,6 +1,6 @@
 //! Read seven KiCad 9 boards from V2/segmented. Run from V2/segmented. Writes the two-layer review tables.
 use std::{fmt::Write, fs};
-fn records<'a>(s: &'a str, key: &'a str) -> impl Iterator<Item = &'a str> {
+pub(crate) fn records<'a>(s: &'a str, key: &'a str) -> impl Iterator<Item = &'a str> {
     s.match_indices(key).map(move |(i, _)| {
         let mut d = 0;
         for (j, b) in s[i..].bytes().enumerate() {
@@ -16,7 +16,7 @@ fn records<'a>(s: &'a str, key: &'a str) -> impl Iterator<Item = &'a str> {
         panic!("unterminated {key}")
     })
 }
-fn field<'a>(s: &'a str, key: &str) -> &'a str {
+pub(crate) fn field<'a>(s: &'a str, key: &str) -> &'a str {
     s.split_once(key)
         .unwrap()
         .1
@@ -25,7 +25,7 @@ fn field<'a>(s: &'a str, key: &str) -> &'a str {
         .unwrap()
         .trim()
 }
-fn xy(s: &str, k: &str) -> [f64; 2] {
+pub(crate) fn xy(s: &str, k: &str) -> [f64; 2] {
     let mut it = field(s, k).split_whitespace().map(|n| n.parse().unwrap());
     [it.next().unwrap(), it.next().unwrap()]
 }
@@ -41,7 +41,9 @@ struct Line<'a> {
     w: f64,
 }
 fn main() {
-    let mut data=String::from("board\tlayers\twidth_mm\theight_mm\tbounding_m2_per_100\tvias\ttrack_mm\tinner_tracks_mm\ttracks_on_NC\tsegments\n");
+    let mut data = String::from(
+        "board\tlayers\twidth_mm\theight_mm\tbounding_m2_per_100\tvias\ttrack_mm\tinner_tracks_mm\ttracks_on_NC\tsegments\n",
+    );
     let mut coupling =
         String::from("board\tlayer\tnet_a\tnet_b\tparallel_mm\tgap_mm\tstart_X_mm\tstart_Y_mm\n");
     let mut unmated = String::from("board\tnet\tpad\ttrace_segments\n");

@@ -37,13 +37,13 @@ The [separately regulated deck supply](power.md) raised the minimum modeled volt
 | [Row 4](row-4/row-4.kicad_pro) | 20 | 19.20 | −8.746° | J24 | [Channels](row-4/channels.tsv) |
 | [Row 5](row-5/row-5.kicad_pro) | 19 | 28.900 | −13.076° | J25 | [Channels](row-5/channels.tsv) |
 
-Use all five strip projects in this directory. The historical two-row fixture has a different mount pattern. Open each project separately. References are local to each PCB. The [parts table](parts.tsv) lists all footprints including mounting holes and both possible module sites. Order one Seed3 for the instrument. Deck A1 is a harness landing only. J11 monitors the trigger. J40 takes its own regulated 5 V pair from the S13V20F5 output and J41–50 go to the actuators. Keep the repository intact for shared symbols, models and firmware modules.
+Use all five strip projects in this directory. The historical two-row fixture has a different mount pattern. Open each project separately. References are local to each PCB. The [parts table](parts.tsv) lists all footprints including mounting holes. Fit one Seed3 on the carrier. Use the [23-wire loom](sidecar/harness.tsv) to J12–J14 on the deck. See the [KiCad gallery](review/views/index.html) and [ground pours](review/views/ground.svg). J11 monitors the trigger. J40 takes its own regulated 5 V pair from the S13V20F5 output and J41–50 go to the actuators. Keep the repository intact for shared symbols, models and firmware modules.
 
 ![Rigid tangents, mounting holes and ribbon paths](assembly.svg)
 
 ## Fit and interconnects
 
-The original developed envelope is 447.040 × 162.814 mm. All six 1 mm boards are full width. The rows and controller use outer-layer routing with ground pours. The [fit check](fit.rs) compares all 100 switch centers, 100 sensor centers, 12 pots, J3–J5 and A1 to the original V2 datums. It poses each exported mesh rigidly at the [Mod Mmm center radius](https://github.com/dcpedit/mod-mmm#the-build-stack) of 272.135 mm, normalizing KiCad's 0.91 mm core export to 1 mm. The [closest modeled gap](fit.tsv) is 1.322 mm between rows 2 and 3. The front notches and rounded outer corners remain.
+The original developed envelope is 447.040 × 162.814 mm. All six 1 mm boards are full width. The rows and controller use outer-layer routing with ground pours. The [fit check](fit.rs) compares all 100 switch centers, 100 sensor centers, 12 pots, J3 and both MIDI pad group datums to the original V2 datums. It poses each exported mesh rigidly at the [Mod Mmm center radius](https://github.com/dcpedit/mod-mmm#the-build-stack) of 272.135 mm, normalizing KiCad's 0.91 mm core export to 1 mm. The [closest modeled gap](fit.tsv) is 1.322 mm between rows 2 and 3. The front notches and rounded outer corners remain.
 
 ### Mounting without a steel backplate
 
@@ -80,7 +80,7 @@ The first strip's J1 moved 8.65 mm toward the player. This increases its center 
 | Signal | GND | 3.3 V | GND | SEL0–2 | GND | ADC0–2 | GND |
 | Deck J21–25 | 12 | 11, 10 | 9 | 8–6 | 5 | 4–2 | 1 |
 
-Each row has three always-enabled SN74LV4051A switches. AM16–18 select the row together using A1 pads 5, 4, 3. A1 pads 8–10 select the channel on all rows and pot muxes. The Seed sequentially samples three returns at pads 22–24 and both pot banks at 25–26. Unused inputs are grounded. The old U1 decoder and shared A11 route are gone. The [V1 issue review](../README.md#revision-review) records the earlier wiring, heat and connector problems.
+Each row has three always-enabled SN74LV4051A switches. AM16–18 select the row together using J12 pads 4, 3, 2. J12 pads 7–9 select the channel on all rows and pot muxes. The Seed sequentially samples three returns at J14 pads 1–3 and both pot banks at 4–5. Unused inputs are grounded. The old U1 decoder and shared A11 route are gone. The [V1 issue review](../README.md#revision-review) records the earlier wiring, heat and connector problems.
 
 ## Top-left control
 
@@ -137,7 +137,7 @@ The [installed field screen](case/field.tsv) places the wired speaker at the fac
 ## Bench sequence
 
 1. Check both print rulers, cut each outline separately and try all seats and cables in the actual case. Include the [carrier template](sidecar/fit.svg) for the remote A1. Confirm guide diameters and USB access.
-2. With power off check every harness and absence of rail shorts. Check the J32 shunt and the J62 → S13 → J40 branch. Check that A1.38 is isolated from U4 output and verify J31.38 and J31.39 are insulated. Check U60 and U32 orientation and keep J33 output only. Leave the onboard Seed USB disconnected. Use J60 only.
+2. With power off check every harness and absence of rail shorts. Check the J32 shunt and the J62 → S13 → J40 branch. Check that A1.38 is isolated from U4 output and verify that J31 has no contacts 38 or 39. Check U60 and U32 orientation and keep J33 output only. Leave the onboard Seed USB disconnected. Use J60 only.
 3. Bring up the deck muted on a current-limited supply. Check rails, then add rows individually with power off between changes. Fit row 1 first for the low reference. Check firmware with all five connected and reboot with hands off. Record each sensor's rest and bottom counts, signed stroke, timing and releases. Check crossed ribbons only in simulation.
 4. Compare MIDI captures to the ARM traces. Sweep all controls and repeat rapid chords, held notes, panic, power cycles and warm starts. Measure audio differentially at J9. Log temperatures through equilibrium in the closed case. Repeat with speaker and haptics disabled, then individually and together. Follow the [bench trial](../two-row/bench/README.md) for measurement methods, using the V2 mapping here.
 

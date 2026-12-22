@@ -2,7 +2,8 @@ population	accessory_mA	fan_mA	points_per_CC_and_offer	peak_A	margin_mA	min_seed
 speaker	50	0	486	1.1451	56.4	4.3666	5.0450	-	0
 cold	0	0	486	1.0549	146.6	4.3950	5.0489	-	0
 run	0	40	486	1.1128	88.6	4.3768	5.0464	4.9464	0
-start	0	80	486	1.1714	30.0	4.3583	5.0439	4.8439	0
+start	0	90	486	1.1862	15.3	4.3537	5.0433	4.8183	0
 run_plus_accessory	50	40	486	1.1704	31.1	4.3586	5.0440	4.9440	0
-start_plus_accessory	50	80	486	1.2296	-28.2	4.3400	5.0415	4.8415	18
+start_plus_accessory	50	90	486	1.2445	-43.1	4.3353	5.0408	4.8158	30
 high_start_control	0	120	486	1.2307	-29.2	4.3397	5.0414	4.7414	18
+max_fault_control	0	240	486	1.4128	-211.3	4.2823	5.0339	4.4339	108

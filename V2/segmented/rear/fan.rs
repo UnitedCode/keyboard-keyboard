@@ -1,5 +1,7 @@
 //! Alternate controller population. Current hypotheses are not motor curves.
 use super::*;
+#[path = "hot.rs"]
+mod hot;
 use power::{FAN_RUN_A, FAN_START_A, UI_A};
 
 #[derive(Clone, Copy)]
@@ -35,6 +37,7 @@ fn dc() -> String {
         ("run_plus_accessory", true, Some(FAN_RUN_A)),
         ("start_plus_accessory", true, Some(FAN_START_A)),
         ("high_start_control", false, Some(0.120)),
+        ("max_fault_control", false, Some(0.240)),
     ] {
         let load = amps.map_or_else(
             || power::play_branch(0.1, LOGIC_A),
@@ -76,7 +79,7 @@ fn dc() -> String {
             }
         }
         assert_eq!(total, 486);
-        if name == "start_plus_accessory" || name == "high_start_control" {
+        if name == "start_plus_accessory" || name.ends_with("_control") {
             assert!(holds > 0)
         } else {
             assert_eq!(holds, 0, "{name}")
@@ -109,20 +112,21 @@ fn thermostat(on: bool, board: f64, trip: f64) -> bool {
     }
 }
 
-// MAX4785EXK. Bound the latching switch's 50..120 mA and 14..60 ms
+// MAX4787EXK. Bound the latching switch's 100..240 mA and 14..60 ms
 // corners with resistive proxies. This cannot predict rotor startup,
 // transient junction temperature or the much faster short-circuit spike.
 fn faults() -> String {
     let mut rows = String::from(
         "limit_mA\tblank_ms\tproxy\tload_ohm\tterminal_V\tdraw_mA\tenergy_to_trip_mJ\tgate\n",
     );
-    for limit in [0.050_f64, 0.080, 0.120] {
+    for limit in [0.100_f64, 0.170, 0.240] {
         for blank in [14., 60.] {
             for (name, resistance, duration) in [
                 ("rated", 125., 100.),
                 ("start_fast", 62.5, 10.),
                 ("start_slow", 62.5, 40.),
                 ("locked_proxy", 25., 100.),
+                ("low_resistance", 10., 100.),
                 ("short", 0., 100.),
             ] {
                 let current = limit.min(5.25 / (resistance + 1.3));
@@ -149,7 +153,14 @@ fn faults() -> String {
 #[test]
 fn current_clamp_and_startup_corners() {
     let results = faults();
-    for name in ["short", "locked_proxy", "rated", "start_fast", "start_slow"] {
+    for name in [
+        "short",
+        "low_resistance",
+        "locked_proxy",
+        "rated",
+        "start_fast",
+        "start_slow",
+    ] {
         let latched = results
             .lines()
             .filter(|s| s.contains(name) && s.ends_with("latched_off"))
@@ -157,20 +168,85 @@ fn current_clamp_and_startup_corners() {
         assert_eq!(
             latched,
             match name {
-                "short" | "locked_proxy" => 6,
-                "start_slow" => 2,
+                "short" | "low_resistance" => 6,
+                "locked_proxy" => 4,
                 _ => 0,
             },
             "{name}"
         );
     }
+    assert!(
+        results
+            .lines()
+            .filter(|r| r.contains("start_"))
+            .all(|r| r.ends_with("below_limit"))
+    );
     // Divider R490 / R491, 1% and 1 µA enable leakage.
     let divided =
         |out: f64, pull: f64, down: f64, leak: f64| (out / pull + leak) / (1. / down + 1. / pull);
     assert!(divided(5. - 1.5, 10100., 99000., -1e-6) > 2.0);
     assert!(divided(0.4, 9900., 101000., 1e-6) < 0.5);
 }
+// Bounded start, no motor torque prediction. A current step starts at 4.5 V.
+// Assume the capacitor is initially discharged. At fixed load the clamped
+// charge current is min(Ilim,(Vin - V)/R) - Iload. Count consecutive time
+// in current limit against minimum blanking. Include wiring in the R bound.
+// Conservative for the duration of limiting: integrate with the full motor
+// current even below its assumed UV threshold.
+fn spin(
+    supply: f64,
+    r: f64,
+    cap_uf: f64,
+    limit: f64,
+    blank_ms: f64,
+    load: f64,
+) -> (f64, f64, bool) {
+    let knee = (supply - limit * r).max(0.);
+    let terminal = supply - load * r;
+    if limit <= load {
+        return (terminal, blank_ms, true);
+    }
+    let in_limit_ms = cap_uf * 0.001 * knee / (limit - load);
+    (terminal, in_limit_ms, in_limit_ms >= blank_ms)
+}
+fn startup() -> String {
+    let mut rows = String::from(
+        "rail_V\tloop_ohm\tcap_uF\tlimit_mA\tblank_ms\tload_mA\tsettled_V\tclamp_bound_ms\tgate\n",
+    );
+    for v in [5., 5.25] {
+        for r in [0.5, 2.5] {
+            for c in [0.12, 4.82, 10.12, 47.12] {
+                for lim in [0.100, 0.170, 0.240] {
+                    for ms in [14., 60.] {
+                        for a in [0.080, FAN_START_A] {
+                            let (end, duration, trip) = spin(v, r, c, lim, ms, a);
+                            let ok = !trip && end >= 4.75;
+                            if c <= 10.12 {
+                                assert!(ok);
+                            }
+                            let gate = if ok { "pass" } else { "hold" };
+                            writeln!(rows,"{v}\t{r}\t{c}\t{:.0}\t{ms}\t{:.0}\t{end:.4}\t{duration:.4}\t{gate}",lim*1000.,a*1000.).unwrap();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    rows
+}
+#[test]
+fn startup_duration_and_capacitance() {
+    let t = startup();
+    assert_eq!(t.lines().count(), 193);
+    assert!(t.lines().any(|r| r.ends_with("hold")));
+    assert!(spin(5.25, 0.5, 10.12, 0.05, 14., 0.08).2);
+    assert!(!spin(5.25, 0.5, 10.12, 0.10, 14., FAN_START_A).2);
+    assert!(spin(5.25, 0.5, 47.12, 0.10, 14., FAN_START_A).2);
+}
+
 pub(super) fn report(edges: &[(u16, f64)], peak: f64) {
+    hot::report(edges, peak);
+    fs::write("rear/fan-start.tsv", startup()).unwrap();
     fs::write("rear/fan-dc.tsv", dc()).unwrap();
     fs::write("rear/fan-faults.tsv", faults()).unwrap();
     let mut rows = String::from(
@@ -269,5 +345,5 @@ fn hysteresis_and_blocked_grille() {
 }
 #[test]
 fn fan_start_reserves_the_accessory_budget() {
-    assert_eq!(dc().lines().count(), 8);
+    assert_eq!(dc().lines().count(), 9);
 }

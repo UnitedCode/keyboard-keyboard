@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98mm" height="99mm" viewBox="0 0 98 99">
+<g font-family="sans-serif" font-size="2.5" fill="#152734"><text x="3" y="5">V2   /   Trial inserts   ·   1:1   ·   Check fit before cutting</text>
+<text x="3" y="10">Shaft Ø7.4 mm   ·   Vent Ø5.6 mm   ·   Knob Ø16 mm dashed</text>
+<text x="3" y="24">RV1</text><g transform="translate(50 24)" stroke-width=".12" stroke="#172636" fill="none"><rect x="-37.9" y="-9.525" width="75.8" height="19.05"/>
+<g transform="translate(-28.597 -0.008)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<g transform="translate(-9.562 0.042)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<g transform="translate(9.508 0.002)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<g transform="translate(28.597 -0.037)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<circle cx="-19.080" cy="-5.75" r="2.8" stroke="#00776a"/>
+<circle cx="-19.080" cy="5.75" r="2.8" stroke="#00776a"/>
+<circle cx="-0.028" cy="-5.75" r="2.8" stroke="#00776a"/>
+<circle cx="-0.028" cy="5.75" r="2.8" stroke="#00776a"/>
+<circle cx="19.052" cy="-5.75" r="2.8" stroke="#00776a"/>
+<circle cx="19.052" cy="5.75" r="2.8" stroke="#00776a"/>
+</g>
+<text x="3" y="50">RV5</text><g transform="translate(50 50)" stroke-width=".12" stroke="#172636" fill="none"><rect x="-37.9" y="-9.525" width="75.8" height="19.05"/>
+<g transform="translate(-28.575 -0.012)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<g transform="translate(-9.550 0.018)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<g transform="translate(9.525 0.002)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<g transform="translate(28.575 -0.007)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<circle cx="-19.062" cy="-5.75" r="2.8" stroke="#00776a"/>
+<circle cx="-19.062" cy="5.75" r="2.8" stroke="#00776a"/>
+<circle cx="-0.012" cy="-5.75" r="2.8" stroke="#00776a"/>
+<circle cx="-0.012" cy="5.75" r="2.8" stroke="#00776a"/>
+<circle cx="19.050" cy="-5.75" r="2.8" stroke="#00776a"/>
+<circle cx="19.050" cy="5.75" r="2.8" stroke="#00776a"/>
+</g>
+<text x="3" y="76">RV9</text><g transform="translate(50 76)" stroke-width=".12" stroke="#172636" fill="none"><rect x="-37.9" y="-9.525" width="75.8" height="19.05"/>
+<g transform="translate(-28.535 -0.002)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<g transform="translate(-9.575 0.012)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<g transform="translate(9.555 -0.002)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<g transform="translate(28.535 -0.007)"><circle r="3.7"/><circle r="8" stroke="#8090a0" stroke-dasharray=".6 .5"/></g>
+<circle cx="-19.055" cy="-5.75" r="2.8" stroke="#00776a"/>
+<circle cx="-19.055" cy="5.75" r="2.8" stroke="#00776a"/>
+<circle cx="-0.010" cy="-5.75" r="2.8" stroke="#00776a"/>
+<circle cx="-0.010" cy="5.75" r="2.8" stroke="#00776a"/>
+<circle cx="19.045" cy="-5.75" r="2.8" stroke="#00776a"/>
+<circle cx="19.045" cy="5.75" r="2.8" stroke="#00776a"/>
+</g>
+<path d="M25 91v3m0-1.5h50m0-1.5v3" fill="none" stroke="#152734" stroke-width=".15"/><text x="45" y="97">50 mm</text></g></svg>

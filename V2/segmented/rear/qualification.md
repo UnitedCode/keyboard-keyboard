@@ -2,7 +2,7 @@
 
 **Prototype only.** [Wiring and rear openings](../case/recess/README.md) · [KiCad results](../case/recess/kicad.tsv) · [Pin map](../sidecar/ports.tsv) · [Source model](input.rs) · [Combined trials](play.tsv)
 
-The figures below describe the default speaker build. See the [alternate fan population](../controller/fan.md) and [matched cases](fan-heat.tsv) before substituting the fan. Its 80 mA start envelope uses the reserved accessory budget. The 120 mA fault case can exceed the input protection margin on either source.
+The figures below describe the default speaker build. See the [alternate fan population](../controller/fan.md) and [matched cases](fan-heat.tsv) before substituting the fan. Its 90 mA start envelope consumes the accessory budget. The 240 mA branch limit corner can exceed the input protection margin on either source.
 
 ## Power protection
 
@@ -38,7 +38,7 @@ These are component substitutions on existing lands. Same 1.2 mm two-layer carri
 | Deck | RUN → [U32](https://www.ti.com/product/TPSM83101) → J33 → J8 | Retain 5.155 V regulation for the deck and U4. Check 5.5 V input limit including plug transients. |
 | Haptic drivers | J62 → [S13V20F5](https://www.pololu.com/product/4085) → J40 | Only these loads use S13. The [DRV2605L](https://www.ti.com/lit/ds/symlink/drv2605l.pdf#page=6) has a 5.2 V operating ceiling. Verify overshoot on release. |
 
-**J32 has no ground pin.** The prior cable would short RUN to the return. Remove it from the build together with U31 and C31. Keep J31.38 and J31.39 unwired. For local service USB, remove the rear cable, shunt and deck connections first. Check for data-line backfeed. For [ST-Link](../case/recess/README.md), leave the shunt fitted and power from J60.
+**J32 has no ground pin.** The prior cable would short RUN to the return. Remove it from the build together with U31 and C31. J31 has no pads 38 or 39. For local service USB, remove the rear cable, shunt and deck connections first. Check for data-line backfeed. For [ST-Link](../case/recess/README.md), leave the shunt fitted and power from J60.
 
 The [solver](input.rs) iterates the shared source with three independent constant-power branches. Compare [routed paths](../case/recess/routes.tsv) at the 60 µm finished copper floor with the test limits. The Seed budget includes 28 mΩ for traces, 20 mΩ for jumper contacts and 20 mΩ for return. U32 has 28 mΩ forward and 20 mΩ return. Use ≤40 mΩ round trip to S13. U32 efficiency stays at 90% and U4 at 80%. The converter loss floor uses the upper end of Pololu’s **typical** 10–20 mA idle draw times source voltage. Verify light-load and burst efficiency. External cable loss is excluded from internal heat.
 
@@ -71,7 +71,7 @@ The covered case combines a blocked floor, 25% poorer upper heat transfer, 10% h
 
 The old panel also exceeds the revised low eFuse estimate. Its temperatures describe the hypothetical unrestricted load. The first three rows fire ten 150 mW loads together for 15 ms every 24 ms. Copper accounts for 59 mW of improvement. The rest depends on meeting the new measured-current requirement. No claim of savings on an existing physical display. J8 stays at or above 5.045 V and the last haptic feed at 4.690 V. The Seed project minimum is 4.25 V with an added 100 mV playback reserve. A 100 mΩ cable brings the predicted Seed minimum to 4.428 V.
 
-**Only 0.44 °C air margin remains.** The [161-point sensitivity sweep](sensitivity.tsv) finds 105 mA combined UI still passes at 15 ms and 110 mA fails. At 65 mA, 17 ms passes and 18 ms fails. Continuous excitation and 45 °C ambient are outside qualification. The [driver profile](../firmware/src/clunk.rs) selects an effect. Its duration, braking and energy require measurement. The retrigger interval alone cannot guarantee pulse width. Keep haptics off on units that fail these gates.
+**Only 0.44 °C air margin remains.** The [161-point sensitivity sweep](sensitivity.tsv) finds 105 mA combined UI still passes at 15 ms and 110 mA fails. At 65 mA, 17 ms passes and 18 ms fails. Continuous excitation and unconditional operation at 45 °C ambient remain outside qualification. See the [45 °C airflow sweep](../controller/fan.md#45-c-ambient). The [driver profile](../firmware/src/clunk.rs) selects an effect. Its duration, braking and energy require measurement. The retrigger interval alone cannot guarantee pulse width. Keep haptics off on units that fail these gates.
 
 ## Internal heat paths
 

@@ -92,7 +92,7 @@ hardware	M2 screw and frame seat	deck and rows only	62	186	6200	310	6510	6696
 hardware	Seed3 SWD header	Samtec FTS-105-01-L-D, center 5 pairs, confirm fit	1	3	100	5	105	108
 hardware	Seed3 mounting	3.10 mm board gap, solder in fixture	1	3	100	5	105	108
 harness	DIN wired tails	J4 and J5, low profile	2	6	200	10	210	216
-harness	J31 low profile wire loom	40 positions / 23 wired	1	3	100	5	105	108
+harness	J31 low profile wire loom	23 contacts to J12, J13 and J14	1	3	100	5	105	108
 harness	J33 to J8	PH to soldered pair, 1 positive	1	3	100	5	105	108
 harness	J9 to speaker	PH, 8 ohm floating load	1	3	100	5	105	108
 harness	power harness	J62 to S13 input, S13 output to J40 only, pin 1 positive	1	3	100	5	105	108

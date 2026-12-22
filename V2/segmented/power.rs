@@ -123,7 +123,8 @@ pub fn panel_branch(audio: f64, selector: f64, panel: f64) -> f64 {
 // J10 open in the alternate build. Keep the 40 mW amplifier allowance
 // even when muted. Bound fan power with the highest deck voltage.
 pub const FAN_RUN_A: f64 = 0.040;
-pub const FAN_START_A: f64 = 0.080;
+// Incoming motor limit including current ripple. 62.5 ohms can draw 84 mA at 5.25 V.
+pub const FAN_START_A: f64 = 0.090;
 pub const FAN_CONTROL_A: f64 = 0.001;
 pub fn fan_branch(selector: f64, panel: f64, fan_a: f64, accessory: bool) -> f64 {
     deck_load(0., false, accessory, panel + selector) + 5.25 * (fan_a + FAN_CONTROL_A)

@@ -206,13 +206,12 @@ fn main() {
                 }
                 misses += 1;
             }
-            let tail = i == 6 && matches!(r, "A1" | "J4" | "J5");
-            if tail {
-                assert!(sub(f, "attr ").contains(" dnp"), "deck {r}");
+            if i == 6 {
+                assert_ne!(r, "A1", "Seed belongs only on carrier");
             }
             bom.entry((
                 d.clone(),
-                if i == 6 && sub(f, "attr ").contains(" dnp") && !tail {
+                if i == 6 && sub(f, "attr ").contains(" dnp") {
                     assert!(
                         matches!(
                             r,
@@ -229,8 +228,6 @@ fn main() {
                         "unexpected optional fit {r}"
                     );
                     format!("DNP - fan only ({val})")
-                } else if tail {
-                    format!("DNP - wire pads ({val})")
                 } else {
                     val.to_string()
                 },

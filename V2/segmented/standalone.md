@@ -34,7 +34,7 @@ J60 → F60 → U60 → RUN ┬─ J32 shunt → Seed3 VIN
                       ├─ U32 → J33 → J8 → deck and rows
                       └─ J62 → S13V20F5 → J40 → U40–49 → ten floating motor pairs
 J60 USB data → D65 → Seed3 USB1
-Seed3 I/O → J31 → 23-wire soldered loom → deck A1 holes
+Seed3 I/O → J31 → 23-wire soldered loom → deck J12 (14), J13 (3), J14 (6)
 ```
 
 Use J60 alone. The switch bypass R74 is installed by default. Keep the onboard Seed socket empty. Steady amber indicates that the protected rail is unavailable with input present. Check the source first. Confirm [Seed3 pin functions](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=6) and test for data-line backfeed with power inhibited. Fit J32 for normal use. It has no ground pin. Never feed a supply into it.

@@ -1,0 +1,5 @@
+(footprint "Loom_Audio"(version 20241229)(generator "pcbnew")(layer "F.Cu")(attr through_hole exclude_from_pos_files)
+(pad "1" thru_hole circle(at -0.000 0.000)(size 1.7 1.7)(drill 1.1)(layers "*.Cu" "*.Mask")(remove_unused_layers no))
+(pad "2" thru_hole circle(at -2.540 0.000)(size 1.7 1.7)(drill 1.1)(layers "*.Cu" "*.Mask")(remove_unused_layers no))
+(pad "3" thru_hole circle(at -5.080 0.000)(size 1.7 1.7)(drill 1.1)(layers "*.Cu" "*.Mask")(remove_unused_layers no))
+)

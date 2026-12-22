@@ -210,7 +210,7 @@ fn surfaces(mut check: impl FnMut(&str, P)) {
             // Full-width underside allowance, separate flex and seats checked below.
             for i in -895..=895 {
                 let x = i as f64 / SCALE;
-                // The outside rear corners are bare above the legs. Route deck A1 wires on top.
+                // The outside rear corners are bare above the legs. Route deck J12–J14 wires on top.
                 let z = if r[0] != "controller" {
                     -2.5
                 } else if x.abs() > 207. && u > 12. {
@@ -289,7 +289,9 @@ fn triangles(dir: &str) -> Vec<P> {
 // Keep the speaker and electronics in place. Compare the previous pack laid
 // flat against the 22E at nominal and expanded dimensions on a level pad.
 fn flat_fit(base: &Base, parts: &[Part]) {
-    let mut log=String::from("trial\tx\ty\tlength\twidth\theight\tpad_mm\tpad_to_shell_mm\tmin_upper_mm\tnearest_xy_mm\n");
+    let mut log = String::from(
+        "trial\tx\ty\tlength\twidth\theight\tpad_mm\tpad_to_shell_mm\tmin_upper_mm\tnearest_xy_mm\n",
+    );
     let pack = *parts.iter().find(|p| p.0 == "pack").unwrap();
     for (name, Part(_, p, d)) in [
         ("22E", pack),
@@ -372,7 +374,7 @@ fn qualify(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
         let (label, (d, _)) =
             m.0.iter()
                 .filter(|(k, _)| !k.starts_with("base/"))
-                .min_by(|a, b| a.1 .0.total_cmp(&b.1 .0))
+                .min_by(|a, b| a.1.0.total_cmp(&b.1.0))
                 .unwrap();
         writeln!(log, "{name}\t{label}\t{d:.3}").unwrap();
         if name == "front_trial" {
@@ -396,7 +398,9 @@ fn qualify(base: &Base, parts: &[Part], g: &Gaps, pairs: [P; 10]) {
     for r in rows("hall.tsv") {
         hall.insert(r[0].clone(), n(&r[1]));
     }
-    let mut fields=String::from("sensor\tto_speaker_mm\tto_LRA_mm\tother_keys_wires_speaker_counts\tremaining_mT_for_LRA_and_other_errors\tmax_each_at_10mm_mT\tto_own_motor_mm\tto_old_motor_mm\n");
+    let mut fields = String::from(
+        "sensor\tto_speaker_mm\tto_LRA_mm\tother_keys_wires_speaker_counts\tremaining_mT_for_LRA_and_other_errors\tmax_each_at_10mm_mT\tto_own_motor_mm\tto_old_motor_mm\n",
+    );
     let mut routes = String::from(
         "key\trow\tkey_x_mm\tleft_x_mm\tright_x_mm\tzone\tnearest_dx_mm\tsingle_dx_mm\n",
     );

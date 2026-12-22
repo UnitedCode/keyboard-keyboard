@@ -75,9 +75,14 @@ fn main() {
     if mode.as_deref() == Some("--contact") {
         return contact::check(&dir, &deck);
     }
-    let card: Vec<_> = vertices(&format!("{dir}/sidecar.stl"), offset)
+    // The native two-layer carrier mesh exports a 1.04 mm core and
+    // places A1 at z = 1.16 mm before its 3.10 mm standoff. Register
+    // A1 to the installed top face as in the 1.20 mm physical stack.
+    let raw = vertices(&format!("{dir}/sidecar.stl"), offset);
+    let datum = if native { 5.245 - 1.16 } else { 4.05 };
+    let card: Vec<_> = raw
         .into_iter()
-        .map(|[x, y, z]| [x - 167.27, y + 133.22, z + 4.05])
+        .map(|[x, y, z]| [x - 167.27, y + 133.22, z + datum])
         .collect();
     if native {
         let shell = vertices(&format!("{dir}/ref.stl"), 1001.615 + 1.62);

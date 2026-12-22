@@ -5,34 +5,13 @@ use solids::*;
 use std::{env, fs, path::Path, process::Command};
 #[path = "../../analysis/stack.rs"]
 mod stack;
-// Match only the exact known KiCad model references in the disposable
-// export copy. Refuse to silently drop another model if the PCB changes.
-fn omit_models(pcb: &mut String, model: &str, count: usize) {
-    let key = format!("(model \"{model}\"");
-    assert_eq!(pcb.matches(&key).count(), count);
-    for _ in 0..count {
-        let pos = pcb.find(&key).unwrap();
-        let mut depth = 0;
-        let end = pcb[pos..]
-            .char_indices()
-            .find(|&(_, c)| {
-                match c {
-                    '(' => depth += 1,
-                    ')' => depth -= 1,
-                    _ => {}
-                }
-                depth == 0
-            })
-            .expect("unterminated KiCad model")
-            .0;
-        pcb.replace_range(pos..=pos + end, "");
-    }
-}
 fn boards(tmp: &Path, parts: &Path) {
     let models = env::var("SEED3_MODELS").unwrap();
-    assert!(Path::new(&models)
-        .join("ES_Daisy_Seed3_Rev5.step")
-        .is_file());
+    assert!(
+        Path::new(&models)
+            .join("ES_Daisy_Seed3_Rev5.step")
+            .is_file()
+    );
     let local = [
         ("../../", "switch-envelope", "../switch-envelope.wrl"),
         ("../../", "pot-envelope", "../pot-envelope.wrl"),
@@ -69,16 +48,15 @@ fn boards(tmp: &Path, parts: &Path) {
                 &format!("{}/{name}.step", parts.display()),
             );
         }
-        // Do not populate the original controller A1. The harness terminates there.
+        // Only the sidecar carries the module.
         if d == "controller" {
             // Use only for the CAD envelope. This KiCad install lacks the VSSOP body.
             assert_eq!(pcb.matches("VSSOP-10_3x3mm_P0.5mm.step").count(), 10);
             pcb = pcb.replace("VSSOP-10_3x3mm_P0.5mm.step", "MSOP-10_3x3mm_P0.5mm.step");
-            omit_models(
-                &mut pcb,
-                "${KICAD9_3DMODEL_DIR}/Module.3dshapes/Electrosmith_Daisy_Seed.step",
-                1,
-            );
+            assert!(!pcb.contains("(property \"Reference\" \"A1\""));
+            for group in ["Control", "Analog", "Audio"] {
+                assert!(pcb.contains(&format!("KK2:Loom_{group}")));
+            }
         }
         let path = tmp.join(format!("{d}.kicad_pcb"));
         fs::write(&path, pcb).unwrap();

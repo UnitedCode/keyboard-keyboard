@@ -50,6 +50,8 @@ struct Covered {
     source: f64,
     hottest: f64,
     motor: f64,
+    boost_w: f64,
+    drive_rise: f64,
 }
 fn simulate(
     pattern: &str,
@@ -274,6 +276,8 @@ fn run_fit(
                 source: amps,
                 hottest,
                 motor,
+                boost_w: q_boost,
+                drive_rise: motor - t[KEYS],
             });
         }
         if !pattern.ends_with("_control")

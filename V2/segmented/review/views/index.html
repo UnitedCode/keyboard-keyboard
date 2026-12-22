@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard Keyboard V2 • Board review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1380px;font:17px/1.5 system-ui;background:#111c25;color:#f0f5f3}
+header,section{padding:1.4rem 0;border-bottom:1px solid #36454d}h1,h2{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(36px,5vw,70px);margin:.4em 0}h2{font-size:28px}
+small,figcaption{font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:#f1ca83}p{max-width:75ch;color:#c0d1d6}a{color:#90e4cb;text-underline-offset:.23em}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin:22px 0 0}figure{margin:16px 0 25px}figure a{display:block;border-radius:6px;overflow:hidden;background:#dae0e9;cursor:zoom-in}img{width:100%;display:block}figcaption{padding-top:9px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:780px){.cols{display:block}}
+</style>
+<header><small>KiCad 9 · Two copper layers · Prototype review</small><h1>Keyboard Keyboard V2</h1>
+<p>Five rigid rows, a control deck and a single Seed3 carrier. Select a view to inspect the original file. KiCad renders show the available component models. Some parts lack models. Wiring, enclosure and plug clearances are omitted.</p>
+<nav><a href="#deck">Deck</a><a href="#planes">Ground pours</a><a href="#seed">Seed3</a><a href="#rows">Five rows</a><a href="../../sidecar/harness.tsv">Pin schedule</a></nav></header>
+<section id="deck"><h2>Control deck · right end</h2><p>The carrier connects through J12 for control, J13 for stereo and J14 for analog sensing. The two small groups on the left go to the existing MIDI sockets. The standard build leaves the optional fan circuitry empty.</p>
+<figure><a href="deck-end.png"><img src="deck-end.png" alt="Standard speaker build · 23 active loom contacts"></a><figcaption>Standard speaker build · 23 active loom contacts</figcaption></figure>
+<div class="cols"><figure><a href="alternate-end.png"><img src="alternate-end.png" alt="Fan trial · J9 omitted"></a><figcaption>Fan trial · J9 omitted</figcaption></figure><figure><a href="../../controller/fan-option.png"><img src="../../controller/fan-option.png" alt="J90 · temperature-controlled fan option"></a><figcaption>J90 · temperature-controlled fan option</figcaption></figure></div></section>
+<section id="planes"><h2>Ground pours</h2><p>54 additional plated vias join the two faces. Gold markers show their locations. <a href="../planes.tsv">Compare return distances</a></p>
+<figure><a href="ground.svg"><img src="ground.png" alt="Saved KiCad ground polygons · front and back"></a><figcaption>Saved KiCad ground polygons · front and back</figcaption></figure></section>
+<section id="seed"><h2>Seed3 carrier</h2><p>The service connector projects beyond the left edge. Rear USB-C carries power and MIDI. J31 connects to the deck along the lower edge.</p>
+<figure><a href="seed.png"><img src="seed.png" alt="Carrier · manufacturer Seed3 model"></a><figcaption>Carrier · manufacturer Seed3 model</figcaption></figure><div class="cols"><figure><a href="sidecar-top.png"><img src="sidecar-top.png" alt="Carrier · top"></a><figcaption>Carrier · top</figcaption></figure><figure><a href="sidecar-bottom.png"><img src="sidecar-bottom.png" alt="Carrier · bottom"></a><figcaption>Carrier · bottom</figcaption></figure></div></section>
+<section><h2>Control deck</h2><figure><a href="deck-top.png"><img src="deck-top.png" alt="Control deck · top"></a><figcaption>Control deck · top</figcaption></figure>
+<figure><a href="deck-bottom.png"><img src="deck-bottom.png" alt="Control deck · bottom"></a><figcaption>Control deck · bottom</figcaption></figure></section>
+<div id="rows"><section><h2>Row 1</h2><figure><a href="row-1-top.png"><img src="row-1-top.png" alt="Row 1 · top"></a><figcaption>Row 1 · top</figcaption></figure>
+<figure><a href="row-1-bottom.png"><img src="row-1-bottom.png" alt="Row 1 · bottom"></a><figcaption>Row 1 · bottom</figcaption></figure></section>
+<section><h2>Row 2</h2><figure><a href="row-2-top.png"><img src="row-2-top.png" alt="Row 2 · top"></a><figcaption>Row 2 · top</figcaption></figure>
+<figure><a href="row-2-bottom.png"><img src="row-2-bottom.png" alt="Row 2 · bottom"></a><figcaption>Row 2 · bottom</figcaption></figure></section>
+<section><h2>Row 3</h2><figure><a href="row-3-top.png"><img src="row-3-top.png" alt="Row 3 · top"></a><figcaption>Row 3 · top</figcaption></figure>
+<figure><a href="row-3-bottom.png"><img src="row-3-bottom.png" alt="Row 3 · bottom"></a><figcaption>Row 3 · bottom</figcaption></figure></section>
+<section><h2>Row 4</h2><figure><a href="row-4-top.png"><img src="row-4-top.png" alt="Row 4 · top"></a><figcaption>Row 4 · top</figcaption></figure>
+<figure><a href="row-4-bottom.png"><img src="row-4-bottom.png" alt="Row 4 · bottom"></a><figcaption>Row 4 · bottom</figcaption></figure></section>
+<section><h2>Row 5</h2><figure><a href="row-5-top.png"><img src="row-5-top.png" alt="Row 5 · top"></a><figcaption>Row 5 · top</figcaption></figure>
+<figure><a href="row-5-bottom.png"><img src="row-5-bottom.png" alt="Row 5 · bottom"></a><figcaption>Row 5 · bottom</figcaption></figure></section></div></html>

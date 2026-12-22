@@ -41,7 +41,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
             || footprint == "Panel:M2_recess"
             || value.starts_with("DNP")
             || matches!(value, "5V WIRE" | "DIN WIRE" | "23 WIRE")
-            || (value == "Electrosmith_Daisy_Seed_Rev4" && board == "controller")
+            || value.starts_with("Loom_")
         {
             continue;
         }
@@ -96,7 +96,7 @@ fn tables(parts: &str, routes: &str) -> (String, String) {
         (
             "harness",
             "J31 low profile wire loom",
-            "40 positions / 23 wired",
+            "23 contacts to J12, J13 and J14",
         ),
         1,
     );
@@ -313,7 +313,7 @@ mod tests {
         assert_eq!(delta.lines().count(), 17);
         assert!(delta.contains("omit\tJ10 speaker shunt"));
         assert!(
-            delta.contains("MAX4785EXK+T")
+            delta.contains("MAX4787EXK+T")
                 && delta.contains("TLV803EA43DBZR")
                 && delta.contains("MAX6502UKP045+T")
         );
@@ -322,7 +322,7 @@ mod tests {
         assert!(qty.contains("MX-1U\t95\t285\t9500\t475\t9975\t10260"));
         assert!(qty.contains("1u\tCapacitor_SMD"));
         assert!(qty.contains("J10 speaker shunt"));
-        assert!(!qty.contains("MAX4785") && !qty.contains("FAN_SH") && qty.contains("COM-09151"));
+        assert!(!qty.contains("MAX4787") && !qty.contains("FAN_SH") && qty.contains("COM-09151"));
         assert_eq!(qty.matches("row cable HOLD").count(), 5);
         assert!(qty.contains("VG0825001U wired, row mount HOLD\t10\t30\t1000\t50\t1050\t1080"));
         assert_eq!(qty.matches("DRV2605L").count(), 1);

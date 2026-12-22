@@ -219,12 +219,12 @@ fn fan(keys: &[P]) {
     for (i, &p) in keys.iter().enumerate() {
         let distance = norm(sub(p, center));
         let lead = (0..3)
-            .flat_map(|axis| [-1.5, 1.5].map(move |gap| paired(p, plug, center, 0.080, axis, gap)))
+            .flat_map(|axis| [-1.5, 1.5].map(move |gap| paired(p, plug, center, 0.090, axis, gap)))
             .fold(0., f64::max);
         // Pessimistic series sum on the entire VIN tree, no cancellation credit.
         let deck = tracks
             .iter()
-            .map(|&[a, b]| norm(wire(p, a, b, 0.081)))
+            .map(|&[a, b]| norm(wire(p, a, b, 0.091)))
             .sum::<f64>();
         let key = format!("HE{}\t", i + 1);
         for table in [&stray, &orig] {

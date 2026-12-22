@@ -151,10 +151,16 @@ fn main() {
                 )
                 .unwrap();
             }
+            if i == 6 && matches!(k.as_str(), "J4" | "J5") {
+                // New solder pad group origin is at the midpoint (DIN pin 3).
+                assert_eq!(base[k], (x + 4., y), "{k}");
+                assert!(all.insert(k.clone(), (x, y)).is_none());
+                mids.insert(k.clone(), mid);
+            }
             if k.starts_with("MX")
                 || k.starts_with("HE")
                 || k.starts_with("RV")
-                || (i == 6 && matches!(k.as_str(), "A1" | "J3" | "J4" | "J5"))
+                || (i == 6 && k == "J3")
             {
                 assert_eq!(base[k], (x, y), "{k}");
                 assert!(all.insert(k.clone(), (x, y)).is_none());
@@ -232,7 +238,7 @@ fn main() {
         let px = |y: f64| 640. + 6.95 * (y - MID);
         writeln!(svg,r##"<path stroke="{color}" stroke-width="6.95" d="M{} {}L{} {}"/><text x="{}" y="157" text-anchor="middle" class="small">{tilt:.2}°</text>"##,px(a),242.-b*6.95,px(c),242.-e*6.95,px((a+c)/2.)).unwrap();
     }
-    assert_eq!(all.len(), 216); // Deck J1 and J2 moved to the Seed3 carrier.
+    assert_eq!(all.len(), 215); // 100 keys, 100 sensors, 12 pots, display and two MIDI groups.
     fs::write("segmented/seats.tsv", seats).unwrap();
     let faces = ((out.len() - 84) / 50) as u32;
     out[80..84].copy_from_slice(&faces.to_le_bytes());

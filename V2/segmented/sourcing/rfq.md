@@ -66,7 +66,7 @@ Please supply a dimensioned drawing showing seated depth, length outside each mo
 
 ## Separate controller harness
 
-Quote 3 and 105 low-profile, clamped looms. Use the [23-wire schedule](../sidecar/harness.tsv) from J31 to deck A1. Leave all other positions open. Quote two wired DIN tails per instrument for J4 and J5. Include loss, capacitance and strain relief drawings.
+Quote 3 and 105 low-profile, clamped looms. Use the [23-wire schedule](../sidecar/harness.tsv) from J31 to J12–J14 on the deck. Use the actual J31 pin numbers, including the gaps. Quote two wired DIN tails per instrument for J4 and J5. Include loss, capacitance and strain relief drawings.
 
 ## Power and speaker harnesses
 

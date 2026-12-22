@@ -4,6 +4,44 @@
 <clipPath id="paper"><rect x="8" y="47" width="163" height="56"/></clipPath>
 <clipPath id="detail"><rect x="8" y="122" width="96" height="83"/></clipPath>
 <g id="deck" transform="translate(35.21573 202.638855)" fill="none" stroke="#132734" stroke-width=".14">
+<g transform="translate(405.66 -182.5) rotate(-0)">
+<rect transform="translate(-0 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-2.54 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-5.08 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-7.62 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-10.16 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-12.7 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-15.24 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-17.78 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-20.32 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-22.86 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-25.4 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-27.94 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-30.48 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-33.02 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+</g>
+<g transform="translate(365.02 -182.5) rotate(-0)">
+<rect transform="translate(-0 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-2.54 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-5.08 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+</g>
+<g transform="translate(362.48 -197.74) rotate(-0)">
+<rect transform="translate(0 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(2.54 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(5.08 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(7.62 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(10.16 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+<rect transform="translate(-2.54 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
+</g>
+<g transform="translate(348.75 -197) rotate(-0)">
+<rect transform="translate(2 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
+<rect transform="translate(-2 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
+</g>
+<g transform="translate(333 -197) rotate(-0)">
+<rect transform="translate(2 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
+<rect transform="translate(0 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
+<rect transform="translate(-2 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
+</g>
 <g transform="translate(386 -190.7) rotate(-0)">
 </g>
 <g transform="translate(382.45 -191.25) rotate(-0)">
@@ -462,48 +500,6 @@
 <rect transform="translate(0 0) rotate(0)" x="-1.1" y="-1.1" width="2.2" height="2.2" rx="1.1"/>
 <circle r="2" stroke="#c2640c" stroke-dasharray=".6 .4"/>
 </g>
-<g transform="translate(408.2 -182.5) rotate(-90)">
-<rect transform="translate(0 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -2.54) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -5.08) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -7.62) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -10.16) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -12.7) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -15.24) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -17.78) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -20.32) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -22.86) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -25.4) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -27.94) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -30.48) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -33.02) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -35.56) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -38.1) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -40.64) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -43.18) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -45.72) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(0 -48.26) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -48.26) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -45.72) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -43.18) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -40.64) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -38.1) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -35.56) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -33.02) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -30.48) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -27.94) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -25.4) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -22.86) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -20.32) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -17.78) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -15.24) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -12.7) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -10.16) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -7.62) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -5.08) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 -2.54) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-<rect transform="translate(15.24 0) rotate(0)" x="-0.55" y="-0.55" width="1.1" height="1.1" rx="0.55"/>
-</g>
 <g transform="translate(94 -159) rotate(90)">
 </g>
 <g transform="translate(199 -159) rotate(90)">
@@ -511,20 +507,6 @@
 <g transform="translate(89.5 -154.5) rotate(90)">
 </g>
 <g transform="translate(194.5 -154.5) rotate(90)">
-</g>
-<g transform="translate(352.75 -197) rotate(-180)">
-<rect transform="translate(0 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-<rect transform="translate(2 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-<rect transform="translate(4 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-<rect transform="translate(6 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-<rect transform="translate(8 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-</g>
-<g transform="translate(337 -197) rotate(-180)">
-<rect transform="translate(0 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-<rect transform="translate(2 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-<rect transform="translate(4 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-<rect transform="translate(6 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
-<rect transform="translate(8 0) rotate(0)" x="-0.375" y="-0.375" width="0.75" height="0.75" rx="0.375"/>
 </g>
 <g transform="translate(256 -157.25) rotate(-180)">
 <rect x="-5.8" y="-4.6" width="11.6" height="7.4" stroke="#764083" stroke-dasharray=".75 .45"/>

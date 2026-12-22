@@ -60,7 +60,7 @@ pub fn check(dir: &str, deck: &[P]) {
         count += 1;
         worst = worst.min(clearance(x, y, r));
     }
-    assert_eq!(count, 119);
+    assert_eq!(count, 102);
     assert!(worst > 1.25, "{worst}");
     let j32 = shell_box([82.27, 88.27, 88.3, 91.5]);
     let deck_z = ceiling(deck, j32);

@@ -4,4 +4,5 @@
   (lib (name "Rear")(type "KiCad")(uri "${KIPRJMOD}/../rear/rear.kicad_sym")(options "")(descr "Protection"))
   (lib (name "Ports")(type "KiCad")(uri "${KIPRJMOD}/../ports/ports.kicad_sym")(options "")(descr "Integrated USB and audio"))
   (lib (name "KK3")(type "KiCad")(uri "${KIPRJMOD}/../seed/KK3.kicad_sym")(options "")(descr "Seed3 carrier"))
+  (lib (name "Loom")(type "KiCad")(uri "${KIPRJMOD}/Loom.kicad_sym")(options "")(descr "V2 interconnects"))
 )

@@ -7,7 +7,6 @@ Capacitor_SMD:C_1210_3225Metric	2	4
 Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal	10	140
 Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical	1	2
 Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical	1	4
-Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical	2	10
 Connector_JST:JST_SH_BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical	1	4
 Connector_Molex:Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical	1	4
 Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical	2	4
@@ -23,11 +22,16 @@ HE60:MX-1.5U	5	10
 HE60:MX-1U	95	190
 KK2:Guide_3.5mm	2	2
 KK2:Haptic_WirePair	12	24
-KK3:Harness_2x20_Compact	1	40
+KK2:Loom_Analog	1	6
+KK2:Loom_Audio	1	3
+KK2:Loom_Control	1	14
+KK2:Loom_DinIn	1	2
+KK2:Loom_DinOut	1	3
+KK3:Loom_Deck	1	23
 KK3:SIU0008A	1	8
 LED_SMD:LED_0603_1608Metric	1	2
 LED_THT:LED_D3.0mm	3	6
-Module:Electrosmith_Daisy_Seed	2	80
+Module:Electrosmith_Daisy_Seed	1	40
 MountingHole:MountingHole_2.2mm_M2	62	62
 MountingHole:MountingHole_3mm	2	2
 MountingHole:MountingHole_4mm	1	1

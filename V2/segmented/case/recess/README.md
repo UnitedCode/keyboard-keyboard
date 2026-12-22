@@ -22,11 +22,11 @@
 
 Print the [underside contact gauge](contact.svg) at actual size. Check the 100 mm line. The outline is shown through the board with USB at the top. The notch avoids the J71 wire tails. The carrier has no backside components. Allow for solder, slots and assembly tolerance. Check pad compression and support loads with the actual board before using the [thermal results](../../rear/qualification.md#internal-heat-paths). The second strip at the shell seam has no verified mating surface yet.
 
-The [contact check](contact.tsv) clips triangles over four adjacent rectangles forming a single cut part and tests clearance to 119 carrier openings. Minimum nominal hole-edge clearance is 1.79 mm. The 6 × 3.2 × 10 mm J32 shunt envelope has 3.915 mm to the modeled deck. It lies beyond the ST-Link sweep. Route the J31 wires toward the keys and keep them out of the shunt area. Confirm finger or tool clearance with a sample.
+The [contact check](contact.tsv) clips triangles over four adjacent rectangles forming a single cut part and tests clearance to 102 carrier pad and cutout openings (small vias excluded). Minimum nominal hole-edge clearance is 1.79 mm. The 6 × 3.2 × 10 mm J32 shunt envelope has 3.915 mm to the modeled deck. It lies beyond the ST-Link sweep. Route the J31 wires toward the keys and keep them out of the shunt area. Confirm finger or tool clearance with a sample.
 
 ## Reproduce the gauges
 
-From V2/segmented set T to an empty temporary directory, KICAD_CLI to KiCad 9.0.8, SHELL_STEP to the supplied Part Studio 1.step and SEED3_MODELS to the extracted manufacturer folder. Inspect the export log for missing parts. The driver package models unavailable in this check are outside the swept region.
+From V2/segmented set T to an empty temporary directory, KICAD_CLI to KiCad 9.0.8, SHELL_STEP to the supplied Part Studio 1.step and SEED3_MODELS to the extracted manufacturer folder. The KiCad 9 export uses a 1.04 mm core and places the module on a 1.16 mm datum. The gauge registers it to the 5.245 mm assembled top face before adding the 3.10 mm standoff. Inspect the export log for missing parts. The driver package models unavailable in this check are outside the swept region.
 
 ```sh
 set -e

@@ -10,14 +10,11 @@ fn audio(card: &Graph, deck: &Graph, pins: [usize; 4]) -> Result<()> {
         card.connected(&seed, port)?;
         if i < 2 {
             assert_eq!(card.nets[card.net(port)?].len(), 2);
-            assert!(
-                card.net(&format!("J31.{}", 16 + i))?
-                    .starts_with("unconnected-")
-            );
-            assert!(deck.net(&seed)?.starts_with("unconnected-"));
+            assert!(card.net(&format!("J31.{}", 16 + i)).is_err());
+            assert!(!deck.components.contains_key("A1"));
         } else {
             card.connected(port, &format!("J31.{}", pins[i]))?;
-            deck.connected(&seed, &format!("R{}.1", 7 + i))?;
+            deck.connected(&format!("J13.{}", pins[i] - 17), &format!("R{}.1", 7 + i))?;
         }
     }
     for pad in ["J80.R2", "J80.S", "J81.R2", "J81.S"] {
@@ -26,7 +23,7 @@ fn audio(card: &Graph, deck: &Graph, pins: [usize; 4]) -> Result<()> {
     Ok(())
 }
 
-// Panel DIN contacts 4 (source) and 5 (sink) land on former header pads.
+// Panel DIN contacts 4 (source) and 5 (sink) use the dedicated DIN wire pads.
 fn midi(deck: &Graph, j: u8, source: u8, sink: u8) -> Result<()> {
     let (supply, ret) = match j {
         4 => ("R4.1", "U2.3"),
@@ -70,7 +67,7 @@ pub fn verify(deck: &Graph, carrier: &Graph) -> Result<String> {
         ("R490", "10k_1%", "FAN_EN FAN_HOT"),
         ("R491", "100k_1%", "GND FAN_EN"),
         ("U92", "TLV803EA43DBZR", "GND FAN_EN VIN"),
-        ("U91", "MAX4785EXK+T", "FAN_5V GND NC FAN_EN VIN"),
+        ("U91", "MAX4787EXK+T", "FAN_5V GND NC FAN_EN VIN"),
         ("J90", "FAN_SH_5V", "FAN_5V GND"),
         ("C490", "100n_16V_X7R", "VIN GND"),
         ("C491", "2u2_16V_X7R", "VIN GND"),
@@ -176,7 +173,9 @@ pub fn verify(deck: &Graph, carrier: &Graph) -> Result<String> {
         assert!(midi(deck, jack, 4, 2).is_err());
     }
     pin(deck, "J5.3", "GND")?;
-    assert!(deck.net("J4.3")?.starts_with("unconnected-"));
+    for p in ["J4.1", "J4.3", "J4.5", "J5.1", "J5.5"] {
+        assert!(deck.net(p).is_err());
+    }
     Ok(format!(
         "7 boards, {checked} power and port pins checked. Direct stereo and USB verified. Power and CC pins verified on carrier. Crossed USB, audio and reversed DIN rejected.\n"
     ))
