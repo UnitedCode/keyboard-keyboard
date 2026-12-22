@@ -63,7 +63,7 @@ controller	SN74LVC1G04DBVR	Package_TO_SOT_SMD:SOT-23-5	B.Cu	1	U54
 controller	SWITCH WIRE	MountingHole:MountingHole_3mm	F.Cu	2	W1, W2
 controller	Screen Connector	Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical	F.Cu	1	J3
 controller	TCA9548APWR	Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm	B.Cu	2	U50, U51
-controller	TSR_1-2433	Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT	F.Cu	1	U4
+controller	TSR_1-2433	Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT	B.Cu	1	U4
 row-1	1.5U	HE60:MX-1.5U	F.Cu	1	MX14
 row-1	100n	Capacitor_SMD:C_0402_1005Metric	B.Cu	24	C1, C3, C5, C7, C9, C11, C13, C201, C15, C17, C19, C21, C23, C25, C27, C202, C141, C143, C145, C161, C163, C165, C167, C203
 row-1	1U	HE60:MX-1U	F.Cu	20	MX1, MX2, MX3, MX4, MX5, MX6, MX7, MX8, MX9, MX10, MX11, MX12, MX13, MX71, MX72, MX73, MX81, MX82, MX83, MX84
