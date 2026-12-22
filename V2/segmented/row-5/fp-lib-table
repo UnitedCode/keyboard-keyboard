@@ -2,4 +2,5 @@
   (version 7)
   (lib (name "KK2")(type "KiCad")(uri "${KIPRJMOD}/../../KK2.pretty")(options "")(descr "V2 wire terminations"))
   (lib (name "HE60")(type "KiCad")(uri "${KIPRJMOD}/../../../keyboard_keyboard/kicad/lib/HE60.pretty")(options "")(descr ""))
+  (lib (name "RowMount")(type "KiCad")(uri "${KIPRJMOD}/../RowMount.pretty")(options "")(descr "2 mm clearance for M1.6"))
 )

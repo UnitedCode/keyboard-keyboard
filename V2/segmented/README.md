@@ -1,5 +1,7 @@
 # Keyboard Keyboard V2 · segmented instrument
 
+**[v2.0.0 design baseline and sync checks](release/README.md)** · The integrated seven-board ribbon assembly supersedes earlier case placement previews.
+
 **[Two-layer PCB review and open issues](review/README.md)** · [Seed3 carrier](sidecar/sidecar.kicad_pro) · [Service access](case/recess/README.md) · [Thermal and electrical limits](rear/qualification.md). Hold fabrication.
 
 One exterior USB-C cable powers the instrument and carries USB MIDI in the factory recess. Use a 5 V source advertising 1.5 A or 3 A. Steady amber indicates the protected supply is down. LINE IN and LINE OUT use two round holes. Keep the existing DIN positions.

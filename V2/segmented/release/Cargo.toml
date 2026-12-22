@@ -1,0 +1,10 @@
+[package]
+name="keyboard-release"
+version="2.0.0"
+edition="2021"
+[dependencies]
+serde_json={version="1", features=["float_roundtrip"]}
+sha2="0.10"
+[[bin]]
+name="keyboard-release"
+path="main.rs"

@@ -1,0 +1,21 @@
+{
+  "commands": [
+    {
+      "command": "inspect.interference",
+      "params": {
+        "bodies": [
+          "Corrected Ribbon",
+          "C160352",
+          "C160352 (2)",
+          "C160352 (3)",
+          "Hirose_FH12-30S-0.5SH_1x30-1MP_P0.50mm_Horizontal",
+          "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
+          "Converter_DCDC_TRACO_TSR-1_THT",
+          "Hirose_FH12-30S-0.5SH_1x30-1MP_P0.50mm_Horizontal (2)"
+        ],
+        "against": "*",
+        "budget_s": 120
+      }
+    }
+  ]
+}
