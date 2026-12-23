@@ -9,9 +9,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Compare the complete V1 tree with commit 2f9e384
+      - name: Verify the frozen V1 tree without seven machine-generated files
         run: |
-          test "$(git rev-parse HEAD:V1)" = d7fbec4d3dc33e6b88217b799dcf67b39d92ba4b
+          test "$(git rev-parse HEAD:V1)" = 0da1260c75a529fa3e980f3d9e1846fc2eb041c1
           for path in keyboard_keyboard circuits images tools; do
             test ! -e "$path"
           done
@@ -22,3 +22,23 @@ jobs:
         run: |
           rustc --edition 2021 tools/check-layout.rs -o "$RUNNER_TEMP/check-layout"
           "$RUNNER_TEMP/check-layout"
+      - name: Check Git exclusions and tracked release inputs
+        run: |
+          set -euo pipefail
+          tracked=$(git ls-files --cached --ignored --exclude-standard)
+          if [[ -n "$tracked" ]]; then
+            echo "Tracked files match ignore rules"
+            printf '%s\n' "$tracked"
+            exit 1
+          fi
+          for path in V1/.DS_Store 'V1/keyboard_keyboard/kicad/#auto_saved_files#' \
+            'V2/segmented/io/~io.kicad_pcb.lck' V2/segmented/io/io.kicad_prl \
+            V2/segmented/firmware/target/release/app V2/io-backups/board.zip \
+            V2/Keyboard-Keyboard-v2.1.1.sc V2/Keyboard-Keyboard-v2.1.1.step \
+            V2/Checks/fit.json V2/Meshes/Base.stl Keyboard-Keyboard-v2.1.1.zip; do
+            git check-ignore -q --no-index -- "$path" || { echo "Expected to ignore $path"; exit 1; }
+          done
+          git ls-files --error-unmatch -- V2/segmented/io/Interface.csv \
+            V2/support/fixtures/keyboard-current.net V2/segmented/io/J90-plug.step \
+            V2/segmented/sidecar/J90-socket.step V2/segmented/firmware/Cargo.lock \
+            V2/segmented/release/inputs.sha256 V2/segmented/release/artifacts.sha256

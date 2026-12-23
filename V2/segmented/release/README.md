@@ -42,6 +42,6 @@ The complete solid scan found the COM-09151 speaker overlapping the controller P
 
 ## v2.1.1 packaging
 
-The full V1 snapshot is isolated at the repository root. All active V2 firmware modules, display assets, KiCad libraries and simulation targets live under V2. Open the eight projects under V2/segmented. The external release directory places the native model, STEP, mesh companions and review reports directly under V2. Git tracks their checksums. The design is unchanged from v2.1.0.
+The original V1 design is isolated at the repository root. All active V2 firmware modules, display assets, KiCad libraries and simulation targets live under V2. Open the eight projects under V2/segmented. The external release directory places the native model, STEP, mesh companions and review reports directly under V2. Git tracks their checksums. The design is unchanged from v2.1.0.
 
-The V1 guard verifies the entire Git tree. For a local check from the repository root, run `git diff --exit-code 2f9e384^{tree} HEAD:V1`. For a package without Git history, use the manifest verification command above.
+The V1 guard pins the original tree after excluding four Finder metadata files, two KiCad locks and one autosave list. Run `git diff --name-status 2f9e384^{tree} HEAD:V1` from the root to see those seven exclusions. The original snapshot remains at `hardware-v2.1.1:V1`. For a package without Git history, use the manifest verification command above.
