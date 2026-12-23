@@ -72,7 +72,18 @@
           "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal (8)",
           "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal (9)",
           "io_PCB",
-          "sidecar_PCB"
+          "sidecar_PCB",
+          "COM-09151",
+          "Haptic",
+          "Haptic (merged:1/Keyboard-Keyboard-V2:1/Haptic 1R)",
+          "Haptic (merged:1/Keyboard-Keyboard-V2:1/Haptic 2L)",
+          "Haptic (merged:1/Keyboard-Keyboard-V2:1/Haptic 2R)",
+          "Haptic (merged:1/Keyboard-Keyboard-V2:1/Haptic 3L)",
+          "Haptic (merged:1/Keyboard-Keyboard-V2:1/Haptic 3R)",
+          "Haptic (merged:1/Keyboard-Keyboard-V2:1/Haptic 4L)",
+          "Haptic (merged:1/Keyboard-Keyboard-V2:1/Haptic 4R)",
+          "Haptic (merged:1/Keyboard-Keyboard-V2:1/Haptic 5L)",
+          "Haptic (merged:1/Keyboard-Keyboard-V2:1/Haptic 5R)"
         ],
         "against": "*",
         "budget_s": 120

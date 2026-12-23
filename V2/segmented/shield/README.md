@@ -1,5 +1,7 @@
 # Should V2 ship with ten haptic motors?
 
+> **v2.1.2** · [Optional motor positions and motor-free build](../release/haptics.md). Earlier placement and field trials below use the old positions.
+
 **Keep them optional.** Build one row with its two neighbors on the black printed backplate first. The cup and bottom plate cleared the original 145-count stress case in simulation. A slightly deeper touch, speaker leakage or a change in switch sensitivity can still generate a note. The weakest part of this design is consistent feel across a long plastic support. None of the 72 simulated supports met the proposed 6 dB uniformity goal, even without the shield.
 
 [Case and factory grille](../case/README.md) · [Input geometry](../case/mounts.tsv) · [How to reproduce](../verify.md#shield-and-printed-backplate)

@@ -1,6 +1,8 @@
 # Keyboard Keyboard V2 · segmented instrument
 
-**[v2.1.0 and sync checks](release/README.md)** · The [lowered carrier](sidecar/sidecar.kicad_pro) connects to the [USB and stereo I/O board](io/io.kicad_pro) on J90. The deck still uses the J31–J12 ribbon.
+**[v2.1.2 and sync checks](release/README.md)** · The [lowered carrier](sidecar/sidecar.kicad_pro) connects to the [USB and stereo I/O board](io/io.kicad_pro) on J90. The deck still uses the J31–J12 ribbon.
+
+**[Motor-free build and optional haptic fit](release/haptics.md)** · The default firmware leaves the haptic feature off. Keep the speaker on hold.
 
 **[Two-layer PCB review and open issues](review/README.md)** · [Seed3 carrier](sidecar/sidecar.kicad_pro) · [Service access](case/recess/README.md) · [Thermal and electrical limits](rear/qualification.md). Hold fabrication.
 

@@ -1,5 +1,7 @@
 # V2 actuator placement trial
 
+> **v2.1.2** · [Optional motor positions and motor-free build](../release/haptics.md). Earlier placement and field trials below use the old positions.
+
 **Use the staggered positions for the adjustable prototype.** Keep two wired actuators on each row support. Leave the boards, driver settings, wiring assignments and key mapping unchanged. The mounting tabs must stay mechanically independent of neighboring rows.
 
 ![Comparison of predicted Hall pickup before and after shifting the tabs](placement.svg)

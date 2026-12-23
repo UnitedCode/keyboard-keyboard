@@ -2,6 +2,8 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, fs, path::Path, process::Command};
 include!("parse.rs");
+mod fit;
+mod surfaces;
 fn load(p: &str) -> Value {
     serde_json::from_str(&read(p)).unwrap()
 }
@@ -24,6 +26,14 @@ fn files(d: &Path, out: &mut BTreeMap<String, String>) {
 }
 fn main() {
     let args: Vec<_> = std::env::args().collect();
+    if args[1] == "prepare-seats" {
+        fit::prepare(&args[2]);
+        return;
+    }
+    if args[1] == "drawings" {
+        fit::interfaces(&args[2], true);
+        return;
+    }
     if args[1] == "interfaces" {
         interfaces(&args[2]);
         return;
@@ -59,6 +69,8 @@ fn main() {
         .unwrap();
     assert!(raw.status.success());
     let doc: Value = serde_json::from_slice(&raw.stdout).unwrap();
+    fit::native(&doc, &asm, &args[1]);
+    surfaces::main();
     let mut bom = String::from("Board,Reference,Value,Footprint,Side,X_mm,Y_mm,Degrees,Assembly\n");
     let mut total = 0;
     let mut missing = 0;
@@ -221,7 +233,21 @@ fn cli_check(native: &str, dir: &str) {
     fs::create_dir_all("checks").unwrap();
     run(
         &c,
-        &["run", native, "--json-out", "reopened.json", "--quiet"],
+        &[
+            "run",
+            native,
+            "--json-out",
+            "reopened.json",
+            "--out",
+            "stack.obj",
+            "--chord",
+            "0.045",
+            "--flat-faces",
+            "compact",
+            "--curved-faces",
+            "chord",
+            "--quiet",
+        ],
     );
     for name in [
         "controller",
@@ -398,6 +424,7 @@ fn stack(asm: &Value) {
     println!("Hook datum, 3 mm finished stack, both J90 bodies, spacer and screw axes and cable datums passed.");
 }
 fn interfaces(dir: &str) {
+    fit::interfaces(dir, false);
     let mut pin = BTreeMap::new();
     j90(dir);
     for (name, reference, datum) in [

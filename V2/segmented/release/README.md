@@ -1,4 +1,6 @@
-# Keyboard Keyboard v2.1.1
+# Keyboard Keyboard v2.1.2
+
+**[Optional haptics and motor-free assembly](haptics.md)** · The original speaker remains unresolved.
 
 Five key rows, one controller deck, a 143 mm Daisy Seed3 carrier and a detachable USB-C and stereo I/O board. The plastic holders stay above the row PCBs. The deck keeps its backside components and the separate 105 mm J31–J12 signal ribbon.
 
@@ -32,13 +34,13 @@ It runs ERC, DRC and schematic parity at error severity on eight projects. It co
 
 ## Release policy
 
-Keep KiCad filenames stable. Use v2.1.2 for compatible fixes, v2.2.0 for the next design revision and v3.0.0 for a new generation. Use -draft.N while work is unresolved. Keep all eight projects and checks in one commit.
+Keep KiCad filenames stable. Use v2.1.3 for compatible fixes, v2.2.0 for the next design revision and v3.0.0 for a new generation. Use -draft.N while work is unresolved. Keep all eight projects and checks in one commit.
 
 From the unmodified package root use `(cd V2 && shasum -a 256 -c segmented/release/artifacts.sha256)` and `cargo run --locked --manifest-path V2/segmented/release/Cargo.toml -- verify`. For a new reviewed package, update the version, run all checks, refresh both checksum files, then run the release tool with `seal VERSION COMMIT PARENT_SHA256` before verification. Keep earlier versions intact.
 
 ## v2.1.0 review findings
 
-The complete solid scan found the COM-09151 speaker overlapping the controller PCB, AM18, an LED and an axial resistor. Some haptic bodies intersect switch envelopes. Their placements carry over from the previous model. Resolve these before making hardware. The carrier and I/O groups had internal vendor-model contacts but no solid overlap with other groups. The FFC mesh crosses the two FH12 bodies and locks at the terminations. Verify the connector slots and cable seating on actual parts.
+The complete solid scan found the COM-09151 speaker overlapping the controller PCB, AM18, an LED and an axial resistor. Some haptic bodies intersect switch envelopes. Their placements carry over from the previous model. The v2.1.2 fit study clears the haptics. Resolve the speaker before making hardware. The carrier and I/O groups had internal vendor-model contacts but no solid overlap with other groups. The FFC mesh crosses the two FH12 bodies and locks at the terminations. Verify the connector slots and cable seating on actual parts.
 
 ## v2.1.1 packaging
 

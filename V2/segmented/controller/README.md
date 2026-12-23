@@ -1,5 +1,7 @@
 # V2 control deck · ten haptic channels
 
+> **v2.1.2** · [Optional motor positions and motor-free build](../release/haptics.md). Earlier placement and field trials below use the old positions.
+
 [Open PCB](controller.kicad_pcb) · [Schematic](controller.kicad_sch) · [Parts](../parts.tsv) · [Reproduce](../verify.md)
 
 **Prototype only.** The ten drivers fit on the underside of the two-layer controller. The five sensor strips, Seed3 carrier, board outlines, mount holes and row ribbons are unchanged. No separate driver board. Use two removable motor tabs per row support and connect the speaker to the floating J9 pair on the back of the controller.

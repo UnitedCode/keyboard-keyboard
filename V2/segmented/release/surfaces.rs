@@ -1,5 +1,7 @@
-//! Surface crossings in the exported tessellation. This complements exact solid interference.
-//! Coplanar contact, containment and distances require separate checks.
+#[path = "clearance.rs"]
+mod clearance;
+// Surface crossings in the exported tessellation. This complements exact solid interference.
+// Coplanar contact, containment and distances require separate checks.
 type P = [f64; 3];
 #[derive(Clone, Copy)]
 struct Tri {
@@ -90,8 +92,7 @@ impl Node {
         })
     }
 }
-fn main() {
-    let data = std::fs::read_to_string("stack.obj").unwrap();
+fn parse_obj(data: &str) -> Vec<(&str, Vec<Tri>)> {
     let mut verts = vec![[0.; 3]];
     let mut parts: Vec<(&str, Vec<Tri>)> = vec![];
     for l in data.lines() {
@@ -124,6 +125,21 @@ fn main() {
             });
         }
     }
+    parts
+}
+pub fn main() {
+    let data = std::fs::read_to_string("stack.obj").unwrap();
+    let mut parts = parse_obj(&data);
+    let lid = std::env::var("LID_OBJ")
+        .ok()
+        .map(|p| std::fs::read_to_string(p).unwrap());
+    if let Some(lid) = lid.as_ref() {
+        let top = parse_obj(lid);
+        assert_eq!(top.len(), 1);
+        assert_eq!(top[0].0, "Upper frame");
+        parts.extend(top);
+    }
+    clearance::audit(&parts);
     for target in [
         "Corrected Ribbon",
         "Base",
