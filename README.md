@@ -2,6 +2,8 @@
 
 A Hall-effect MIDI keyboard built around the Daisy Seed and an IBM Model M case.
 
+**[Download the SolidCraft model · v2.1.2](https://github.com/UnitedCode/keyboard-keyboard/releases/download/hardware-v2.1.2/Keyboard-Keyboard-v2.1.2.sc)** · [Matching KiCad files and fit notes](https://github.com/UnitedCode/keyboard-keyboard/releases/tag/hardware-v2.1.2) · [Motor-free build](https://github.com/UnitedCode/keyboard-keyboard/blob/hardware-v2.1.2/V2/segmented/release/haptics.md)
+
 | Generation | Start here | Hardware | Firmware |
 | --- | --- | --- | --- |
 | **V1** · frozen original | [Original documentation](V1/README.md) | [KiCad](V1/keyboard_keyboard/kicad) | [Rust](V1/keyboard_keyboard/code) |
