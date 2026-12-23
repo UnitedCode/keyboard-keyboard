@@ -190,7 +190,7 @@ fn main() {
                 "KK2" => "KK2.pretty".to_string(),
                 "KK3" => "segmented/seed/KK3.pretty".to_string(),
                 "Panel" => "segmented/rear/Panel.pretty".to_string(),
-                "HE60" => "../keyboard_keyboard/kicad/lib/HE60.pretty".to_string(),
+                "HE60" => "support/kicad/HE60.pretty".to_string(),
                 _ => format!("{lib}/{l}.pretty"),
             };
             let part = fs::read_to_string(format!("{folder}/{n}.kicad_mod"))

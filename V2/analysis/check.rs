@@ -47,7 +47,7 @@ fn netlist(s: &str) -> (Map, Map) {
 fn expected() -> Map {
     let mut pins = Map::new();
     // Start with every retained V1 pin, including the repaired U1 outputs and A11 route.
-    for line in include_str!("../../circuits/baselines/keyboard-current.net").lines() {
+    for line in include_str!("../support/fixtures/keyboard-current.net").lines() {
         let mut columns = line.split('\t');
         if columns.next() != Some("N") {
             continue;
@@ -106,7 +106,7 @@ fn verify(pins: &Map, values: &Map) {
     for i in 1..=12 {
         assert_eq!(values[&format!("RV{i}")], "10k linear");
     }
-    for line in include_str!("../../circuits/baselines/keyboard-current.net").lines() {
+    for line in include_str!("../support/fixtures/keyboard-current.net").lines() {
         let f: Vec<_> = line.split('\t').collect();
         if f[0] == "C" && (f[1].starts_with('C') || f[1].starts_with("AM")) {
             assert_eq!(values[f[1]], f[2]);
@@ -207,7 +207,7 @@ fn mechanical(board: &str, parts: &BTreeMap<String, Point>) {
         board.contains("(general\n\t\t(thickness 0.5)"),
         "update the bend model for a new stack"
     );
-    let v1 = fs::read_to_string("../keyboard_keyboard/kicad/keyboard_keyboard.kicad_pcb").unwrap();
+    let v1 = fs::read_to_string("../V1/keyboard_keyboard/kicad/keyboard_keyboard.kicad_pcb").unwrap();
     assert_eq!(edges(board), edges(&v1));
     let fixed = anchors(&v1);
     assert_eq!(fixed.len(), 272);

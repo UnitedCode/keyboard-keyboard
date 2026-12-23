@@ -1,6 +1,6 @@
 (sym_lib_table
   (version 7)
-  (lib (name "HE60")(type "KiCad")(uri "${KIPRJMOD}/../../../keyboard_keyboard/kicad/lib/HE60.kicad_sym")(options "")(descr ""))
+  (lib (name "HE60")(type "KiCad")(uri "${KIPRJMOD}/../../support/kicad/HE60.kicad_sym")(options "")(descr ""))
   (lib (name "KK2")(type "KiCad")(uri "${KIPRJMOD}/../../KK2.kicad_sym")(options "")(descr "V2 sensors and audio"))
   (lib (name "Haptics")(type "KiCad")(uri "${KIPRJMOD}/Haptics.kicad_sym")(options "")(descr "V2 haptic banks"))
   (lib (name "Loom")(type "KiCad")(uri "${KIPRJMOD}/Loom.kicad_sym")(options "")(descr "V2 interconnects"))

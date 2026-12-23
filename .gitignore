@@ -27,10 +27,9 @@ fp-info-cache
 # Exported BOM files
 *.xml
 *.csv
-keyboard_keyboard/code/.DS_Store
-keyboard_keyboard/kicad/.DS_Store
-keyboard_keyboard/kicad/~keyboard_keyboard.kicad_pcb.lck
-keyboard_keyboard/kicad/~keyboard_keyboard.kicad_sch.lck
 .DS_Store
-keyboard_keyboard/.DS_Store
 .DS_Store
+# The frozen source uses its own original ignore rules.
+V2/**/target/
+!V2/support/fixtures/keyboard-current.net
+!V2/segmented/io/Interface.csv

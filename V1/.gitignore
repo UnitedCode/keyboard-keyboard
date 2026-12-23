@@ -1,0 +1,36 @@
+# For PCBs designed using KiCad: https://www.kicad.org/
+# Format documentation: https://kicad.org/help/file-formats/
+
+# Temporary files
+*.000
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups
+*.kicad_prl
+*.sch-bak
+*~
+_autosave-*
+*.tmp
+*-save.pro
+*-save.kicad_pcb
+fp-info-cache
+
+# Netlist files (exported from Eeschema)
+*.net
+
+# Autorouter files (exported from Pcbnew)
+*.dsn
+*.ses
+
+# Exported BOM files
+*.xml
+*.csv
+keyboard_keyboard/code/.DS_Store
+keyboard_keyboard/kicad/.DS_Store
+keyboard_keyboard/kicad/~keyboard_keyboard.kicad_pcb.lck
+keyboard_keyboard/kicad/~keyboard_keyboard.kicad_sch.lck
+.DS_Store
+keyboard_keyboard/.DS_Store
+.DS_Store

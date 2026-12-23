@@ -1,6 +1,6 @@
 [package]
 name = "keyboard-circuit-lab"
-default-run = "keyboard-circuit-lab"
+autobins = false
 version = "0.1.0"
 edition = "2021"
 publish = false
@@ -20,10 +20,10 @@ virtual-daisy = { git = "https://github.com/UnitedCode/virtual-daisy", rev = "f7
 
 [[bin]]
 name = "keyboard-v2"
-path = "../../V2/analysis/prototype.rs"
+path = "../../analysis/prototype.rs"
 required-features = ["spice"]
 
 [[bin]]
 name = "segmented"
-path = "../../V2/segmented/instrument.rs"
+path = "../../segmented/instrument.rs"
 required-features = ["device", "spice"]

@@ -1,0 +1,24 @@
+name: Keyboard generations
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  frozen-v1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare the complete V1 tree with commit 2f9e384
+        run: |
+          test "$(git rev-parse HEAD:V1)" = d7fbec4d3dc33e6b88217b799dcf67b39d92ba4b
+          for path in keyboard_keyboard circuits images tools; do
+            test ! -e "$path"
+          done
+      - name: Check independent V2 simulator targets
+        run: cargo metadata --locked --no-deps --format-version 1 --manifest-path V2/tools/circuit-lab/Cargo.toml > /dev/null
+      - name: Check V2 libraries and Rust module paths
+        working-directory: V2
+        run: |
+          rustc --edition 2021 tools/check-layout.rs -o "$RUNNER_TEMP/check-layout"
+          "$RUNNER_TEMP/check-layout"

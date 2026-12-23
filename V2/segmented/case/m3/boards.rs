@@ -17,7 +17,7 @@ fn main() {
         !std::path::Path::new(&out).exists(),
         "use a fresh output directory"
     );
-    let he = "../../keyboard_keyboard/kicad/lib";
+    let he = "../support/kicad";
     fs::create_dir_all(format!("{out}/HE60.pretty")).unwrap();
     fs::copy(
         "../switch-envelope.wrl",
@@ -53,7 +53,7 @@ fn main() {
             std::fs::canonicalize(format!("{out}/{dir}")).unwrap()
         );
         let symbols = read(&format!("{dir}/sym-lib-table"))
-            .replace("../../../keyboard_keyboard/kicad/lib/", "../")
+            .replace("../../support/kicad/", "../")
             .replace("../../KK2.", "../KK2.");
         fs::write(format!("{out}/{dir}/sym-lib-table"), symbols).unwrap();
         fs::write(format!("{out}/{dir}/fp-lib-table"),r#"(fp_lib_table (version 7)

@@ -1,94 +1,14 @@
-# keyboard-keyboard
+# Keyboard Keyboard
 
-A hall-effect MIDI keyboard controller built around the Electrosmith Daisy Seed (STM32H750V). The layout follows the IBM Model M form factor but is tuned to work as a Wicki-Hayden isomorphic musical keyboard. Keys 81–100 are drum pads on MIDI channel 10.
+A Hall-effect MIDI keyboard built around the Daisy Seed and an IBM Model M case.
 
-![keyboard-keyboard](./images/keyboard-keyboard.jpg)
+| Generation | Start here | Hardware | Firmware |
+| --- | --- | --- | --- |
+| **V1** · frozen original | [Original documentation](V1/README.md) | [KiCad](V1/keyboard_keyboard/kicad) | [Rust](V1/keyboard_keyboard/code) |
+| **V2** · active development | [Current design](V2/segmented/README.md) | [Daisy carrier](V2/segmented/sidecar) · [USB and audio](V2/segmented/io) · [Deck](V2/segmented/controller) | [Rust](V2/segmented/firmware) |
 
-## Hardware
+[Version and assembly checks](V2/segmented/release/README.md) · [V2 design history](V2/README.md) · [Listen to the synth](V2/segmented/listen.wav)
 
-[Segmented Keyboard Keyboard V2](V2/segmented/README.md) is a standalone Seed3 instrument prototype with five rigid key rows, a control deck and a Model M daughterboard. [Listen to the synth](V2/segmented/listen.wav). The specifications below are for V1.
+V1 preserves the complete Git tree from `2f9e384`, immediately before V2 began. Run its historical commands from inside V1. Keep V1 unchanged. Put new keyboard work under V2, including libraries, test tools and assets. Only repository-wide configuration and this index live at the root.
 
-Test existing revisions and isolated redesigns in the [virtual circuit lab](circuits/README.md).
-
-- **MCU:** Electrosmith Daisy Seed Rev4 (STM32H750V)
-- **Sensors:** 100x MT9105ET hall-effect sensors across 13 SN74LV4051A analog muxes (AM1–AM13)
-- **Pots:** 12 trim potentiometers on AM14–AM15, read as MIDI CC
-- **Display:** 128x32 SSD1306 OLED over I2C
-- **MIDI:** USART1 at 31250 baud (DIN-5 out, opto-isolated in via 6N138)
-
-The firmware drives 100 switches across 13 muxes plus 12 pots on AM14–AM15.
-Existing boards need the revision-specific checks in [Known Issues](#known-issues).
-
-Full pin mapping and mux architecture: [`keyboard_keyboard/code/HARDWARE.md`](keyboard_keyboard/code/HARDWARE.md)
-
-KiCad schematic: `keyboard_keyboard/kicad/keyboard_keyboard.kicad_sch`
-
-## Firmware
-
-Firmware is in `keyboard_keyboard/code/`, written in Rust using [RTIC](https://rtic.rs/) for the real-time task scheduler.
-
-### Setup
-
-```sh
-rustup target add thumbv7em-none-eabihf
-rustup component add llvm-tools-preview
-cargo install cargo-binutils
-# probe-rs / cargo-embed: https://probe.rs/docs/getting-started/installation/
-```
-
-### Build and flash
-
-Run these from `keyboard_keyboard/code/`:
-
-```sh
-cargo check        # type-check without a connected device
-cargo build        # compile for thumbv7em-none-eabihf
-cargo embed        # flash to Daisy Seed (reads Embed.toml)
-```
-
-RTT logs stream automatically during `cargo embed`. Set `DIAG_LOGGING = true` in `src/main.rs` for verbose per-switch ADC and baseline output.
-
-GDB attach (in a separate terminal after `cargo embed`):
-
-```sh
-arm-none-eabi-gdb target/thumbv7em-none-eabihf/debug/app
-# in gdb:
-target remote :1337
-```
-
-### How it works
-
-The `timer_handler` task fires at 1 kHz, scans all 13 muxes × 8 channels, and runs a three-state machine (`Idle → FirstActuated → FullyActuated`) per switch. Velocity uses interpolated crossings from a two-sample measurement filter; note validation retains four-sample smoothing and three-scan confirmation. A configurable three-anchor response maps transit time to MIDI velocity. Pot values are scanned every 10 ms and sent as CC messages. MIDI events queue into a `heapless::spsc::Queue` and are sent by a lower-priority `process_events` task.
-
-Boot calibration averages 64 ADC samples per switch to establish per-key baselines before the timer starts.
-
-The [velocity investigation and Rust simulations](tools/seed-tests/VELOCITY.md)
-compare the old algorithm and five alternatives across synthetic press speeds,
-sensor spans, magnetic responses, noise and scan jitter. The response defaults
-are provisional pending physical key recordings and listening tests.
-
-## Known Issues
-
-**Older fabricated boards:** U1 pins 7/Y7 and 9/Y6 were incorrectly grounded.
-The current schematic leaves them explicitly unconnected; the PCB isolates them
-from the ground pour and directly connects enable pins 4/5 to ground. The copper
-zones are refilled to clear the pot ADC trace. A source-file update does not
-repair an existing PCB: inspect the built revision before applying rework.
-
-**Current pin mapping:** U1 pins 4/5 are low, pin 6 is high. Pot ADC input is
-Daisy pad 35 (D28/A11); pad 33 is unconnected. Earlier instructions claiming that
-the current design needs a pin-5 bridge or pad-33 bodge are obsolete.
-
-**Power and temperature:** 100 Hall sensors are a substantial continuous load.
-The hot-room incident still needs rail/current/temperature measurements. A
-regulator upgrade has not been validated. See the [hardware reference](keyboard_keyboard/code/HARDWARE.md).
-
-**Firmware timing:** MIDI transmission runs outside the priority-15 event-queue
-lock. Full-scan event storage prevents the old 32-key burst limit; queue overload
-is logged and sends all-channel All Notes Off to recover lost releases. Actual
-firmware verification commands are in [seed-tests](tools/seed-tests/README.md).
-
-## Acknowledgements
-
-- Hall-effect keyboard layout based on [peppapighs/HE60](https://github.com/peppapighs/HE60/tree/main)
-- Model M physical layout based on [dcpedit/mod-mmm](https://github.com/dcpedit/mod-mmm)
+![Original keyboard](V1/images/keyboard-keyboard.jpg)

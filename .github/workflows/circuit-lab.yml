@@ -1,15 +1,18 @@
 name: Circuit models
 on:
   pull_request:
-    paths: ['circuits/**', 'tools/circuit-lab/**', '.github/workflows/circuit-lab.yml']
+    paths: ['V1/circuits/**', 'V1/tools/circuit-lab/**', '.github/workflows/circuit-lab.yml']
   push:
     branches: [main]
-    paths: ['circuits/**', 'tools/circuit-lab/**', '.github/workflows/circuit-lab.yml']
+    paths: ['V1/circuits/**', 'V1/tools/circuit-lab/**', '.github/workflows/circuit-lab.yml']
 permissions:
   contents: read
 jobs:
   circuits:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: V1
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

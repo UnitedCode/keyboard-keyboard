@@ -265,10 +265,10 @@ fn main() -> Result<()> {
 }
 
 mod power;
-#[path = "../../keyboard_keyboard/code/src/switch.rs"]
+#[path = "../support/firmware/switch.rs"]
 #[allow(dead_code)]
 mod switch;
-#[path = "../../keyboard_keyboard/code/src/velocity.rs"]
+#[path = "../support/firmware/velocity.rs"]
 #[allow(dead_code)]
 mod velocity;
 fn screen(mut n: Network, stroke: f64, noise: f64, isolated: bool) -> Result<String> {

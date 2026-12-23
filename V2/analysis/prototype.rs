@@ -4,13 +4,13 @@ use circuit_workbench::{
 };
 use std::{env, fmt::Write, fs};
 #[allow(dead_code)]
-#[path = "../../keyboard_keyboard/code/src/constants.rs"]
+#[path = "../support/firmware/constants.rs"]
 mod constants;
 #[allow(dead_code)]
-#[path = "../../keyboard_keyboard/code/src/switch.rs"]
+#[path = "../support/firmware/switch.rs"]
 mod switch;
 #[allow(dead_code)]
-#[path = "../../keyboard_keyboard/code/src/velocity.rs"]
+#[path = "../support/firmware/velocity.rs"]
 mod velocity;
 use constants::{POT_MAP, SWITCH_MAP};
 use switch::{ChannelFilter, SwitchEvent, SwitchState};
@@ -30,7 +30,7 @@ fn scan(c: &mut KeyboardCircuit, t: u64, m: u8, ch: u8) -> Result<u16> {
     Ok((f64::from(uv) * 4095. / 3_300_000.).round() as u16)
 }
 fn play(g: &Graph, stroke: u32, noise: i32) -> Result<(usize, usize, usize, String)> {
-    let f = Fixture::parse(include_str!("../../circuits/fixtures/reference.fixture"))?;
+    let f = Fixture::parse(include_str!("../support/fixtures/reference.fixture"))?;
     let mut c = KeyboardCircuit::new(g, &f)?;
     let mut keys = [SwitchState::new(); 100];
     let mut slow = [ChannelFilter::<4>::new(); 100];
@@ -110,7 +110,7 @@ fn main() -> Result<()> {
     let mut report = String::new();
     let mut pots = KeyboardCircuit::new(
         &g,
-        &Fixture::parse(include_str!("../../circuits/fixtures/reference.fixture"))?,
+        &Fixture::parse(include_str!("../support/fixtures/reference.fixture"))?,
     )?;
     for (i, &(dec, ch, _)) in POT_MAP.iter().enumerate() {
         let t = i as u64 * 1_000_000;

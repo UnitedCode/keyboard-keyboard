@@ -1,8 +1,8 @@
 # Reproduce the segmented V2 checks
 
-**[USB-C power and thermal replay](rear/qualification.md)** uses the current seven boards. Save concurrent USB output to $T/usb.log and run the rear checks after ARM replay. Battery fixture comparisons below are historical.
+**[USB-C power and thermal replay](rear/qualification.md)** describes the earlier seven-board revision. Save concurrent USB output to $T/usb.log and run the rear checks after ARM replay. Battery fixture comparisons below are historical.
 
-Run from the repository's **V2** directory. Keep V1 at its existing path for the reused firmware modules and component libraries. Use KiCad 9.0.8, its standard libraries, stable Rust supporting Edition 2024, the thumbv7em-none-eabihf target and libngspice. See [circuit lab setup](../../circuits/virtual-devices.md) for workbench dependencies. The initial Cargo build needs access to pinned dependencies. Add `--offline` to Cargo commands when cached.
+Run from the repository's **V2** directory. The active firmware, simulator and KiCad libraries resolve inside V2. Historical comparisons link to V1. Use KiCad 9.0.8, its standard libraries, stable Rust supporting Edition 2024, the thumbv7em-none-eabihf target and libngspice. See [circuit lab setup](../../V1/circuits/virtual-devices.md) for workbench dependencies. The initial Cargo build needs access to pinned dependencies. Add `--offline` to Cargo commands when cached.
 
 ## Board and fit checks
 
@@ -28,16 +28,16 @@ Keep the same shell and temporary directory. The first command after HOST runs t
 
 ```sh
 HOST=$(rustc -vV | sed -n 's/^host: //p')
-cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T"
-(cd segmented/firmware && CARGO_TARGET_DIR="$PWD/../../../keyboard_keyboard/code/target" CARGO_INCREMENTAL=0 cargo build --locked --release --features haptic)
-ELF=../keyboard_keyboard/code/target/thumbv7em-none-eabihf/release/keyboard-segmented
-cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF"
-cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" moving
-cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" magnetic
-cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" half-field
-cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" shield
-cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T"
-cargo run --locked --release --manifest-path ../tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" --monitor
+cargo run --locked --release --manifest-path tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T"
+(cd segmented/firmware && CARGO_TARGET_DIR="$PWD/../../target" CARGO_INCREMENTAL=0 cargo build --locked --release --features haptic)
+ELF=target/thumbv7em-none-eabihf/release/keyboard-segmented
+cargo run --locked --release --manifest-path tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF"
+cargo run --locked --release --manifest-path tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" moving
+cargo run --locked --release --manifest-path tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" magnetic
+cargo run --locked --release --manifest-path tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" half-field
+cargo run --locked --release --manifest-path tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" "$ELF" shield
+cargo run --locked --release --manifest-path tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T"
+cargo run --locked --release --manifest-path tools/circuit-lab/Cargo.toml --bin segmented --features device --target "$HOST" -- "$T" --monitor
 rustc --edition 2024 segmented/capture.rs -o "$T/capture" && "$T/capture"
 rustc --edition 2024 --test segmented/capture.rs -o "$T/check-midi" && "$T/check-midi"
 ```
@@ -59,9 +59,9 @@ Run the ARM simulator with the haptic feature as above. It checks ten isolated s
 ```sh
 rustc --edition 2021 --test segmented/listen.rs -o "$T/listen-tests" && "$T/listen-tests"
 rustc --edition 2021 segmented/listen.rs -o "$T/listen" && (cd segmented && "$T/listen")
-cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir ../tools/circuit-lab/target --target "$HOST" --release -- --nocapture --test-threads=1 > "$T/usb.log" 2>&1 || { cat "$T/usb.log"; exit 1; }
+cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir tools/circuit-lab/target --target "$HOST" --release -- --nocapture --test-threads=1 > "$T/usb.log" 2>&1 || { cat "$T/usb.log"; exit 1; }
 cat "$T/usb.log"
-(cd segmented/firmware && CARGO_TARGET_DIR="$PWD/../../../keyboard_keyboard/code/target" CARGO_INCREMENTAL=0 cargo build --locked --release --features usb,haptic)
+(cd segmented/firmware && CARGO_TARGET_DIR="$PWD/../../target" CARGO_INCREMENTAL=0 cargo build --locked --release --features usb,haptic)
 ```
 
 The host test places the real USB class on a simulated bus. It checks bus-powered configuration and the 500 mA descriptor field, then requests the configuration and Group Terminal Block, changes alternate settings, checks endpoint and function block discovery with split requests, checks a fixed packet and plays a USB note. It replays both UART captures in legacy and UMP format through OUT and IN, checks the decoded events and checks for final silence. The round trip ignores original timing. A separate host test schedules panel messages by timestamp at audio-block boundaries, adds USB and DIN notes with AUX during all nine chords, and runs the mixed waveform through the USB-C supply model with the ARM motor timing and a continuous accessory load. The physical product does not loop DIN to USB. Host tests do not validate a physical cable, real OS compatibility, HID, USB signal integrity or concurrent USB interrupt load. Disable the haptic feature until the driver is qualified for the installed actuator.
@@ -98,7 +98,7 @@ Run from V2 after regenerating both ARM captures, the power replay and the row s
 (
 set -e
 export CARGO_INCREMENTAL=0
-cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir ../tools/circuit-lab/target --target "$HOST" --release -- --nocapture --test-threads=1 >"$T/usbtest" 2>&1
+cargo test --locked --manifest-path segmented/usb-test/Cargo.toml --target-dir tools/circuit-lab/target --target "$HOST" --release -- --nocapture --test-threads=1 >"$T/usbtest" 2>&1
 cd segmented
 rustc --edition 2021 -O closed.rs -o "$T/closed"
 "$T/closed" "$T/usbtest"

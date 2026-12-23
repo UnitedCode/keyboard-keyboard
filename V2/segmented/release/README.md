@@ -1,4 +1,4 @@
-# Keyboard Keyboard v2.1.0
+# Keyboard Keyboard v2.1.1
 
 Five key rows, one controller deck, a 143 mm Daisy Seed3 carrier and a detachable USB-C and stereo I/O board. The plastic holders stay above the row PCBs. The deck keeps its backside components and the separate 105 mm J31–J12 signal ribbon.
 
@@ -32,10 +32,16 @@ It runs ERC, DRC and schematic parity at error severity on eight projects. It co
 
 ## Release policy
 
-Keep KiCad filenames stable. Use v2.1.1 for compatible fixes, v2.2.0 for the next design revision and v3.0.0 for a new generation. Use -draft.N while work is unresolved. Keep all eight projects and checks in one commit.
+Keep KiCad filenames stable. Use v2.1.2 for compatible fixes, v2.2.0 for the next design revision and v3.0.0 for a new generation. Use -draft.N while work is unresolved. Keep all eight projects and checks in one commit.
 
-From the unmodified package root use `shasum -a 256 -c Tools/artifacts.sha256` and `cargo run --locked --manifest-path Tools/Cargo.toml -- verify`. For a new reviewed package, update the version, run all checks, refresh both checksum files, then run the release tool with `seal VERSION COMMIT PARENT_SHA256` before verification. Keep earlier versions intact.
+From the unmodified package root use `(cd V2 && shasum -a 256 -c segmented/release/artifacts.sha256)` and `cargo run --locked --manifest-path V2/segmented/release/Cargo.toml -- verify`. For a new reviewed package, update the version, run all checks, refresh both checksum files, then run the release tool with `seal VERSION COMMIT PARENT_SHA256` before verification. Keep earlier versions intact.
 
 ## v2.1.0 review findings
 
 The complete solid scan found the COM-09151 speaker overlapping the controller PCB, AM18, an LED and an axial resistor. Some haptic bodies intersect switch envelopes. Their placements carry over from the previous model. Resolve these before making hardware. The carrier and I/O groups had internal vendor-model contacts but no solid overlap with other groups. The FFC mesh crosses the two FH12 bodies and locks at the terminations. Verify the connector slots and cable seating on actual parts.
+
+## v2.1.1 packaging
+
+The full V1 snapshot is isolated at the repository root. All active V2 firmware modules, display assets, KiCad libraries and simulation targets live under V2. Open the eight projects under V2/segmented. The external release directory places the native model, STEP, mesh companions and review reports directly under V2. Git tracks their checksums. The design is unchanged from v2.1.0.
+
+The V1 guard verifies the entire Git tree. For a local check from the repository root, run `git diff --exit-code 2f9e384^{tree} HEAD:V1`. For a package without Git history, use the manifest verification command above.

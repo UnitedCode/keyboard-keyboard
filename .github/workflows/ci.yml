@@ -23,11 +23,11 @@ jobs:
           components: rustfmt, clippy
 
       - name: Check formatting
-        working-directory: keyboard_keyboard/code
+        working-directory: V1/keyboard_keyboard/code
         run: cargo fmt --check
 
       - name: Check virtual Seed diagnostic
-        working-directory: tools/seed-tests
+        working-directory: V1/tools/seed-tests
         run: |
           cargo fmt --all -- --check
           cargo clippy --locked --all-targets --features native-replay -- -D warnings
@@ -52,12 +52,12 @@ jobs:
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             ~/.cargo/git/db
-            keyboard_keyboard/code/target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('keyboard_keyboard/code/Cargo.lock') }}
+            V1/keyboard_keyboard/code/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('V1/keyboard_keyboard/code/Cargo.lock') }}
           restore-keys: ${{ runner.os }}-cargo-
 
       - name: Clippy
-        working-directory: keyboard_keyboard/code
+        working-directory: V1/keyboard_keyboard/code
         run: cargo clippy -- -D warnings
 
   build:
@@ -79,10 +79,10 @@ jobs:
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             ~/.cargo/git/db
-            keyboard_keyboard/code/target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('keyboard_keyboard/code/Cargo.lock') }}
+            V1/keyboard_keyboard/code/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('V1/keyboard_keyboard/code/Cargo.lock') }}
           restore-keys: ${{ runner.os }}-cargo-
 
       - name: Build
-        working-directory: keyboard_keyboard/code
+        working-directory: V1/keyboard_keyboard/code
         run: cargo build

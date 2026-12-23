@@ -1,6 +1,6 @@
 // Shared thresholds and musical assignments. V2 addresses are (3 * row + bank, select), zero based.
 #[allow(dead_code)]
-#[path = "../../../../keyboard_keyboard/code/src/constants.rs"]
+#[path = "../../../support/firmware/constants.rs"]
 mod common;
 pub use common::*;
 // XL40L, 17.46 mT travel model. Validate against measured key endpoints.

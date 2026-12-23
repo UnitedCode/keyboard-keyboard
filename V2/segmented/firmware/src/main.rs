@@ -9,14 +9,14 @@ mod calibration;
 mod clunk;
 mod constants;
 mod corner;
-#[path = "../../../../keyboard_keyboard/code/src/display/mod.rs"]
+#[path = "../../../support/firmware/display/mod.rs"]
 mod display;
 mod engine;
 mod hardware;
 mod midi;
-#[path = "../../../../keyboard_keyboard/code/src/settings.rs"]
+#[path = "../../../support/firmware/settings.rs"]
 mod settings;
-#[path = "../../../../keyboard_keyboard/code/src/switch.rs"]
+#[path = "../../../support/firmware/switch.rs"]
 mod switch;
 mod types;
 #[cfg(feature = "usb")]
@@ -27,7 +27,7 @@ mod usb {
     pub type Link = ();
     pub fn service(_: &mut Link) {}
 }
-#[path = "../../../../keyboard_keyboard/code/src/velocity.rs"]
+#[path = "../../../support/firmware/velocity.rs"]
 mod velocity;
 #[cfg(feature = "usb")]
 mod wire;

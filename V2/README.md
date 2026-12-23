@@ -1,10 +1,10 @@
 # Keyboard Keyboard V2
 
-**Current design · [five rigid rows, control deck, one two-layer Seed3 carrier with integrated ports and protected power](segmented/README.md)**
+**Current design · [five rigid rows, a control deck, a lowered Seed3 carrier and a detachable USB-C and audio board](segmented/README.md)**
 
-[Controller PCB](segmented/controller/controller.kicad_pcb) · [Model M Seed3 daughterboard](segmented/case/recess/README.md) · [Top-left encoder](segmented/README.md#top-left-control) · [Power and heat](segmented/README.md#power-heat-sound-and-feedback) · [Virtual tests](segmented/verify.md)
+[Controller PCB](segmented/controller/controller.kicad_pcb) · [Daisy carrier](segmented/sidecar/sidecar.kicad_pro) · [USB and audio](segmented/io/io.kicad_pro) · [Release checks](segmented/release/README.md) · [Top-left encoder](segmented/README.md#top-left-control) · [Power and heat](segmented/README.md#power-heat-sound-and-feedback) · [Virtual tests](segmented/verify.md)
 
-![Segmented V2](segmented/six.png)
+[Earlier layout reference](segmented/six.png)
 
 ## Historical one-piece design study
 
@@ -26,9 +26,9 @@ The center strips from the [two-row experiment](two-row/README.md) have been ada
 
 | Finding | V2 action | Still to prove |
 |---|---|---|
-| [Original U1 short, missing enable and stale ground fill](../keyboard_keyboard/kicad/validation/README.md) | Carry forward the repaired design. U1 pads 4/5/8 are grounded, 6 high, 7 and 9 independently NC. Pot ADC remains A1.35, A1.33 NC. | The pin regression includes an intentionally shorted negative control. Existing hardware remains unchanged. |
+| [Original U1 short, missing enable and stale ground fill](../V1/keyboard_keyboard/kicad/validation/README.md) | Carry forward the repaired design. U1 pads 4/5/8 are grounded, 6 high, 7 and 9 independently NC. Pot ADC remains A1.35, A1.33 NC. | The pin regression includes an intentionally shorted negative control. Existing hardware remains unchanged. |
 | Schematic and PCB checks | Correct power flags, unused pins, duplicate mux labels and jack pad definitions. Remove orphan copper, correct silk conflicts, strengthen narrow Hall grounds and refill zones. Specify 10 kΩ linear pots and 1 kΩ LED resistors. | Resolve remaining library differences against ordered parts. |
-| [Hot-room report and sensor load](../circuits/issue-triage.md) | Specify 100 DRV5053RAQDBZR, with [DBZ pinout](https://www.ti.com/lit/ds/symlink/drv5053.pdf) 1 supply, 2 output, 3 ground. Retain 100 nF bypass, 4.7 nF filters and the shared A1.38 supply. | Measure current, thermal headroom, magnetic stroke, drift, ADC settling and velocity. The lower-power candidate changes the transfer function. |
+| [Hot-room report and sensor load](../V1/circuits/issue-triage.md) | Specify 100 DRV5053RAQDBZR, with [DBZ pinout](https://www.ti.com/lit/ds/symlink/drv5053.pdf) 1 supply, 2 output, 3 ground. Retain 100 nF bypass, 4.7 nF filters and the shared A1.38 supply. | Measure current, thermal headroom, magnetic stroke, drift, ADC settling and velocity. The lower-power candidate changes the transfer function. |
 | External power and USB | Replace the two unpopulated J6/J7 headers with keyed J8. Leave carrier USB pads A1.36/37 NC. Seed onboard USB remains physically on the module. | The old carrier USB header option is lost. Confirm access, supply isolation and cable support. |
 | MIDI input | Power U2 6N138 from VIN, pull its output up to 3.3 V through 2.2 kΩ, isolate input shield J4.3, add U1/U2 bypass. | Check JST-to-DIN wiring, polarity, optocoupler delay and logic levels at 31,250 baud. JST positions are not DIN numbering. |
 | Wired speaker | Add U3 mono amplifier, J9 cable socket and J10 enable. Preserve stereo line out. | Check cable exit, actual speaker, interference, clipping and temperature. The MIDI firmware does not generate local synth audio. |

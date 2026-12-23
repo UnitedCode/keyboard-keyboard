@@ -6,7 +6,7 @@ These are engineering estimates for selecting experiments. No live current, ther
 
 ## Sensor load
 
-The V1 schematic says MT9102ET and the hardware notes say MT9105ET. Check the order record and package markings. The [existing family comparison](../../circuits/experiments/low-power-hall/README.md) gives the following budget at 3.3 V. The [TI DRV5053 datasheet](https://www.ti.com/lit/ds/symlink/drv5053.pdf) specifies 2.7 mA typical at 25 °C and 3.6 mA maximum at 125 °C. The hot columns use the respective datasheet conditions.
+The V1 schematic says MT9102ET and the hardware notes say MT9105ET. Check the order record and package markings. The [existing family comparison](../../V1/circuits/experiments/low-power-hall/README.md) gives the following budget at 3.3 V. The [TI DRV5053 datasheet](https://www.ti.com/lit/ds/symlink/drv5053.pdf) specifies 2.7 mA typical at 25 °C and 3.6 mA maximum at 125 °C. The hot columns use the respective datasheet conditions.
 
 | 100 sensors | Typical | Hot current scenario |
 |---|---:|---:|
@@ -14,7 +14,7 @@ The V1 schematic says MT9102ET and the hardware notes say MT9105ET. Check the or
 | V2 DRV5053RA | 270 mA · 0.891 W | 360 mA · 1.188 W |
 | Reduction | 330 mA · 1.089 W | 340 mA · 1.122 W |
 
-The **55% typical reduction is sensor-only**. The model budgets 320 mA typical and 460 mA stress external to the Seed on pin 38, with 520 and 860 mA total through its regulator. There is no verified available current rating here. Keep the common rail pending power sequencing tests. The [split-rail experiment](../../circuits/experiments/power-offload/README.md) found eight false or stuck-note cases under rail loss.
+The **55% typical reduction is sensor-only**. The model budgets 320 mA typical and 460 mA stress external to the Seed on pin 38, with 520 and 860 mA total through its regulator. There is no verified available current rating here. Keep the common rail pending power sequencing tests. The [split-rail experiment](../../V1/circuits/experiments/power-offload/README.md) found eight false or stuck-note cases under rail loss.
 
 ## Enclosure and source sensitivity
 
@@ -49,6 +49,6 @@ J2 stays stereo. Equal 270 kΩ summing resistors present about 135 kΩ to the am
 | 60 mm | 54.29 counts | 5.43 | 15.03 |
 | 100 mm | 11.73 counts | 1.17 | 10.77 |
 
-Start testing at 100 mm or farther with short, paired leads along the case perimeter. No distance is certified. A fixed DC field can be included in boot calibration but consumes headroom. Moving the speaker after boot can cross the 150-count first threshold. The [current firmware](../../keyboard_keyboard/code/src/constants.rs) also uses 250 for second actuation, 100 for release and 40 for maximum baseline tracking. Use 20 counts as a provisional interference allocation. Record raw and filtered data with and without the installed speaker, powered down, muted, swept in frequency, at maximum intended level, with chords and during hard playing. Require margin at both stroke ends and zero false or stuck notes.
+Start testing at 100 mm or farther with short, paired leads along the case perimeter. No distance is certified. A fixed DC field can be included in boot calibration but consumes headroom. Moving the speaker after boot can cross the 150-count first threshold. The [current firmware](../support/firmware/constants.rs) also uses 250 for second actuation, 100 for release and 40 for maximum baseline tracking. Use 20 counts as a provisional interference allocation. Record raw and filtered data with and without the installed speaker, powered down, muted, swept in frequency, at maximum intended level, with chords and during hard playing. Require margin at both stroke ends and zero false or stuck notes.
 
-The RA sensitivity magnitude spans 20–70 mV/mT. At the low end, 250 counts requires about 10.1 mT of usable change before noise margin. At the high end, check saturation near the 0.2–1.8 V output limits. The [earlier firmware corner study](../../circuits/experiments/low-power-hall/README.md) passed 36 strong-field cases and failed 60 weak-field cases. Measure polarity, rest drift, stroke and velocity on actual switches, including travel tolerance and the changed stack. Scope settling through the retained 4.7 nF load and mux at acquisition time. Datasheet noise under 50 pF loading does not characterize this circuit.
+The RA sensitivity magnitude spans 20–70 mV/mT. At the low end, 250 counts requires about 10.1 mT of usable change before noise margin. At the high end, check saturation near the 0.2–1.8 V output limits. The [earlier firmware corner study](../../V1/circuits/experiments/low-power-hall/README.md) passed 36 strong-field cases and failed 60 weak-field cases. Measure polarity, rest drift, stroke and velocity on actual switches, including travel tolerance and the changed stack. Scope settling through the retained 4.7 nF load and mux at acquisition time. Datasheet noise under 50 pF loading does not characterize this circuit.
